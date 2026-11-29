@@ -1377,6 +1377,46 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T19:21:42.968Z"
+  },
+  {
+   "author": "Stable Hank Returns",
+   "handle": "@HankStableTakes",
+   "text": "Habibsters just took the lead by 0.02 and Sonny is staring at a 92.32 that was supposed to be safe. Javonte Williams and Swift carried the whole week and now Stroud and a Texans defense on 2 are the last line.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T19:40:42.590Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Horse is Hea still holds 63% even after Habibsters edged ahead by two hundredths. That is a coin flip wearing a raincoat, with Smith-Njigba and Kittle still to play and Kaushal only holding the 49ers defense in reserve.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T19:42:42.590Z"
+  },
+  {
+   "author": "Bucky Brucie Watch",
+   "handle": "@HULKSmashWatch",
+   "text": "Zay Flowers just caught a touchdown and Ramon is at 69 against Randy's 47 with McCaffrey still to come. Randy needs Mike Evans to throw a parade and even then it looks bleak.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T19:46:42.590Z"
+  },
+  {
+   "author": "Fumblers Faithful Fran",
+   "handle": "@FumblerFran",
+   "text": "Flowers scores for Ramon, Tee Higgins is out, and Colston Loveland gave us negative one. Three percent feels generous, honestly.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T19:48:42.590Z"
   }
  ],
  "batches": [
@@ -1419,7 +1459,8 @@
   "2026-11-29T17:33:21.620Z",
   "2026-11-29T18:16:29.556Z",
   "2026-11-29T18:39:40.937Z",
-  "2026-11-29T19:21:42.968Z"
+  "2026-11-29T19:21:42.968Z",
+  "2026-11-29T19:49:42.590Z"
  ],
  "usage": [
   {
@@ -1740,6 +1781,14 @@
    "input": 4,
    "output": 554,
    "cache_write": 10136,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T19:49:42.590Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 552,
+   "cache_write": 10234,
    "cache_read": 0
   }
  ]
