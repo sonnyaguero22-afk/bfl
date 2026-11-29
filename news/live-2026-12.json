@@ -1477,6 +1477,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T20:53:05.024Z"
+  },
+  {
+   "author": "Habib Hive Dale",
+   "handle": "@HabibHiveDale",
+   "text": "49ers defense just went off for ten and Habibs are up 12 on Sonny. Kaushal has had a rotten season and I am not ready for the universe to be nice to him now.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T21:25:55.462Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Horse is Hea fell from 85% to 62% as Habibsters pulled ahead by 12 points. The 49ers defense did that. Smith-Njigba and Kittle are still playing, so there is rain on the radar but no storm yet.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T21:26:55.462Z"
+  },
+  {
+   "author": "Seattle Sally",
+   "handle": "@SallyTwelfth",
+   "text": "Seahawks defense for ten and Philly is hanging with Mekhi at 87 to 88. Fine, I'll say it: I'm rooting for Alan this one time and I feel dirty.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T21:27:55.462Z"
   }
  ],
  "batches": [
@@ -1522,7 +1552,8 @@
   "2026-11-29T19:21:42.968Z",
   "2026-11-29T19:49:42.590Z",
   "2026-11-29T20:26:32.641Z",
-  "2026-11-29T20:53:05.024Z"
+  "2026-11-29T20:53:05.024Z",
+  "2026-11-29T21:28:55.462Z"
  ],
  "usage": [
   {
@@ -1867,6 +1898,14 @@
    "input": 4,
    "output": 409,
    "cache_write": 10200,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T21:28:55.462Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 395,
+   "cache_write": 10388,
    "cache_read": 0
   }
  ]
