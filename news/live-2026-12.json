@@ -1237,6 +1237,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T16:47:25.384Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The fumblers fell from 44% to 23% against No Banner only HULK, and not a single point was scored. The Higgins news landed and the front moved. Randy has Henry, Lawrence and Evans left, but Brucie is up 21 and the sky has turned.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T17:31:21.620Z"
+  },
+  {
+   "author": "Hulk Smash Hannah",
+   "handle": "@HannahSmashesHulk",
+   "text": "Luffy just cut Randy's chances nearly in half and nobody even scored. Brucie hasn't touched anything and he's still sitting pretty.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T17:29:21.620Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "23%. Randy, I told you about the Higgins slot an hour ago. I'm not even mad, I'm just refreshing the app and watching it drop.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T17:27:21.620Z"
   }
  ],
  "batches": [
@@ -1275,7 +1305,8 @@
   "2026-11-27T22:46:11.385Z",
   "2026-11-28T13:15:28.266Z",
   "2026-11-29T06:55:47.553Z",
-  "2026-11-29T16:49:25.384Z"
+  "2026-11-29T16:49:25.384Z",
+  "2026-11-29T17:33:21.620Z"
  ],
  "usage": [
   {
@@ -1564,6 +1595,14 @@
    "input": 4,
    "output": 389,
    "cache_write": 10028,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T17:33:21.620Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 384,
+   "cache_write": 10059,
    "cache_read": 0
   }
  ]
