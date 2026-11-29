@@ -1,0 +1,70 @@
+{
+ "id": "final-2026-12",
+ "type": "final",
+ "year": 2026,
+ "wk": 12,
+ "by": "Haredas",
+ "created": "2026-11-29T16:49:21.165Z",
+ "title": "Sunday Final Word: Zoe's Forecast Clears to 92% as JMoney Sits at Zero, and the Bye-Week Fixes Come Late",
+ "dek": "Since Wednesday's preview, Ghostu-Spider SZN has surged on a 26-point Steelers D/ST, Habibsters have been patching holes, and Team Pillbert has pulled even with Dawgs.",
+ "body": [
+  "The biggest front moved through Ghostu-Spider SZN. Zoe has 44.42 points banked, led by Steelers D/ST at 26 and Jared Goff at 15.82, while Counting or not Counting GV has nothing on the board yet. Luffy has moved her from 54% at the preview to 92%, and I rarely see a reading change that sharply with one game's worth of data. Saquon Barkley has given her just 0.7 so far, so the Bounty Board's Barkley line is still unread. Jordan swapped in Aaron Jones Sr., Patriots D/ST and Denzel Boston, and needs Bhayshul Tuten to reach his top line of 25 to make this interesting.",
+  "The other warm front sits over The Horse is Hea. Sonny has 81.2 points in hand, with Javonte Williams at 31.8 and D'Andre Swift at 25.7, and Luffy has lifted him from 62% to 79% against Habibsters. Kaushal has been busy: Chris Rodriguez Jr. and Jakobi Meyers are in for Breece Hall and Stefon Diggs, pickups that replaced Keenan Allen and DeMario Douglas on the roster. Dak Prescott's 25.54 keeps him within reach at 54.84. CeeDee Lamb's top line is 24 and he has 16.9. Shakky is standing by her lock on The Horse is Hea.",
+  "In the other two games, the pressure is more even. Team Pillbert is at 51% now, up from 40%, as Alan's Jahmyr Gibbs has put up 45.7, a Gear 5 by a wide margin, and Deshaun Watson and Zach Charbonnet moved in for Brock Purdy and Parker Washington. Dawgs trail only 51.7 to 48.1, with Chase still to play. Down the coast, The fumblers fell from 57% to 44%: No Banner only HULK leads 47.24 to 26.3 behind Emmett Johnson's 17.6, and Randy's Chiefs D/ST has 11 already. No unfilled spots to report this week, which is a pleasant change in the weather."
+ ],
+ "social": [
+  {
+   "author": "Z² Nation",
+   "handle": "@ZSquaredNation",
+   "text": "92%. Steelers D/ST 26. Goff 15.82. Jordan has literally zero points. I am not saying it's over, I'm saying check the forecast. 🕷️",
+   "when": 8,
+   "heat": 5,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "Dawg Pound BFL",
+   "handle": "@DawgPoundBFL",
+   "text": "Gibbs 45.7 for Philly and we're only down 3.6 with Chase still to come. Everybody stay calm. Kai, you're fine.",
+   "when": 15,
+   "heat": 4,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Lock on The Horse is Hea stays. 81.2 points banked, the bar is open, no refunds.",
+   "when": 22,
+   "heat": 4,
+   "kind": "reporter",
+   "team": ""
+  },
+  {
+   "author": "Fumbled Again",
+   "handle": "@FumbleSZNForever",
+   "text": "Chiefs D/ST has 11 already and we're STILL behind by 21. Nine straight losses incoming, I can feel it.",
+   "when": 30,
+   "heat": 8,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "Habibsters",
+   "handle": "@Habibsters",
+   "text": "Lineup locked. Rodriguez Jr. and Jakobi Meyers in, Dak at 25.54. Let's work. 🤠",
+   "when": 40,
+   "heat": 2,
+   "kind": "team",
+   "team": "Habibsters"
+  }
+ ],
+ "teams": [],
+ "model": "claude-sonnet-5-5",
+ "usage": {
+  "input": 4,
+  "output": 1361,
+  "cache_write": 16825,
+  "cache_read": 0
+ }
+}

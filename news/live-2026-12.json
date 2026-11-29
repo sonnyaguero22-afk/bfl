@@ -1207,6 +1207,36 @@
    "team": "The Horse is Hea",
    "about": "move",
    "at": "2026-11-29T06:55:47.553Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Tee Higgins is out and still sitting in Randy's lineup. Down 21 to Brucie with a goose egg coming from that slot, you can't just leave it there. Somebody text him.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T16:40:25.384Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The fumblers sit at 44% against No Banner only HULK, and a Higgins zero is already baked into that number. Randy still has Henry, Lawrence and Evans to play, but forecast stays cloudy until the slot is fixed.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T16:44:25.384Z"
+  },
+  {
+   "author": "Hulk Smash Hannah",
+   "handle": "@HulkSmashHannah",
+   "text": "Randy starting an inactive Tee Higgins is the most Randy thing possible. He won't trade anyone, so he can't even complain about his own lineup.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T16:47:25.384Z"
   }
  ],
  "batches": [
@@ -1244,7 +1274,8 @@
   "2026-11-27T22:27:45.247Z",
   "2026-11-27T22:46:11.385Z",
   "2026-11-28T13:15:28.266Z",
-  "2026-11-29T06:55:47.553Z"
+  "2026-11-29T06:55:47.553Z",
+  "2026-11-29T16:49:25.384Z"
  ],
  "usage": [
   {
@@ -1525,6 +1556,14 @@
    "input": 4,
    "output": 415,
    "cache_write": 10010,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T16:49:25.384Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 389,
+   "cache_write": 10028,
    "cache_read": 0
   }
  ]
