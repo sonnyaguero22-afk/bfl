@@ -1567,6 +1567,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T22:38:27.880Z"
+  },
+  {
+   "author": "Patriots Pete",
+   "handle": "@PatsPete78",
+   "text": "Rhamondre Stevenson just ran one in and he's sitting on 38.8 for Ramon. Never mind that he's the guy who went off in New England, my Sunday is now fully about his lineup.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T23:23:23.873Z"
+  },
+  {
+   "author": "Randy Truther Tom",
+   "handle": "@FumblersTom",
+   "text": "Stevenson scores, Ramon is up 58, Mike Evans is at zero and still playing. We are rooting for a miracle that math has already said no to.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T23:24:23.873Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Rhamondre Stevenson punches in a touchdown and No Banner only HULK leads The fumblers 121.34 to 62.82 with Stevenson at 38.8 and still playing.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T23:25:23.873Z"
   }
  ],
  "batches": [
@@ -1615,7 +1645,8 @@
   "2026-11-29T20:53:05.024Z",
   "2026-11-29T21:28:55.462Z",
   "2026-11-29T22:00:01.184Z",
-  "2026-11-29T22:40:27.880Z"
+  "2026-11-29T22:40:27.880Z",
+  "2026-11-29T23:25:23.873Z"
  ],
  "usage": [
   {
@@ -1984,6 +2015,14 @@
    "input": 4,
    "output": 383,
    "cache_write": 10371,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T23:25:23.873Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 369,
+   "cache_write": 10204,
    "cache_read": 0
   }
  ]
