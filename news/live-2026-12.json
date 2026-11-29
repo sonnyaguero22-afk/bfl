@@ -1267,6 +1267,46 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T17:27:21.620Z"
+  },
+  {
+   "author": "Dawg Pound Dana",
+   "handle": "@DawgPoundDana",
+   "text": "Jonathan Taylor punches it in AND the Bengals defense chips in ten, and just like that Mekhi's got the lead. Kai going quiet all morning and then this. Fine, I'll say it: great waiver work.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T18:13:29.556Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@PillbertPessimist",
+   "text": "Jahmyr Gibbs put up 45 and we still went from 51% to 26%. Philly has Justin Jefferson at zero and half the lineup still waiting. I'm not saying panic, I'm just already doing it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T18:15:29.556Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Team Pillbert went from 51% to 26% against Dawgs once Taylor scored and the Bengals defense piled on. Alan has Fannin, Hubbard and Charbonnet still to play, so the front isn't closed, but the pressure has dropped.",
+   "heat": 2,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T18:16:29.556Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@HorseStableHank",
+   "text": "Texans defense just handed Sonny ten more points while he's already sitting on 94. At this point Kaushal should check if the scoreboard has a mercy rule.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T18:10:29.556Z"
   }
  ],
  "batches": [
@@ -1306,7 +1346,8 @@
   "2026-11-28T13:15:28.266Z",
   "2026-11-29T06:55:47.553Z",
   "2026-11-29T16:49:25.384Z",
-  "2026-11-29T17:33:21.620Z"
+  "2026-11-29T17:33:21.620Z",
+  "2026-11-29T18:16:29.556Z"
  ],
  "usage": [
   {
@@ -1603,6 +1644,14 @@
    "input": 4,
    "output": 384,
    "cache_write": 10059,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T18:16:29.556Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 545,
+   "cache_write": 10432,
    "cache_read": 0
   }
  ]
