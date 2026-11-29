@@ -1177,6 +1177,36 @@
    "team": "",
    "about": "move",
    "at": "2026-11-28T10:35:42.121Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Kaushal drops DeMario Douglas for Jakobi Meyers, who has zero points on his résumé. Down 26 with six guys left, that's a lot of roster churn for a team that needs a miracle, not a waiver claim.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "move",
+   "at": "2026-11-29T06:28:06.446Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Habibsters at 20% against The Horse is Hea, and swapping DeMario Douglas for Jakobi Meyers doesn't move the front. Forecast remains cloudy with a chance of Sonny.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-11-29T06:40:06.446Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@HorseStableHank",
+   "text": "Kaushal is sending a guy with 17.4 points to Impel Down for Meyers while Javonte Williams is sitting on 31.8 for us. I'm not complaining, keep churning the wire.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-11-29T06:55:47.553Z"
   }
  ],
  "batches": [
@@ -1213,7 +1243,8 @@
   "2026-11-27T21:17:45.787Z",
   "2026-11-27T22:27:45.247Z",
   "2026-11-27T22:46:11.385Z",
-  "2026-11-28T13:15:28.266Z"
+  "2026-11-28T13:15:28.266Z",
+  "2026-11-29T06:55:47.553Z"
  ],
  "usage": [
   {
@@ -1486,6 +1517,14 @@
    "input": 4,
    "output": 423,
    "cache_write": 9961,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T06:55:47.553Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 415,
+   "cache_write": 10010,
    "cache_read": 0
   }
  ]
