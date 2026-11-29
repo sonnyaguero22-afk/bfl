@@ -1447,6 +1447,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T20:24:32.641Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HankHorseHea",
+   "text": "Habibsters back in front by 0.38 and my Horse is staring at Stroud and a Texans defense sitting on 0. I did not sign up for this kind of suspense on a Sunday.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T20:52:05.024Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Horse is Hea still carries 86% even with Habibsters ahead by 0.38. Smith-Njigba and Kittle have yet to play, while Kaushal has only the 49ers defense in reserve. A lead this thin is a light drizzle, not a storm.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T20:52:05.024Z"
+  },
+  {
+   "author": "Habib Hive Dale",
+   "handle": "@HabibHiveDale",
+   "text": "Chris Rodriguez Jr. at 21.8 and Habibs lead again. Kaushal has been unlucky all year, so I'll believe it when the 49ers defense finishes the job.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T20:53:05.024Z"
   }
  ],
  "batches": [
@@ -1491,7 +1521,8 @@
   "2026-11-29T18:39:40.937Z",
   "2026-11-29T19:21:42.968Z",
   "2026-11-29T19:49:42.590Z",
-  "2026-11-29T20:26:32.641Z"
+  "2026-11-29T20:26:32.641Z",
+  "2026-11-29T20:53:05.024Z"
  ],
  "usage": [
   {
@@ -1828,6 +1859,14 @@
    "input": 4,
    "output": 395,
    "cache_write": 10244,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T20:53:05.024Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 409,
+   "cache_write": 10200,
    "cache_read": 0
   }
  ]
