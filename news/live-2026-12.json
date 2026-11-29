@@ -1417,6 +1417,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T19:48:42.590Z"
+  },
+  {
+   "author": "Jordan's Music Room",
+   "handle": "@MusicRoomGV",
+   "text": "Aaron Jones just punched one in and Jordan's side finally has a pulse. 47 against 85 with Rachaad White, Egbuka and the Patriots defense still to play, so a little pulse is something.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T20:17:32.641Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Aaron Jones' touchdown lifts Counting or not Counting GV, but Ghostu-Spider SZN still sits at 100% against it. Jordan needs a gale and this is only a breeze.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T20:20:32.641Z"
+  },
+  {
+   "author": "Web Slinger Wendy",
+   "handle": "@WendyWebSZN",
+   "text": "Jones scoring for Jordan is cute, but Z² is up 38 with Tetairoa McMillan and Omarion Hampton still in the tank. I'm already planning the victory lap.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T20:24:32.641Z"
   }
  ],
  "batches": [
@@ -1460,7 +1490,8 @@
   "2026-11-29T18:16:29.556Z",
   "2026-11-29T18:39:40.937Z",
   "2026-11-29T19:21:42.968Z",
-  "2026-11-29T19:49:42.590Z"
+  "2026-11-29T19:49:42.590Z",
+  "2026-11-29T20:26:32.641Z"
  ],
  "usage": [
   {
@@ -1789,6 +1820,14 @@
    "input": 4,
    "output": 552,
    "cache_write": 10234,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T20:26:32.641Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 395,
+   "cache_write": 10244,
    "cache_read": 0
   }
  ]
