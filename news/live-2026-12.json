@@ -1537,6 +1537,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T21:59:01.184Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Smith-Njigba gets in the end zone and Sonny flips it from down twelve to up almost ten. I have been holding my breath for an hour. Exhale.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T22:37:27.880Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Horse is Hea went from 74% to 100% on one Smith-Njigba touchdown. Habibsters have only the 49ers defense left to play, and nearly ten points is a lot for one defense. The sky has cleared over Sonny's side.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T22:39:27.880Z"
+  },
+  {
+   "author": "Habib Hive Dale",
+   "handle": "@HabibHiveDale",
+   "text": "Of course it was Smith-Njigba. Of course it was a touchdown. Kaushal could score 130 and the universe would still find a way. Same story, new week.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T22:38:27.880Z"
   }
  ],
  "batches": [
@@ -1584,7 +1614,8 @@
   "2026-11-29T20:26:32.641Z",
   "2026-11-29T20:53:05.024Z",
   "2026-11-29T21:28:55.462Z",
-  "2026-11-29T22:00:01.184Z"
+  "2026-11-29T22:00:01.184Z",
+  "2026-11-29T22:40:27.880Z"
  ],
  "usage": [
   {
@@ -1945,6 +1976,14 @@
    "input": 4,
    "output": 388,
    "cache_write": 10219,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T22:40:27.880Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 383,
+   "cache_write": 10371,
    "cache_read": 0
   }
  ]
