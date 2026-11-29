@@ -1337,6 +1337,46 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T18:37:40.937Z"
+  },
+  {
+   "author": "Dawg Pound Dana",
+   "handle": "@DawgPoundDana",
+   "text": "Taylor just ran one in again and Dawgs are up 17 with Chase still sitting at 2 and McBride, Daniels and Irving all to come. Philly's Jefferson numbers look worse every refresh.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T19:20:42.968Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Team Pillbert is down to 27% against Dawgs after Taylor's touchdown. Gibbs already did his part with 45.7, so Alan now needs Fannin, Hubbard, Charbonnet and Watson to clear the sky. A gap of 17.5 with five still to play is not hopeless, just cloudy.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T19:19:42.968Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Jonathan Taylor finds the end zone and now has 24.3 on the day. Dawgs lead 85.4 to 67.9.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-11-29T19:18:42.968Z"
+  },
+  {
+   "author": "Philly Hates Mondays",
+   "handle": "@PhillyHatesMondays",
+   "text": "Gibbs scores 45 and I'm still behind. Taylor gets another touchdown and Jefferson is at 7. Waiting on Hubbard to save me feels like asking a goldfish to run a marathon.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T19:21:42.968Z"
   }
  ],
  "batches": [
@@ -1378,7 +1418,8 @@
   "2026-11-29T16:49:25.384Z",
   "2026-11-29T17:33:21.620Z",
   "2026-11-29T18:16:29.556Z",
-  "2026-11-29T18:39:40.937Z"
+  "2026-11-29T18:39:40.937Z",
+  "2026-11-29T19:21:42.968Z"
  ],
  "usage": [
   {
@@ -1691,6 +1732,14 @@
    "input": 4,
    "output": 379,
    "cache_write": 10259,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T19:21:42.968Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 554,
+   "cache_write": 10136,
    "cache_read": 0
   }
  ]
