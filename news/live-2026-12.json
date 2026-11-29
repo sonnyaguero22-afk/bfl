@@ -1307,6 +1307,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T18:10:29.556Z"
+  },
+  {
+   "author": "Spider Web Wendy",
+   "handle": "@WendyWebSZN",
+   "text": "Bijan Robinson just walked into the end zone and Zoe's up by 44 with Burrow and a Wilson fumble on the other side. This one is basically over.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T18:33:40.937Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Ghostu-Spider SZN is at 93% against Counting or not Counting GV, and Bijan's touchdown added to a front that was already settled. Garrett Wilson's fumble is a little more rain on a forecast that was already all clouds for Jordan.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T18:36:40.937Z"
+  },
+  {
+   "author": "JMoney Marching Mike",
+   "handle": "@MarchingMike16",
+   "text": "Garrett Wilson fumbled. Of course he did. Jordan's whole lineup is playing like the band forgot the sheet music.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-29T18:37:40.937Z"
   }
  ],
  "batches": [
@@ -1347,7 +1377,8 @@
   "2026-11-29T06:55:47.553Z",
   "2026-11-29T16:49:25.384Z",
   "2026-11-29T17:33:21.620Z",
-  "2026-11-29T18:16:29.556Z"
+  "2026-11-29T18:16:29.556Z",
+  "2026-11-29T18:39:40.937Z"
  ],
  "usage": [
   {
@@ -1652,6 +1683,14 @@
    "input": 4,
    "output": 545,
    "cache_write": 10432,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-29T18:39:40.937Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 379,
+   "cache_write": 10259,
    "cache_read": 0
   }
  ]
