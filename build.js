@@ -691,6 +691,8 @@ const polish = (text) => text.replace(/\bZ[ -]?squared\b|\bZ\^2/gi, "Z²").repla
 // AI-written news saved by news.js (news/*.json), newest first, plus each team's latest bio
 const NEWSDIR = path.join(__dirname, "news");
 const articles = fs.existsSync(NEWSDIR) ? fs.readdirSync(NEWSDIR).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(polish(fs.readFileSync(path.join(NEWSDIR, f), "utf8")))) : [];
+// One account per fan: the same name or handle under a new one goes back to the first (fans.js)
+require("./fans").mergeFans(articles);
 articles.sort((a, b) => b.year - a.year || (b.wk ?? 99) - (a.wk ?? 99) || b.created.localeCompare(a.created));
 const bios = {};
 for (const a of [...articles].reverse()) if (a.bios) for (const id in a.bios) (bios[a.year] = bios[a.year] || {})[id] = { wk: a.wk, bio: a.bios[id] };
