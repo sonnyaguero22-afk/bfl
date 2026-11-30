@@ -1727,6 +1727,46 @@
    "team": "",
    "about": "game",
    "at": "2026-11-30T04:15:02.055Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN",
+   "handle": "@GhostuSpiderSZN",
+   "text": "Final bell isn't here yet, but 116.82 to 74.94 with only Tetairoa McMillan left says Zoe can stop checking the scoreboard. Bijan and the Steelers D/ST did the heavy lifting.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-11-30T04:21:04.307Z"
+  },
+  {
+   "author": "Brucie Bandwagon Bea",
+   "handle": "@BrucieBandwagonBea",
+   "text": "Rhamondre Stevenson scoring 40 for Ramon in a 65-point win is the most disrespectful thing I've seen all season. Please let someone else have a good player.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T04:15:04.307Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Sonny beat Kaushal by 18 and Habib's 128.94 would have won most weeks. Unlucky is one word for it. I've got a few others and none are printable.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T04:18:04.307Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: The Horse is Hea 146.54, Habibsters 128.94. Javonte Williams with 31.8 and D'Andre Swift with 25.7 led Sonny's backfield.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T04:13:04.307Z"
   }
  ],
  "batches": [
@@ -1780,7 +1820,8 @@
   "2026-11-29T23:57:41.898Z",
   "2026-11-30T00:38:01.782Z",
   "2026-11-30T02:49:41.039Z",
-  "2026-11-30T04:15:02.055Z"
+  "2026-11-30T04:15:02.055Z",
+  "2026-11-30T04:24:04.307Z"
  ],
  "usage": [
   {
@@ -2189,6 +2230,14 @@
    "input": 4,
    "output": 401,
    "cache_write": 10348,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-30T04:24:04.307Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 534,
+   "cache_write": 10402,
    "cache_read": 0
   }
  ]
