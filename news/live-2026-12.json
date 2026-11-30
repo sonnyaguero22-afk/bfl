@@ -1827,6 +1827,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-30T05:15:11.268Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Loveland's knee gets a December 25 return date and Randy's at 3-9 with zero playoff odds. Merry Christmas, I guess. Nothing left to protect but the Bears players he won't trade anyway.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T18:32:15.888Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Loveland out until Christmas on a team with no playoff odds. I'd call it a lost season but the season was already lost. At least he's the one guy Randy would have been tempted to trade.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T18:35:15.888Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Colston Loveland is out with a knee and the target is around Christmas. The fumblers are 3-9 with nothing to play for, so I'm told the front office is calm. Sources say Randy is not calm.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T18:38:15.888Z"
   }
  ],
  "batches": [
@@ -1882,7 +1912,8 @@
   "2026-11-30T02:49:41.039Z",
   "2026-11-30T04:15:02.055Z",
   "2026-11-30T04:24:04.307Z",
-  "2026-11-30T05:16:11.268Z"
+  "2026-11-30T05:16:11.268Z",
+  "2026-11-30T18:41:15.888Z"
  ],
  "usage": [
   {
@@ -2307,6 +2338,14 @@
    "input": 4,
    "output": 786,
    "cache_write": 11109,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-30T18:41:15.888Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 393,
+   "cache_write": 12586,
    "cache_read": 0
   }
  ]
