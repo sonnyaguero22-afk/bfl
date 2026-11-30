@@ -1857,6 +1857,36 @@
    "team": "",
    "about": "game",
    "at": "2026-11-30T18:38:15.888Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Kenneth Walker is back in play for Brucie, and the team is already 10-2 with a clinched spot. Nobody asked for the best roster in the league to get healthier, and here we are.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T21:45:39.038Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Walker healthy for Ramon while Randy's got Loveland and Higgins both out. The universe has a sense of humor and I do not enjoy it.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T21:49:39.038Z"
+  },
+  {
+   "author": "No Banner only HULK",
+   "handle": "@NoBanneronlyHULK",
+   "text": "Kenneth Walker III is back in the lineup. Third in team scoring with 183.4 points in 8 starts. Welcome back. 💪",
+   "heat": 2,
+   "kind": "team",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-11-30T21:52:39.038Z"
   }
  ],
  "batches": [
@@ -1913,7 +1943,8 @@
   "2026-11-30T04:15:02.055Z",
   "2026-11-30T04:24:04.307Z",
   "2026-11-30T05:16:11.268Z",
-  "2026-11-30T18:41:15.888Z"
+  "2026-11-30T18:41:15.888Z",
+  "2026-11-30T21:54:39.038Z"
  ],
  "usage": [
   {
@@ -2346,6 +2377,14 @@
    "input": 4,
    "output": 393,
    "cache_write": 12586,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-30T21:54:39.038Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 367,
+   "cache_write": 12620,
    "cache_read": 0
   }
  ]
