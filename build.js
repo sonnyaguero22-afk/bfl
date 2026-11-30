@@ -636,8 +636,10 @@ for (const s of seasons) {
   const f = path.join(HISTORY, `showdowns_${s.year}.json`), saved = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
   let changed = false;
   for (const m of s.matchups) {
-    // Only when it's still in doubt: a 42-point lead with one player each left isn't a showdown
-    if (!m.live || m.win != null || !m.a || !(m.psim > 0.1 && m.psim < 0.9)) continue;
+    // Only a coin flip (Luffy 40% to 60%) when it starts: a 42-point lead with one player each left, like Zoe's that
+    // night, isn't a showdown. Once it is one it stays one while the game swings
+    const k = `${m.wk}-${m.h}-${m.a}`;
+    if (!m.live || m.win != null || !m.a || !(saved[k] || (m.psim >= 0.4 && m.psim <= 0.6))) continue;
     const sp = Math.max(...((s.periods || {})[m.wk] || [m.wk])), L = s.lineups[sp] || {}, opp = oppFor(s.year)[sp] || {};
     const left = (id) => (L[id] || []).filter((p) => p.slot !== "BN" && p.slot !== "IR" && (p.g === "pre" || p.g === "on"));
     const H = left(m.h), A = left(m.a);
@@ -646,7 +648,6 @@ for (const s of seasons) {
     if (![...H, ...A].every((p) => game.includes(p.pro))) continue;
     const side = (ps) => ps.map(({ n, pos, pro, pts, proj }) => ({ n, pos, pro, pts, proj }));
     m.showdown = { game: game.join(" vs "), h: side(H), a: side(A) };
-    const k = `${m.wk}-${m.h}-${m.a}`;
     if (!saved[k] && process.env.GITHUB_ACTIONS === "true") { saved[k] = { ...m.showdown, hp: m.hp, ap: m.ap, p: m.psim, at: new Date().toISOString() }; changed = true; }
   }
   if (changed) { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(saved)); }
