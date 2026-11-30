@@ -1667,6 +1667,36 @@
    "team": "Habibsters",
    "about": "game",
    "at": "2026-11-30T00:38:01.782Z"
+  },
+  {
+   "author": "Pillbert Watch Wes",
+   "handle": "@PillbertWatchWes",
+   "text": "Watson finds the end zone for Alan and suddenly Team Pillbert is at 103 with Fannin and Hubbard still to go. Down eight to Dawgs, and I hate that I'm interested.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T02:43:41.039Z"
+  },
+  {
+   "author": "Dawgs Den Dre",
+   "handle": "@DawgsDenDre",
+   "text": "Watson touchdown and Philly's win chance jumps to 59 while Mekhi only has Bucky Irving left. I'm not saying panic, I'm saying I'm standing up and pacing the living room.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T02:46:41.039Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Watson's touchdown pass moved the forecast to a 59% chance of Team Pillbert, even with Dawgs ahead by eight. Two Pillbert players are still to play against Bucky Irving alone, and that is why the clouds shifted.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T02:48:41.039Z"
   }
  ],
  "batches": [
@@ -1718,7 +1748,8 @@
   "2026-11-29T22:40:27.880Z",
   "2026-11-29T23:25:23.873Z",
   "2026-11-29T23:57:41.898Z",
-  "2026-11-30T00:38:01.782Z"
+  "2026-11-30T00:38:01.782Z",
+  "2026-11-30T02:49:41.039Z"
  ],
  "usage": [
   {
@@ -2111,6 +2142,14 @@
    "input": 4,
    "output": 497,
    "cache_write": 10356,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-30T02:49:41.039Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 416,
+   "cache_write": 10344,
    "cache_read": 0
   }
  ]
