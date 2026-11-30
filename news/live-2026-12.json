@@ -1767,6 +1767,66 @@
    "team": "",
    "about": "game",
    "at": "2026-11-30T04:13:04.307Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 SHOWDOWN: Team Pillbert 113.9, Dawgs 111.3, and it all comes down to CAR vs TB. Chuba Hubbard for Alan, Bucky Irving for Mekhi. Dawgs need Irving to outscore Hubbard by more than 2.6. A Team Pillbert win clinches a playoff spot.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T05:03:11.268Z"
+  },
+  {
+   "author": "Pillbert Watch Wes",
+   "handle": "@PillbertWatchWes",
+   "text": "One player left and it's Chuba Hubbard, projected 16, with a playoff spot on the line. Philly is going to be unbearable if this clinches, so naturally I'm staying up for it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T05:05:11.268Z"
+  },
+  {
+   "author": "Dawgs Den Dre",
+   "handle": "@DawgsDenDre",
+   "text": "Bucky Irving is projected for 19.5 and we need him to beat Hubbard by 2.7. Playoff odds go from 44 to 73 depending on one running back. I'm not okay.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T05:07:11.268Z"
+  },
+  {
+   "author": "Professor Clover",
+   "handle": "@ProfClover",
+   "text": "Luffy has it at 50% and I can't find a reason to argue. Irving's projection is higher, but Dawgs are down 2.6 and have to make that up. Whoever gets the first long run owns the night.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T05:10:11.268Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Everything rides on Bucky Irving tonight. Dawgs need the win to keep the playoff push alive. Let's ride. 🐾",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-11-30T05:13:11.268Z"
+  },
+  {
+   "author": "Chaos Carl",
+   "handle": "@ChaosCarlFF",
+   "text": "Two running backs, one game, a 2.6 gap and a playoff spot. I don't care who wins, I just need this to come down to the last carry.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T05:15:11.268Z"
   }
  ],
  "batches": [
@@ -1821,7 +1881,8 @@
   "2026-11-30T00:38:01.782Z",
   "2026-11-30T02:49:41.039Z",
   "2026-11-30T04:15:02.055Z",
-  "2026-11-30T04:24:04.307Z"
+  "2026-11-30T04:24:04.307Z",
+  "2026-11-30T05:16:11.268Z"
  ],
  "usage": [
   {
@@ -2238,6 +2299,14 @@
    "input": 4,
    "output": 534,
    "cache_write": 10402,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-30T05:16:11.268Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 786,
+   "cache_write": 11109,
    "cache_read": 0
   }
  ]
