@@ -1627,6 +1627,46 @@
    "team": "",
    "about": "game",
    "at": "2026-11-29T23:57:41.898Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: No Banner only HULK 133.04, The fumblers 67.72. Rhamondre Stevenson finished with 40 and nobody on Randy's side got within sight of him.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-11-30T00:35:01.782Z"
+  },
+  {
+   "author": "Fumbler Faith Fran",
+   "handle": "@FaithFran",
+   "text": "Sixty-seven points with Higgins out and Loveland at negative one. I'd ask what went wrong but the answer is a list.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The fumblers",
+   "about": "game",
+   "at": "2026-11-30T00:36:01.782Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Javonte Williams with 31.8 and Swift with 25.7 carried the whole thing. Sonny wins by almost 18 and I can finally unclench my jaw.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-11-30T00:37:01.782Z"
+  },
+  {
+   "author": "Habib Hive Dale",
+   "handle": "@HabibHiveDale",
+   "text": "128.94 and it still wasn't enough. Dak gave Kaushal 25 and the 49ers defense 16 and we lose anyway. I'm done explaining this to my group chat.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-11-30T00:38:01.782Z"
   }
  ],
  "batches": [
@@ -1677,7 +1717,8 @@
   "2026-11-29T22:00:01.184Z",
   "2026-11-29T22:40:27.880Z",
   "2026-11-29T23:25:23.873Z",
-  "2026-11-29T23:57:41.898Z"
+  "2026-11-29T23:57:41.898Z",
+  "2026-11-30T00:38:01.782Z"
  ],
  "usage": [
   {
@@ -2062,6 +2103,14 @@
    "input": 4,
    "output": 386,
    "cache_write": 10497,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-11-30T00:38:01.782Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 497,
+   "cache_write": 10356,
    "cache_read": 0
   }
  ]
