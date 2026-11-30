@@ -627,6 +627,34 @@ for (const s of seasons) {
   }
 }
 
+// A Showdown: everything else in a live matchup is final and what's left on both sides is in one NFL game, like
+// Bucky Irving vs Chuba Hubbard deciding Team Pillbert vs Dawgs on Monday night of 2026 week 12 (Sonny wanted those to
+// feel special). Saved the first time it's seen (history/showdowns_<year>.json), so the site and the recap can tell
+// it was decided that way once it's over.
+for (const s of seasons) {
+  if (s.done) continue;
+  const f = path.join(HISTORY, `showdowns_${s.year}.json`), saved = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
+  let changed = false;
+  for (const m of s.matchups) {
+    // Only when it's still in doubt: a 42-point lead with one player each left isn't a showdown
+    if (!m.live || m.win != null || !m.a || !(m.psim > 0.1 && m.psim < 0.9)) continue;
+    const sp = Math.max(...((s.periods || {})[m.wk] || [m.wk])), L = s.lineups[sp] || {}, opp = oppFor(s.year)[sp] || {};
+    const left = (id) => (L[id] || []).filter((p) => p.slot !== "BN" && p.slot !== "IR" && (p.g === "pre" || p.g === "on"));
+    const H = left(m.h), A = left(m.a);
+    if (!H.length || !A.length) continue;
+    const one = H[0].pro, game = [one, opp[one]].filter(Boolean);
+    if (![...H, ...A].every((p) => game.includes(p.pro))) continue;
+    const side = (ps) => ps.map(({ n, pos, pro, pts, proj }) => ({ n, pos, pro, pts, proj }));
+    m.showdown = { game: game.join(" vs "), h: side(H), a: side(A) };
+    const k = `${m.wk}-${m.h}-${m.a}`;
+    if (!saved[k] && process.env.GITHUB_ACTIONS === "true") { saved[k] = { ...m.showdown, hp: m.hp, ap: m.ap, p: m.psim, at: new Date().toISOString() }; changed = true; }
+  }
+  if (changed) { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(saved)); }
+  if (Object.keys(saved).length) s.showdowns = saved;
+  const nm = (id) => s.teams.find((t) => t.id === id).name;
+  for (const m of s.matchups) if (m.showdown) console.log(`::notice::Showdown, week ${m.wk}: ${nm(m.h)} (${m.showdown.h.map((p) => p.n).join(", ")}) ${m.hp} vs ${nm(m.a)} (${m.showdown.a.map((p) => p.n).join(", ")}) ${m.ap}, all in ${m.showdown.game}`);
+}
+
 // The site's look back at past Ones to Watch: the picks frozen at kickoff, for every season that has them
 for (const s of seasons) {
   const f = path.join(HISTORY, `pregame_${s.year}.json`);

@@ -651,6 +651,17 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .wrow .badge.sm { width: 30px; height: 30px; font-size: 12px; }
 .wrow { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13.5px; line-height: 1.35; }
 .owbox { margin: 12px 0; padding: 0; }
+/* A Showdown: a matchup down to one NFL game, both sides still playing in it */
+.showdown { margin: 12px 0; padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--gold-soft); }
+.sdhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+.sdhead span { color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 12.5px; }
+.sdgrid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 12px 0 8px; }
+.sdside { display: grid; gap: 6px; min-width: 0; } .sdside.r { text-align: right; justify-items: end; }
+.sdp { font-size: 14px; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; } .sdp small { display: block; color: var(--muted); font-size: 12px; }
+.sdp .sdpts { font-family: "Barlow Condensed", "SF Compact Display", var(--f-display); font-weight: 700; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sdvs { font-weight: 800; font-size: 13px; color: var(--muted); }
+.showdown p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; } .showdown p.muted { color: var(--muted); }
+.srshow { color: var(--gold); }
 .ltcrit { padding: 14px 16px; margin-bottom: 18px; } .ltcrit p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
 .ltgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-bottom: 22px; }
 .ltplaque { padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--gold-soft), 0 0 0 0 transparent; }
@@ -1271,7 +1282,7 @@ function celebrate() {
 const condensed = `font-family: "Barlow Condensed", "SF Compact Display", var(--f-display); font-variant-numeric: tabular-nums;`;
 function gameHero(s, m) {
   const ka = mgrAt(s.byId[m.h], m.wk), kb = mgrAt(s.byId[m.a], m.wk), done = m.win !== null && !m.live;
-  const status = m.on ? `<span class="live">● Live</span>` : m.live ? "In Progress" : done ? "Final" : "Upcoming";
+  const status = m.on ? `<span class="live">● Live</span>` : m.showdown ? "⚔️ Showdown" : m.live ? "In Progress" : done ? "Final" : "Upcoming";
   const rec = asOf(s, Math.min(m.wk, s.regWeeks)), r = (id) => { const x = rec.rows.find((y) => y.t.id === id); return x ? recStr(x) : ""; };
   const sideH = (id, pts) => { const t = s.byId[id], lost = done && m.win !== id && m.win !== 0;
     return `<div class="hs${lost ? " lost" : ""}"><div class="hscore">${m.live || done ? f1(pts) : "–"}</div>${badge(t)}<b>${esc(nameAt(t, m.wk))}</b><small>${mgrName(mgrAt(t, m.wk))} · ${r(id)}</small></div>`; };
@@ -1329,7 +1340,7 @@ function weekly(s) {
   // The open game gets its full sheet above the score list; every game stays a row in the list
   const om = ms.find((m) => state.open === `${wk}-${m.h}`);
   const sheet = om ? (() => { const m = om, bowl = isBowl(s, m), champ = bowl && m.win !== null && m.win !== 0 ? m.win : null;
-    return `<div class="box game open${bowl ? " bowlgame" : ""}">${bowl ? `<div class="bowlhead"><span>🏆 ${roundName(s, m)}</span><small>${champ ? `${esc(s.byId[champ].name)} are champions` : "The championship"} · ${s.year}</small></div>` : ""}<button data-open="${wk}-${m.h}" aria-expanded="true" class="herobtn" title="Close">${gameHero(s, m)}</button>${gameBar(s, m)}${gameTabBody(s, m, wk)}</div>`; })() : "";
+    return `<div class="box game open${bowl ? " bowlgame" : ""}">${bowl ? `<div class="bowlhead"><span>🏆 ${roundName(s, m)}</span><small>${champ ? `${esc(s.byId[champ].name)} are champions` : "The championship"} · ${s.year}</small></div>` : ""}<button data-open="${wk}-${m.h}" aria-expanded="true" class="herobtn" title="Close">${gameHero(s, m)}</button>${gameBar(s, m)}${showdownHtml(s, m)}${gameTabBody(s, m, wk)}</div>`; })() : "";
   const byes = s.byes.filter((b) => b.wk === wk).map((b) => `<span class="pill">${esc(s.byId[b.h].name)} has a bye</span>`).join(" ");
   const title = wk > s.regWeeks ? (wk === bowlWeek(s) ? "Championship Week" : roundName(s, ms[0] || {}) || "Playoffs") : `Week ${wk}`;
   const grid = sheet + scoreList(s, wk, ms, rec, (m) => `data-open="${wk}-${m.h}"${state.open === `${wk}-${m.h}` ? ' aria-current="true"' : ""}`, title);
@@ -3313,6 +3324,38 @@ function txRows() {
 // ---------- Scores, Apple Sports style: one card, a row per game (logo · score · status · score · logo) ----------
 // Following a team (saved in the browser) pins its game first and tints the page; picked from one strip, not a star on every row
 const myTeam = () => { try { return localStorage.getItem("bfl-my") || ""; } catch (e) { return ""; } };
+// A game's Showdown, live (m.showdown, from build.js) or the one it was decided in (s.showdowns, saved when first seen)
+const showdownOf = (s, m) => m.showdown || (m.win !== null && !m.live && (s.showdowns || {})[`${m.wk}-${m.h}-${m.a}`]) || null;
+function showdownHtml(s, m) {
+  const sd = showdownOf(s, m);
+  if (!sd) return "";
+  const live = !!m.showdown, sp = Math.max(...s.spans(m.wk)), L = s.lineups[sp] || {};
+  // Points now, from the lineup (the saved Showdown keeps the numbers from when it started)
+  const now = (id, x) => ((L[id] || []).find((p) => p.n === x.n) || x).pts || 0;
+  const col = (id, ps, r) => `<div class="sdside${r ? " r" : ""}">${ps.map((x) => `<div class="sdp"><span class="sdpts">${f1(now(id, x))}</span><br>${posTag(x.pos)} ${pn(x.n)}<small>${esc(x.pro)}${live && x.proj ? ` · projected ${f1(x.proj)}` : ""}</small></div>`).join("")}</div>`;
+  // Managers' first names: one person, so "leads" and "needs" read right whatever the team is called
+  const nm = (id) => { const k = mgrAt(s.byId[id], m.wk); return esc(D.managers[k] ? D.managers[k].first : nameAt(s.byId[id], m.wk)); }, list = (ps) => ps.map((x) => esc(x.n.split(" ").slice(-1)[0])).join(" and ");
+  let line;
+  if (live) {
+    const d = Math.round((m.hp - m.ap) * 100) / 100, lead = d > 0 ? m.h : d < 0 ? m.a : null, chase = lead === m.h ? m.a : m.h;
+    const theirs = (id) => (id === m.h ? sd.h : sd.a);
+    line = lead ? `${nm(lead)} leads by ${f1(Math.abs(d))}, so ${nm(chase)} needs ${list(theirs(chase))} to outscore ${list(theirs(lead))} by more than that.` : `It's tied: whoever outscores the other in this game wins.`;
+    if (m.psim != null) line += ` Luffy has it ${nm(m.h)} ${winPct(m.psim)}, ${nm(m.a)} ${winPct(1 - m.psim)}.`;
+  } else {
+    const w = m.win === m.h ? sd.h : sd.a, l = m.win === m.h ? sd.a : sd.h;
+    line = m.win ? `${nm(m.win)} won it there: ${list(w)} ${f1(sum(w, (x) => now(m.win, x)))}, ${list(l)} ${f1(sum(l, (x) => now(m.win === m.h ? m.a : m.h, x)))}.` : "It ended in a tie.";
+  }
+  // What's riding on it, from the playoff picture, once the matchup itself has been told
+  const P = s.odds && s.odds.picture, stakes = [];
+  if (live && P && P.week === m.wk - 1) for (const id of [m.h, m.a]) {
+    const st = (P.status || {})[id], sc = ((P.scenarios || {})[id] || []).find((x) => x.with.length === 1), t = P.teams[id] || {};
+    if (st) continue;
+    if (sc) stakes.push(`${nm(id)} ${sc.clinches ? "clinches a playoff spot with a win" : "is eliminated with a loss"}`);
+    else if (t.ifWin && t.ifLose && t.ifWin.p != null) stakes.push(`${nm(id)}'s playoff odds go to ${Math.round(t.ifWin.p)}% with a win, ${Math.round(t.ifLose.p)}% with a loss`);
+  }
+  return `<div class="box showdown"><div class="sdhead">⚔️ ${live ? "Showdown" : "Decided in a Showdown"} <span>${esc(sd.game)} · everything else is final</span></div>
+    <div class="sdgrid">${col(m.h, sd.h)}<span class="sdvs">VS</span>${col(m.a, sd.a, 1)}</div><p>${line}</p>${stakes.length ? `<p class="muted">At stake: ${stakes.join("; ")}.</p>` : ""}</div>`;
+}
 function scoreRow(s, wk, m, rec, attr) {
   const ka = mgrAt(s.byId[m.h], m.wk), kb = mgrAt(s.byId[m.a], m.wk), done = m.win !== null && !m.live;
   const lead = m.hp === m.ap ? 0 : m.hp > m.ap ? m.h : m.a;
@@ -3320,9 +3363,10 @@ function scoreRow(s, wk, m, rec, attr) {
   const champ = done && isBowl(s, m) && m.win ? m.win : null;
   const team = (id, k) => `<span class="srteam">${badge(s.byId[id], 1)}<small>${champ === id ? "🏆 " : ""}${esc(D.managers[k] ? D.managers[k].first : "")}${kickedAt(s.byId[id], m.wk) ? "*" : ""}${rec[id] ? `<br>${recStr(rec[id])}` : ""}</small></span>`;
   const fav = teamWin(s, m, m.h), favId = fav == null ? null : fav >= 0.5 ? m.h : m.a, favP = fav == null ? null : Math.max(fav, 1 - fav);
-  const status = m.on ? `<b class="srlive">● Live</b>` : m.live ? `<b>In Progress</b>` : done ? `<b>Final</b>` : `<b>${roundName(s, m) || `Week ${wk}`}</b>`;
+  const sd = showdownOf(s, m);
+  const status = m.showdown ? `<b class="${m.on ? "srlive" : "srshow"}">${m.on ? "● " : "⚔️ "}Showdown</b>` : m.on ? `<b class="srlive">● Live</b>` : m.live ? `<b>In Progress</b>` : done ? `<b>Final</b>` : `<b>${roundName(s, m) || `Week ${wk}`}</b>`;
   const bone = favId && !done && luffyPick(s, m, favId) ? ` <span title="Luffy's pick">🍖</span>` : "";
-  const sub = done ? (fav != null && m.win !== favId && m.win !== 0 ? `<span style="color:var(--gold);font-weight:700">Upset</span>` : roundName(s, m) || "") : favId ? `${esc(s.byId[favId].abbrev || "")} ${winPct(favP)}${bone}${m.live && leftLabel(m) ? `<span class="srleft">${leftLabel(m).replace(/^ · /, "")}</span>` : ""}` : "";
+  const sub = done ? (fav != null && m.win !== favId && m.win !== 0 ? `<span style="color:var(--gold);font-weight:700">Upset${sd ? " · ⚔️" : ""}</span>` : sd ? `<span class="srshow">⚔️ Showdown</span>` : roundName(s, m) || "") : favId ? `${esc(s.byId[favId].abbrev || "")} ${winPct(favP)}${bone}${m.live && leftLabel(m) ? `<span class="srleft">${leftLabel(m).replace(/^ · /, "")}</span>` : ""}` : "";
   return `<div class="srow${isBowl(s, m) ? " bowl" : ""}${attr.includes("aria-current") ? " cur" : ""}" ${attr} role="button" tabindex="0">${team(m.h, ka)}<span class="srpts${dim(m.h) ? " dim" : ""}">${m.live || done ? f1(m.hp) : "–"}</span><span class="srmid">${status}<small>${sub}</small></span><span class="srpts${dim(m.a) ? " dim" : ""}">${m.live || done ? f1(m.ap) : "–"}</span>${team(m.a, kb)}</div>`;
 }
 // rowAttr(m) gives each row its click target; the followed team's game goes first, then the Bowl
