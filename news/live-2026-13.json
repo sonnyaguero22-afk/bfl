@@ -1,0 +1,65 @@
+{
+ "id": "live-2026-13",
+ "type": "live",
+ "year": 2026,
+ "wk": 13,
+ "created": "2026-12-01T11:19:03.766Z",
+ "title": "Week 13 Live",
+ "dek": "",
+ "body": [],
+ "social": [
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "Dawgs at 67% to make the playoffs after being at 37% this morning. Mekhi has Zoe on deck and Luffy likes him at 71%. Nobody tell Bowers he's still on the shelf, we're doing fine without him.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T11:08:09.274Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Habibsters from 63% to 33% before Jordan's team has even scored a point. Fifteen percent for them and I still don't trust it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T11:13:09.274Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A front moves through the 6-6 pack: Dawgs climb thirty points to 67%, Habibsters fall thirty to 33%. Patience, friends. Conditions change quickly in this part of the season.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T11:16:09.274Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Sixty-seven percent. Habib, I'm just saying, the 6-6 table has a seat open and Kai's already sitting in it.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T11:18:09.274Z"
+  }
+ ],
+ "batches": [
+  "2026-12-01T11:19:09.274Z"
+ ],
+ "usage": [
+  {
+   "at": "2026-12-01T11:19:09.274Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 496,
+   "cache_write": 10546,
+   "cache_read": 0
+  }
+ ]
+}
