@@ -1887,6 +1887,36 @@
    "team": "No Banner only HULK",
    "about": "game",
    "at": "2026-11-30T21:52:39.038Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Hubbard punches it in and suddenly I'm allowed to breathe. Irving would need to outscore him by more than 17 and I've watched this team find a way before, so I'm still not relaxing.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T01:54:07.251Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast update: Chuba Hubbard's touchdown moved Team Pillbert from 66% to 95%. Dawgs now need Bucky Irving to outscore him by more than 17.6, which is a storm that rarely forms.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T01:55:07.251Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Hubbard scores and Mekhi's whole season is hanging on Bucky Irving needing a miracle. Twenty points of nothing from Chase earlier is looking expensive now.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T01:56:07.251Z"
   }
  ],
  "batches": [
@@ -1944,7 +1974,8 @@
   "2026-11-30T04:24:04.307Z",
   "2026-11-30T05:16:11.268Z",
   "2026-11-30T18:41:15.888Z",
-  "2026-11-30T21:54:39.038Z"
+  "2026-11-30T21:54:39.038Z",
+  "2026-12-01T01:56:07.251Z"
  ],
  "usage": [
   {
@@ -2385,6 +2416,14 @@
    "input": 4,
    "output": 367,
    "cache_write": 12620,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-01T01:56:07.251Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 400,
+   "cache_write": 12658,
    "cache_read": 0
   }
  ]
