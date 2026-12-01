@@ -2017,6 +2017,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-01T03:45:14.139Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: Team Pillbert 155.9, Dawgs 140. Chuba Hubbard and Jahmyr Gibbs carried Alan to 8-4 and a playoff spot, and Mekhi's odds drop from 61% to 37% at 6-6.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T04:17:44.718Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Dak gave Habib 25 and it still wasn't enough. Javonte and Swift just kept coming for Sonny, and he's in the playoffs while we stare at the ceiling.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T04:14:44.718Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Bucky and Jonathan Taylor combined for 60 and we lost by fifteen anyway. Chase giving us 2 points is going to haunt me until the Bengals play again.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T04:11:44.718Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Rhamondre Stevenson went for 40 and Brucie wraps up the No. 1 seed at 10-2 without Josh Allen even topping 4. Imagine when he shows up.",
+   "heat": 9,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T04:08:44.718Z"
   }
  ],
  "batches": [
@@ -2078,7 +2118,8 @@
   "2026-12-01T01:56:07.251Z",
   "2026-12-01T02:42:37.755Z",
   "2026-12-01T03:01:06.415Z",
-  "2026-12-01T03:47:14.139Z"
+  "2026-12-01T03:47:14.139Z",
+  "2026-12-01T04:20:44.718Z"
  ],
  "usage": [
   {
@@ -2551,6 +2592,14 @@
    "input": 4,
    "output": 401,
    "cache_write": 12573,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-01T04:20:44.718Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 526,
+   "cache_write": 12689,
    "cache_read": 0
   }
  ]
