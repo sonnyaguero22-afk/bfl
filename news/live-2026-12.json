@@ -1987,6 +1987,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-01T03:00:06.415Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Hubbard walks into the end zone again and Philly is up 17 with Irving the only Dawg left. Forty-one and a half from a guy who was supposed to give us sixteen. I'll stop sweating now.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T03:41:14.139Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast: Hubbard's touchdown pushes Team Pillbert to 100%. Dawgs now need Bucky Irving to outscore him by more than 17, and the clouds have gone home for the night.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T03:43:14.139Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Hubbard answers Irving's score with one of his own, and a 3.5 point fight is a 17 point hill again. Mekhi needs a miracle from Bucky and I'm not ready to say it's gone.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T03:45:14.139Z"
   }
  ],
  "batches": [
@@ -2047,7 +2077,8 @@
   "2026-11-30T21:54:39.038Z",
   "2026-12-01T01:56:07.251Z",
   "2026-12-01T02:42:37.755Z",
-  "2026-12-01T03:01:06.415Z"
+  "2026-12-01T03:01:06.415Z",
+  "2026-12-01T03:47:14.139Z"
  ],
  "usage": [
   {
@@ -2512,6 +2543,14 @@
    "input": 4,
    "output": 479,
    "cache_write": 12645,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-01T03:47:14.139Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 401,
+   "cache_write": 12573,
    "cache_read": 0
   }
  ]
