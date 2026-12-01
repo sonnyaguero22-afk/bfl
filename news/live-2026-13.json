@@ -47,10 +47,51 @@
    "team": "",
    "about": "game",
    "at": "2026-12-01T11:18:09.274Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Purdy listed questionable with a good weekend of rehab. Already 100% in, so this is just Philly getting a QB2 back for the stretch run. Annoyingly good news.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T13:52:46.528Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Tee Higgins is questionable and not expected to practice Wednesday, hamstring and all. 0% playoff odds, so he's coming back to a funeral. Still glad to see his name.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T13:55:46.528Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Two Counting or not Counting GV guys, Tuten and Boston, are both questionable now. At 2-10 that's a lot of hope on one injury report. I'll set the line at both of them being fine and take your berries on the other side.",
+   "heat": 5,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T13:58:46.528Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Higgins coming back with Loveland still out through Christmas is such a fumblers thing. One comes off the shelf, the other stays on it. Randy still won't trade for anyone.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T14:01:46.528Z"
   }
  ],
  "batches": [
-  "2026-12-01T11:19:09.274Z"
+  "2026-12-01T11:19:09.274Z",
+  "2026-12-01T14:03:46.528Z"
  ],
  "usage": [
   {
@@ -59,6 +100,14 @@
    "input": 4,
    "output": 496,
    "cache_write": 10546,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-01T14:03:46.528Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 514,
+   "cache_write": 10912,
    "cache_read": 0
   }
  ]

@@ -1,0 +1,73 @@
+{
+ "id": "rankings-2026-12",
+ "type": "rankings",
+ "year": 2026,
+ "wk": 12,
+ "by": "Duval",
+ "created": "2026-12-01T14:03:40.638Z",
+ "title": "Power Rankings, Week 12: Philly Steals the Runway, Brucie Keeps the Crown",
+ "dek": "With two weeks left, Team Pillbert climbs to No. 2 behind a 45.7-point Gibbs masterpiece, while No Banner only HULK locks up the No. 1 seed and the Dawgs become Luffy's favorite dark horse.",
+ "body": [
+  "Three teams have now punched their tickets: No Banner only HULK, Team Pillbert and The Horse is Hea are all clinched, and Brucie has wrapped up the No. 1 seed with two weeks to spare. That leaves one playoff spot, two 6-6 teams and a whole lot of nerves. The Dawgs sit at 67% and the Habibsters slid from 52% to 33% after losing to Sonny, which means next week is less a regular-season slate and more a semifinal for the last chair in the room.",
+  "The biggest movement came in the middle of the stage. Philly put up 155.9, the top score of the week, and now owns the best title odds in the league at 30%, so he takes the No. 2 sash from Sonny, who won but slipped in the title math. And the subplot nobody can stop staring at: Sonny and Ramon swapped D'Andre Swift for Malik Nabers this week, and the schedule makers, apparently born dramatists, have the two trade partners meeting head-to-head in Week 13. I could not have staged it better myself."
+ ],
+ "social": [],
+ "teams": [],
+ "power_rankings": [
+  {
+   "rank": 1,
+   "team": "No Banner only HULK",
+   "blurb": "The crown stays exactly where it was. Rhamondre Stevenson rumbled for 40 in a 133.04 to 67.72 demolition of The fumblers, the streak is at four, and at 10-2 with a league-best 1,626.8 points, the No. 1 seed is officially Brucie's. Luffy only gives him 19% for the title, which tells you how deep the field is, but nobody looks more like a champion right now. Next up: Sonny, with Malik Nabers suiting up against the team that just sent him over.",
+   "id": 7
+  },
+  {
+   "rank": 2,
+   "team": "Team Pillbert",
+   "blurb": "Up from No. 3, and Philly earned the promotion the loud way. Jahmyr Gibbs went for 45.7 in a 155.9 to 140 win over the Dawgs, the highest score of the week, and the title odds jumped from 24% to 30%, the best in the league. With 1,501.6 points, second only to Brucie, this offense is peaking right when it matters. Next is a get-right date with a fumblers team that has lost nine straight.",
+   "id": 4
+  },
+  {
+   "rank": 3,
+   "team": "The Horse is Hea",
+   "blurb": "Sonny won, clinched, and still slid a spot, which is the cruelty of this pageant. Javonte Williams put up 31.8 in a 146.54 to 128.94 win over the Habibsters, but the title odds dipped from 23% to 21% while Philly's soared. The Swift-for-Nabers trade is the real story here: it gets its first true referendum next week against Ramon, who now has Nabers on his side. Win that and Sonny can argue for No. 2 all over again.",
+   "id": 1
+  },
+  {
+   "rank": 4,
+   "team": "Dawgs",
+   "blurb": "Holding at No. 4 despite the loss, because 140 points would have beaten five other teams this week. Jonathan Taylor gave Kai 31.4 and it still wasn't enough against Gibbs. The strange part: Luffy actually bumped the Dawgs' title odds from 17% to 25%, ahead of both Sonny and Brucie, a vote of confidence in this roster if it can get in the door. That's the catch: a win over Zoe puts the playoff odds at 75%, but a loss plus a Habibsters win ends the season.",
+   "id": 5
+  },
+  {
+   "rank": 5,
+   "team": "Habibsters",
+   "blurb": "Habib's lineup did plenty, with Dak Prescott leading the way at 25.54, but 128.94 ran into a Sonny team that had 146.54. The playoff odds dropped from 52% to 33% and the title odds fell from 13% to 5%, the steepest slide of the week. The path is still there: beat Jordan and have Zoe beat the Dawgs, and the two-time champ clinches. The points (1,407.7, fourth in the league) say this team belongs; the record says it has to prove it in seven days.",
+   "id": 6
+  },
+  {
+   "rank": 6,
+   "team": "Ghostu-Spider SZN",
+   "blurb": "Down a spot, but not for lack of effort. Zoe won 127.52 to 91.84, with the Steelers D/ST stealing the show at 26, yet the math still closed the door and Z² is eliminated. Don't call it a quiet finish, though: next week she plays the Dawgs, and a Zilgit win could hand Habib a playoff berth. The rookie may not be dancing in December, but she gets to pick who does.",
+   "id": 8
+  },
+  {
+   "rank": 7,
+   "team": "The fumblers",
+   "blurb": "Holding at No. 7, and that's being generous to a team that scored 67.72, the lowest number of the week. Trevor Lawrence led the way with just 16.42 in the blowout loss to Brucie, and the losing streak is now at nine. At 3-9 and eliminated, Randy's last job is spoiler, and the target next week is Philly, who'd very much like to keep climbing. One upset would make this a much happier December on the North Side.",
+   "id": 2
+  },
+  {
+   "rank": 8,
+   "team": "Counting or not Counting GV",
+   "blurb": "Still at the bottom of the runway. JMoney managed 91.84 against Zoe with Joe Burrow's 19.14 as the high mark, the losing streak is at four, and the 1,114.8 points are last in the league. The fun part is what comes next: Jordan gets the Habibsters, and a win there could sink Habib's playoff hopes and rescue the Dawgs. A 2-10 team rarely gets to matter in Week 13; this one does.",
+   "id": 3
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 2808,
+  "cache_write": 10741,
+  "cache_read": 0
+ }
+}
