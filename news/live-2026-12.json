@@ -1917,6 +1917,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-01T01:56:07.251Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Egbuka walks in for Jordan and it's cute, but we're up 33 with only McMillan left. Z² gets to exhale for once.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T02:36:37.755Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast: Egbuka's touchdown lifted Counting or not Counting GV by a few points, but Ghostu-Spider SZN is still at 100%. A drizzle against a wall of rain.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-01T02:38:37.755Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN",
+   "handle": "@GhostuSpiderSZN",
+   "text": "Egbuka answers with a touchdown for the other side, but we're still comfortably ahead with one player left. 🕷️",
+   "heat": 2,
+   "kind": "team",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-01T02:40:37.755Z"
   }
  ],
  "batches": [
@@ -1975,7 +2005,8 @@
   "2026-11-30T05:16:11.268Z",
   "2026-11-30T18:41:15.888Z",
   "2026-11-30T21:54:39.038Z",
-  "2026-12-01T01:56:07.251Z"
+  "2026-12-01T01:56:07.251Z",
+  "2026-12-01T02:42:37.755Z"
  ],
  "usage": [
   {
@@ -2424,6 +2455,14 @@
    "input": 4,
    "output": 400,
    "cache_write": 12658,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-01T02:42:37.755Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 364,
+   "cache_write": 12613,
    "cache_read": 0
   }
  ]
