@@ -2633,7 +2633,9 @@ function owView() {
   const tbl = (rows) => rows.length ? `<div class="box scroll"><table class="compact"><thead><tr><th>Game</th><th>Player</th><th>Team</th><th class="n">Pts</th><th class="n">Line</th><th>Result</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${gm(r)}</td><td>${posTag(r.x.pos)}${pn(r.x.n)}</td><td><span style="display:inline-flex;align-items:center;gap:6px">${badge(r.s.byId[r.x.id], 1)} ${esc(D.managers[mgrAt(r.s.byId[r.x.id], r.m.wk)].first)}</span></td><td class="n"><b>${f1(r.pts)}</b></td><td class="n muted">${k === "seastone" || (k === "bounty" && r.seastone) ? `&lt; ${r.x.bustAt}` : `${r.x.boomAt}+`}</td><td>${k === "bounty" && (r.gear5 || r.seastone) ? `${r.gear5 ? `${OW.gear5[0]} Gear 5` : `${OW.seastone[0]} Seastoned`} · ` : ""}${won(r) ? `<span class="w">Won</span>` : `<span class="l">Lost</span>`} vs ${opp(r)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">None yet. The board has been saved at kickoff since the 2026 season; the first graded games will show up here.</p>`;
   // How much a pick's game decides the matchup: teams with a Gear 5 win, teams that get Seastoned lose
   const rate = (a) => (a.length ? `${a.filter(won).length} of ${a.length} (${Math.round((100 * a.filter(won).length) / a.length)}%)` : "none yet");
-  const record = `<h3 class="wikisub">Record</h3><p>${log.length ? `Since ${first.s.year}, ${log.length} picks on the board have been graded: ${g5.length} Gear 5${g5.length === 1 ? "" : "s"} (${pc(g5)}) and ${sst.length} Seastoned (${pc(sst)}). Teams whose pick hit Gear 5 won ${rate(g5)}; teams whose pick got Seastoned won ${rate(sst)}.` : "No graded games yet."}</p>`;
+  // Picks benched before their game stay on the board but aren't graded, so say why the count is short (Tuten, 2026 week 12)
+  const benched = all.length - log.length, graded = benched ? `${all.length} picks have gone on the board and ${log.length} have been graded (${benched} benched before ${benched === 1 ? "his" : "their"} game, so not graded)` : `${log.length} picks on the board have been graded`;
+  const record = `<h3 class="wikisub">Record</h3><p>${log.length ? `Since ${first.s.year}, ${graded}: ${g5.length} Gear 5${g5.length === 1 ? "" : "s"} (${pc(g5)}) and ${sst.length} Seastoned (${pc(sst)}). Teams whose pick hit Gear 5 won ${rate(g5)}; teams whose pick got Seastoned won ${rate(sst)}.` : "No graded games yet."}</p>`;
   const best = k === "gear5" ? [...g5].sort((p, q) => q.pts - q.x.boomAt - (p.pts - p.x.boomAt))[0] : k === "seastone" ? [...sst].sort((p, q) => p.pts - p.x.bustAt - (q.pts - q.x.bustAt))[0] : null;
   const top = { bounty: `<tr><th>Presented by</th><td>The Baratie</td></tr><tr><th>Picked by</th><td>Luffy</td></tr><tr><th>Picks</th><td>One per team</td></tr>`,
     baratie: `<tr><th>Owner</th><td>Red-Leg Zeff</td></tr><tr><th>Famous cook</th><td>Sanji</td></tr><tr><th>Presents</th><td>The Bounty Board</td></tr>`,
@@ -2641,7 +2643,8 @@ function owView() {
     seastone: `<tr><th>Line</th><td>His bottom 20%</td></tr><tr><th>Counts</th><td>Once his game is over</td></tr>` }[k];
   const info = `<aside class="infobox box ibd-only"><div class="ibhead">${e} ${esc(nm)}</div><div class="ibsub">${{ bounty: "Luffy's picks", baratie: "Presenting sponsor (fictional)" }[k] || "Bounty Board result"}</div><table>${top}
     <tr><th>Since</th><td>${first ? first.s.year : "2026"}</td></tr>
-    <tr><th>Picks graded</th><td>${log.length}</td></tr>
+    <tr><th>Total picks</th><td>${all.length}</td></tr>
+    <tr><th>Picks graded</th><td>${log.length}${benched ? ` <span class="muted">(${benched} benched)</span>` : ""}</td></tr>
     <tr><th>${OW.gear5[0]} Gear 5s</th><td>${g5.length}</td></tr>
     <tr><th>${OW.seastone[0]} Seastoned</th><td>${sst.length}</td></tr>
     ${best ? `<tr><th>${k === "gear5" ? "Biggest" : "Worst"}</th><td>${esc(best.x.n)} <span class="muted">(${f1(best.pts)}, ${best.s.year} wk ${best.m.wk})</span></td></tr>` : ""}
