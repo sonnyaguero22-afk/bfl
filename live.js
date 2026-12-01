@@ -137,9 +137,11 @@ if (before && before.wk === W && fs.existsSync(path.join(NEWS, `final-${cur.year
 if (before && before.status) {
   const rec = (id) => { const t = cur.byId[id]; return `${t.w}-${t.l}${t.t ? `-${t.t}` : ""}`; }, n = cur.playoffTeams || 4;
   for (const t of cur.teams) { const id = t.id;
-    if (now.top[id] && !before.top[id]) events.push(`CLINCHED: ${team(id)} clinched the No. 1 seed at ${rec(id)}`);
-    else if (now.status[id] === "clinched" && before.status[id] !== "clinched") events.push(`CLINCHED: ${team(id)} clinched a playoff spot at ${rec(id)}`);
-    if (now.status[id] === "eliminated" && before.status[id] !== "eliminated") events.push(`ELIMINATED: ${team(id)} was eliminated from the playoff race at ${rec(id)}`);
+    if (now.top[id] && now.top[id] !== before.top[id] && !(before.top[id] || "").startsWith("clinched")) events.push(`CLINCHED: ${team(id)} ${now.top[id].startsWith("all but") ? "all but clinched the No. 1 seed (only a huge points-for swing in a tiebreak could stop it)" : `${(before.top[id] || "").startsWith("all but") ? "officially " : ""}clinched the No. 1 seed`} at ${rec(id)}`);
+    else if (now.status[id] === "clinched" && before.status[id] !== "clinched") events.push(`CLINCHED: ${team(id)} ${before.status[id] === "all but clinched" ? "officially " : ""}clinched a playoff spot at ${rec(id)}`);
+    else if (now.status[id] === "all but clinched" && !before.status[id]) events.push(`CLINCHED: ${team(id)} all but clinched a playoff spot at ${rec(id)}: in on every result left unless a points-for tiebreak swings far past anyone's pace`);
+    if (now.status[id] === "eliminated" && before.status[id] !== "eliminated") events.push(`ELIMINATED: ${team(id)} was ${before.status[id] === "all but eliminated" ? "officially " : ""}eliminated from the playoff race at ${rec(id)}`);
+    else if (now.status[id] === "all but eliminated" && !before.status[id]) events.push(`ELIMINATED: ${team(id)} is all but eliminated at ${rec(id)}: still alive on paper, but only through a points-for tiebreak that needs a huge points swing`);
     const was = before.seed[id], is = now.seed[id];
     if (was && is && was !== is && !now.status[id]) {
       if (is === 1) events.push(`STANDINGS: ${team(id)} took over first place at ${rec(id)} (was No. ${was})`);
@@ -156,7 +158,7 @@ const sdLine = (m) => { const sd = m.showdown, d = Math.round((m.hp - m.ap) * 10
 const sdStakes = (m) => { const P = cur.odds && cur.odds.picture, out = [];
   if (!P || P.week !== W - 1) return "";
   for (const id of [m.h, m.a]) { const st = (P.status || {})[id], sc = ((P.scenarios || {})[id] || []).find((x) => x.with.length === 1), t = P.teams[id] || {};
-    if (st) out.push(`${team(id)} has already ${st}`);
+    if (st) out.push(`${team(id)} is ${st.startsWith("all but") ? st : `already ${st}`}`);
     else if (sc) out.push(`${team(id)} ${sc.clinches ? "clinches a playoff spot with a win" : "is eliminated with a loss"}`);
     else if (t.ifWin && t.ifLose && t.ifWin.p != null) out.push(`${team(id)}'s playoff odds go to ${Math.round(t.ifWin.p)}% with a win, ${Math.round(t.ifLose.p)}% with a loss`); }
   return out.length ? ` Stakes: ${out.join("; ")}.` : ""; };

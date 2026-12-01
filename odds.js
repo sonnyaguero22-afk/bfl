@@ -93,32 +93,38 @@ function boundScenarios(ids, base, rest, N, po) {
 }
 
 // Clinching and elimination with three or fewer weeks left, worked out from every way the remaining
-// games can go. Ties on wins go to head-to-head, then points for, with points projected from each
-// team's current pace, so a scenario decided on points is an estimate.
+// games can go. Ties on wins go to head-to-head, then points for. Points for can't be known ahead, so a team
+// is only clinched (or eliminated) when it holds even losing (or winning) every points-for tiebreak; when it
+// holds only on each team's pace from here, it's all but clinched (or all but eliminated). Zoe in 2026 still had
+// a path at 7-7 on paper, needing 160+ points on a rival in two weeks: all but eliminated, not eliminated.
 function scenarios(ids, base, h2h, rest, N, po, pace) {
   const weeksLeft = new Set(rest.map((g) => g[2]));
   if (!rest.length) return {};
   if (weeksLeft.size > 3 || rest.length > 14) return boundScenarios(ids, base, rest, N, po);
   const next = rest.map((g, i) => i).filter((i) => rest[i][2] === N + 1);
   const pf = Object.fromEntries(ids.map((id) => [id, base[id].pf + pace(id) * rest.filter((g) => g[0] === id || g[1] === id).length]));
-  const total = 1 << rest.length, inField = [];
-  for (let o = 0; o < total; o++) {
-    const rec = Object.fromEntries(ids.map((id) => [id, { w: base[id].w, pf: pf[id] }]));
+  const total = 1 << rest.length;
+  // The standings for outcome o, with team t's points for pushed to the top or bottom when asked
+  const order = (o, t, edge) => {
+    const rec = Object.fromEntries(ids.map((id) => [id, { w: base[id].w, pf: id === t ? edge : pf[id] }]));
     const H = Object.fromEntries(ids.map((id) => [id, { ...h2h[id] }]));
     rest.forEach(([h, a], i) => { const hw = (o >> i) & 1, w = hw ? h : a, l = hw ? a : h; rec[w].w++; H[w][l] = (H[w][l] || 0) + 1; });
-    inField.push(new Set(rank(ids, rec, H).slice(0, po)));
-  }
+    return rank(ids, rec, H);
+  };
+  const pace0 = [...Array(total)].map((_, o) => order(o));
   const name = (i, won) => ({ i, won });
   const status = {}, lines = {}, seed = {};
   for (const id of ids) {
-    if (inField.length && (() => { let ok = true; for (let o = 0; o < total && ok; o++) { const rec = Object.fromEntries(ids.map((x) => [x, { w: base[x].w, pf: pf[x] }])); const H = Object.fromEntries(ids.map((x) => [x, { ...h2h[x] }])); rest.forEach(([h, a], i) => { const hw = (o >> i) & 1, w = hw ? h : a, l = hw ? a : h; rec[w].w++; H[w][l] = (H[w][l] || 0) + 1; }); ok = rank(ids, rec, H)[0] === id; } return ok; })()) seed[id] = "clinched the No. 1 seed";
-    const all = inField.every((f) => f.has(id)), none = inField.every((f) => !f.has(id));
-    status[id] = all ? "clinched" : none ? "eliminated" : null;
-    if (all || none) continue;
-    // Next week's results that settle it: own game alone, then own game plus one other result
+    const worst = [...Array(total)].map((_, o) => order(o, id, -Infinity)), best = [...Array(total)].map((_, o) => order(o, id, Infinity));
+    const inW = worst.map((r) => r.slice(0, po).includes(id)), inB = best.map((r) => r.slice(0, po).includes(id)), inP = pace0.map((r) => r.slice(0, po).includes(id));
+    if (worst.every((r) => r[0] === id)) seed[id] = "clinched the No. 1 seed";
+    else if (pace0.every((r) => r[0] === id)) seed[id] = "all but clinched the No. 1 seed";
+    status[id] = inW.every(Boolean) ? "clinched" : inP.every(Boolean) ? "all but clinched" : !inB.some(Boolean) ? "eliminated" : !inP.some(Boolean) ? "all but eliminated" : null;
+    if (status[id]) continue;
+    // Next week's results that settle it for sure (whatever the points): own game alone, then own game plus one other result
     const own = next.find((i) => rest[i][0] === id || rest[i][1] === id), others = next.filter((i) => i !== own);
     const ownWin = own == null ? null : rest[own][0] === id ? 1 : 0;
-    const holds = (conds, want) => inField.every((f, o) => conds.some(({ i, won }) => ((o >> i) & 1) !== won) || f.has(id) === want);
+    const holds = (conds, want) => (want ? inW : inB).every((f, o) => conds.some(({ i, won }) => ((o >> i) & 1) !== won) || f === want);
     const found = [];
     for (const want of [true, false]) {
       const ownRes = ownWin == null ? [] : [name(own, want ? ownWin : 1 - ownWin)];
@@ -306,4 +312,4 @@ function seasonOdds(s) {
   return { weeks, t: out, sims: SIMS, sd: r1(sd), farSd: r1(sd * FAR_SPREAD), picture };
 }
 
-module.exports = { seasonOdds };
+module.exports = { seasonOdds, _scenarios: scenarios };

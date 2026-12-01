@@ -298,7 +298,8 @@ function pictureFacts(s, W) {
   if (!P || P.week !== W) return undefined;
   const nm = (id) => who(s.byId[id], W + 1);
   return Object.fromEntries(s.teams.map((t) => { const x = P.teams[t.id] || {}, st = (P.status || {})[t.id], sd = (P.seed || {})[t.id];
-    return [nm(t.id), st ? (sd ? `${st}, and ${sd}` : st) : { playoff_odds_with_a_win_next_week: x.ifWin && x.ifWin.p != null ? `${Math.round(x.ifWin.p)}%` : null, with_a_loss: x.ifLose && x.ifLose.p != null ? `${Math.round(x.ifLose.p)}%` : null,
+    const said = { "all but eliminated": "all but eliminated (alive on paper, but only through a points-for tiebreak that needs a huge points swing; not officially out)", "all but clinched": "all but clinched (in on every result left unless a points-for tiebreak swings far past anyone's pace; not officially in)" }[st] || st;
+    return [nm(t.id), st ? (sd ? `${said}, and ${sd}` : said) : { playoff_odds_with_a_win_next_week: x.ifWin && x.ifWin.p != null ? `${Math.round(x.ifWin.p)}%` : null, with_a_loss: x.ifLose && x.ifLose.p != null ? `${Math.round(x.ifLose.p)}%` : null,
       scenarios: ((P.scenarios || {})[t.id] || []).map((sc) => `${sc.clinches ? "clinches" : "is eliminated"} with ${sc.with.map((w) => w.winner === t.id ? "a win" : w.loser === t.id ? "a loss" : `${nm(w.winner)} beating ${nm(w.loser)}`).join(" and ")}`) }]; }));
 }
 // How each frozen Ones to Watch pick did: Gear 5 at or over his top line, Seastoned under his bottom line
