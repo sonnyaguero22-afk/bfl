@@ -1,8 +1,9 @@
 // Decides whether this run should update the site, and (with "next") when the next run should start.
 // Update every 15 minutes from 4 hours before an NFL kickoff (inactives and lineup swaps) until a few
 // hours after, on any scheduled run between 7am and 11pm Eastern otherwise, and always on manual runs.
-// GitHub's own schedule fires only every few hours on this repo, so on game days each run starts the
-// next one itself: "next" writes wait=<seconds> (0 stops the chain and leaves it to the schedule).
+// GitHub's own schedule fires only every few hours on this repo, so each run starts the next one itself
+// ("next" writes wait=<seconds>): every few minutes around games, hourly in the daytime otherwise, and
+// overnight it waits for the morning. 0 stops the chain and leaves it to the schedule (ESPN unreachable).
 const fs = require("fs");
 const NEXT = process.argv.includes("next");
 
@@ -43,7 +44,12 @@ const next = (why, min) => out("wait", min * 60, min ? `Next run in about ${min 
       const et = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
       const toRankings = et.weekday === "Tue" ? 9 * 60 + 2 - (+et.hour * 60 + +et.minute) : et.weekday === "Mon" && +et.hour >= 20 ? 24 * 60 + 9 * 60 + 2 - (+et.hour * 60 + +et.minute) : -1;
       if (toRankings > 0) return next("waiting for Tuesday's 9am power rankings", Math.min(toRankings, 300));
-      return next("no NFL games within a day", 0);
+      // Between game days the chain keeps going hourly in the daytime, so waiver claims, trades, injury news and the
+      // stories and posts they set off reach the site the same day (GitHub's schedule went all of a December 2026
+      // Wednesday, trade deadline day, without one update); overnight it waits for 7:02am ET, in hops of at most 5 hours
+      const mins = +et.hour * 60 + +et.minute;
+      if (mins >= 7 * 60 && mins < 23 * 60) return next("no NFL games within a day; hourly daytime update", 58);
+      return next("overnight; waiting for 7am ET", Math.min((mins < 7 * 60 ? 0 : 24 * 60) + 7 * 60 + 2 - mins, 300));
     }
     if (live.length) return decide(`${live.length} game(s) in progress`, true);
     if (recent.length) return decide(`${recent.length} game(s) finished recently`, true);
