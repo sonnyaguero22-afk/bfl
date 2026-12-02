@@ -157,13 +157,54 @@
    "team": "",
    "about": "move",
    "at": "2026-12-02T15:59:59.562Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Sonny grabbing Makai Lemon off the free agent pile with the Brucie matchup at 26%. Fine, but the roster already has Smith-Njigba and Pickens, so who sits to make room?",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-02T20:04:17.172Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny broke Makai Lemon out of Impel Down and into The Horse is Hea's pile of receivers. Zero points in his one week on the books, and still the commissioner wants him. I was in the room, naturally.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-02T20:20:17.172Z"
+  },
+  {
+   "author": "The Horse is Hea",
+   "handle": "@TheHorseisHea",
+   "text": "Welcome to the herd, Makai Lemon! The wide receiver joins The Horse is Hea off the free agent list ahead of the matchup with No Banner only HULK. 🐴",
+   "heat": 1,
+   "kind": "team",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-02T20:36:02.858Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Sonny is out here shopping for receivers against a team with McCaffrey, Allen and Kelce all yet to play. Add whoever you like, Makai Lemon is not stopping the green machine.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-02T20:36:02.858Z"
   }
  ],
  "batches": [
   "2026-12-01T11:19:09.274Z",
   "2026-12-01T14:03:46.528Z",
   "2026-12-01T14:50:38.326Z",
-  "2026-12-02T19:33:02.611Z"
+  "2026-12-02T19:33:02.611Z",
+  "2026-12-02T20:36:02.858Z"
  ],
  "usage": [
   {
@@ -196,6 +237,14 @@
    "input": 4,
    "output": 489,
    "cache_write": 11989,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-02T20:36:02.858Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 534,
+   "cache_write": 11488,
    "cache_read": 0
   }
  ]
