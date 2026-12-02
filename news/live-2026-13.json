@@ -117,12 +117,53 @@
    "team": "",
    "about": "move",
    "at": "2026-12-01T14:50:38.326Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Counting or not Counting GV climbs from 15% to 45% against Habibsters with not a single point scored. A lineup change did that, friends. Quite the sudden shift in pressure for a 2-10 team.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-02T19:22:02.611Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Forty-five percent for JMoney and it's all lineup news, not one play. I'm refreshing the injury report like it owes me money.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-02T19:24:02.611Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny sent Texans D/ST to Impel Down after eleven weeks and broke the Buccaneers out. Two kickers swapped in the same sitting too. I was in the room, naturally.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-02T09:15:34.322Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Randy added Justice Hill and dropped him for Jake Elliott in the same afternoon. Fastest Impel Down round trip of the season, and he still won't trade anybody.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-02T15:59:59.562Z"
   }
  ],
  "batches": [
   "2026-12-01T11:19:09.274Z",
   "2026-12-01T14:03:46.528Z",
-  "2026-12-01T14:50:38.326Z"
+  "2026-12-01T14:50:38.326Z",
+  "2026-12-02T19:33:02.611Z"
  ],
  "usage": [
   {
@@ -147,6 +188,14 @@
    "input": 4,
    "output": 419,
    "cache_write": 10486,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-02T19:33:02.611Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 489,
+   "cache_write": 11989,
    "cache_read": 0
   }
  ]
