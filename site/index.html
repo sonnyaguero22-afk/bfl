@@ -662,6 +662,8 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .sdvs { font-weight: 800; font-size: 13px; color: var(--muted); }
 .showdown p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; } .showdown p.muted { color: var(--muted); }
 .srshow { color: var(--gold); }
+/* NFL-style standings marks: x clinched, * No. 1 seed, e eliminated */
+.smark, .team b.smark { display: inline; color: var(--muted); font-weight: 700; margin-right: 1px; } .smark.out { opacity: .8; }
 .ltcrit { padding: 14px 16px; margin-bottom: 18px; } .ltcrit p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
 .ltgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-bottom: 22px; }
 .ltplaque { padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--gold-soft), 0 0 0 0 transparent; }
@@ -973,7 +975,16 @@ const mbadge = (k, sm, txt) => `<span class="badge${sm ? " sm" : ""}" style="--h
 // First and last initials ("Sonny A." → SA), except the league's own nicknames: Zoe is Z², Jordan is J$
 const NICK_BADGE = { zoe: "Z²", jordan: "J$" };
 const initials = (k) => NICK_BADGE[k] || D.managers[k].name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-const teamCell = (t, sub) => `<button class="mlink team" data-go="mgr-${t.mgr}">${badge(t)}<span><b>${esc(t.name)}</b><small>${esc(sub ?? (t.eras ? eraLine(t) : D.managers[t.mgr].name))}</small></span></button>`;
+const teamCell = (t, sub, mark = "") => `<button class="mlink team" data-go="mgr-${t.mgr}">${badge(t)}<span><b>${mark}${esc(t.name)}</b><small>${esc(sub ?? (t.eras ? eraLine(t) : D.managers[t.mgr].name))}</small></span></button>`;
+// NFL-style standings marks, only once it's settled whatever the points (odds.js): x clinched a playoff spot,
+// * clinched the No. 1 seed, e eliminated. Sonny preferred these to Clinched and Eliminated pills
+const MARKS = { x: "Clinched a playoff spot", "*": "Clinched the No. 1 seed", e: "Eliminated from playoff contention" };
+const markOf = (s, id) => { const P = !s.done && s.odds && s.odds.picture; if (!P) return "";
+  const st = (P.status || {})[id], sd = (P.seed || {})[id];
+  return sd && sd.startsWith("clinched") ? "*" : st === "clinched" ? "x" : st === "eliminated" ? "e" : ""; };
+// A non-breaking hyphen, so "x-" never ends up on a line of its own above a long team name
+const markTag = (s, id) => { const k = markOf(s, id); return k ? `<b class="smark${k === "e" ? " out" : ""}" title="${MARKS[k]}">${k === "*" ? "*" : `${k}\u2011`}</b>` : ""; };
+const markKey = (s, ids) => { const have = new Set(ids.map((id) => markOf(s, id))), ks = Object.keys(MARKS).filter((k) => have.has(k)); return ks.length ? ` ${ks.map((k) => `<b>${k}</b> ${MARKS[k].toLowerCase()}`).join(" · ")}.` : ""; };
 const mgrName = (k) => esc(D.managers[k].name);
 const posTag = (p) => p ? `<span class="posdot" style="--pc:${posVar(p)}">${esc(p)}</span>` : "";
 const pn = (n) => P[slug(n)] ? `<button class="plink" data-go="p-${slug(n)}">${esc(n)}</button>` : esc(n);
@@ -1221,12 +1232,12 @@ function standings(s) {
   </div>`;
   const showCut = true;
   const body = rows.map((x, i) => `<tr class="${showCut && i === s.playoffTeams - 1 ? "cut" : ""}">
-    <td class="n">${i + 1}</td><td>${teamCell(x.t)}</td>
+    <td class="n">${i + 1}</td><td>${teamCell(x.t, undefined, isFinal ? markTag(s, x.t.id) : "")}</td>
     <td class="n"><b>${recStr(x)}</b></td><td class="n">${f2(x.pf)}</td><td class="n">${f2(x.pa)}</td>
     <td class="n">${((xw) => `${f1(xw)}-${f1(x.w + x.l + (x.tie || 0) - xw)}`)(x.w - x.luck)}</td><td class="n ${x.luck > 0.4 ? "w" : x.luck < -0.4 ? "l" : ""}">${x.luck >= 0 ? "+" : ""}${f1(x.luck)}</td>
     <td class="n">${x.high}</td><td class="n">${x.streak ? `<span class="pill ${x.streak[0] === "W" ? "w" : x.streak[0] === "L" ? "l" : ""}">${x.streak}</span>` : ""}</td><td class="n">${x.adds}</td><td class="n">${x.trades}</td></tr>`).join("");
   const table = `<section><div class="box scroll"><table class="stand"><thead><tr><th class="n">#</th><th>Team</th><th class="n">Record</th><th class="n">PF</th><th class="n">PA</th><th class="n" title="Expected record: the wins and losses your scores earned, as if you played every team every week">xW-L</th><th class="n" title="Actual wins minus all-play expected wins">Luck</th><th class="n" title="Weeks as the league's top scorer">Top Wk</th><th class="n">Streak</th><th class="n">Adds</th><th class="n">Trades</th></tr></thead><tbody>${body}</tbody></table></div>
-    <p class="note">${isFinal && s.done ? `Final regular-season standings; the dashed line marks the ${s.playoffTeams}-team playoff cut. Where everyone finished after the playoffs is on the Playoffs tab.` : `Regular season through week ${lim}. Dashed line marks the ${s.playoffTeams}-team playoff cut.`} xW-L is your expected record: what your scores would have earned playing every other team every week, scaled to your games; luck is real wins minus expected wins.</p></section>`;
+    <p class="note">${isFinal && s.done ? `Final regular-season standings; the dashed line marks the ${s.playoffTeams}-team playoff cut. Where everyone finished after the playoffs is on the Playoffs tab.` : `Regular season through week ${lim}. Dashed line marks the ${s.playoffTeams}-team playoff cut.${isFinal ? markKey(s, rows.map((x) => x.t.id)) : ""}`} xW-L is your expected record: what your scores would have earned playing every other team every week, scaled to your games; luck is real wins minus expected wins.</p></section>`;
   const wks = Object.keys(s.weekScores).map(Number).filter((w) => w <= lim).sort((a, b) => a - b);
   const all = sides.map((x) => x.p); const lo = Math.min(...all), hi = Math.max(...all);
   const cell = (p, isTop) => { const r = hi > lo ? (p - lo) / (hi - lo) : 0.5; return `<td class="c${isTop ? " hi" : ""}" style="background:color-mix(in oklab, var(--heat-hi) ${Math.round(r * 100)}%, var(--heat-lo))">${f1(p)}</td>`; };
@@ -3404,7 +3415,7 @@ function home() {
   const delta = (id, k = "c") => (o && oi > 0 ? o.t[id][k][oi] - o.t[id][k][oi - 1] : 0);
   const oddCell = (id, k) => { const v = odd(id, k), d = delta(id, k); return `<td class="n">${v != null ? `${pct1(v)}${k === "p" && Math.abs(d) > 0.5 ? ` <span class="${d > 0 ? "w" : "l"}">${d > 0 ? "▲" : "▼"}</span>` : ""}` : "—"}</td>`; };
   const table = `<div class="box scroll"><table class="compact homestand"><thead><tr><th class="n">#</th><th>Team</th><th class="n"><span class="lg">Record</span><span class="sm">W-L</span></th><th class="n">PF</th><th class="n">PA</th>${s.done ? "" : `<th class="n"><span class="lg">Playoffs</span><span class="sm">Playoff</span></th>`}<th class="n">Title</th></tr></thead><tbody>
-    ${rows.map((x, i) => `<tr class="${!s.done && i === s.playoffTeams - 1 ? "cut" : ""}"><td class="n">${s.done && x.t.final ? x.t.final : i + 1}</td><td>${teamCell(x.t)}</td><td class="n"><b>${recStr(x)}</b></td><td class="n">${Math.round(x.pf)}</td><td class="n muted">${Math.round(x.pa)}</td>
+    ${rows.map((x, i) => `<tr class="${!s.done && i === s.playoffTeams - 1 ? "cut" : ""}"><td class="n">${s.done && x.t.final ? x.t.final : i + 1}</td><td>${teamCell(x.t, undefined, markTag(s, x.t.id))}</td><td class="n"><b>${recStr(x)}</b></td><td class="n">${Math.round(x.pf)}</td><td class="n muted">${Math.round(x.pa)}</td>
       ${s.done ? "" : oddCell(x.t.id, "p")}${oddCell(x.t.id, "c")}</tr>`).join("")}
     </tbody></table></div>`;
 
@@ -3439,7 +3450,7 @@ function home() {
   ${NEWS.length ? `<section style="margin:0 0 28px"><div class="vhead" style="margin-bottom:12px"><h3 style="margin:0">Top Stories</h3><button class="morebtn" data-go="news">All News →</button></div><div class="topstories">${newsCard(NEWS[0], true)}<div class="newslist">${NEWS.slice(1, 3).map((a) => newsCard(a)).join("")}</div></div></section>` : ""}
   <div class="homegrid">
     <div class="homemain">
-    <section><h3>Standings</h3>${table}<p class="note">${s.done ? "Final standings." : `Dashed line marks the playoff cut. Odds update after each finished week; arrows show the change in playoff odds.`}</p></section>
+    <section><h3>Standings</h3>${table}<p class="note">${s.done ? "Final standings." : `Dashed line marks the playoff cut. Odds update after each finished week; arrows show the change in playoff odds.${markKey(s, rows.map((x) => x.t.id))}`}</p></section>
     ${s.odds && s.odds.picture && s.odds.picture.week >= 8 ? pictureHtml(s) : ""}
     <section><div class="vhead" style="margin-bottom:12px"><h3 style="margin:0">Latest Moves</h3><button class="morebtn" data-go="transactions">All Transactions →</button></div><div class="box rec"><ol class="swing">${latest}</ol></div></section>
     </div>
@@ -3780,11 +3791,13 @@ function pictureHtml(s) {
   const gb = (t) => { const d = ((cut.w - t.w) + (t.l - cut.l)) / 2; return d <= 0 ? "" : `${d % 1 ? d.toFixed(1) : d} GB`; };
   const rec = (t) => `${t.w}-${t.l}${t.t ? "-" + t.t : ""}`;
   const scen = (id) => ((P.scenarios || {})[id] || []).map((x) => `${x.clinches ? "Clinches" : "Eliminated"} with ${x.with.map((w) => w.winner === +id ? "a win" : w.loser === +id ? "a loss" : `${nm(w.winner)} over ${nm(w.loser)}`).join(" and ")}`).join(" · ");
-  const tags = (id) => { const st = (P.status || {})[id]; return `${st === "clinched" ? `<span class="pill w">Clinched</span>` : st === "all but clinched" ? `<span class="pill w" title="In on every result left, unless a points-for tiebreak swings by far more than anyone's pace">All but clinched</span>` : st === "eliminated" ? `<span class="pill l">Eliminated</span>` : st === "all but eliminated" ? `<span class="pill l" title="Still alive on paper, but only through a points-for tiebreak it would need a huge points swing to win">All but eliminated</span>` : ""}${(P.seed || {})[id] ? ` <span class="pill gold"${P.seed[id].startsWith("all but") ? ` title="First on every result left unless a points-for tiebreak swings far past anyone's pace"` : ""}>${P.seed[id].startsWith("all but") ? "All but No. 1 seed" : "No. 1 seed"}</span>` : ""}`; };
+  const tags = (id) => { const st = (P.status || {})[id], sd = (P.seed || {})[id];
+    const quiet = [st && st.startsWith("all but") ? st : "", sd && sd.startsWith("all but") ? "all but the No. 1 seed" : ""].filter(Boolean);
+    return quiet.length ? `<small class="muted" title="Settled on every result left unless a points-for tiebreak swings far past anyone's pace">${quiet.join(", ")}</small>` : ""; };
   const stake = (id) => { const x = P.teams[id]; return x && x.ifWin.p != null && x.ifLose.p != null ? `${pct(x.ifWin.p)} with a win · ${pct(x.ifLose.p)} with a loss` : ""; };
   // A projected playoff game: long-run strengths, played with the wider spread for games weeks away
   const beats = (a, b) => Phi((last(a.id, "far") - last(b.id, "far")) / ((s.odds.farSd || 40) * Math.SQRT2));
-  const card = (t, seed, p) => `<div class="bteam${(P.status || {})[t.id] === "clinched" ? " in" : ""}"><span class="sd num">${seed}</span>${badge(t, 1)}<div><b>${esc(t.name)}</b> ${tags(t.id)}<small class="muted">${mgrName(t.mgr)} · ${rec(t)}</small><small class="muted">Playoffs ${pct(last(t.id, "p"))} · Title ${pct(last(t.id, "c"))}</small>${scen(t.id) ? `<small>${scen(t.id)}</small>` : ""}</div>${p != null ? `<span class="bp num">${Math.round(p * 100)}%</span>` : ""}</div>`;
+  const card = (t, seed, p) => `<div class="bteam${(P.status || {})[t.id] === "clinched" ? " in" : ""}"><span class="sd num">${seed}</span>${badge(t, 1)}<div><b>${markTag(s, t.id)}${esc(t.name)}</b> ${tags(t.id)}<small class="muted">${mgrName(t.mgr)} · ${rec(t)}</small><small class="muted">Playoffs ${pct(last(t.id, "p"))} · Title ${pct(last(t.id, "c"))}</small>${scen(t.id) ? `<small>${scen(t.id)}</small>` : ""}</div>${p != null ? `<span class="bp num">${Math.round(p * 100)}%</span>` : ""}</div>`;
   const game = (a, b, sa, sb) => { const p = beats(a, b); return `<div class="bgame">${card(a, sa, p)}${card(b, sb, 1 - p)}</div>`; };
   const tbd = (label) => `<div class="bteam tbd"><span class="sd"></span><div><small class="muted">${label}</small></div></div>`;
   const sd = rows.slice(0, po);
@@ -3796,11 +3809,11 @@ function pictureHtml(s) {
   const fav = [...s.teams].sort((a, b) => last(b.id, "c") - last(a.id, "c")).slice(0, 3);
   const champ = `<div class="bchamp"><div class="k">🏆 Buckaroo Bowl ${roman(s.year - D.firstYear + 1)}</div>${fav.map((t) => `<div class="cfav">${badge(t, 1)}<span>${esc(t.name)}</span><b class="num">${pct(last(t.id, "c"))}</b></div>`).join("")}<small class="muted">Title favorites</small></div>`;
   const hunt = rows.slice(po).map((t) => { const st = (P.status || {})[t.id];
-    return `<div class="hunt${st === "eliminated" || st === "all but eliminated" ? " out" : ""}">${badge(t, 1)}<div><b>${esc(t.name)}</b> ${tags(t.id)} <span class="muted">${rec(t)}${gb(t) ? ` · ${gb(t)}` : ""}</span><small class="muted">Playoffs ${pct(last(t.id, "p"))}${stake(t.id) ? ` · ${stake(t.id)}` : ""}</small>${scen(t.id) ? `<small>${scen(t.id)}</small>` : ""}</div></div>`; }).join("");
+    return `<div class="hunt${st === "eliminated" || st === "all but eliminated" ? " out" : ""}">${badge(t, 1)}<div><b>${markTag(s, t.id)}${esc(t.name)}</b> ${tags(t.id)} <span class="muted">${rec(t)}${gb(t) ? ` · ${gb(t)}` : ""}</span><small class="muted">Playoffs ${pct(last(t.id, "p"))}${stake(t.id) ? ` · ${stake(t.id)}` : ""}</small>${scen(t.id) ? `<small>${scen(t.id)}</small>` : ""}</div></div>`; }).join("");
   return `<section style="margin:0 0 28px"><h3>Playoff Picture <span class="muted" style="font-weight:500;font-size:14px">· if the season ended after Week ${P.week}</span></h3>
     <div class="picwrap"><div class="bracket">${r1 ? `<div class="bcol"><div class="k">${po >= 4 ? "Semifinals" : "Round 1"}</div>${r1}</div>` : ""}<div class="bcol bfinal"><div class="k">Final</div>${fin}</div>${champ}</div>
     <div class="huntcol"><div class="k">In the Hunt</div>${hunt || `<small class="muted">Everyone's in.</small>`}</div></div>
-    <p class="note">Seeds use the league's tiebreakers (head-to-head, then points for). The percentage beside a team in a game is its projected chance to win that game. "With a win" and "with a loss" are playoff odds depending on next week's result. Clinches, eliminations and scenarios are exact and show as soon as one is mathematically possible; until the last three weeks they never rely on a tiebreaker. All but eliminated (or all but clinched) means the only way left to change it is a points-for tiebreak that would need a points swing far past anyone's pace.</p></section>`;
+    <p class="note">Seeds use the league's tiebreakers (head-to-head, then points for). The percentage beside a team in a game is its projected chance to win that game. "With a win" and "with a loss" are playoff odds depending on next week's result. Clinches, eliminations and scenarios are exact and show as soon as one is mathematically possible; until the last three weeks they never rely on a tiebreaker. Like NFL standings: <b>x</b> clinched a playoff spot, <b>*</b> clinched the No. 1 seed, <b>e</b> eliminated. All but eliminated (or all but clinched) means the only way left to change it is a points-for tiebreak that would need a points swing far past anyone's pace.</p></section>`;
 }
 // Down the Stretch: each team's remaining schedule, how hard it is, and next week's games to root for
 function stretchHtml(s) {
@@ -3815,7 +3828,7 @@ function stretchHtml(s) {
   const rows = s.standings.map((t) => {
     const x = P.sos[t.id], st = (P.status || {})[t.id];
     const opp = x.opp.map((o) => `<span class="oppc" title="Week ${o.wk}: ${nm(o.id)}">${badge(s.byId[o.id], 1)}<small class="muted num">${o.wk}</small></span>`).join("");
-    const root = st ? `<span class="muted">${st[0].toUpperCase() + st.slice(1)}</span>` : (P.rootFor[t.id] || []).slice(0, 2).map((r) => `<div>${nm(r.winner)} over ${nm(r.loser)} <span class="w num">+${r.gain % 1 ? r.gain.toFixed(1) : r.gain}</span></div>`).join("") || `<span class="muted">Nothing moves the needle</span>`;
+    const root = st ? `<span class="muted">${{ clinched: "x · Clinched", eliminated: "e · Eliminated" }[st] || st[0].toUpperCase() + st.slice(1)}</span>` : (P.rootFor[t.id] || []).slice(0, 2).map((r) => `<div>${nm(r.winner)} over ${nm(r.loser)} <span class="w num">+${r.gain % 1 ? r.gain.toFixed(1) : r.gain}</span></div>`).join("") || `<span class="muted">Nothing moves the needle</span>`;
     return `<tr><td><div class="tm">${badge(t, 1)}<span><b>${esc(t.name)}</b><small class="muted">${t.w}-${t.l}${t.t ? "-" + t.t : ""} · Playoffs ${pct1(s.odds.t[t.id].p[s.odds.t[t.id].p.length - 1])}</small></span></div></td><td class="opps-td"><div class="opps">${opp}</div></td><td class="n"><b class="num">${x.avg == null ? "—" : Math.round(x.avg)}</b><small class="muted" style="display:block">${hard(t.id)}</small></td><td class="rootc">${root}</td></tr>`;
   }).join("");
   return `<section style="margin:0 0 28px"><h3>Down the Stretch</h3><div class="box scroll"><table class="compact stretch"><thead><tr><th>Team</th><th>Rest of Schedule</th><th class="n">Opp. Strength</th><th>Root For in Week ${P.week + 1}</th></tr></thead><tbody>${rows}</tbody></table></div>
