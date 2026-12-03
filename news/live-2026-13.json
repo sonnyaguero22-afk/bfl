@@ -257,6 +257,46 @@
    "team": "",
    "about": "move",
    "at": "2026-12-03T14:57:25.271Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Philly grabbed a quarterback with zero points on the books and a kicker with nine in three weeks, and he's ahead 75% before a snap. Kicker upgrade on a Thursday is peak Alan.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-03T22:54:37.218Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Alan broke Dominic Zvada out of Impel Down and slid him into the kicker slot. Joe Milton III came along as well, with Purdy still questionable. I was in the room, naturally.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-03T22:54:37.218Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Alan adds a backup quarterback just to sit on him while Randy won't even pick up the phone to trade. Same league, different universes.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-03T22:54:37.218Z"
+  },
+  {
+   "author": "Team Pillbert",
+   "handle": "@TeamPillbert",
+   "text": "Welcome to the squad, Dominic Zvada! The kicker joins Team Pillbert off the free agent list ahead of the matchup with The fumblers. 🔥",
+   "heat": 1,
+   "kind": "team",
+   "team": "Team Pillbert",
+   "about": "move",
+   "at": "2026-12-03T22:54:37.218Z"
   }
  ],
  "batches": [
@@ -266,7 +306,8 @@
   "2026-12-02T19:33:02.611Z",
   "2026-12-02T20:36:02.858Z",
   "2026-12-02T22:35:56.991Z",
-  "2026-12-03T14:57:25.271Z"
+  "2026-12-03T14:57:25.271Z",
+  "2026-12-03T22:54:37.218Z"
  ],
  "usage": [
   {
@@ -323,6 +364,14 @@
    "input": 4,
    "output": 377,
    "cache_write": 11506,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-03T22:54:37.218Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 499,
+   "cache_write": 11519,
    "cache_read": 0
   }
  ]
