@@ -227,6 +227,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-02T22:34:56.991Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Randy dumped Sam Roush for Kyle Pitts Sr. and the free agent list is the only place he'll make a move. Three points in four weeks is the upgrade, and Loveland is still out until Christmas.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-03T14:57:25.271Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Randy sent Sam Roush to Impel Down without a single point to his name and broke Kyle Pitts Sr. out to start at tight end against Team Pillbert. I was in the room, naturally.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-03T14:57:25.271Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Randy found a tight end with three points in four weeks and called it a fix. Philly at 75% and this is the plan.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-03T14:57:25.271Z"
   }
  ],
  "batches": [
@@ -235,7 +265,8 @@
   "2026-12-01T14:50:38.326Z",
   "2026-12-02T19:33:02.611Z",
   "2026-12-02T20:36:02.858Z",
-  "2026-12-02T22:35:56.991Z"
+  "2026-12-02T22:35:56.991Z",
+  "2026-12-03T14:57:25.271Z"
  ],
  "usage": [
   {
@@ -284,6 +315,14 @@
    "input": 4,
    "output": 392,
    "cache_write": 11549,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-03T14:57:25.271Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 377,
+   "cache_write": 11506,
    "cache_read": 0
   }
  ]
