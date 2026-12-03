@@ -1,0 +1,74 @@
+{
+ "id": "trade-2026-13-3-4",
+ "type": "trade",
+ "year": 2026,
+ "wk": 13,
+ "by": "Absalom",
+ "created": "2026-12-03T16:57:27.801Z",
+ "title": "Philly Buys Back His Tight End: Isaiah Likely Returns to Team Pillbert for Three Impel Down Escapees",
+ "dek": "Alan sends Chig Okonkwo, Tank Dell and Tyler Allgeier to Jordan for the Isaiah Likely he traded away in September, and Luffy bumps Team Pillbert's title odds from 30% to 37%.",
+ "body": [
+  "Sources tell me, and by sources I mean I was standing in the corner of the room the whole time, that Isaiah Likely is going home. Team Pillbert has reacquired the tight end from Counting or not Counting GV ahead of Week 13, sending Chig Okonkwo, Tank Dell and Tyler Allgeier to JMoney in a three-for-one. Likely began the season with Philly for three weeks, went to Jordan in a trade before Week 5, spent eight weeks there, and now walks back through Alan's front door with 136.5 points on the season, 112.7 of them on a roster.",
+  "The fun part is what Philly paid with. All three players are free-agent pickups Alan broke out of Impel Down himself: Dell in Week 6, Okonkwo in Week 8 and Allgeier in Week 9. So Philly turned three waiver finds into a starting tight end he once gave away, which is either shrewd recycling or a man buying back his own furniture at a markup. Either way, nobody saw him put the house up for sale.",
+  "Jordan's haul is better than the roster numbers suggest, at least in one spot. Allgeier has only 25.4 points in four weeks with Alan, but he scored 73.6 as a free agent before that, so his season sits at 99 and he just put up 16.1 in Week 12 after a 2.3 and a 1.4. Okonkwo has 51.2 on the season, 22.5 of it off a roster, and has been quiet lately with 4.4, 8.6 and 4.8. Dell has 39.7 in seven weeks and has scored 3.6, 4.2 and 8.4 his last three times out. JMoney is 2-10, eliminated, and at 0% to win the title before and after the trade, so this one is about depth and next season's pride more than anything Luffy can measure.",
+  "On paper, Philly wins it, and it isn't close in the only numbers that matter in December. Team Pillbert stays at 100% to make the playoffs and jumps from 30% to 37% to win the Buckaroo Bowl, by far the best title odds in the league. The catch is form: Likely went for 23.2 in Week 10, then 4 and 3.5. Alan is betting the playoff version of his tight end looks more like the guy who earned 136.5 points than the one who gave him 7.5 over the last two weeks, and he now heads into Week 13 against The fumblers with one roster spot doing the work three used to."
+ ],
+ "social": [
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources: Team Pillbert reacquires TE Isaiah Likely from Counting or not Counting GV for Chig Okonkwo, Tank Dell and Tyler Allgeier. Yes, I was in the room. No, neither of them noticed.",
+   "when": -35,
+   "heat": 4,
+   "kind": "reporter",
+   "team": ""
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 TRADE: Isaiah Likely is back with Team Pillbert. 📰 New from @AbsalomScoops: why Philly paid three waiver pickups to buy back his own tight end, and why Luffy likes it (title odds 30% ➡️ 37%).",
+   "when": 2,
+   "heat": 2,
+   "kind": "network",
+   "team": ""
+  },
+  {
+   "author": "Team Pillbert",
+   "handle": "@TeamPillbert",
+   "text": "Welcome back, Isaiah Likely. You know where the locker is. 🏈",
+   "when": 20,
+   "heat": 2,
+   "kind": "team",
+   "team": "Team Pillbert"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Philly found three guys on the waiver wire, used them for a few weeks, then traded them for the tight end he already had in September. 37% title odds. Villain economics and it works.",
+   "when": 95,
+   "heat": 5,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "Professor Clover",
+   "handle": "@ProfClover",
+   "text": "Allgeier is the part of this trade nobody is reading correctly. 99 points on the season, 73.6 of them while unrostered, and 16.1 last week. Jordan got a real back. Alan still got the 7-point title bump, which is the number that matters in December.",
+   "when": 240,
+   "heat": 3,
+   "kind": "reporter",
+   "team": ""
+  }
+ ],
+ "teams": [
+  3,
+  4
+ ],
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 2288,
+  "cache_write": 16111,
+  "cache_read": 0
+ }
+}
