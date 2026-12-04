@@ -21,6 +21,7 @@ Secrets: `ESPN_S2`, `ESPN_SWID`, `ANTHROPIC_API_KEY`, `LEAGUE_LORE` (original ni
 - Start a run by hand with `gh api -X POST repos/sonnyaguero22-afk/bfl/actions/workflows/update.yml/dispatches -f ref=main`; a manual run may write the week's power rankings early, but never the preview or final word (they wait for lineups).
 - Local builds only have the archived seasons (2023 to 2025), not the season in progress. Test site changes by building, copying `public/` to a scratch folder, faking data there (for example marking a 2025 week live), and rendering with Playwright at desktop and 360 to 400px widths; check for page errors and horizontal scroll.
 - `sitecode.js` runs the site's own script (`public/index.html`, after a build) in node with a stand-in page, so `news.js` can reuse site calculations (e.g. `run("ltClassFacts('founding')")`) instead of copies that drift.
+- When answering Sonny about the league (lineups, standings, head-to-heads, stats), point out any league record just broken or within reach this week (streaks, season records, scores, all-time marks), checked against all seasons since 2023 (`archive/<year>.json` plus the live `data.js`), even when he didn't ask, like Randy's ninth straight loss in 2026 already being the longest losing streak ever.
 - Work on `main` and push; every push runs the workflow and deploys. Rewriting a story means deleting its JSON in `news/` and pushing; each one costs API credits, so ask before rewriting many.
 
 ## News
