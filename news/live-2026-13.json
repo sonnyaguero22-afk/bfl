@@ -397,6 +397,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-04T03:42:29.176Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Jordan's chances more than doubled and nobody scored a point. I'll take it, but I didn't ask for a lineup tweak to be my good news this week.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T04:13:46.597Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A warm breeze for Counting or not Counting GV, friends. Luffy moves Jordan from 16% to 39% against Habibsters with the scoreboard at 0 to 0, so this is lineup news and not a play. Kaushal still has a full roster to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T04:15:46.597Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Jordan changes a lineup and suddenly Habib is nervous. Not a single player has played and Kaushal's already getting weather reports. Cam Skattebo questionable isn't helping my blood pressure.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T04:17:46.597Z"
   }
  ],
  "batches": [
@@ -410,7 +440,8 @@
   "2026-12-03T22:54:37.218Z",
   "2026-12-04T00:09:39.158Z",
   "2026-12-04T01:22:57.856Z",
-  "2026-12-04T03:42:29.176Z"
+  "2026-12-04T03:42:29.176Z",
+  "2026-12-04T04:19:46.597Z"
  ],
  "usage": [
   {
@@ -499,6 +530,14 @@
    "input": 4,
    "output": 412,
    "cache_write": 11732,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-04T04:19:46.597Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 392,
+   "cache_write": 11766,
    "cache_read": 0
   }
  ]
