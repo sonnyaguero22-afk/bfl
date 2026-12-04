@@ -337,6 +337,36 @@
    "team": "",
    "about": "move",
    "at": "2026-12-04T00:09:39.158Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Chiefs D/ST just put ten on the board before Philly has a single point and the fumblers are suddenly in this thing. Randy gets one touchdown from a defense and I'm already nervous it won't last.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T01:21:57.856Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A warm front out of Kansas City, friends. The Chiefs defense lifts The fumblers to 23% against Team Pillbert, and with everyone else yet to play, that is still a long way from a clear sky.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T01:22:57.856Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Ten for Randy's defense and zero for Philly's whole lineup, and nobody has even heard of Dominic Zvada's first kick yet. Thursday night and I'm already refreshing the app.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T01:22:57.856Z"
   }
  ],
  "batches": [
@@ -348,7 +378,8 @@
   "2026-12-02T22:35:56.991Z",
   "2026-12-03T14:57:25.271Z",
   "2026-12-03T22:54:37.218Z",
-  "2026-12-04T00:09:39.158Z"
+  "2026-12-04T00:09:39.158Z",
+  "2026-12-04T01:22:57.856Z"
  ],
  "usage": [
   {
@@ -421,6 +452,14 @@
    "input": 4,
    "output": 538,
    "cache_write": 11551,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-04T01:22:57.856Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 399,
+   "cache_write": 11672,
    "cache_read": 0
   }
  ]
