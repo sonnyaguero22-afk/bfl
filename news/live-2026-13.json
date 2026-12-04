@@ -457,6 +457,36 @@
    "team": "",
    "about": "move",
    "at": "2026-12-04T16:27:46.441Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Tuten ruled out for Jordan and honestly it barely matters, that team is 2-10 with zero playoff odds. Still, I'll take any Habibsters-adjacent news that costs Kaushal's opponent a starter.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T21:16:45.507Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A light drizzle, friends. Bhayshul Tuten is out for Counting or not Counting GV, but he wasn't in the starting lineup, so Luffy keeps Jordan at 30% against Habibsters. The bigger concern is that his season sits at 0% playoff odds, and no forecast changes that.",
+   "heat": 2,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T21:20:45.507Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Tuten out until mid-December for a team already at 0%. Jordan's season has been a long Friday practice report with nobody spotted.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T21:23:45.507Z"
   }
  ],
  "batches": [
@@ -472,7 +502,8 @@
   "2026-12-04T01:22:57.856Z",
   "2026-12-04T03:42:29.176Z",
   "2026-12-04T04:19:46.597Z",
-  "2026-12-04T16:27:46.441Z"
+  "2026-12-04T16:27:46.441Z",
+  "2026-12-04T21:25:45.507Z"
  ],
  "usage": [
   {
@@ -577,6 +608,14 @@
    "input": 4,
    "output": 364,
    "cache_write": 11683,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-04T21:25:45.507Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 413,
+   "cache_write": 11880,
    "cache_read": 0
   }
  ]
