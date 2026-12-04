@@ -427,6 +427,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-04T04:17:46.597Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Mekhi cutting Tyler Shough after 137.5 points in ten weeks is a lot of production to send to the free agent pile. Hope the replacement plan is more than a feeling.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-04T16:27:46.441Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Mekhi dumping Shough with Jayden Daniels still waiting to play. Bold, and I'll be watching who snaps him up. Anybody can get burned on a drop like this.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-04T16:27:46.441Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Mekhi sent Tyler Shough to Impel Down this morning. Someone else will break him out soon enough. I was in the room, naturally.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-04T16:27:46.441Z"
   }
  ],
  "batches": [
@@ -441,7 +471,8 @@
   "2026-12-04T00:09:39.158Z",
   "2026-12-04T01:22:57.856Z",
   "2026-12-04T03:42:29.176Z",
-  "2026-12-04T04:19:46.597Z"
+  "2026-12-04T04:19:46.597Z",
+  "2026-12-04T16:27:46.441Z"
  ],
  "usage": [
   {
@@ -538,6 +569,14 @@
    "input": 4,
    "output": 392,
    "cache_write": 11766,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-04T16:27:46.441Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 364,
+   "cache_write": 11683,
    "cache_read": 0
   }
  ]
