@@ -297,6 +297,46 @@
    "team": "Team Pillbert",
    "about": "move",
    "at": "2026-12-03T22:54:37.218Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Twenty-six to fifty-six for Brucie with nobody having played a snap. Somebody moved a lineup and Sonny's number fell off a cliff. I need an explanation from the commissioner's office.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T00:00:39.158Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A pressure system has crossed the Horse is Hea matchup, friends. No Banner only HULK climbs from 26% to 56% with the scoreboard at 0 to 0, so this is lineup news and not a play. Nobody has kicked off yet, which means the front can still turn.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-04T00:02:39.158Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Brucie dropped Rams D/ST and his chances doubled before kickoff. Seventy-six points in ten weeks and out the door. Either he knows something or he's just lucky, and neither is comfortable.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-04T00:09:39.158Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Ramon sent Rams D/ST to Impel Down this evening, and Broncos D/ST is the unit he's riding. I was in the room, naturally.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-04T00:09:39.158Z"
   }
  ],
  "batches": [
@@ -307,7 +347,8 @@
   "2026-12-02T20:36:02.858Z",
   "2026-12-02T22:35:56.991Z",
   "2026-12-03T14:57:25.271Z",
-  "2026-12-03T22:54:37.218Z"
+  "2026-12-03T22:54:37.218Z",
+  "2026-12-04T00:09:39.158Z"
  ],
  "usage": [
   {
@@ -372,6 +413,14 @@
    "input": 4,
    "output": 499,
    "cache_write": 11519,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-04T00:09:39.158Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 538,
+   "cache_write": 11551,
    "cache_read": 0
   }
  ]
