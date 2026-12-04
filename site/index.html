@@ -1109,7 +1109,8 @@ function seasonOverview(s) {
   // Streaks and records as prose: the teams' and managers' first, then each player's notes in one go (named once)
   const notes = seasonNotes(s).slice(0, 14), teamN = notes.filter((x) => !x.p), byP = new Map();
   for (const x of notes.filter((x) => x.p)) byP.set(x.p, [...(byP.get(x.p) || []), x]);
-  const prose = [...byP].map(([q, xs]) => notesProse(xs, pn(q.n), q.pos === "D/ST" ? "It" : "He"));
+  // After the full name, his last name (Sonny: "Gibbs also..." reads naturally); defenses keep "It"
+  const prose = [...byP].map(([q, xs]) => notesProse(xs, pn(q.n), q.pos === "D/ST" ? "It" : esc(q.n.replace(/\s+(Jr\.|Sr\.|II|III|IV)$/, "").split(" ").slice(-1)[0])));
   const nts = notes.length ? `<h3 class="wikisub">Streaks and Records</h3>${teamN.length ? `<p>${teamN.map((x) => x.html).join(" ")}</p>` : ""}${prose.filter(Boolean).length ? `<p>${prose.filter(Boolean).join(" ")}</p>` : ""}` : "";
   return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"')}${reg}${po}${awards}${nts}${rv}${rc}${run}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
 }
