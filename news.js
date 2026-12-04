@@ -185,6 +185,7 @@ function previewFacts(s, W) {
         stacks: (m.stacksFixed || m.stacks || []).map((k) => `${k.qb} and ${k.rec} for ${who(s.byId[k.id], W)}`) };
     }),
     revenge_games: revengeGames(s, W),
+    on_the_line: seasonNotesFacts(s.year, (x) => x.still_in_play, 8),
     last_week_power_rankings: rk ? rk.map((x) => `${x.rank}. ${x.team}`) : undefined,
     playoff_picture: pictureFacts(s, W - 1),
     recent_trades: s.trades.filter((t) => t.wk >= W - 1).map((t) => ({ teams: t.teams.map((id) => who(s.byId[id], W)), received: Object.fromEntries(Object.entries(t.got).map(([id, g]) => [who(s.byId[id], W), g.map((x) => x.split("|")[0])])) })),
@@ -257,6 +258,7 @@ function rankingsFacts(s, W) {
       };
     }),
     playoff_picture: pictureFacts(s, W),
+    season_notes: seasonNotesFacts(s.year, () => true, 8),
     trades_this_week: s.trades.filter((t) => t.wk === W || t.wk === W + 1).map((t) => ({ teams: t.teams.map((id) => who(s.byId[id], W)), received: Object.fromEntries(Object.entries(t.got).map(([id, g]) => [who(s.byId[id], W), g.map((x) => x.split("|")[0])])) })),
   };
 }
@@ -291,6 +293,12 @@ function awardFacts(s, W) {
   if (close && Math.abs(close.hp - close.ap) < 10) out.nail_biter = game(close); // only a genuinely close one
   if (blow && blow !== close) out.blowout = game(blow);
   return out;
+}
+// The season's streaks, award runs, Bounty Board line beats and records broken or in reach, from the site's own
+// seasonNotes (sitecode.js), so stories and the season and player pages say the same thing; pick narrows them
+function seasonNotesFacts(y, pick = () => true, n = 10) {
+  try { const { run } = require("./sitecode"); const xs = JSON.parse(run(`JSON.stringify(notesFacts(${y}))`)).filter(pick).slice(0, n); return xs.length ? xs : undefined; }
+  catch (err) { console.log(`::warning::Season notes unavailable: ${err.message}`); return undefined; }
 }
 // The playoff picture after week W (stakes for the next game, clinches and eliminations), when it's current
 function pictureFacts(s, W) {
@@ -420,6 +428,7 @@ function recapFacts(s, W) {
     season: s.year, buckaroo_bowl_number: s.year - D.firstYear + 1, week: W, regular_season_weeks: s.regWeeks, playoff_teams: s.playoffTeams,
     games, top_performances: starts.sort((a, b) => b.points - a.points).slice(0, 6),
     awards: awardFacts(s, W), playoff_picture: pictureFacts(s, W),
+    season_notes: seasonNotesFacts(s.year, (x) => x.new_this_week || x.still_in_play, 10),
     missing_stars: (() => { const x = missingStars(s, W + 1); return x.length ? x : undefined; })(),
     namesake_cameo: namesakeCameo(s, W),
     // From week 8 until the regular season's last week: the bracket as the seeds stand (ESPN's current seeds), so the league's
@@ -927,6 +936,7 @@ Rules:
 - Each social post has a "heat" from 1 to 10: how likely it is to blow up online, which is about how inflammatory or funny it is, not how important the news is. Official accounts (league, team, network) are 1 to 3 however big the news: they report it, they don't go viral. GLSN staff (reporter) are 1 to 6: they have opinions. Fans and pundits run the range: most are 2 to 5, a sharp dunk or hot take 6 or 7, and rage bait, trolling, unhinged takes, brutal one-liners and the dumbest possible jokes 8 to 10. Give at most one post 8 or more per story or live update; when something embarrassing or dramatic just happened (a dud, a fumble, a benched star going off, a blown lead), a troll is usually worth it.
 - Each social post has a "when": the minutes before (negative) or after the story goes up that it was posted, from -2880 to 2880. Spread them out like a real timeline: live reactions during the games come before a recap, takes and replies after, official accounts at sensible hours, and fans whenever they feel it, including the middle of the night (a 3 AM rant after a bad beat is on brand).
 - A player marked "on bye" or "did not play" scored nothing because he didn't play. Say so plainly; never treat it as a bad game or a bust. Starting one is the manager's lineup mistake, not the player's.
+- season_notes and on_the_line are the season's streaks, weekly award runs, Bounty Board line beats and records broken or within reach, from the league's own numbers. Work in one or two that fit the story the way a beat writer who knows the history would (a recap the ones new this week, a preview what's on the line this week, rankings the streaks behind a team's rise or fall), never as a list or a stat dump, and keep their numbers exactly as given. A record "within reach" can't be called broken until it is.
 - Running jokes and nicknames are seasoning, not the meal. Use any one bit at most once in a story, leave most of them out of most stories, and never make the same joke the punchline two stories in a row. A manager is more than their running joke: describe what they actually did this week first. Labels count as running jokes too: don't cast anyone as the league's villain, punching bag, or hothead by default. Use a label like that at most once in a story, and leave it out of most stories.
 - Plain text only, no markdown. Body paragraphs should be 2 to 5 sentences each.
 

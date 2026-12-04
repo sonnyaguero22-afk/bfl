@@ -662,6 +662,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .sdvs { font-weight: 800; font-size: 13px; color: var(--muted); }
 .showdown p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; } .showdown p.muted { color: var(--muted); }
 .srshow { color: var(--gold); }
+.snotes { margin: 6px 0 14px; padding-left: 20px; } .snotes li { margin: 4px 0; line-height: 1.5; }
 /* NFL-style standings marks: x clinched, * No. 1 seed, e eliminated */
 .smark, .team b.smark { display: inline; color: var(--muted); font-weight: 700; margin-right: 1px; } .smark.out { opacity: .8; }
 .ltcrit { padding: 14px 16px; margin-bottom: 18px; } .ltcrit p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
@@ -1104,7 +1105,9 @@ function seasonOverview(s) {
     ${s.done ? `<tr><th colspan="2" class="ibsec">Results</th></tr>${row("Champion", champ ? `${badge(champ, 1)} ${esc(champ.name)} <span class="muted">(${mgrName(champ.mgr)})</span>` : "")}${row("Runner-up", runner ? `${esc(runner.name)} <span class="muted">(${mgrName(runner.mgr)})</span>` : "")}${row("Last place", last ? `${esc(last.name)} <span class="muted">(${mgrName(last.mgr)})</span>` : "")}${row("Title game", gameLink("bowl", y, bowlName(y)))}` : ""}
     <tr><th colspan="2" class="ibsec">Season</th></tr>${row(s.done ? "No. 1 seed" : "Leader", `${esc(top.name)} <span class="muted">(${top.w}–${top.l})</span>`)}${row("Most points", `${esc(mostPf.name)} <span class="muted">(${f1(mostPf.pf)})</span>`)}${row(awInfo("king").e + " Pirate King", aw.king ? pn(aw.king.p.n) : "")}${row("Trades", s.trades.length)}
   </table>${succession("season", y)}</aside>`;
-  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"')}${reg}${po}${awards}${rv}${rc}${run}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
+  // Streaks and records: the season's notes (seasonNotes), what's still in play marked
+  const notes = seasonNotes(s).slice(0, 12), nts = notes.length ? `<h3 class="wikisub">Streaks and Records</h3><ul class="snotes">${notes.map((x) => `<li>${x.html}${x.reach ? ` <span class="muted">· still in play</span>` : ""}</li>`).join("")}</ul>` : "";
+  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"')}${reg}${po}${awards}${nts}${rv}${rc}${run}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
 }
 const cap1 = (x) => x.replace(/^(<[^>]+>)?(\w)/, (m0, tag, c) => (tag || "") + c.toUpperCase());
 // "Preceded by / Succeeded by", like the box at the foot of a Wikipedia article
@@ -3039,6 +3042,8 @@ function seasonStory(p, y, ref = refMaker()) {
   if (has("brook")) out.push(`No one left more points on a bench that season: ${f1(bpts)} over ${bn.length} weeks, which earned ${him} the ${awLink("brook")} award.`);
   else if (bpts >= 30) out.push(`Another ${f1(bpts)} points came on the bench across ${count(bn.length)} weeks.`);
   if (has("buggy")) out.push(`Drafted ${ordinal(has("buggy").a.x.pk)} overall but ${ordinal(has("buggy").a.x.r)} in points, ${he} was named the season's ${awLink("buggy")}, its biggest bust.`);
+  // His streaks, award runs, lines beaten and records in reach that season (seasonNotes; game records and milestones passed are told above)
+  for (const x of seasonNotes(s).filter((x) => x.p === p && !["gamerec"].includes(x.k) && !(x.k === "milestone" && !x.reach))) out.push(x.html);
   // Ones to Watch
   const picks = Object.entries(s.pregame || {}).flatMap(([k, v]) => v.watch.filter((x) => sameName(x.n, p.n)).map((x) => { const wk = +k.split("-")[0], e = s.spans(wk).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean), pts = sum(e, (q) => q.pts || 0);
     const done = s.matchups.some((m) => m.wk === wk && m.win !== null && !m.live);
@@ -3071,6 +3076,111 @@ function careerMilestones(p) {
   for (const w of p.weeks.filter((x) => x.start && x.fin).sort((a, b) => a.y - b.y || a.wk - b.wk)) { tot += w.pts; while (tot >= next) { out.push({ n: next, y: w.y, wk: w.wk }); next += 500; } }
   return out;
 }
+
+// ---------- Season notes: the streaks, runs and records a beat writer would mention ----------
+// One list per season, shared by the season page ("Streaks and Records"), player pages and the stories (news.js reads
+// it through sitecode.js), so they never disagree. Sonny wanted hot runs, award runs, players beating their lines and
+// records broken or in reach noticed as they happen. Each note: text (plain, for the writer), html (links, for the site),
+// p (player) or ids (teams) it's about, wk (the week it last moved), fresh (moved in the latest finished week),
+// reach (could still be broken or extended), rank (how notable, for ordering).
+const HOT = 20; // a hot game for the streak note
+const SNOTES = {};
+function seasonNotes(s) {
+  if (SNOTES[s.year]) return SNOTES[s.year];
+  const y = s.year, out = [], plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  // Records are measured against earlier seasons, as they stood at the time (the first season sets no records)
+  const before = (yy) => yy < y, firstSeason = y === D.firstYear, past = s.done ? "led" : "leads";
+  // A past season's records were records then, not necessarily now (2023 and 2024 marks kept changing): "at the time"
+  const then = y < lastYear ? " at the time" : "";
+  const lastWk = Math.max(0, ...s.matchups.filter((m) => m.win !== null && !m.live).map((m) => m.wk));
+  const add = (o) => out.push({ ...o, text: plain(o.html), fresh: o.wk === lastWk, reach: !!o.reach && !s.done });
+  const fin = (p, yy) => p.weeks.filter((w) => w.y === yy && w.start && w.fin).sort((a, b) => a.wk - b.wk);
+  const tm = (id, wk) => esc(nameAt(s.byId[id], wk));
+  const first = (k) => esc(D.managers[k] ? D.managers[k].first : k);
+  // Runs of 20+ point starts in a row (byes and bench weeks don't break them), this season and the best in any season
+  const runsOf = (ws) => { const r = []; let cur = [];
+    for (const w of ws) { if (w.pts >= HOT) cur.push(w); else { if (cur.length) r.push(cur); cur = []; } } if (cur.length) r.push(cur); return r; };
+  let hotRec = null;
+  for (const q of PL) for (const yy of q.years.filter((yy) => yy <= y)) for (const r of runsOf(fin(q, yy))) if (!hotRec || r.length > hotRec.n) hotRec = { n: r.length, p: q, y: yy };
+  const hot = PL.flatMap((q) => runsOf(fin(q, y)).filter((r) => r.length >= 3).map((r) => ({ q, r, live: !s.done && r[r.length - 1] === fin(q, y).slice(-1)[0] })))
+    .sort((a, b) => b.r.length - a.r.length || sum(b.r, (w) => w.pts) - sum(a.r, (w) => w.pts)).slice(0, 3);
+  for (const { q, r, live } of hot) { const n = r.length, recNote = firstSeason ? "" : hotRec && hotRec.p === q && hotRec.y === y && n === hotRec.n ? `, the longest such run in league history${then}` : hotRec && n === hotRec.n - 1 && live ? `, one short of the league record (${hotRec.n}, ${esc(hotRec.p.n)} in ${hotRec.y})` : "";
+    add({ k: "hot", p: q, wk: r[n - 1].wk, reach: live, rank: n + (recNote ? 3 : 0),
+      html: `${pn(q.n)} ${live ? "has scored" : "scored"} ${HOT}+ points in ${count(n)} straight starts (weeks ${r[0].wk}–${r[n - 1].wk}, ${f1(sum(r, (w) => w.pts))} points)${recNote}.` }); }
+  // Weekly award runs: Karoo's Player of the Week and Rayleigh's Manager of the Week, against the most in any season
+  const runsWk = (wks) => { const r = []; for (const w of [...wks].sort((a, b) => a - b)) { const l = r[r.length - 1]; if (l && w === l[l.length - 1] + 1) l.push(w); else r.push([w]); } return r; };
+  const awardRuns = (key, label, list, who, link) => {
+    const by = new Map(); for (const x of list) { const k = who(x); by.set(k, [...(by.get(k) || []), x.wk ?? x.mp]); }
+    let rec = null; for (const t of D.seasons.filter((t) => t.year <= y)) { const c = new Map(); for (const x of (key === "karoo" ? karooWeeks(t) : mowWeeks(t))) { const k = who(x); c.set(k, (c.get(k) || 0) + 1); }
+      for (const [k, n] of c) if (!rec || n > rec.n) rec = { n, k, y: t.year }; }
+    const ranked = [...by].sort((a, b) => b[1].length - a[1].length);
+    if (ranked.length) { const [k, wks] = ranked[0], n = wks.length, tie = ranked[1] && ranked[1][1].length === n;
+      if (n >= 2 && !tie) add({ k, wk: Math.max(...wks), reach: true, rank: n + (rec && n >= rec.n ? 3 : 0), [key === "karoo" ? "p" : "mgr"]: k,
+        html: `${link(k)} ${past} ${label} with ${count(n)} weeks${firstSeason ? "" : rec && rec.y === y && rec.k === k && n === rec.n ? `, the most in any season${then}` : rec && rec.y !== y && n >= rec.n - 1 ? `, ${n >= rec.n ? "tying" : "one short of"} the record of ${rec.n}` : ""}.` }); }
+    for (const [k, wks] of by) for (const r of runsWk(wks)) if (r.length >= 2) add({ k, wk: r[r.length - 1], reach: r[r.length - 1] === lastWk, rank: r.length + 1, [key === "karoo" ? "p" : "mgr"]: k,
+      html: `${link(k)} won ${label} ${r.length === 2 ? "back to back" : `${count(r.length)} weeks running`} (weeks ${r[0]}–${r[r.length - 1]}).` }); };
+  awardRuns("karoo", `<button class="mlink" data-go="aw-karoo">Karoo's Player of the Week</button>`, karooWeeks(s), (x) => x.p, (q) => pn(q.n));
+  awardRuns("rayleigh", `<button class="mlink" data-go="aw-rayleigh">Rayleigh's Manager of the Week</button>`, mowWeeks(s), (x) => x.k, (k) => `<button class="mlink" data-go="mgr-${k}">${first(k)}</button>`);
+  // The Bounty Board: who keeps beating his line, the biggest beat (this season and all-time), the most Seastoned
+  const log = watchLog().filter((r) => r.started && r.s.year <= y), mine = log.filter((r) => r.s.year === y), by = new Map();
+  for (const r of [...mine].reverse()) by.set(r.x.n, [...(by.get(r.x.n) || []), r]);
+  const g5 = [...by].map(([n, rs]) => ({ n, rs, g: rs.filter((r) => r.gear5).length })).sort((a, b) => b.g - a.g);
+  if (g5[0] && g5[0].g >= 2 && !(g5[1] && g5[1].g === g5[0].g)) add({ k: "gear5", p: P[slug(g5[0].n)], wk: Math.max(...g5[0].rs.map((r) => r.m.wk)), reach: true, rank: g5[0].g + 1,
+    html: `${pn(g5[0].n)} has gone ${owLink("gear5")} ${count(g5[0].g)} times in ${count(g5[0].rs.length)} trips to ${owLink("bounty", "the Bounty Board")}, the most this season.` });
+  for (const { n, rs } of g5) { let run = 0, best = 0, end = null; for (const r of rs) { run = r.gear5 ? run + 1 : 0; if (run > best) { best = run; end = r; } }
+    if (best >= 2) add({ k: "gear5run", p: P[slug(n)], wk: end.m.wk, reach: end === rs[rs.length - 1], rank: best + 1, html: `${pn(n)} cleared his ${owLink("gear5")} line on ${count(best)} straight board appearances.` }); }
+  const beat = (r) => r.pts - r.x.boomAt, bigAll = log.filter((r) => r.gear5).sort((a, b) => beat(b) - beat(a))[0], big = mine.filter((r) => r.gear5).sort((a, b) => beat(b) - beat(a))[0];
+  if (big) add({ k: "beat", p: P[slug(big.x.n)], wk: big.m.wk, rank: big === bigAll ? 5 : 2,
+    html: `The biggest ${owLink("gear5")} this season: ${pn(big.x.n)} scored ${f1(big.pts)} in week ${big.m.wk}, ${f1(beat(big))} past his ${big.x.boomAt}-point line${big === bigAll ? (then ? `, the most any pick had beaten his line${then}` : ", the most any pick has beaten his line") : bigAll ? ` (the record is ${f1(beat(bigAll))}, ${esc(bigAll.x.n)} in ${bigAll.s.year})` : ""}.` });
+  const sst = [...by].map(([n, rs]) => ({ n, c: rs.filter((r) => r.seastone).length })).sort((a, b) => b.c - a.c);
+  if (sst[0] && sst[0].c >= 2 && !(sst[1] && sst[1].c === sst[0].c)) add({ k: "seastone", p: P[slug(sst[0].n)], wk: lastWk, rank: 1, html: `${pn(sst[0].n)} has been ${owLink("seastone")} ${count(sst[0].c)} times, the most this season.` });
+  // Team streaks, by franchise across seasons (Emily's nine straight losses ran from 2024 into 2025), against the longest ever
+  const games = D.seasons.filter((t) => t.year <= y).flatMap((t) => t.matchups.filter((m) => m.a && m.win !== null && !m.live).map((m) => ({ t, m }))).sort((a, b) => a.t.year - b.t.year || a.m.wk - b.m.wk);
+  const streaks = []; const cur = {};
+  for (const { t, m } of games) for (const id of [m.h, m.a]) { const r = m.win === 0 ? "T" : m.win === id ? "W" : "L", c = cur[id];
+    if (c && c.r === r) { c.n++; c.end = { t, m }; } else { if (c) streaks.push(c); cur[id] = { id, r, n: 1, start: { t, m }, end: { t, m } }; } }
+  streaks.push(...Object.values(cur));
+  // Every streak that reached this season: the longest each team had (5+, or 4+ still going), against the record before it
+  const at = (e) => e.t.year * 100 + e.m.wk, recOf = (r, c) => Math.max(0, ...streaks.filter((x) => x !== c && x.r === r && at(x.end) <= at(c.end)).map((x) => x.n));
+  const mineS = streaks.filter((c) => c.end.t === s && c.r !== "T"), keep = new Map();
+  for (const c of mineS) { const k = `${c.id}${c.r}`, o = keep.get(k); if (!o || c.n > o.n) keep.set(k, c); }
+  for (const c of keep.values()) { const live = !s.done && Object.values(cur).includes(c); if (c.n < (live ? 4 : 5)) continue;
+    const rec = recOf(c.r, c), word = c.r === "W" ? "won" : "lost", kind = c.r === "W" ? "winning" : "losing";
+    const span = c.start.t === s ? (live ? `since week ${c.start.m.wk}` : `weeks ${c.start.m.wk}–${c.end.m.wk}`) : `from week ${c.start.m.wk} of ${c.start.t.year}${live ? "" : ` to week ${c.end.m.wk}`}`;
+    const note = firstSeason ? "" : c.n > rec ? `, the longest ${kind} streak in league history${then}` : c.n === rec ? `, tied for the longest ${kind} streak in league history${then}` : live && c.n === rec - 1 ? `, one short of the league record of ${rec}` : "";
+    add({ k: "streak", ids: [c.id], wk: c.end.m.wk, reach: live, rank: c.n - 2 + (note && c.n >= rec ? 4 : 0),
+      html: `${tm(c.id, c.end.m.wk)} ${live ? "have " : ""}${word} ${count(c.n)} straight (${span})${note}.` }); }
+  // Best and worst regular-season records: this season against every other
+  const regRec = (t) => { const g = t.played.filter((m) => m.wk <= t.regWeeks && m.a); return t.teams.map((x) => { const mine = g.filter((m) => m.h === x.id || m.a === x.id), w = mine.filter((m) => m.win === x.id).length; return { x, w, l: mine.length - w, n: mine.length, pct: mine.length ? w / mine.length : 0 }; }); };
+  const others = D.seasons.filter((t) => before(t.year) && t.played).flatMap((t) => regRec(t).filter((r) => r.n).map((r) => ({ ...r, y: t.year, t }))), mineR = regRec(s).filter((r) => r.n);
+  const bestO = others.sort((a, b) => b.pct - a.pct)[0], fewO = [...others].sort((a, b) => a.w - b.w)[0], left = s.done ? 0 : Math.max(0, s.regWeeks - Math.max(0, ...s.played.filter((m) => m.wk <= s.regWeeks).map((m) => m.wk)));
+  const topR = [...mineR].sort((a, b) => b.pct - a.pct)[0], lowR = [...mineR].sort((a, b) => a.w - b.w)[0];
+  if (bestO && topR && (topR.w + left) / (topR.n + left) > bestO.pct) add({ k: "bestrec", ids: [topR.x.id], wk: lastWk, reach: left > 0, rank: 4,
+    html: `${tm(topR.x.id, s.regWeeks)} ${left ? `can finish ${topR.w + left}–${topR.l}, which would beat` : topR.pct > bestO.pct ? "beat" : "matched"} the best regular-season record in league history${then} (${bestO.w}–${bestO.l}, ${esc(nameAt(bestO.x, bestO.t.regWeeks))} in ${bestO.y}).` });
+  if (fewO && lowR && lowR.w <= fewO.w) add({ k: "fewwins", ids: [lowR.x.id], wk: lastWk, reach: left > 0, rank: 3,
+    html: `${tm(lowR.x.id, s.regWeeks)} ${left ? `have ${count(lowR.w)} wins with ${count(left)} games left; the fewest in a regular season is ${count(fewO.w)}` : `finished with ${count(lowR.w)} wins, ${lowR.w < fewO.w ? "the fewest" : "tied for the fewest"} in a regular season${then}`} (${esc(nameAt(fewO.x, fewO.t.regWeeks))}, ${fewO.w}–${fewO.l} in ${fewO.y}).` });
+  // Player records: the most points by a position in a season (playoffs count) and in one game
+  for (const pos of Object.keys(POS_NAME)) {
+    const tot = (q, yy) => sum(fin(q, yy), (w) => w.pts), cand = PL.filter((q) => q.pos === pos);
+    const lead = cand.map((q) => ({ q, v: tot(q, y), n: fin(q, y).length })).sort((a, b) => b.v - a.v)[0];
+    const prev = cand.flatMap((q) => q.years.filter(before).map((yy) => ({ q, yy, v: tot(q, yy) }))).sort((a, b) => b.v - a.v)[0];
+    if (lead && prev && lead.n) { const ppg = lead.v / lead.n, need = prev.v - lead.v;
+      if (need < 0) add({ k: "seasonrec", p: lead.q, wk: lastWk, rank: 6, html: `${pn(lead.q.n)}'s ${f1(lead.v)} points ${s.done ? "set" : "are"} the most by a ${POS_NAME[pos]} in a season${s.done ? then : " so far"}, past ${prev.q === lead.q ? "his own" : `${esc(prev.q.n)}'s`} ${f1(prev.v)} in ${prev.yy}.` });
+      else if (!s.done && need <= ppg * 4) add({ k: "seasonrec", p: lead.q, wk: lastWk, reach: true, rank: 4, html: `${pn(lead.q.n)} has ${f1(lead.v)} points, ${f1(need)} short of the ${POS_NAME[pos]} season record (${esc(prev.q.n)}, ${f1(prev.v)} in ${prev.yy}); he averages ${f1(ppg)} a start, and the playoffs count.` }); }
+    const g = gameRecords(pos).pos.find((x) => x.w.y <= y);
+    if (g && g.w.y === y && !firstSeason) add({ k: "gamerec", p: g.p, wk: g.w.wk, rank: 6, html: `${pn(g.p.n)}'s ${f1(g.pts)} in week ${g.w.wk} ${then ? `was the most a ${POS_NAME[pos]} had scored in a BFL game${gameRecords(pos).pos[0] === g ? ", and still is" : then}` : `is the most a ${POS_NAME[pos]} has scored in a BFL game`}.` });
+  }
+  // Career milestones every 500 points as a starter: passed this season, or within one good game
+  for (const q of PL) { const ms = careerMilestones(q).filter((x) => x.y === y);
+    for (const x of ms) if (x.n >= 1000) add({ k: "milestone", p: q, wk: x.wk, rank: x.n / 500, html: `${pn(q.n)} passed ${x.n.toLocaleString()} career points as a starter in week ${x.wk}${x.n === 2000 ? `, enough for <button class="mlink" data-go="laughtale">Laugh Tale</button>` : ""}.` });
+    if (s.done || !lastOnRoster(q)) continue;
+    const tot = sum(q.weeks.filter((w) => w.start && w.fin), (w) => w.pts), next = Math.floor(tot / 500) * 500 + 500, ws = fin(q, y);
+    if (ws.length && next - tot <= Math.max(10, 1.5 * sum(ws, (w) => w.pts) / ws.length)) add({ k: "milestone", p: q, wk: lastWk, reach: true, rank: next / 500 - 0.5,
+      html: `${pn(q.n)} is ${f1(next - tot)} points from ${next.toLocaleString()} career points as a starter${next === 2000 ? `, the mark for <button class="mlink" data-go="laughtale">Laugh Tale</button>` : ""}.` }); }
+  return (SNOTES[y] = out.sort((a, b) => b.rank - a.rank));
+}
+// The notes as facts for the writers (news.js): plain text, newest first, what can still happen marked
+const notesFacts = (y) => seasonNotes(S[y]).map((n) => ({ note: n.text, week: n.wk, new_this_week: n.fresh || undefined, still_in_play: n.reach || undefined }));
 
 // Is he on a league roster right now? (in a lineup, starting or bench, in the newest week of the newest season)
 const lastOnRoster = (p) => { const s = S[lastYear]; if (!s) return false; const wk = Math.max(0, ...Object.keys(s.lineups).map(Number)); return Object.values(s.lineups[wk] || {}).some((L) => L.some((e) => sameName(e.n, p.n))); };
