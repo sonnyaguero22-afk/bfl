@@ -517,6 +517,46 @@
    "team": "",
    "about": "move",
    "at": "2026-12-05T01:18:31.331Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Kaushal sent Drake Maye to Impel Down, tried Devin Singletary for about a minute, then swapped him for Cam Ward. Two quarterback-shaped moves before breakfast. I was in the room, naturally.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-05T10:08:56.456Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Kaushal dropped Drake Maye after 116.6 points in ten weeks and the Singletary pickup lasted maybe thirty seconds. Dak hasn't played yet, so I'm choosing to believe there's a plan.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-05T10:21:05.848Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Cam Ward has zero points in one week and he's the guy Kaushal wanted over Maye. Cool. Totally normal Saturday morning.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-05T10:41:19.473Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Kaushal churning through free agents while Mekhi's Daniels and Chase haven't even kicked off. At least someone's roster is busier than ours.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-05T10:49:19.473Z"
   }
  ],
  "batches": [
@@ -534,7 +574,8 @@
   "2026-12-04T04:19:46.597Z",
   "2026-12-04T16:27:46.441Z",
   "2026-12-04T21:25:45.507Z",
-  "2026-12-05T01:30:18.751Z"
+  "2026-12-05T01:30:18.751Z",
+  "2026-12-05T12:03:39.172Z"
  ],
  "usage": [
   {
@@ -655,6 +696,14 @@
    "input": 4,
    "output": 389,
    "cache_write": 11807,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-05T12:03:39.172Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 509,
+   "cache_write": 11889,
    "cache_read": 0
   }
  ]
