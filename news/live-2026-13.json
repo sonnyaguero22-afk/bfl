@@ -487,6 +487,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-04T21:23:45.507Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Sonny drops Makai Lemon for Malachi Fields and 2 points through Kyren Williams is all we have to show for it. Eight starters left, so I'm not panicking yet. Ask me again after Sunday.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-05T00:54:31.331Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sonny sent Makai Lemon to Impel Down and broke out Malachi Fields. Sources say it's a lineup tweak, not a rescue. I was in the room when he clicked it.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-05T01:06:31.331Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Sonny is down 15.5 to Brucie and swapping wideouts like that fixes anything. McCaffrey and Josh Allen haven't even started. Good luck out there.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-05T01:18:31.331Z"
   }
  ],
  "batches": [
@@ -503,7 +533,8 @@
   "2026-12-04T03:42:29.176Z",
   "2026-12-04T04:19:46.597Z",
   "2026-12-04T16:27:46.441Z",
-  "2026-12-04T21:25:45.507Z"
+  "2026-12-04T21:25:45.507Z",
+  "2026-12-05T01:30:18.751Z"
  ],
  "usage": [
   {
@@ -616,6 +647,14 @@
    "input": 4,
    "output": 413,
    "cache_write": 11880,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-05T01:30:18.751Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 389,
+   "cache_write": 11807,
    "cache_read": 0
   }
  ]
