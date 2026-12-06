@@ -697,6 +697,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T18:19:33.928Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Bucky Irving catches a touchdown and Mekhi is up 39.4 to 26.66 on Zoe. Dawgs are at 94% and Saquon and Nico still haven't played for her, so nobody is relaxing yet.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T19:19:26.763Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Bucky Irving walks one in for Mekhi and Luffy drops us to 6%. I'm not panicking, I'm refreshing the app until Saquon plays.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T19:20:26.763Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A warm front for Dawgs, friends. Bucky Irving's touchdown lifts Mekhi to 94% against Ghostu-Spider SZN. Zoe still has Saquon, Nico and McMillan to play, so a stray storm is possible, but the sky favors Mekhi.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T19:21:26.763Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Bucky Irving finds the end zone. Dawgs 39.4, Ghostu-Spider SZN 26.66. 🐶",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-06T19:21:26.763Z"
   }
  ],
  "batches": [
@@ -719,7 +759,8 @@
   "2026-12-06T16:52:55.776Z",
   "2026-12-06T17:21:56.407Z",
   "2026-12-06T18:05:31.830Z",
-  "2026-12-06T18:23:33.928Z"
+  "2026-12-06T18:23:33.928Z",
+  "2026-12-06T19:21:26.763Z"
  ],
  "usage": [
   {
@@ -880,6 +921,14 @@
    "input": 4,
    "output": 526,
    "cache_write": 12264,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T19:21:26.763Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 533,
+   "cache_write": 12099,
    "cache_read": 0
   }
  ]
