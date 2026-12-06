@@ -907,6 +907,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T21:41:57.010Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Josh Allen coughs it up and Sonny's four unplayed guys suddenly get to feel something. It's 93.74 to 36.8, so feel it quietly.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T22:32:55.424Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A small cloud over No Banner only HULK, friends. Allen's turnover has him at 8.04, but Luffy still gives Ramon 96% with a 57-point lead and Sonny waiting on Smith-Njigba, Pickens, Stroud and Javonte Williams.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T22:34:55.424Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Allen turned it over, Brucie is at 8 points from his quarterback, and I'm now fully invested in a 57-point comeback. Pickens, please be weird.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T22:36:55.424Z"
   }
  ],
  "batches": [
@@ -935,7 +965,8 @@
   "2026-12-06T20:30:16.273Z",
   "2026-12-06T20:39:38.640Z",
   "2026-12-06T21:30:37.942Z",
-  "2026-12-06T21:43:57.010Z"
+  "2026-12-06T21:43:57.010Z",
+  "2026-12-06T22:38:55.424Z"
  ],
  "usage": [
   {
@@ -1144,6 +1175,14 @@
    "input": 4,
    "output": 530,
    "cache_write": 12815,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T22:38:55.424Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 399,
+   "cache_write": 12146,
    "cache_read": 0
   }
  ]
