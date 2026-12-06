@@ -737,6 +737,46 @@
    "team": "Dawgs",
    "about": "game",
    "at": "2026-12-06T19:21:26.763Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Caleb Williams throws a touchdown, then Rome Odunze catches one and Randy is back in front 41.7 to 35.08. Bears stacks are doing the heavy lifting again and I refuse to say anything calm about it.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T19:27:33.166Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Purdy's touchdown was supposed to hold the lead and instead Randy answers with two Bears scores in a row. Philly still has Jefferson and the Seahawks left, so I'm not conceding. Yet.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T19:28:33.166Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Kittle gets Sonny a touchdown and it's still 40.9 to 22 for Brucie with Josh Allen yet to play. Nice try, truly.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T19:29:33.166Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Clearing skies for The fumblers, friends. Odunze's touchdown and the lead change put them at 11% on Luffy's chart, which is still low because Jefferson, Hubbard and Charbonnet remain to play for Alan. A lead is not a forecast.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T19:30:33.166Z"
   }
  ],
  "batches": [
@@ -760,7 +800,8 @@
   "2026-12-06T17:21:56.407Z",
   "2026-12-06T18:05:31.830Z",
   "2026-12-06T18:23:33.928Z",
-  "2026-12-06T19:21:26.763Z"
+  "2026-12-06T19:21:26.763Z",
+  "2026-12-06T19:30:33.166Z"
  ],
  "usage": [
   {
@@ -929,6 +970,14 @@
    "input": 4,
    "output": 533,
    "cache_write": 12099,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T19:30:33.166Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 550,
+   "cache_write": 12455,
    "cache_read": 0
   }
  ]
