@@ -557,6 +557,36 @@
    "team": "",
    "about": "move",
    "at": "2026-12-05T10:49:19.473Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Tee Higgins is officially out and still sitting in Randy's starting lineup. Chiefs D/ST has the eight points and everyone else is waiting to see if the slot gets fixed. Randy will reply with a complaint and no pickup.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T16:43:55.776Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Higgins out before kickoff and still starting is such a fumblers thing. Eight points up on Philly feels fine until a zero in the lineup shows up.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T16:46:55.776Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A cold front, friends. Tee Higgins is out and still starting, which leaves The fumblers at 16% against Team Pillbert even with Chiefs D/ST banked. An empty slot is a hole in the roof, and Randy has until kickoff to fix it.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T16:49:55.776Z"
   }
  ],
  "batches": [
@@ -575,7 +605,8 @@
   "2026-12-04T16:27:46.441Z",
   "2026-12-04T21:25:45.507Z",
   "2026-12-05T01:30:18.751Z",
-  "2026-12-05T12:03:39.172Z"
+  "2026-12-05T12:03:39.172Z",
+  "2026-12-06T16:52:55.776Z"
  ],
  "usage": [
   {
@@ -704,6 +735,14 @@
    "input": 4,
    "output": 509,
    "cache_write": 11889,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T16:52:55.776Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 411,
+   "cache_write": 11822,
    "cache_read": 0
   }
  ]
