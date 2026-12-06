@@ -617,6 +617,46 @@
    "team": "",
    "about": "move",
    "at": "2026-12-06T17:21:56.407Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Bengals D/ST just dropped ten on us and Dawgs jump in front of Zoe by four hundredths of a point. Mekhi's lineup was sitting at 2 total from the skill guys and a defense bailed it out.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T17:56:31.830Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Buccaneers D/ST just got Sonny to 12 and I'll take it. Still 5.5 behind Brucie with Josh Allen and McCaffrey to come, but the defense at least showed up before the kicker did.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T17:59:31.830Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A sudden squall in the Counting or not Counting GV forecast, friends. Lions D/ST has Jordan at 10.24 against Kaushal's 0.7, yet Luffy still has Jordan at 40% because Kaushal has Dak and CeeDee yet to play. Patience, the sky is not finished.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T18:02:31.830Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Zoe was up by a hair and the Bengals defense just flipped it. 11.96 to 12 is the cruelest possible way to lose a lead, and Saquon and Nico haven't even played.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T18:04:31.830Z"
   }
  ],
  "batches": [
@@ -637,7 +677,8 @@
   "2026-12-05T01:30:18.751Z",
   "2026-12-05T12:03:39.172Z",
   "2026-12-06T16:52:55.776Z",
-  "2026-12-06T17:21:56.407Z"
+  "2026-12-06T17:21:56.407Z",
+  "2026-12-06T18:05:31.830Z"
  ],
  "usage": [
   {
@@ -782,6 +823,14 @@
    "input": 4,
    "output": 402,
    "cache_write": 11798,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T18:05:31.830Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 579,
+   "cache_write": 12229,
    "cache_read": 0
   }
  ]
