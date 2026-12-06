@@ -657,6 +657,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T18:04:31.830Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Purdy hits a touchdown and Philly is in front of Randy for the first time today. Of course the bad guy takes the lead while Higgins is still sitting in the other lineup as a zero.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T18:21:33.928Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Matthew Golden just caught one for Brucie and now it's 24.9 to 12.3 over Sonny. Josh Allen hasn't even played yet. This is getting rude.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T18:18:33.928Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The front has moved through, friends. Purdy's touchdown and the lead change leave The fumblers at 10% against Team Pillbert. Jefferson and the Seahawks are still to come for Alan, so the clouds are not clearing for Randy.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T18:22:33.928Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Golden finds the end zone for Brucie, which is the last thing Sonny needed to see. Twelve points with Smith-Njigba and Pickens still to play isn't dead, but it's wheezing.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T18:19:33.928Z"
   }
  ],
  "batches": [
@@ -678,7 +718,8 @@
   "2026-12-05T12:03:39.172Z",
   "2026-12-06T16:52:55.776Z",
   "2026-12-06T17:21:56.407Z",
-  "2026-12-06T18:05:31.830Z"
+  "2026-12-06T18:05:31.830Z",
+  "2026-12-06T18:23:33.928Z"
  ],
  "usage": [
   {
@@ -831,6 +872,14 @@
    "input": 4,
    "output": 579,
    "cache_write": 12229,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T18:23:33.928Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 526,
+   "cache_write": 12264,
    "cache_read": 0
   }
  ]
