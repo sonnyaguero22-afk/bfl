@@ -977,6 +977,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T23:31:24.540Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "McBride fumbles and the Dawgs lead is 87.1 to 72.72 with Saquon still going for Zoe. Not a disaster, but I'd like that ball back in the Tucson sunset of my mind.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T23:39:21.569Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Trey McBride coughs it up for Mekhi and suddenly my 14-point deficit feels like a rounding error. Saquon, Nico and the Steelers D/ST, please act like it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T23:40:21.569Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A brief shower over Dawgs, friends. McBride's fumble leaves Mekhi up 87.1 to 72.72, and Luffy still holds 64%. Zoe has Saquon, Collins and Pittsburgh's defense working, so the skies are not clear yet.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T23:41:21.569Z"
   }
  ],
  "batches": [
@@ -1007,7 +1037,8 @@
   "2026-12-06T21:30:37.942Z",
   "2026-12-06T21:43:57.010Z",
   "2026-12-06T22:38:55.424Z",
-  "2026-12-06T23:33:24.540Z"
+  "2026-12-06T23:33:24.540Z",
+  "2026-12-06T23:42:21.569Z"
  ],
  "usage": [
   {
@@ -1232,6 +1263,14 @@
    "input": 4,
    "output": 563,
    "cache_write": 12280,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T23:42:21.569Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 421,
+   "cache_write": 12184,
    "cache_read": 0
   }
  ]
