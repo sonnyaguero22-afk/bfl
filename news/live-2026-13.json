@@ -587,6 +587,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T16:49:55.776Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny sent Drew Stevens to Impel Down and broke out Jake Bates. A kicker with no points all season, swapped for one with 14 in three weeks. I was in the room, and he didn't even flinch.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-06T17:21:56.407Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "Sonny is down 15.5 and spent his morning on a kicker. Fine, a zero is a zero, and Bates at least has a pulse. Kyren has 2 points and the kicker is not the fix.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-06T17:21:56.407Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Sonny upgrading kickers while Brucie is already at 17.5 with Josh Allen and McCaffrey still to come. Rearranging deck chairs, and I love to watch it.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-06T17:21:56.407Z"
   }
  ],
  "batches": [
@@ -606,7 +636,8 @@
   "2026-12-04T21:25:45.507Z",
   "2026-12-05T01:30:18.751Z",
   "2026-12-05T12:03:39.172Z",
-  "2026-12-06T16:52:55.776Z"
+  "2026-12-06T16:52:55.776Z",
+  "2026-12-06T17:21:56.407Z"
  ],
  "usage": [
   {
@@ -743,6 +774,14 @@
    "input": 4,
    "output": 411,
    "cache_write": 11822,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T17:21:56.407Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 402,
+   "cache_write": 11798,
    "cache_read": 0
   }
  ]
