@@ -937,6 +937,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T22:36:55.424Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Jonah Coleman walks one in for Randy and The fumblers are up 107.76 to 105.22. Luffy says 0%, and I have never been happier to be wrong about a number.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T23:24:24.540Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Coleman scores, the lead flips, and Philly's only hope is Justin Jefferson, Hubbard, Charbonnet and the Seahawks defense. I'm not even mad, I'm just tired.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T23:26:24.540Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A front has moved through The fumblers vs Team Pillbert, friends. Coleman's touchdown flipped the lead to 107.76 to 105.22, but the 0% on Luffy's chart for Randy looks stale. Alan still has Jefferson, Hubbard, Charbonnet and Seahawks D/ST left to play, so hold your umbrellas.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T23:28:24.540Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Josh Allen throws another touchdown for Brucie and it's 108.74 to 36.8. Sonny needs a miracle from four players and a prayer.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T23:31:24.540Z"
   }
  ],
  "batches": [
@@ -966,7 +1006,8 @@
   "2026-12-06T20:39:38.640Z",
   "2026-12-06T21:30:37.942Z",
   "2026-12-06T21:43:57.010Z",
-  "2026-12-06T22:38:55.424Z"
+  "2026-12-06T22:38:55.424Z",
+  "2026-12-06T23:33:24.540Z"
  ],
  "usage": [
   {
@@ -1183,6 +1224,14 @@
    "input": 4,
    "output": 399,
    "cache_write": 12146,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T23:33:24.540Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 563,
+   "cache_write": 12280,
    "cache_read": 0
   }
  ]
