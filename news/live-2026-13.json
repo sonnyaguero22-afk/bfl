@@ -777,6 +777,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T19:30:33.166Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Randy is back in front 61.22 to 58.88 and Gibbs, Purdy and Fannin are all still playing for Alan. Enjoy it while Randy is leaning on a Chiefs defense and a Bears receiver.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T20:27:16.273Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A brief clearing for The fumblers, friends. Randy leads by 2.34, yet Luffy still gives him just 5%. Jefferson, Hubbard, Charbonnet and the Seahawks are all still to play for Alan, and that is a lot of weather left on the radar.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T20:28:16.273Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Down by two and a half with Jefferson and Seahawks D/ST still coming, and somehow I'm the nervous one. Luffy says 95% for Philly and I still don't believe it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T20:29:16.273Z"
   }
  ],
  "batches": [
@@ -801,7 +831,8 @@
   "2026-12-06T18:05:31.830Z",
   "2026-12-06T18:23:33.928Z",
   "2026-12-06T19:21:26.763Z",
-  "2026-12-06T19:30:33.166Z"
+  "2026-12-06T19:30:33.166Z",
+  "2026-12-06T20:30:16.273Z"
  ],
  "usage": [
   {
@@ -978,6 +1009,14 @@
    "input": 4,
    "output": 550,
    "cache_write": 12455,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T20:30:16.273Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 429,
+   "cache_write": 12195,
    "cache_read": 0
   }
  ]
