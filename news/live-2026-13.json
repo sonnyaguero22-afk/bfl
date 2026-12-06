@@ -807,6 +807,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T20:29:16.273Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Gibbs limps off questionable with 21 already banked, and of course it's the one guy I was leaning on. Philly still has Jefferson and the Seahawks coming, but I'm going to stare at this injury tag for a while.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T20:37:38.640Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Gibbs questionable and Randy leads by almost five. Luffy still says 6%, which is the nicest thing a computer has ever done for Alan.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T20:38:38.640Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A cloud over Team Pillbert, friends. Gibbs is questionable with 21 points already in the bag, so those points are safe, but any more from him are uncertain. Alan still has Jefferson, Hubbard, Charbonnet and the Seahawks to play, so the forecast holds at 94%.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T20:39:38.640Z"
   }
  ],
  "batches": [
@@ -832,7 +862,8 @@
   "2026-12-06T18:23:33.928Z",
   "2026-12-06T19:21:26.763Z",
   "2026-12-06T19:30:33.166Z",
-  "2026-12-06T20:30:16.273Z"
+  "2026-12-06T20:30:16.273Z",
+  "2026-12-06T20:39:38.640Z"
  ],
  "usage": [
   {
@@ -1017,6 +1048,14 @@
    "input": 4,
    "output": 429,
    "cache_write": 12195,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T20:39:38.640Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 420,
+   "cache_write": 12245,
    "cache_read": 0
   }
  ]
