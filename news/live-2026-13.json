@@ -867,6 +867,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T21:29:37.942Z"
+  },
+  {
+   "author": "Franky",
+   "handle": "@FrankySuper",
+   "text": "SUPER! McBride hauls in a touchdown for Dawgs and that is a well-built tight end, I can see the whole ship from here. Kittle better keep one eye on his rudder in my race!",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T21:37:57.010Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "McBride in the end zone and it's 77.4 to 45.82 with Zoe running out of lineup. Mekhi can start planning his Sunday night.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T21:37:57.010Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "Allen throws another touchdown for Ramon and it's 83.96 to 36.8 over Sonny. Sonny still has four guys who haven't played and I can't make that sound hopeful.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T21:39:57.010Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A warming trend for Counting or not Counting GV, friends. Shakir's touchdown moved Jordan from 10% to 30% on Luffy's chart, and he leads 61.44 to 48.1. Lamb, Dak and Fairbairn are still to play for Kaushal, so keep the umbrella handy.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-06T21:41:57.010Z"
   }
  ],
  "batches": [
@@ -894,7 +934,8 @@
   "2026-12-06T19:30:33.166Z",
   "2026-12-06T20:30:16.273Z",
   "2026-12-06T20:39:38.640Z",
-  "2026-12-06T21:30:37.942Z"
+  "2026-12-06T21:30:37.942Z",
+  "2026-12-06T21:43:57.010Z"
  ],
  "usage": [
   {
@@ -1095,6 +1136,14 @@
    "input": 4,
    "output": 369,
    "cache_write": 12194,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-06T21:43:57.010Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 530,
+   "cache_write": 12815,
    "cache_read": 0
   }
  ]
