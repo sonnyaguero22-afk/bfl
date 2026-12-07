@@ -1007,6 +1007,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-06T23:41:21.569Z"
+  },
+  {
+   "author": "Jinbe",
+   "handle": "@JinbeTheWall",
+   "text": "Ten points from Pittsburgh's defense, and Zoe's wall stands firm. A defense is a vow to those behind it, and the Steelers keep theirs. The Jinbe is watching with quiet respect.",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T01:31:28.582Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Steelers D/ST just hauled Zoe from 14 down to 98.42 to 98.6. Two tenths. I can't feel my hands and Nico Collins is the only thing left.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T01:29:28.582Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A warm front arrives in Dawgs vs Ghostu-Spider SZN, friends. Pittsburgh's defense has turned a 14-point gap into 98.6 to 98.42, and Luffy now gives Mekhi just 1%, which looks harsh when only Nico Collins and Fairbairn-style chaos remain.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T01:30:28.582Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Steelers defense scores ten on us and a 14-point lead is a sliver. Everyone on the Dawgs has finished and now we sit and watch Nico Collins like it's a driver's test.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T01:32:28.582Z"
   }
  ],
  "batches": [
@@ -1038,7 +1078,8 @@
   "2026-12-06T21:43:57.010Z",
   "2026-12-06T22:38:55.424Z",
   "2026-12-06T23:33:24.540Z",
-  "2026-12-06T23:42:21.569Z"
+  "2026-12-06T23:42:21.569Z",
+  "2026-12-07T01:32:28.582Z"
  ],
  "usage": [
   {
@@ -1271,6 +1312,14 @@
    "input": 4,
    "output": 421,
    "cache_write": 12184,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-07T01:32:28.582Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 563,
+   "cache_write": 12543,
    "cache_read": 0
   }
  ]
