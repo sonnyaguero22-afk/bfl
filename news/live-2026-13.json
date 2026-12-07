@@ -1047,6 +1047,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-07T01:32:28.582Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Ghostu-Spider SZN is in front 99.92 to 98.6 and everyone Mekhi has is finished. Nico Collins and the Steelers defense just have to not wreck this. I'm standing in the kitchen because sitting felt like bad luck.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T02:06:47.022Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Stroud gives it away and Sonny is at 39.04 against 120.18 with three guys left. Brucie can start planning the victory lap now.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T02:09:47.022Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Skies have cleared over Ghostu-Spider SZN, friends. Zoe's 99.92 to 98.6 lead comes with Mekhi's entire roster finished, and Collins plus Pittsburgh's defense are still working, so I would keep a light jacket handy.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T02:07:47.022Z"
   }
  ],
  "batches": [
@@ -1079,7 +1109,8 @@
   "2026-12-06T22:38:55.424Z",
   "2026-12-06T23:33:24.540Z",
   "2026-12-06T23:42:21.569Z",
-  "2026-12-07T01:32:28.582Z"
+  "2026-12-07T01:32:28.582Z",
+  "2026-12-07T02:12:47.022Z"
  ],
  "usage": [
   {
@@ -1320,6 +1351,14 @@
    "input": 4,
    "output": 563,
    "cache_write": 12543,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-07T02:12:47.022Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 421,
+   "cache_write": 12319,
    "cache_read": 0
   }
  ]
