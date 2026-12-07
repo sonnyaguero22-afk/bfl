@@ -1147,6 +1147,46 @@
    "team": "Ghostu-Spider SZN",
    "about": "game",
    "at": "2026-12-07T03:36:03.613Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: Ghostu-Spider SZN (Zoe) edges Dawgs (Mekhi), 99.42 to 98.6. Less than a point separated them at the horn.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T04:10:43.382Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "It's final. Zoe by 0.82 and I have lost all feeling in my hands. Nico Collins finished with 3 points and somehow that was enough.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T04:08:43.382Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Lost by under a point after Jayden Daniels gave Mekhi 0.4. Not going to say anything about that quarterback spot, but I'm thinking it loudly.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T04:06:43.382Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN",
+   "handle": "@GhostuSpiderSZN",
+   "text": "FINAL: Ghostu-Spider SZN 99.42, Dawgs 98.6. Saquon Barkley's 23.3 and Tetairoa McMillan's 19.9 carried us home. 🕸️",
+   "heat": 2,
+   "kind": "team",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-07T04:04:43.382Z"
   }
  ],
  "batches": [
@@ -1182,7 +1222,8 @@
   "2026-12-07T01:32:28.582Z",
   "2026-12-07T02:12:47.022Z",
   "2026-12-07T03:08:26.749Z",
-  "2026-12-07T03:36:03.613Z"
+  "2026-12-07T03:36:03.613Z",
+  "2026-12-07T04:11:43.382Z"
  ],
  "usage": [
   {
@@ -1447,6 +1488,14 @@
    "input": 4,
    "output": 549,
    "cache_write": 12182,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-07T04:11:43.382Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 518,
+   "cache_write": 12117,
    "cache_read": 0
   }
  ]
