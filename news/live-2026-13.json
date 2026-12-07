@@ -1107,6 +1107,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-07T03:06:26.749Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "99.42 to 98.6 and Mekhi has nobody left to play. Collins and the Steelers defense are all Zoe needs and I've now checked the app forty times in a minute.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T03:33:03.613Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Lost the lead by under a point and there's nothing left to do but stare at a scoreboard. Kai did everything right and still gets to be the guy waiting on Nico Collins.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T03:34:03.613Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Clear skies for Ghostu-Spider SZN, friends. Zoe leads 99.42 to 98.6 with Mekhi's roster finished, and Luffy already has the Dawgs at 0%, which only leaves Collins and Pittsburgh to keep the umbrella closed.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-07T03:35:03.613Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN",
+   "handle": "@GhostuSpiderSZN",
+   "text": "We're back in front, 99.42 to 98.6, with Nico Collins and the Steelers D/ST still to go. Eyes on the finish. 🕸️",
+   "heat": 2,
+   "kind": "team",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-07T03:36:03.613Z"
   }
  ],
  "batches": [
@@ -1141,7 +1181,8 @@
   "2026-12-06T23:42:21.569Z",
   "2026-12-07T01:32:28.582Z",
   "2026-12-07T02:12:47.022Z",
-  "2026-12-07T03:08:26.749Z"
+  "2026-12-07T03:08:26.749Z",
+  "2026-12-07T03:36:03.613Z"
  ],
  "usage": [
   {
@@ -1398,6 +1439,14 @@
    "input": 4,
    "output": 402,
    "cache_write": 12309,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-07T03:36:03.613Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 549,
+   "cache_write": 12182,
    "cache_read": 0
   }
  ]
