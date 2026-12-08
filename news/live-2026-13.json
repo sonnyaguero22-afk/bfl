@@ -1327,6 +1327,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-08T03:29:52.829Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Dak throwing it to the wrong team is the least surprising thing I've seen all week. Kaushal's luck has its own gravity at this point.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T03:46:15.844Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "Dak's pick helps Jordan, and meanwhile Brucie sits there at 124 with nothing to worry about. Must be nice over there.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T03:47:15.844Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Kaushal needed Dak to be a hero and he handed over the ball instead. House takes the berries again, nothing personal.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T03:48:15.844Z"
   }
  ],
  "batches": [
@@ -1367,7 +1397,8 @@
   "2026-12-07T15:54:05.317Z",
   "2026-12-08T01:27:31.111Z",
   "2026-12-08T01:31:59.711Z",
-  "2026-12-08T03:30:52.829Z"
+  "2026-12-08T03:30:52.829Z",
+  "2026-12-08T03:49:15.844Z"
  ],
  "usage": [
   {
@@ -1672,6 +1703,14 @@
    "input": 4,
    "output": 339,
    "cache_write": 12087,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-08T03:49:15.844Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 327,
+   "cache_write": 12056,
    "cache_read": 0
   }
  ]
