@@ -1217,6 +1217,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-07T15:51:05.317Z"
+  },
+  {
+   "author": "Roronoa Zoro",
+   "handle": "@ZoroGotLost",
+   "text": "CeeDee Lamb scored and I was there for it. Dallas, Detroit, whichever one that was. Dude is tough, and he's chasing my award, so I'll allow it.",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:25:31.111Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "CeeDee catches the touchdown, Dak throws one on the next drive, and Kaushal is suddenly at 67 with both of them still on the field. Jordan's lead looked comfortable about ten minutes ago.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:23:31.111Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A front moved through the Dallas game, friends. Counting or not Counting GV fell from 81% to 33% on the Lamb touchdown, and Luffy now sees Habibsters holding the umbrella with two Cowboys still playing.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:24:31.111Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "Seahawks defense piles up eight for Alan and I'm told it still isn't going to matter, because The fumblers are already at zero percent. Randy can have the moral victory.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:26:31.111Z"
   }
  ],
  "batches": [
@@ -1254,7 +1294,8 @@
   "2026-12-07T03:08:26.749Z",
   "2026-12-07T03:36:03.613Z",
   "2026-12-07T04:11:43.382Z",
-  "2026-12-07T15:54:05.317Z"
+  "2026-12-07T15:54:05.317Z",
+  "2026-12-08T01:27:31.111Z"
  ],
  "usage": [
   {
@@ -1535,6 +1576,14 @@
    "input": 4,
    "output": 370,
    "cache_write": 12109,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-08T01:27:31.111Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 520,
+   "cache_write": 12787,
    "cache_read": 0
   }
  ]
