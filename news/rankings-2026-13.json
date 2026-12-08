@@ -1,0 +1,73 @@
+{
+ "id": "rankings-2026-13",
+ "type": "rankings",
+ "year": 2026,
+ "wk": 13,
+ "by": "Duval",
+ "created": "2026-12-08T14:04:24.654Z",
+ "title": "Power Rankings, Week 13: Brucie Keeps the Crown, Philly Sharpens the Knife, and the Fumblers Make History Nobody Wanted",
+ "dek": "With one week left in the regular season, No Banner only HULK closes in on the best record the league has ever seen, while Dawgs and Habibsters head into what amounts to a winner-take-all elimination game.",
+ "body": [
+  "Week 13 rearranged almost nothing at the top and everything in the middle. No Banner only HULK flattened The Horse is Hea 124.18 to 62.72, locked up the No. 1 seed and pushed its winning streak to five. Team Pillbert dropped 154.02 on The fumblers, the week's highest score, and Luffy now gives Philly the best title chance in the league at 35%. Ramon may wear the crown, but Alan is closing in on it.",
+  "The real drama sits at 6-7. Dawgs lost to Ghostu-Spider SZN by 0.82 and somehow watched their playoff odds jump from 56% to 96%, because Habibsters lost to a three-win team and fell from 44% to 4%. Next week Kai and Habib play each other, and the winner is in, or nearly so, depending on whether Philly handles Zoey. I have judged many contests, darlings, but rarely one with a final round this well staged."
+ ],
+ "social": [],
+ "teams": [],
+ "power_rankings": [
+  {
+   "rank": 1,
+   "team": "No Banner only HULK",
+   "blurb": "An 11-2 record, a 124.18 to 62.72 demolition of the defending champ, Matthew Golden leading the way with 22.6, and the No. 1 seed clinched. Brucie also has five Rayleigh's Manager of the Week awards, tying the league record. Beat Counting or not Counting GV next week and HULK finishes 12-2, the best regular-season record in league history, ahead of Ben Dover's 13-3 from last year. The man who wasn't sure he wanted to join is one win from having the best regular season anyone has ever had.",
+   "id": 7
+  },
+  {
+   "rank": 2,
+   "team": "Team Pillbert",
+   "blurb": "Justin Jefferson put up 34.4, the team scored 154.02, and the fumblers never had a chance. Philly also made a trade this week, sending Chig Okonkwo, Tank Dell and Tyler Allgeier to JMoney for Isaiah Likely, which is a three-for-one consolidation from a contender. Luffy has Team Pillbert's title odds up from 31% to 35%, the best in the league, and the 1,655.6 points are second only to HULK. Next up is Ghostu-Spider SZN, a game that also decides which of Dawgs and Habibsters can clinch.",
+   "id": 4
+  },
+  {
+   "rank": 3,
+   "team": "The Horse is Hea",
+   "blurb": "Sonny's defense of the crown took a 61-point hit. Scoring 62.72 in a battle with the top seed, with George Kittle's 13.3 as the team-high, is about as unflattering as it gets, and Luffy dropped the title odds from 22% to 16%. The Horse is still 8-5, still third in points, and already in the playoffs, so this is a drop in confidence, not in position. The fumblers come next, a good chance to get the swagger back before the real thing starts.",
+   "id": 1
+  },
+  {
+   "rank": 4,
+   "team": "Dawgs",
+   "blurb": "Losing 99.42 to 98.6 is a heartbreaker, and Ja'Marr Chase's 23.2 deserved a better result. Somehow Kai came out of it better than he went in: playoff odds jumped from 56% to 96%, and title odds rose to 20%, ahead of Sonny's. Beat Habibsters and he clinches with help from Philly, or lose and the season ends. The Dawgs stay at No. 4 because nobody in this group has a clearer path forward.",
+   "id": 5
+  },
+  {
+   "rank": 5,
+   "team": "Habibsters",
+   "blurb": "The worst week on the board. Habib lost 91.64 to 73.32 to a 3-10 team, Drake London's 18.8 was the best anyone could manage, and playoff odds fell from 44% to 4%. But the math is simple and still possible: beat Dawgs, have Team Pillbert beat Ghostu-Spider SZN, and the two-time champ is back in the field. A roster that ranks fourth in points has no business scoring 73, and it gets one more chance to prove that week was a fluke.",
+   "id": 6
+  },
+  {
+   "rank": 6,
+   "team": "Ghostu-Spider SZN",
+   "blurb": "Two straight wins for Z², the latest a 99.42 to 98.6 thriller over Dawgs, with Saquon Barkley delivering 23.3. She's 6-7 and technically still alive, but only through a points-for tiebreak that would need a massive swing, so this is mostly about pride now. That pride matters plenty: a win over Team Pillbert next week would scramble the clinching scenarios for Kai and Habib. Our rookie has gone from learning the league to holding its fate in her hands.",
+   "id": 8
+  },
+  {
+   "rank": 7,
+   "team": "Counting or not Counting GV",
+   "blurb": "JMoney climbs out of the basement with a 91.64 to 73.32 win that may have ended Habibsters' season. Tyler Allgeier, one of the three players acquired from Philly, led the way with 21.3, which is about as quick a return on a trade as you'll ever see. At 3-10 with the fewest points in the league, the team is not going anywhere, but next week it's against HULK and has the chance to deny Brucie his historic record.",
+   "id": 3
+  },
+  {
+   "rank": 8,
+   "team": "The fumblers",
+   "blurb": "Ten straight losses, dating back to Week 4, is now the longest losing streak in league history. That's tough, especially in a week when Rome Odunze put up 27.4 and the team scored a respectable 107.76, only to lose by 46 to Philly's onslaught. Randy falls to the bottom of the rankings on the strength of the streak alone. The Horse is Hea is next, and nothing would go down better in this house than ending the streak at the defending champ's expense.",
+   "id": 2
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 3517,
+  "cache_write": 11524,
+  "cache_read": 0
+ }
+}
