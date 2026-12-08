@@ -1257,6 +1257,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-08T01:26:31.111Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Charbonnet punches it in for Alan and now it's 130 to 107 with the Seahawks still on the field. Randy had Rome Odunze put up 27 and it still got him nowhere.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:22:59.711Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Zach Charbonnet walks in from the goal line and Philly gets to keep his smug little lead. Honestly I'm just glad the bad guy's winning on the back of a backup.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:25:59.711Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Charbonnet scores for Alan and my team is at zero percent with nobody left to play. Fine, at least Jonah Coleman did his part.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:28:59.711Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Charbonnet scoring was never in doubt at my bar. Alan's up 22 and Randy is paying for his own drinks tonight.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T01:30:59.711Z"
   }
  ],
  "batches": [
@@ -1295,7 +1335,8 @@
   "2026-12-07T03:36:03.613Z",
   "2026-12-07T04:11:43.382Z",
   "2026-12-07T15:54:05.317Z",
-  "2026-12-08T01:27:31.111Z"
+  "2026-12-08T01:27:31.111Z",
+  "2026-12-08T01:31:59.711Z"
  ],
  "usage": [
   {
@@ -1584,6 +1625,14 @@
    "input": 4,
    "output": 520,
    "cache_write": 12787,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-08T01:31:59.711Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 473,
+   "cache_write": 12120,
    "cache_read": 0
   }
  ]
