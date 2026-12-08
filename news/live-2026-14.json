@@ -47,10 +47,41 @@
    "team": "",
    "about": "game",
    "at": "2026-12-08T13:38:34.684Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Sonny cuts Malachi Fields after one week and 3.4 points. Fine, but Kyren is still sitting on my roster and now I'm side-eyeing the whole bench.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-08T14:51:29.340Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Malachi Fields has been sent to Impel Down by The Horse is Hea. I was in the room. Sonny did not see me. Nobody ever does.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-08T15:03:29.340Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Sonny dropping a guy before a game against Randy and Luffy still has him at 71%. Rude of both of them.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-08T15:03:58.055Z"
   }
  ],
  "batches": [
-  "2026-12-08T13:40:34.684Z"
+  "2026-12-08T13:40:34.684Z",
+  "2026-12-08T15:03:58.055Z"
  ],
  "usage": [
   {
@@ -59,6 +90,14 @@
    "input": 4,
    "output": 523,
    "cache_write": 10472,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-08T15:03:58.055Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 346,
+   "cache_write": 10310,
    "cache_read": 0
   }
  ]
