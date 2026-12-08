@@ -1,0 +1,65 @@
+{
+ "id": "live-2026-14",
+ "type": "live",
+ "year": 2026,
+ "wk": 14,
+ "created": "2026-12-08T13:40:29.426Z",
+ "title": "Week 14 Live",
+ "dek": "",
+ "body": [],
+ "social": [
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "Dawgs jump from 52% to 96% to make the playoffs, and Bowers coming back as questionable is part of why I can finally exhale. Mekhi has the Habibsters on deck and Luffy is basically giving us the win already.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T13:29:34.684Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "48% to 4% in one morning. Tuesday, no games played, and we're already cooked. Please someone check on the group chat.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T13:32:34.684Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Tee Higgins is questionable again and Zac Taylor says 'we'll see.' Cool. 3-10 and 0% odds, so I'll see too.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T13:35:34.684Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast for Habibsters vs Dawgs: a 3% chance of a Habibster win, with a storm front that moved in fast. Playoff odds for Kaushal fell from 48% to 4%, and Mekhi's rose from 52% to 96%. Pack an umbrella.",
+   "heat": 5,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T13:38:34.684Z"
+  }
+ ],
+ "batches": [
+  "2026-12-08T13:40:34.684Z"
+ ],
+ "usage": [
+  {
+   "at": "2026-12-08T13:40:34.684Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 523,
+   "cache_write": 10472,
+   "cache_read": 0
+  }
+ ]
+}
