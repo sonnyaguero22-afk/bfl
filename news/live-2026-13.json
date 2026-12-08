@@ -1297,6 +1297,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-08T01:30:59.711Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Dak hands it to the other team and Kaushal's comeback just hit a wall. CeeDee can't throw to himself.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T03:27:52.829Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Prescott turnover drops a cold front on Habibsters, friends. Counting or not Counting GV sits at 91.64 to 74.44 and Luffy says the sky is clearing for Jordan.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T03:28:52.829Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Habib sits on Dak all season and he picks tonight to give the ball away. Unlucky doesn't even cover it anymore.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-08T03:29:52.829Z"
   }
  ],
  "batches": [
@@ -1336,7 +1366,8 @@
   "2026-12-07T04:11:43.382Z",
   "2026-12-07T15:54:05.317Z",
   "2026-12-08T01:27:31.111Z",
-  "2026-12-08T01:31:59.711Z"
+  "2026-12-08T01:31:59.711Z",
+  "2026-12-08T03:30:52.829Z"
  ],
  "usage": [
   {
@@ -1633,6 +1664,14 @@
    "input": 4,
    "output": 473,
    "cache_write": 12120,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-08T03:30:52.829Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 339,
+   "cache_write": 12087,
    "cache_read": 0
   }
  ]
