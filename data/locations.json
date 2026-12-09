@@ -63,6 +63,11 @@
       "name": "North Carolina",
       "lat": 35.56,
       "lon": -79.39
+    },
+    "fort-hood": {
+      "name": "Fort Hood, TX",
+      "lat": 31.135,
+      "lon": -97.776
     }
   },
   "seasons": {
@@ -98,7 +103,10 @@
     },
     "2026": {
       "sonny": "boston",
-      "randy": "arizona",
+      "randy": [
+        "arizona",
+        "fort-hood"
+      ],
       "mekhi": [
         "south-korea",
         "washington"
