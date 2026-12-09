@@ -77,11 +77,52 @@
    "team": "",
    "about": "move",
    "at": "2026-12-08T15:03:58.055Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Kaushal drops Chase Brown, 124.1 points on the year, to pick up RJ Harvey, who has zero points in one week. Down at 15% against Mekhi, I guess this is what a Hail Mary looks like on the waiver wire.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-09T09:31:29.081Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Mekhi swapped Jayden Daniels for Bryce Young and also brought in Joe Mixon. Kaushal grabbed Ladd McConkey. I was in the room for all three. Nobody checked the curtains.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-09T09:47:29.081Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Mekhi sends Daniels, 160.5 points this year, to Impel Down for Bryce Young. Bold move for a guy who sits at 85% to take Habib on Sunday. Fine, we trust the waiver king.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-09T09:59:29.081Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Philly drops his kicker Dominic Zvada for Pat Bryant, a receiver with no points yet, and I'm sure there's a plan. Please let there be a plan.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-09T10:11:29.081Z"
   }
  ],
  "batches": [
   "2026-12-08T13:40:34.684Z",
-  "2026-12-08T15:03:58.055Z"
+  "2026-12-08T15:03:58.055Z",
+  "2026-12-09T10:34:26.367Z"
  ],
  "usage": [
   {
@@ -98,6 +139,14 @@
    "input": 4,
    "output": 346,
    "cache_write": 10310,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-09T10:34:26.367Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 548,
+   "cache_write": 11633,
    "cache_read": 0
   }
  ]
