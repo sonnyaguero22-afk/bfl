@@ -10,7 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
-const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces } = require("./news");
+const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, stageOf, playoffWeekFacts, postseasonHistory, mgrAt } = require("./news");
 
 const MODEL = "claude-sonnet-5-5"; // short posts, many times a game day; the articles stay on Opus
 const MAX_BATCHES_PER_DAY = 20;    // keeps a wild Sunday's cost predictable
@@ -19,10 +19,14 @@ const BIG_PLAY = 8;                // points a starter gains between updates to 
 const BIG_SWING = 0.2;             // change in win chance between updates worth reacting to
 const DRY = process.argv.includes("--dry-run");
 
-const cur = Object.values(S).filter((s) => !s.done).sort((a, b) => b.year - a.year)[0];
+// The season in progress, or one whose last week just ended: the Buckaroo Bowl's final makes ESPN call the season over,
+// and the champion's moment mustn't be lost to that, so a finished season stays live until its last finals are posted
+const stateOf = (y) => path.join(__dirname, "history", `livestate_${y}.json`), lastWk = (s) => Math.max(...s.matchups.map((m) => m.wk));
+const cur = Object.values(S).filter((s) => !s.done).sort((a, b) => b.year - a.year)[0] || Object.values(S).filter((s) => s.done && s.year >= 2026 && fs.existsSync(stateOf(s.year))).sort((a, b) => b.year - a.year)
+  .find((s) => { const st = JSON.parse(fs.readFileSync(stateOf(s.year), "utf8")); return st.wk === lastWk(s) && Object.values(st.games || {}).some((g) => g.win == null); });
 if (!cur) { console.log("No season in progress."); process.exit(0); }
-const W = cur.curWeek, games = cur.matchups.filter((m) => m.wk === W && m.a);
-const STATE = path.join(__dirname, "history", `livestate_${cur.year}.json`);
+const W = cur.done ? lastWk(cur) : cur.curWeek, games = cur.matchups.filter((m) => m.wk === W && m.a);
+const STATE = stateOf(cur.year);
 const FEED = path.join(NEWS, `live-${cur.year}-${W}.json`);
 const pct = (p) => `${Math.round(p * 100)}%`;
 const team = (id) => who(cur.byId[id], W);
@@ -78,6 +82,19 @@ const now = {
 const before = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : null;
 const save = () => { if (!DRY) { fs.mkdirSync(path.dirname(STATE), { recursive: true }); fs.writeFileSync(STATE, JSON.stringify(now)); } };
 
+// A postseason final says what it decided: a champion, a team into the Bowl (or the next round) and one whose season is
+// over, last place in the Bum Bowl, or a team safe from last on the consolation ladder
+function postseasonFinal(m, b, label) {
+  const st = stageOf(cur, m); if (!st || b.win === 0) return null;
+  const lo = b.win === m.h ? m.a : m.h, wn = team(b.win), ln = team(lo), sc = `${Math.max(b.hp, b.ap)} to ${Math.min(b.hp, b.ap)}`;
+  const hist = (id) => postseasonHistory(mgrAt(cur.byId[id], W), cur.year, W);
+  if (st.kind === "bowl") { const h = hist(b.win), r = hist(lo);
+    return `CHAMPION: ${wn} won ${st.name}, beating ${ln} ${sc}: the ${cur.year} Buckaroo Football League champion. ${h.n_titles ? `Title No. ${h.n_titles + 1} for its manager (before: ${h.titles})` : "Its manager's first title, which puts him in Laugh Tale, the Hall of Fame"}; ฿300M of bounty, the gold trophy and rings for his players come with it. ${ln} finishes second${r.buckaroo_bowl_losses ? ` (its manager also lost the Bowl in ${r.buckaroo_bowl_losses})` : ""} (${label})`; }
+  if (st.kind === "playoff") return `PLAYOFF FINAL: ${wn} beat ${ln} ${sc} in the ${st.name.toLowerCase()} and advances ${st.next ? `to ${st.next}` : "to the next round"}; ${ln}'s title hopes are over (${label})`;
+  if (st.kind === "bum") return `BUM BOWL FINAL: ${ln} lost the Bum Bowl to ${wn}, ${sc}, and finishes last in the league; the Marines collect the ฿25M fine, and ${wn} escapes (${label})`;
+  if (st.kind === "ladder") return `LADDER FINAL: ${wn} beat ${ln} ${sc} on the consolation ladder and is safe from last place; ${ln} drops toward the Bum Bowl (${label})`;
+  return `FINAL: ${wn} won ${sc} in the ${st.name.toLowerCase()} game (${label})`;
+}
 // What changed since the last update
 const events = [], plays = {};
 if (before && before.wk === W) {
@@ -85,7 +102,7 @@ if (before && before.wk === W) {
     const k = `${m.h}-${m.a}`, a = before.games[k], b = now.games[k];
     if (!a || !b) continue;
     const label = `${team(m.h)} vs ${team(m.a)}`;
-    if (b.win != null && a.win == null) events.push(`FINAL: ${team(b.win === 0 ? m.h : b.win)} ${b.win === 0 ? "tied" : "won"}, ${Math.max(b.hp, b.ap)} to ${Math.min(b.hp, b.ap)} (${label})`);
+    if (b.win != null && a.win == null) events.push(postseasonFinal(m, b, label) || `FINAL: ${team(b.win === 0 ? m.h : b.win)} ${b.win === 0 ? "tied" : "won"}, ${Math.max(b.hp, b.ap)} to ${Math.min(b.hp, b.ap)} (${label})`);
     else {
       const lead = (g) => Math.sign(g.hp - g.ap);
       if (a.hp + a.ap > 0 && lead(a) !== 0 && lead(b) !== 0 && lead(a) !== lead(b)) events.push(`LEAD CHANGE: ${team(b.hp > b.ap ? m.h : m.a)} now leads ${Math.max(b.hp, b.ap)} to ${Math.min(b.hp, b.ap)} (${label})`);
@@ -171,7 +188,7 @@ const sdNew = [];
 if (before && before.wk === W) for (const m of games) if (m.showdown && !(before.showdowns || []).includes(`${m.h}-${m.a}`)) {
   events.push(`SHOWDOWN: ${sdLine(m)}.${sdStakes(m)}${sdHow(m)}`); sdNew.push(`${m.h}-${m.a}`); }
 // A Showdown's final says so
-for (let i = 0; i < events.length; i++) { const m = before && games.find((g) => events[i].startsWith("FINAL") && events[i].includes(`(${team(g.h)} vs ${team(g.a)})`) && (before.showdowns || []).includes(`${g.h}-${g.a}`));
+for (let i = 0; i < events.length; i++) { const m = before && games.find((g) => /^(FINAL|CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL|LADDER FINAL)/.test(events[i]) && events[i].includes(`(${team(g.h)} vs ${team(g.a)})`) && (before.showdowns || []).includes(`${g.h}-${g.a}`));
   if (m) events[i] += "; it came down to a Showdown, one NFL game deciding it"; }
 // Roster moves since the last update (the first run only takes note of them). Each one carries
 // what the players have done this season, so the posts know a big pickup from a depth add.
@@ -214,7 +231,7 @@ if (before && before.rinj) {
   }
 }
 // Most important first, and at most 10 per update: finals, lead changes, touchdowns, injuries, swings, the Bounty Board's Gear 5s and Seastoneds, the biggest plays, turnovers, then moves
-const ORDER = ["FINAL", "SHOWDOWN", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "BIG PLAY", "TURNOVER", "ODDS", "MOVE"];
+const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "SHOWDOWN", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "BIG PLAY", "TURNOVER", "ODDS", "MOVE"];
 const gain = (e) => +((e.match(/\+([\d.]+)/) || [])[1] || 0);
 events.sort((a, b) => ORDER.findIndex((k) => a.startsWith(k)) - ORDER.findIndex((k) => b.startsWith(k)) || gain(b) - gain(a)).splice(10);
 if (!events.length) { console.log(before && before.wk === W ? "Nothing new since the last update." : "First snapshot saved."); save(); process.exit(0); }
@@ -238,15 +255,17 @@ const today = new Date().toLocaleDateString("en-US", { timeZone: "America/New_Yo
 const skip = (why) => { console.log(why); now.showdowns = now.showdowns.filter((k) => !sdNew.includes(k)); save(); process.exit(0); };
 if (cameo) { const hs = new Set(Object.values(NAMESAKES).map((x) => x.handle));
   if (feed.social.filter((p) => hs.has(p.handle) && new Date(p.at).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= 2) cameo = null; }
-if (feed.batches.filter((b) => new Date(b).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= MAX_BATCHES_PER_DAY) skip("Daily cap on live posts reached; skipping.");
-if (feed.batches.filter((b) => Date.now() - new Date(b).getTime() < 3600e3).length >= MAX_BATCHES_PER_HOUR) skip("Hourly cap on live posts reached; skipping.");
+// A champion, a team knocked out or last place decided is posted whatever the caps say: it happens once and can't wait
+const decided = events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL)/.test(e));
+if (!decided && feed.batches.filter((b) => new Date(b).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= MAX_BATCHES_PER_DAY) skip("Daily cap on live posts reached; skipping.");
+if (!decided && feed.batches.filter((b) => Date.now() - new Date(b).getTime() < 3600e3).length >= MAX_BATCHES_PER_HOUR) skip("Hourly cap on live posts reached; skipping.");
 if (!process.env.ANTHROPIC_API_KEY || !LORE) skip("No API key or lore; skipping live posts.");
 
 const POSTS = { type: "object", additionalProperties: false, required: ["posts"], properties: { posts: { type: "array", items: { ...SOCIAL.items,
   required: SOCIAL.items.required.filter((k) => k !== "when").concat("minutes_ago"),
   properties: { ...Object.fromEntries(Object.entries(SOCIAL.items.properties).filter(([k]) => k !== "when")), minutes_ago: { type: "integer" }, event: { type: "integer" } } } } } };
 POSTS.properties.posts.items.required.push("event");
-const scoreboard = games.map((m) => `${team(m.h)} ${m.hp} vs ${team(m.a)} ${m.ap}${m.win != null ? " (final)" : m.psim != null ? `, ${nameAt(cur.byId[m.h], W)} win chance ${pct(m.psim)}` : ""}`);
+const scoreboard = games.map((m) => `${(stageOf(cur, m) || {}).name ? `${stageOf(cur, m).name} (${stageOf(cur, m).stakes}): ` : ""}${team(m.h)} ${m.hp} vs ${team(m.a)} ${m.ap}${m.win != null ? " (final)" : m.psim != null ? `, ${nameAt(cur.byId[m.h], W)} win chance ${pct(m.psim)}` : ""}`);
 // Every starter's game status, so a post never waits on a player who already played (or cheers one who hasn't)
 const where = (id) => { const by = { done: [], on: [], pre: [] }; for (const p of starters(id)) if (p.g) by[p.g].push(`${p.n}${p.g === "pre" ? "" : ` ${p.pts}`}${p.inj ? ` (${injured(p.inj)})` : ""}`);
   return `${team(id)}: ${Object.entries(by).filter(([, xs]) => xs.length).map(([g, xs]) => `${GAME[g]}: ${xs.join(", ")}`).join("; ")}`; };
@@ -254,6 +273,13 @@ const lineups = starters(games[0] ? games[0].h : 0).some((p) => p.g) ? games.fla
 const clock = new Date().toLocaleString("en-US", { timeZone: "America/New_York", weekday: "long", hour: "numeric", minute: "2-digit" });
 const sdOn = games.filter((m) => m.showdown), sdBig = events.some((e) => e.startsWith("SHOWDOWN"));
 const sdAsk = sdBig ? `\nA SHOWDOWN is the biggest thing on the timeline: a matchup down to one NFL game, with players on both sides of it. Write 5 to 7 posts this time, not 2 to 4. Lead with the matchup itself: the two teams, who's left on each side, the score and what one needs from the other, the way people talk when a fantasy game comes down to one night (GLSN's own account with a 🚨 laying it out, both fanbases, both team accounts, Professor Clover or Haredas on the coin flip, a neutral fan who just wants chaos). Then the stakes: what the result does to the playoff race. How the players got to these teams is a footnote at most; the story is these two teams, not anyone else.\n` : "";
+// The playoffs on the timeline: every game labeled with its round and stakes, more tension, more posts, and the big
+// finals (a champion, a team knocked out, last place) as events of their own
+const poW = playoffWeekFacts(cur, W), has = (k) => events.some((e) => e.startsWith(k));
+const poAsk = !poW ? "" : `\nIt's the playoffs: ${poW.round}. ${poW.champion ? `${poW.champion}.` : `Still alive: ${poW.still_alive.join("; ") || "none"}.`}${poW.eliminated.length ? ` Already out: ${poW.eliminated.join("; ")}.` : ""} Every game on the scoreboard is labeled with its round and what's riding on it. The playoff timeline is different from a regular Sunday: every touchdown is bigger, fans are more nervous and more superstitious, a season can end on one play, and the consolation ladder has its own dread about finishing last; let that tension show while staying real. Write 3 to 5 posts this time instead of 2 to 4.${
+  has("CHAMPION") ? ` A CHAMPION was just crowned: that's the biggest moment of the league's year. Write 8 to 12 posts: GLSN's own account with a 🏆 alert, the league's official account (kind league) congratulating the champion plainly, the champion's team account celebrating, its fans losing their minds, the runner-up's fans heartbroken, panelists who picked the champion gloating and the ones who didn't eating it, Morgans on what it means in league history, ${poW.special_guest ? `the week's special guest ${poW.special_guest.name} (${poW.special_guest.handle}, kind pundit) raising a glass in character (${poW.special_guest.style}), ` : ""}and a rival grudgingly tipping his cap.` : ""}${
+  has("PLAYOFF FINAL") ? ` A PLAYOFF FINAL ended a season: write 5 to 7 posts for it alone, the winner's fans booking their trip to the Bowl, the loser's fans in mourning (melodrama about the fantasy season, never the person), GLSN's account with the result and what's next, the team accounts.` : ""}${
+  has("BUM BOWL FINAL") ? ` The BUM BOWL is decided: 4 to 6 posts in mock solemnity, the league office (kind league) announcing the Marines' ฿25M fine in official language, rivals roasting the fantasy season, the escapee's relief.` : ""}\n`;
 const sdNow = sdOn.length ? `\nShowdowns under way (a matchup down to one NFL game; a play in that game decides it, so say so when one happens):\n${sdOn.map(sdLine).join("\n")}\n` : "";
 const ask = `It's week ${W}, ${clock} ET. Write 2 to 4 social posts reacting to what just happened around the league, the way the timeline does: fans of the teams involved (celebrating, panicking, raging), a GLSN staffer with a quick take (Haredas on how the win chances just swung, Shakky on a lock going up in smoke, Absalom on a roster move, Pandaman from the stands), GLSN's own account for a final or a 🚨 big moment, maybe a team's official account after a big play, a final or a pickup ("welcome to the squad"). React to the play itself, the way people do when it happens: name the touchdown, the interception or the final and what it does to their matchup, and say it the way a real person in a group chat or on the timeline would, in their own voice. Vary it: some fans are hyped, some deadpan, some bitter, some just relieved; avoid stock hype phrases, catchphrases and forced slang, and don't open several posts the same way. Talk about players and what they did, never in stat-line shorthand like "+8.4". INJURY NEWS between games is about how much he matters: a team's best player on IR or out for the season in a playoff race sets off that fanbase (melodramatic despair: the season's over, deleting the app, begging the manager for a trade, blaming the injury-prone pick; never self-harm jokes) while rivals smell blood, and those posts can run hot; a role player ruled out for a week gets a shrug or nothing. A setback on his return date is a fresh gut punch, while an earlier return or a star coming back off IR is a revival: hope, I-never-doubted-him posts, rivals nervous. Standings news (CLINCHED, ELIMINATED, STANDINGS, ODDS) gets the timeline's take on the race: the team's fans celebrating a clinch or panicking at a slide, rivals gloating over an elimination, GLSN's account with the 🚨 for a clinch, a numbers account on a big odds swing; an elimination stings, so the jokes are about the fantasy team, never the person. A player getting hurt gets the real mix: worry, lineup panic, and gallows humor about the fantasy fallout (the manager's luck, a curse, the bench guy who now has to save the week), the way fans actually react; aim the jokes at the fantasy side, not at how badly he's hurt. Only a numbers person (Dr. Nina Kessler, or a stats account) cites win chances. A depth add or a drop of a nobody gets a post only if there's a joke in it; a big bid, a big name dropped, or a pickup that fills a hole is worth talking about. Keep each post short, one or two sentences, and react to these events only; use the scores and game statuses as context. Mind the clock and each player's status: a player whose game is over has played (don't say he's due, or still to come), and one yet to play hasn't. event is the number of the event a post reacts to; minutes_ago is how long ago it was posted, from 0 to 14.
 
@@ -262,7 +288,7 @@ ${events.map((e, i) => `${i + 1}. ${e}`).join("\n")}
 
 Scoreboard now:
 ${scoreboard.join("\n")}
-${sdAsk}${sdNow}
+${sdAsk}${poAsk}${sdNow}
 ${lineups.length ? `\nStarters by game status:\n${lineups.join("\n")}\n` : ""}${(() => { const x = missingStars(cur, W); return x.length ? `\nStars teams are playing without (background, not news: now and then, not every time, a fan can miss one, mostly when his team is struggling or the guy filling in flops; yearning, nostalgia, counting the days to his return, an old highlight):\n${x.join("\n")}\n` : ""; })()}
 ${cameo ? `\nOne of the posts comes from an award's namesake: ${cameo.who.name} (${cameo.who.handle}, kind pundit, heat 2 to 5), the namesake of the ${cameo.award} award, reacting to event ${cameo.i + 1} because ${cameo.player} is in the race for it (${cameo.race.join("; ")}). In character (${cameo.who.style}), a short reaction the way a legend chimes in on someone chasing his award. Stay fully in character: their own voice, quirks and obsessions (Zoro lost but certain, Nami counting berries, Sanji\'s kitchen, Usopp\'s tall tales, Karoo mostly quacks), never a generic sports take that anyone could have written; a parody that never quotes the series.\n` : ""}Recent live posts, so you don't repeat them:
 ${JSON.stringify(feed.social.slice(-10).map((p) => `${p.author}: ${p.text}`))}`;

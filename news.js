@@ -182,8 +182,10 @@ function previewFacts(s, W) {
         spots_to_fill: m.holes ? m.holes.map((x) => `${x.n} (${x.pos}) for ${who(s.byId[x.id], W)}: ${x.why}`) : undefined,
         head_to_head: h2hBefore(mgrAt(s.byId[m.h], W), mgrAt(s.byId[m.a], W), s.year, W),
         ones_to_watch: (m.watchFixed || m.watch || []).map((x) => ({ player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), [`win_chance_if_he_scores_${x.boomAt}_or_more`]: `${x.boom}%`, [`if_under_${x.bustAt}`]: `${x.bust}%` })),
-        stacks: (m.stacksFixed || m.stacks || []).map((k) => `${k.qb} and ${k.rec} for ${who(s.byId[k.id], W)}`) };
+        stacks: (m.stacksFixed || m.stacks || []).map((k) => `${k.qb} and ${k.rec} for ${who(s.byId[k.id], W)}`),
+        playoff: playoffGameFacts(s, m, W) };
     }),
+    playoff_week: playoffWeekFacts(s, W),
     revenge_games: revengeGames(s, W),
     on_the_line: seasonNotesFacts(s.year, (x) => x.still_in_play, 8),
     last_week_power_rankings: rk ? rk.map((x) => `${x.rank}. ${x.team}`) : undefined,
@@ -226,8 +228,10 @@ function finalFacts(s, W) {
         unfilled_spots: m.holes ? m.holes.map((x) => `${x.n} (${x.pos}) for ${who(s.byId[x.id], W)}: ${x.why}`) : undefined,
         home_win_chance_if_filled: m.holes && m.psimFixed != null ? pct(m.psimFixed) : undefined,
         panel_picks: ((pv.picks || []).find((g) => g.h === m.h && g.a === m.a) || { panel: [] }).panel.map((p) => `${p.panelist}: ${p.pick} (${p.confidence})`),
-        ones_to_watch: (m.watch || []).map((x) => ({ player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), [`win_chance_if_he_scores_${x.boomAt}_or_more`]: `${x.boom}%`, [`if_under_${x.bustAt}`]: `${x.bust}%` })) };
+        ones_to_watch: (m.watch || []).map((x) => ({ player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), [`win_chance_if_he_scores_${x.boomAt}_or_more`]: `${x.boom}%`, [`if_under_${x.bustAt}`]: `${x.bust}%` })),
+        playoff: (() => { const x = playoffGameFacts(s, m, W); return x && { round: x.round, stakes: x.stakes, seeds: `${x.home.seed || "-"} vs ${x.away.seed || "-"}` }; })() };
     }),
+    playoff_week: playoffWeekFacts(s, W),
     moves_since_preview: pv.created ? s.moves.filter((x) => x.date >= Date.parse(pv.created) && s.byId[x.tm]).map((x) => ({ team: who(s.byId[x.tm], W), added: x.add.map((n) => n.split("|")[0]), dropped: x.drop.map((n) => n.split("|")[0]) })) : undefined,
     panel: PANEL.map((p) => ({ name: p.name, role: p.role, style: p.style })),
     manager_quotes: quotesFor(`final-${s.year}-${W}`, s, W),
@@ -310,6 +314,83 @@ function pictureFacts(s, W) {
     return [nm(t.id), st ? (sd ? `${said}, and ${sd}` : said) : { playoff_odds_with_a_win_next_week: x.ifWin && x.ifWin.p != null ? `${Math.round(x.ifWin.p)}%` : null, with_a_loss: x.ifLose && x.ifLose.p != null ? `${Math.round(x.ifLose.p)}%` : null,
       scenarios: ((P.scenarios || {})[t.id] || []).map((sc) => `${sc.clinches ? "clinches" : "is eliminated"} with ${sc.with.map((w) => w.winner === t.id ? "a win" : w.loser === t.id ? "a loss" : `${nm(w.winner)} beating ${nm(w.loser)}`).join(" and ")}`) }]; }));
 }
+// ---------- The postseason ----------
+// Playoff weeks get the NFL postseason treatment. Each game's round and what's riding on it come from the site's own
+// playoffStage (through sitecode.js, so the stories, live posts and game sheets agree), plus both managers' postseason
+// résumés, each team's road so far and earlier playoff meetings, for the legacy angles a network leans on in January
+const stageCache = {};
+function stageOf(s, m) {
+  if (!m || !m.tier || m.tier === "NONE") return null;
+  if (!(s.year in stageCache)) try { const { run } = require("./sitecode"); stageCache[s.year] = JSON.parse(run(`JSON.stringify(stagesOf(${s.year}))`)); }
+  catch (e) { console.log(`::warning::Playoff stages unavailable: ${e.message}`); stageCache[s.year] = {}; }
+  return stageCache[s.year][`${m.wk}-${m.h}-${m.a}`] || null;
+}
+const bowlTitle = (s) => `Buckaroo Bowl ${["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][s.year - D.firstYear + 1] || s.year - D.firstYear + 1}`;
+// A manager's postseason history before a given week: titles, Bowl losses, playoff record and last-place finishes
+function postseasonHistory(k, year, wk) {
+  let w = 0, l = 0; const titles = [], lost = [], last = [];
+  for (const z of D.seasons) {
+    for (const m of z.matchups) { if (m.tier !== "WINNERS_BRACKET" || !done(m) || !m.a || m.win === 0 || z.year > year || (z.year === year && m.wk >= wk)) continue;
+      const a = mgrAt(z.byId[m.h], m.wk), b = mgrAt(z.byId[m.a], m.wk); if (a !== k && b !== k) continue; (m.win === m.h ? a : b) === k ? w++ : l++; }
+    if (!z.done || z.year >= year) continue;
+    const at = (place) => z.teams.find((u) => u.final === place && mgrAt(u, 99) === k);
+    if (at(1)) titles.push(z.year); if (at(2)) lost.push(z.year); if (at(z.teams.length)) last.push(z.year);
+  }
+  return { titles: titles.length ? `${titles.length} (${titles.join(", ")})` : "none yet", buckaroo_bowl_losses: lost.length ? lost.join(", ") : undefined,
+    playoff_record: `${w}-${l}`, last_place_finishes: last.length ? last.join(", ") : undefined, n_titles: titles.length };
+}
+// A team's postseason so far this season: byes, wins and losses by round
+function roadSoFar(s, id, wk) {
+  const out = (s.byes || []).filter((b) => b.h === id && b.wk < wk && b.wk > s.regWeeks).map((b) => ({ wk: b.wk, txt: `week ${b.wk}: a ${b.tier === "WINNERS_BRACKET" ? "first-round " : ""}bye` }));
+  for (const m of s.matchups.filter((x) => x.wk > s.regWeeks && x.wk < wk && x.a && done(x) && (x.h === id || x.a === id))) {
+    const st = stageOf(s, m), me = m.h === id, o = s.byId[me ? m.a : m.h];
+    out.push({ wk: m.wk, txt: `${st ? st.name : `week ${m.wk}`}: ${m.win === id ? "beat" : m.win === 0 ? "tied" : "lost to"} ${who(o, m.wk)} ${me ? m.hp : m.ap}-${me ? m.ap : m.hp}` }); }
+  return out.length ? out.sort((a, b) => a.wk - b.wk).map((x) => x.txt) : undefined;
+}
+// Earlier postseason meetings between two managers (playoffs and consolation ladder), before a given week
+function playoffMeetings(a, b, year, wk) {
+  const out = [];
+  for (const z of D.seasons.filter((z) => z.year <= year)) for (const x of z.matchups.filter((x) => done(x) && x.a && x.tier && x.tier !== "NONE" && !(z.year === year && x.wk >= wk))) {
+    const p = mgrAt(z.byId[x.h], x.wk), q = mgrAt(z.byId[x.a], x.wk), st = stageOf(z, x);
+    if ([p, q].includes(a) && [p, q].includes(b) && p !== q) out.push(`${z.year} ${st ? st.name : "postseason"}: ${mgr(mgrAt(z.byId[x.win], x.wk))} won ${Math.max(x.hp, x.ap)}-${Math.min(x.hp, x.ap)}`); }
+  return out.length ? out : undefined;
+}
+// What's riding on one postseason game, for the preview, the final word and the recap
+function playoffGameFacts(s, m, W) {
+  const st = stageOf(s, m); if (!st || !m.a) return undefined;
+  const title = st.kind === "bowl" || st.kind === "playoff";
+  const side = (id) => { const t = s.byId[id], h = postseasonHistory(mgrAt(t, W), s.year, m.wk), { n_titles, ...hist } = h;
+    return { team: who(t, W), seed: t.seed || undefined, road_so_far: roadSoFar(s, id, m.wk), manager_postseason_history: hist,
+      a_title_would_be: title ? (n_titles ? `title No. ${n_titles + 1} for ${mgr(mgrAt(t, W))}` : `${mgr(mgrAt(t, W))}'s first title, and with it a place in Laugh Tale, the Hall of Fame`) : undefined }; };
+  return { round: st.name, stakes: st.stakes, result: st.after || undefined, home: side(m.h), away: side(m.a),
+    earlier_postseason_meetings: playoffMeetings(mgrAt(s.byId[m.h], W), mgrAt(s.byId[m.a], W), s.year, m.wk) };
+}
+// The week as a whole: the round, who's alive and their title odds, who's out, what the champion and last place get
+function playoffWeekFacts(s, W) {
+  if (W <= s.regWeeks) return undefined;
+  const ms = s.matchups.filter((m) => m.wk === W && m.a), sts = ms.map((m) => stageOf(s, m)).filter(Boolean);
+  const bowl = sts.some((x) => x.kind === "bowl"), N = s.odds ? s.odds.weeks[s.odds.weeks.length - 1] : null;
+  const out = new Set(s.matchups.filter((m) => m.tier === "WINNERS_BRACKET" && m.a && done(m) && m.win !== 0 && m.wk <= W).map((m) => (m.win === m.h ? m.a : m.h)));
+  const field = s.teams.filter((t) => t.seed && t.seed <= s.playoffTeams).sort((a, b) => a.seed - b.seed);
+  const prev = D.seasons.filter((z) => z.done && z.year < s.year).slice(-1)[0], champ = prev && prev.teams.find((t) => t.final === 1);
+  const g = guestFor(s, W), final = ms.find((m) => (stageOf(s, m) || {}).kind === "bowl" && done(m) && m.win);
+  return {
+    champion: final ? `${who(s.byId[final.win], W)} won ${bowlTitle(s)}` : undefined,
+    round: bowl ? `championship week: ${bowlTitle(s)}` : ((sts.find((x) => x.kind === "playoff") || {}).name || "playoff") + "s",
+    still_alive: final ? undefined : field.filter((t) => !out.has(t.id)).map((t) => `(${t.seed}) ${who(t, W)}${N != null && oddsAt(s, N, t.id) != null ? `, ${Math.round(oddsAt(s, N, t.id))}% to win it all` : ""}`),
+    eliminated: field.filter((t) => out.has(t.id)).map((t) => `(${t.seed}) ${who(t, W)}`),
+    defending_champion: champ ? `${who(champ, 99)}, ${prev.year}` : undefined,
+    what_the_champion_gets: `the ${bowlTitle(s)} title, ฿300M of bounty (each playoff win pays ฿50M), the gold trophy with the straw hat, a championship ring for his players, and for a first-time champion a place in Laugh Tale, the Hall of Fame`,
+    what_last_place_gets: "the Bum Bowl loser finishes last and the Marines collect a ฿25M fine",
+    special_guest: g && g.tier === "legend" ? { name: g.name, handle: g.handle, epithet: g.epithet, style: g.style } : undefined,
+  };
+}
+// How playoff weeks are written: on top of each story type's usual ask
+const PLAYOFF_ASK = {
+  preview: "This is a playoff week (playoff_week), so this is the postseason show, not a regular week: cover it the way a network covers the NFL playoffs. Open big, with what this week decides: win or go home, and in championship week it's Super Bowl week (two teams, one title, legacies on the line). Each game's playoff facts give its round and stakes, both seeds, each team's road so far, each manager's postseason history (titles, playoff record, Bowl losses, last-place finishes), what a title would mean (a_title_would_be) and any earlier postseason meetings: use them for the legacy angles a network leans on in January (a first title within reach, a champion chasing another ring, a manager who keeps coming up short in the playoffs, a rematch), where they fit and without listing them. Mention seeds and the defending champion when they matter. Consolation ladder games and the Bum Bowl get their own shorter segment in a mock-serious tone: nobody wants to finish last and pay the Marines. The panel's takes carry playoff weight: more conviction, sharper needling, and a lock on a playoff game is a statement. The special guest legend is an event: introduce them with ceremony. In championship week the Buckaroo Bowl gets most of the story, and write 7 to 10 social posts instead of 5 to 8 (both fanbases, both team accounts, GLSN's account, the league's official account, the guest).",
+  final: "This is a playoff week (playoff_week): the last lineup calls before a win-or-go-home Sunday, or the Buckaroo Bowl. Stay short, but let the urgency show: a hole still open can end a season, a lineup move now is a playoff decision, and each game's playoff facts say what's riding on it.",
+  recap: "This is a playoff week (playoff_week); cover it the way a network covers an NFL playoff weekend. Lead with what the week decided: who advanced (to the next round or the Buckaroo Bowl) and whose season ended, then each game's story. A team knocked out gets a proper send-off: a line on where its season ended and what it was, the way a network signs off on an eliminated team, without piling on. Use each game's playoff facts (round, seeds, road so far, the managers' postseason history, earlier postseason meetings) for the legacy angles. If the Buckaroo Bowl was played this week, the recap is the coronation: lead with the champion and what the title means in league history (a first title, a repeat, a dynasty; a first title puts the manager in Laugh Tale), what comes with it (what_the_champion_gets), the moments that won it and the player who carried it, then the runner-up's heartbreak with respect. The Bum Bowl, once decided, is told with mock solemnity: the last-place team pays the Marines its ฿25M fine; roast the fantasy season, never the person. The social posts should feel like the timeline after a playoff weekend; in championship week write 8 to 12 (GLSN's 🏆 alert, the league's official congratulations, the champion's team account, its fans losing it, the runner-up's fans heartbroken, panelists who picked the champion gloating, the special guest legend in character if given, the Bum Bowl loser's rivals). Team bios: an eliminated team's bio says its season is over and how it ended, the champion's crowns it. The look ahead is the next round, or nothing after the Bowl.",
+};
 // How each frozen Ones to Watch pick did: Gear 5 at or over his top line, Seastoned under his bottom line
 function watchResults(s, m, W) {
   const pre = (s.pregame || {})[`${m.wk}-${m.h}-${m.a}`];
@@ -403,6 +484,7 @@ function recapFacts(s, W) {
       bracket: m.tier && m.tier !== "NONE" ? m.tier.toLowerCase().replace(/_/g, " ") : "regular season",
       ones_to_watch: watchResults(s, m, W),
       showdown: showdownFact(s, m),
+      playoff: playoffGameFacts(s, m, W),
     };
   });
   const starts = [], bench = [];
@@ -427,7 +509,7 @@ function recapFacts(s, W) {
   return {
     season: s.year, buckaroo_bowl_number: s.year - D.firstYear + 1, week: W, regular_season_weeks: s.regWeeks, playoff_teams: s.playoffTeams,
     games, top_performances: starts.sort((a, b) => b.points - a.points).slice(0, 6),
-    awards: awardFacts(s, W), playoff_picture: pictureFacts(s, W),
+    awards: awardFacts(s, W), playoff_picture: pictureFacts(s, W), playoff_week: playoffWeekFacts(s, W),
     season_notes: seasonNotesFacts(s.year, (x) => x.new_this_week || x.still_in_play, 10),
     missing_stars: (() => { const x = missingStars(s, W + 1); return x.length ? x : undefined; })(),
     namesake_cameo: namesakeCameo(s, W),
@@ -1045,13 +1127,14 @@ function pending() {
     for (const W of finished) if (!have.has(`rankings-${cur.year}-${W}`) && (W < newest || released)) todo.push({ id: `rankings-${cur.year}-${W}`, type: "rankings", s: cur, wk: W + 0.5, facts: () => rankingsFacts(cur, W) });
   }
   if (cur && cur.draft && cur.draft.length && !have.has(`draft-${cur.year}`)) todo.push({ id: `draft-${cur.year}`, type: "draft", s: cur, wk: 0, facts: () => draftFacts(cur) });
+  // Recaps for every finished week, the Buckaroo Bowl's included once the season is done (2026 on)
+  const rc = cur || ((z) => (z && z.year >= 2026 ? z : null))(D.seasons.filter((x) => x.done).slice(-1)[0]);
+  if (rc) for (const W of [...new Set(rc.matchups.map((m) => m.wk))].sort((a, b) => a - b)) {
+    const ms = rc.matchups.filter((m) => m.wk === W);
+    if (!ms.length || !ms.every(done)) break;
+    if (!have.has(`recap-${rc.year}-${W}`)) todo.push({ id: `recap-${rc.year}-${W}`, type: "recap", s: rc, wk: W, facts: () => recapFacts(rc, W) });
+  }
   if (cur) {
-    const weeks = [...new Set(cur.matchups.map((m) => m.wk))].sort((a, b) => a - b);
-    for (const W of weeks) {
-      const ms = cur.matchups.filter((m) => m.wk === W);
-      if (!ms.length || !ms.every(done)) break;
-      if (!have.has(`recap-${cur.year}-${W}`)) todo.push({ id: `recap-${cur.year}-${W}`, type: "recap", s: cur, wk: W, facts: () => recapFacts(cur, W) });
-    }
     for (const tr of cur.trades) { const id = tradeId(cur, tr); if (!have.has(id)) todo.push({ id, type: "trade", s: cur, wk: tr.wk - 0.5, tr, facts: () => tradeFacts(cur, tr) }); }
     // Vetoed trades: only fresh ones (within two days), so a veto found late doesn't read as breaking news
     for (const v of cur.vetoed || []) { const id = vetoId(cur, v); if (!have.has(id) && Date.now() - new Date(v.at) < 2 * 864e5) todo.push({ id, type: "veto", s: cur, wk: v.wk, tr: v, at: v.at, facts: () => vetoFacts(cur, v) }); }
@@ -1113,7 +1196,7 @@ async function write(client, job) {
     cache_control: { type: "ephemeral" },
     system: SYSTEM,
     output_config: { effort: "medium", format: { type: "json_schema", schema: schemas[job.type] } },
-    messages: [{ role: "user", content: `${asks[job.type]}${byline}\n\nFacts (JSON):\n${JSON.stringify(facts)}${dated}${avoid}` }],
+    messages: [{ role: "user", content: `${asks[job.type]}${facts.playoff_week && PLAYOFF_ASK[job.type] ? ` ${PLAYOFF_ASK[job.type]}` : ""}${byline}\n\nFacts (JSON):\n${JSON.stringify(facts)}${dated}${avoid}` }],
   };
   const res = params.max_tokens > 16000 ? await client.beta.messages.stream(params).finalMessage() : await client.beta.messages.create(params);
   if (res.stop_reason === "refusal") { console.log(`::warning::${job.id}: declined (${res.stop_details && res.stop_details.category}), skipping`); return null; }
@@ -1204,4 +1287,4 @@ if (require.main === module) (async () => {
   cardIndex(); // the last team review may have just been written
 })();
 
-module.exports = { QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, D, S, SYSTEM, SOCIAL, PANEL, STAFF, GLSN, GUESTS, guestFor, LORE, NEWS, who, mgrAt, nameAt };
+module.exports = { stageOf, playoffGameFacts, playoffWeekFacts, bowlTitle, postseasonHistory, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, D, S, SYSTEM, SOCIAL, PANEL, STAFF, GLSN, GUESTS, guestFor, LORE, NEWS, who, mgrAt, nameAt };

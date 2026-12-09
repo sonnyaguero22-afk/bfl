@@ -20,6 +20,7 @@
   --brass-soft: rgba(10, 132, 255, 0.18);
   --gold: #ffd60a;
   --gold-soft: rgba(255, 214, 10, 0.16);
+  --silver: #c9ced8; --silver-soft: rgba(201, 206, 216, 0.13); --rust: #d0793f; --rust-soft: rgba(208, 121, 63, 0.15);
   --win: #30d158;
   --loss: #ff453a;
   --win-bg: rgba(48, 209, 88, 0.16);
@@ -37,6 +38,7 @@
   --bg: #f5f5f7; --surface: #ffffff; --sunk: #f2f2f5; --ink: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea;
   --edge: rgba(0, 0, 0, 0.06); --bar: rgba(255, 255, 255, 0.78); --seg: #ffffff;
   --brass: #007aff; --brass-soft: rgba(0, 122, 255, 0.12); --gold: #b8860b; --gold-soft: rgba(184, 134, 11, 0.13);
+  --silver: #7d8696; --silver-soft: rgba(125, 134, 150, 0.13); --rust: #a0522d; --rust-soft: rgba(160, 82, 45, 0.11);
   --win: #248a3d; --loss: #d70015; --win-bg: rgba(52, 199, 89, 0.15); --loss-bg: rgba(255, 59, 48, 0.12);
   --heat-hi: #79b8ff; --heat-lo: #ffffff;
   --pos-QB: #e5484d; --pos-RB: #2f9e55; --pos-WR: #0a6cdc; --pos-TE: #d97706; --pos-K: #8e4ec6; --pos-DST: #6e6e73;
@@ -643,6 +645,21 @@ aside.infobox.box th, aside.infobox.box td { padding-top: 8px; padding-bottom: 8
 .bowlhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 12px 16px 0; color: var(--gold); font-weight: 800; letter-spacing: .02em; font-size: 15px; text-transform: uppercase; }
 .bowlhead small { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 12.5px; }
 .sbgame.bowlgame .bowlhead { padding: 0 0 6px; font-size: 12px; }
+/* The playoffs in silver, the Bum Bowl in rust; consolation games get a quiet banner */
+.pogame { background: linear-gradient(135deg, var(--silver-soft), var(--surface) 70%); border: 1.5px solid var(--silver); box-shadow: 0 0 0 4px var(--silver-soft); }
+.bumgame { background: linear-gradient(135deg, var(--rust-soft), var(--surface) 70%); border: 1.5px solid var(--rust); }
+.bowlhead.st-playoff { color: var(--silver); } .bowlhead.st-bum { color: var(--rust); } .bowlhead.st-place, .bowlhead.st-ladder { color: var(--muted); }
+.srow.st-playoff { box-shadow: inset 3px 0 0 var(--silver); } .srow.st-bum { box-shadow: inset 3px 0 0 var(--rust); }
+.seed { display: inline-block; min-width: 14px; margin-right: 4px; font-size: 10px; font-weight: 800; color: var(--muted); text-align: center; }
+.pobanner { margin-bottom: 14px; padding-bottom: 12px; }
+.potitle { padding: 4px 16px 10px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.pofield { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; }
+.pochip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; font-size: 13px; min-width: 0; }
+.pochip small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
+.pochip.out { opacity: .45; } .pochip.out .ponm { text-decoration: line-through; text-decoration-color: var(--muted); }
+.pochip.champ { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.pobum { margin: 10px 16px 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 440px) { .potitle { font-size: 18px; } .pochip { flex: 1 1 calc(50% - 8px); } }
 h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .confetti { position: absolute; width: 7px; height: 11px; border-radius: 2px; pointer-events: none; z-index: 60; }
 .watch { padding: 12px 14px; display: grid; gap: 8px; }
@@ -1279,7 +1296,38 @@ function lineupWeek(s, wk, id, m) {
 // (two rounds with 3 or 4 playoff teams, one with 2).
 const bowlWeek = (s) => s.regWeeks + (s.playoffTeams >= 3 ? 2 : 1);
 const isBowl = (s, m) => m.tier === "WINNERS_BRACKET" && m.wk === bowlWeek(s);
-const roundName = (s, m) => (isBowl(s, m) ? `Buckaroo Bowl ${roman(s.year - D.firstYear + 1)}` : m.tier === "WINNERS_BRACKET" ? (m.wk === bowlWeek(s) - 1 ? "Semifinal" : "Playoffs") : m.tier === "WINNERS_CONSOLATION_LADDER" ? "3rd Place" : m.tier === "LOSERS_CONSOLATION_LADDER" ? "Consolation" : null);
+// What a postseason game is and what's riding on it, for the game sheet, Home's playoff banner and score rows, and the
+// stories and live posts (news.js reads stagesOf through sitecode.js), so playoff weeks feel like the NFL's. The Bum Bowl
+// is the last round's ladder game between two teams that already lost a ladder game, until the season is done and
+// bumGame knows it from the final standings (2023-24 played the same two teams twice).
+function playoffStage(s, m) {
+  if (!m || !m.tier || m.tier === "NONE" || m.wk <= s.regWeeks) return null;
+  const bw = bowlWeek(s), B = `Buckaroo Bowl ${roman(s.year - D.firstYear + 1)}`, fin = m.win != null && m.win !== 0 && !m.live && !!m.a;
+  const W = fin ? s.byId[m.win].name : null, L = fin ? s.byId[m.win === m.h ? m.a : m.h].name : null;
+  const lostLadder = (id) => s.matchups.some((x) => x.tier === "LOSERS_CONSOLATION_LADDER" && x.wk < m.wk && x.win != null && x.win !== 0 && !x.live && (x.h === id || x.a === id) && x.win !== id);
+  if (m.tier === "WINNERS_BRACKET") {
+    if (m.wk === bw) return { kind: "bowl", name: B, stakes: "The championship", after: fin ? `${W} are champions` : null };
+    const left = bw - m.wk;
+    return { kind: "playoff", name: left === 1 ? "Semifinal" : left === 2 ? "Quarterfinal" : "Wild Card", stakes: `Win or go home · winner to ${left === 1 ? B : "the next round"}`, next: left === 1 ? B : null,
+      after: fin ? `${W} advance${left === 1 ? ` to ${B}` : ""} · ${L} eliminated` : null };
+  }
+  if (m.tier === "WINNERS_CONSOLATION_LADDER") return { kind: "place", name: "3rd Place", stakes: "For third place", after: fin ? `${W} finish third` : null };
+  if (m.tier !== "LOSERS_CONSOLATION_LADDER") return null;
+  const bum = s.done ? ((g) => !!g && g.wk === m.wk && g.h === m.h && g.a === m.a)(bumGame(s)) : m.wk === bw && !!m.a && lostLadder(m.h) && lostLadder(m.a);
+  if (bum) return { kind: "bum", name: "Bum Bowl", stakes: "Loser finishes last · ฿25M fine to the Marines", after: fin ? `${L} finish last` : null };
+  if (s.done || m.wk === bw) return { kind: "place", name: "Consolation", stakes: s.done ? "Consolation ladder" : "For final placing · last place is off the table", after: null };
+  return { kind: "ladder", name: "Consolation", stakes: "Winner is safe from last place · loser drops toward the Bum Bowl", after: fin ? `${W} safe from last · ${L} drop toward the Bum Bowl` : null };
+}
+const roundName = (s, m) => { const st = playoffStage(s, m); return st ? st.name : null; };
+// Every postseason game's stage in a season, keyed week-home-away, for news.js and live.js
+const stagesOf = (y) => Object.fromEntries(S[y].matchups.map((m) => [`${m.wk}-${m.h}-${m.a}`, playoffStage(S[y], m)]).filter(([, x]) => x));
+// A postseason game sheet's banner and frame: gold for the Bowl, silver for the playoffs, rust for the Bum Bowl
+const STAGE_ICON = { bowl: "🏆", playoff: "🏈", bum: "🗑️", place: "🎖️", ladder: "🪜" };
+const stageClass = (s, m) => ({ bowl: " bowlgame", playoff: " pogame", bum: " bumgame" })[(playoffStage(s, m) || {}).kind] || "";
+function stageHead(s, m) {
+  const st = playoffStage(s, m); if (!st) return "";
+  return `<div class="bowlhead st-${st.kind}"><span>${STAGE_ICON[st.kind]} ${esc(st.name)}</span><small>${esc(st.after || st.stakes)} · ${s.year}</small></div>`;
+}
 // Confetti from both ends of the champion's name, the first time a finished Bowl is opened (once per visit)
 const celebrated = new Set();
 function celebrate() {
@@ -1358,8 +1406,8 @@ function weekly(s) {
   const rec = Object.fromEntries(asOf(s, wk).rows.map((x) => [x.t.id, x]));
   // The open game gets its full sheet above the score list; every game stays a row in the list
   const om = ms.find((m) => state.open === `${wk}-${m.h}`);
-  const sheet = om ? (() => { const m = om, bowl = isBowl(s, m), champ = bowl && m.win !== null && m.win !== 0 ? m.win : null;
-    return `<div class="box game open${bowl ? " bowlgame" : ""}">${bowl ? `<div class="bowlhead"><span>🏆 ${roundName(s, m)}</span><small>${champ ? `${esc(s.byId[champ].name)} are champions` : "The championship"} · ${s.year}</small></div>` : ""}<button data-open="${wk}-${m.h}" aria-expanded="true" class="herobtn" title="Close">${gameHero(s, m)}</button>${gameBar(s, m)}${showdownHtml(s, m)}${gameTabBody(s, m, wk)}</div>`; })() : "";
+  const sheet = om ? (() => { const m = om;
+    return `<div class="box game open${stageClass(s, m)}">${stageHead(s, m)}<button data-open="${wk}-${m.h}" aria-expanded="true" class="herobtn" title="Close">${gameHero(s, m)}</button>${gameBar(s, m)}${showdownHtml(s, m)}${gameTabBody(s, m, wk)}</div>`; })() : "";
   const byes = s.byes.filter((b) => b.wk === wk).map((b) => `<span class="pill">${esc(s.byId[b.h].name)} has a bye</span>`).join(" ");
   const title = wk > s.regWeeks ? (wk === bowlWeek(s) ? "Championship Week" : roundName(s, ms[0] || {}) || "Playoffs") : `Week ${wk}`;
   const grid = sheet + scoreList(s, wk, ms, rec, (m) => `data-open="${wk}-${m.h}"${state.open === `${wk}-${m.h}` ? ' aria-current="true"' : ""}`, title);
@@ -3505,14 +3553,14 @@ function scoreRow(s, wk, m, rec, attr) {
   const ka = mgrAt(s.byId[m.h], m.wk), kb = mgrAt(s.byId[m.a], m.wk), done = m.win !== null && !m.live;
   const lead = m.hp === m.ap ? 0 : m.hp > m.ap ? m.h : m.a;
   const dim = (id) => (done ? m.win !== id && m.win !== 0 : m.live && lead && lead !== id);
-  const champ = done && isBowl(s, m) && m.win ? m.win : null;
-  const team = (id, k) => `<span class="srteam">${badge(s.byId[id], 1)}<small>${champ === id ? "🏆 " : ""}${esc(D.managers[k] ? D.managers[k].first : "")}${kickedAt(s.byId[id], m.wk) ? "*" : ""}${rec[id] ? `<br>${recStr(rec[id])}` : ""}</small></span>`;
+  const champ = done && isBowl(s, m) && m.win ? m.win : null, st = playoffStage(s, m), seeded = st && (st.kind === "playoff" || st.kind === "bowl");
+  const team = (id, k) => `<span class="srteam">${badge(s.byId[id], 1)}<small>${champ === id ? "🏆 " : ""}${seeded && champ !== id && s.byId[id].seed ? `<b class="seed">${s.byId[id].seed}</b>` : ""}${esc(D.managers[k] ? D.managers[k].first : "")}${kickedAt(s.byId[id], m.wk) ? "*" : ""}${rec[id] ? `<br>${recStr(rec[id])}` : ""}</small></span>`;
   const fav = teamWin(s, m, m.h), favId = fav == null ? null : fav >= 0.5 ? m.h : m.a, favP = fav == null ? null : Math.max(fav, 1 - fav);
   const sd = showdownOf(s, m);
   const status = m.showdown ? `<b class="${m.on ? "srlive" : "srshow"}">${m.on ? "● " : "⚔️ "}Showdown</b>` : m.on ? `<b class="srlive">● Live</b>` : m.live ? `<b>In Progress</b>` : done ? `<b>Final</b>` : `<b>${roundName(s, m) || `Week ${wk}`}</b>`;
   const bone = favId && !done && luffyPick(s, m, favId) ? ` <span title="Luffy's pick">🍖</span>` : "";
   const sub = done ? (fav != null && m.win !== favId && m.win !== 0 ? `<span style="color:var(--gold);font-weight:700">Upset${sd ? " · ⚔️" : ""}</span>` : sd ? `<span class="srshow">⚔️ Showdown</span>` : roundName(s, m) || "") : favId ? `${esc(s.byId[favId].abbrev || "")} ${winPct(favP)}${bone}${m.live && leftLabel(m) ? `<span class="srleft">${leftLabel(m).replace(/^ · /, "")}</span>` : ""}` : "";
-  return `<div class="srow${isBowl(s, m) ? " bowl" : ""}${attr.includes("aria-current") ? " cur" : ""}" ${attr} role="button" tabindex="0">${team(m.h, ka)}<span class="srpts${dim(m.h) ? " dim" : ""}">${m.live || done ? f1(m.hp) : "–"}</span><span class="srmid">${status}<small>${sub}</small></span><span class="srpts${dim(m.a) ? " dim" : ""}">${m.live || done ? f1(m.ap) : "–"}</span>${team(m.a, kb)}</div>`;
+  return `<div class="srow${isBowl(s, m) ? " bowl" : st ? ` st-${st.kind}` : ""}${attr.includes("aria-current") ? " cur" : ""}" ${attr} role="button" tabindex="0">${team(m.h, ka)}<span class="srpts${dim(m.h) ? " dim" : ""}">${m.live || done ? f1(m.hp) : "–"}</span><span class="srmid">${status}<small>${sub}</small></span><span class="srpts${dim(m.a) ? " dim" : ""}">${m.live || done ? f1(m.ap) : "–"}</span>${team(m.a, kb)}</div>`;
 }
 // rowAttr(m) gives each row its click target; the followed team's game goes first, then the Bowl
 function scoreList(s, wk, games, rec, rowAttr, title) {
@@ -3524,6 +3572,24 @@ function scoreList(s, wk, games, rec, rowAttr, title) {
   return `<div class="box slist">${head}${my.map((m) => scoreRow(s, wk, m, rec, rowAttr(m))).join("")}${my.length ? `<div class="slhead">${title}</div>` : ""}${rest.map((m) => scoreRow(s, wk, m, rec, rowAttr(m))).join("")}</div>`;
 }
 
+// Home's playoff banner in a postseason week: the road to the Bowl (or Championship Week), the field with seeds, who's
+// alive and each one's title odds, and the Bum Bowl watch, so the playoffs open the page like the NFL's do
+function playoffBanner(s, wk) {
+  if (wk <= s.regWeeks) return "";
+  const B = `Buckaroo Bowl ${roman(s.year - D.firstYear + 1)}`, ms = s.matchups.filter((m) => m.wk === wk), fin = (m) => m.win != null && m.win !== 0 && !m.live;
+  const o = s.odds, oi = o ? o.weeks.length - 1 : -1, title = (id) => (o && o.t[id] && o.t[id].c[oi] != null ? o.t[id].c[oi] : null);
+  const out = new Set(s.matchups.filter((m) => m.tier === "WINNERS_BRACKET" && fin(m)).map((m) => (m.win === m.h ? m.a : m.h)));
+  const bowl = ms.find((m) => m.tier === "WINNERS_BRACKET" && m.wk === bowlWeek(s) && m.a), champ = bowl && fin(bowl) ? bowl.win : null;
+  const field = s.teams.filter((t) => t.seed && t.seed <= s.playoffTeams).sort((a, b) => a.seed - b.seed);
+  const chip = (t) => { const gone = out.has(t.id), p = title(t.id);
+    return `<span class="pochip${gone ? " out" : ""}${champ === t.id ? " champ" : ""}"><b class="seed">${t.seed}</b>${badge(t, 1)}<span><span class="ponm">${esc(t.name)}</span><small>${champ === t.id ? "Champions" : gone ? "Eliminated" : p != null ? `${pct1(p)} title` : "Alive"}</small></span></span>`; };
+  const head = champ ? `🏆 ${esc(s.byId[champ].name)} win ${B}` : bowl ? `${esc(s.byId[bowl.h].name)} vs ${esc(s.byId[bowl.a].name)} for the title` : "Win or go home";
+  const bum = ms.find((m) => (playoffStage(s, m) || {}).kind === "bum"), ladder = ms.filter((m) => (playoffStage(s, m) || {}).kind === "ladder");
+  const bumLine = bum ? `🗑️ <b>Bum Bowl:</b> ${esc(s.byId[bum.h].name)} vs ${esc(s.byId[bum.a].name)} · ${fin(bum) ? `${esc(s.byId[bum.win === bum.h ? bum.a : bum.h].name)} finish last and pay the Marines ฿25M` : "the loser finishes last and pays the Marines ฿25M"}`
+    : ladder.length ? `🪜 <b>Consolation ladder:</b> ${ladder.map((m) => `${esc(s.byId[m.h].name)} vs ${esc(s.byId[m.a].name)}`).join(" · ")} · win and you're safe from last; lose and the Bum Bowl is next` : "";
+  return `<div class="box pobanner${bowl ? " bowlgame" : " pogame"}"><div class="bowlhead ${bowl ? "st-bowl" : "st-playoff"}"><span>${bowl ? "🏆 Championship Week" : `🏈 The Road to ${B}`}</span><small>${s.year} Playoffs</small></div>
+    <div class="potitle">${head}</div><div class="pofield">${field.map(chip).join("")}</div>${bumLine ? `<p class="pobum">${bumLine}</p>` : ""}</div>`;
+}
 function home() {
   const s = S[lastYear] || D.seasons[D.seasons.length - 1];
   const n = s.year - D.firstYear + 1;
@@ -3534,7 +3600,7 @@ function home() {
   const o = s.odds, oi = o ? o.weeks.length - 1 : -1;
   const odd = (id, k = "c") => (o ? o.t[id][k][oi] : null);
   const rec = Object.fromEntries(asOf(s, Math.min(wk, s.regWeeks)).rows.map((x) => [x.t.id, x]));
-  const wkName = wk > s.regWeeks ? (wk === Math.max(...s.matchups.map((m) => m.wk)) && s.done ? "Buckaroo Bowl " + roman(n) : "Playoffs") : `Week ${wk}`;
+  const wkName = wk > s.regWeeks ? (wk === Math.max(...s.matchups.map((m) => m.wk)) && s.done ? "Buckaroo Bowl " + roman(n) : wk === bowlWeek(s) ? "Championship Week" : ((playoffStage(s, games.find((m) => m.tier === "WINNERS_BRACKET")) || {}).name || "Playoff") + "s") : `Week ${wk}`;
   const built = new Date(D.built);
   const when = built.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
 
@@ -3577,7 +3643,7 @@ function home() {
 
   return `<div class="vhead"><div><div class="eyebrow">Buckaroo Bowl ${roman(n)} · ${s.year}</div><h2>${wkName}${anyLive ? ` <span class="pill live" style="vertical-align:middle">● Live</span>` : ""}</h2><p>Scores as of ${when}. ${anyLive ? "Live scores refresh about every 5 minutes while games are on." : ""}</p></div>
     <button class="morebtn" data-goweek="${s.year}|${wk}">All Lineups →</button></div>
-  ${scoreCards}
+  ${playoffBanner(s, wk)}${scoreCards}
   ${NEWS.length ? `<section style="margin:0 0 28px"><div class="vhead" style="margin-bottom:12px"><h3 style="margin:0">Top Stories</h3><button class="morebtn" data-go="news">All News →</button></div><div class="topstories">${newsCard(NEWS[0], true)}<div class="newslist">${NEWS.slice(1, 3).map((a) => newsCard(a)).join("")}</div></div></section>` : ""}
   <div class="homegrid">
     <div class="homemain">
