@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&family=Pirata+One&family=IM+Fell+English:ital@0;1&display=swap">
 <style>
 /* Layout: frosted top bar with segmented controls; one content column of grouped cards. Dark is the default; light only on an explicit light choice. */
 :root {
@@ -802,6 +802,101 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 :root[data-theme="light"] .hero { background: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.2px) 0 0 / 4px 4px, linear-gradient(90deg, hsl(var(--ha) 60% 42%) 0%, hsl(var(--ha) 55% 34%) 42%, hsl(var(--hb) 55% 34%) 58%, hsl(var(--hb) 60% 42%) 100%); }
 :root[data-theme="light"] .gbar { background: linear-gradient(90deg, hsl(var(--ha) 55% 36%), hsl(var(--hb) 55% 36%)); box-shadow: 0 8px 22px rgba(10, 26, 61, .18); }
 :root[data-theme="light"] .srmid .srlive { color: #e0352b; }
+/* ---------- The ticker, Wanted wall, Route to Laugh Tale and front page (every theme) ---------- */
+.ticker { overflow: hidden; border-block: 1px solid var(--edge); background: var(--bar); font-size: 12.5px; white-space: nowrap; }
+.ticker:empty { display: none; }
+.tkrun { display: inline-flex; align-items: center; gap: 14px; padding: 7px 0 7px 14px; animation: tk 70s linear infinite; }
+.ticker:hover .tkrun { animation-play-state: paused; }
+@keyframes tk { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } .tkrun { animation: none; } }
+.tk small { font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--muted); margin-right: 2px; }
+.tk b { font-weight: 700; } .tksep { color: var(--muted); opacity: .6; }
+.wantedwall { margin: 0 0 28px; }
+.wrow { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
+.wanted { flex: 0 0 158px; position: relative; display: grid; align-content: start; justify-items: center; gap: 2px; padding: 10px 10px 12px; scroll-snap-align: start; text-align: center; cursor: pointer; color: #3b2a14; font: inherit;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.45), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(120,80,30,.22), transparent 65%), #e9d5a8;
+  border: 1px solid #b8975c; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.25), inset 0 0 0 4px #e9d5a8, inset 0 0 0 5px #9c7a42; transform: rotate(-.6deg); }
+.wanted:nth-child(even) { transform: rotate(.7deg); }
+.wanted:hover { transform: rotate(0) translateY(-2px); }
+.wtop { font-family: "Pirata One", Georgia, serif; font-size: 25px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: #2b1d0e; }
+.wname { font-family: "IM Fell English", Georgia, serif; font-size: 15.5px; font-weight: 700; line-height: 1.15; margin-top: 6px; color: #2b1d0e; }
+.wsub { font-size: 11px; color: #6b5430; }
+.wbounty { font-family: "IM Fell English", Georgia, serif; font-size: 19px; font-weight: 700; margin-top: 4px; color: #2b1d0e; }
+.wline { font-size: 11px; color: #6b5430; }
+.stamp { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg); padding: 3px 8px; border: 2.5px solid currentColor; border-radius: 4px; font-weight: 900; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; background: rgba(233,213,168,.75); white-space: nowrap; }
+.wanted.g5 .stamp { color: #c0262d; } .wanted.sea .stamp { color: #45576b; } .wanted.sea { filter: grayscale(.45); }
+.routesec { margin: 0 0 28px; }
+.routebox { padding: 10px 14px 12px; }
+.routescroll { overflow-x: auto; }
+.route { display: block; width: 100%; min-width: 760px; height: auto; }
+.route .rsea { fill: none; stroke: var(--brass); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: .7; }
+.route .risle { cursor: pointer; }
+.route .risle ellipse { fill: var(--sunk); stroke: var(--muted); stroke-width: 1.2; }
+.route .risle.past ellipse { fill: color-mix(in srgb, var(--win) 30%, var(--sunk)); stroke: var(--win); }
+.route .risle.here ellipse { fill: var(--brass); stroke: var(--brass); }
+.route .risle.lt ellipse { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 2; }
+.route .rstar { fill: var(--gold); font-size: 12px; text-anchor: middle; }
+.route .rhere { fill: none; stroke: var(--brass); stroke-width: 2; opacity: .5; animation: pose 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pose { 50% { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .route .rhere { animation: none; } }
+.route .rname { fill: var(--ink); font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+.route .rnum { fill: var(--muted); font-size: 9px; font-weight: 800; text-anchor: middle; } .route .risle.here .rnum { fill: #fff; } .route .risle.past .rnum { fill: var(--win); }
+.route .risle.lt .rname { fill: var(--gold); font-size: 13px; }
+.route .rflag line { stroke: var(--muted); stroke-width: 1.2; } .route .rlead { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 1 3; opacity: .6; }
+.route .rflag text { fill: #fff; font-size: 8.5px; font-weight: 800; text-anchor: middle; }
+.route .risle.here .rname { fill: var(--brass); font-weight: 800; }
+.fleethead { display: flex; justify-content: space-between; margin: 8px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fleet { display: grid; grid-template-columns: 22px minmax(0, 150px) minmax(0, 1fr) 48px; gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+.fname { font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ftrack { position: relative; height: 22px; background: repeating-linear-gradient(90deg, var(--brass-soft) 0 6px, transparent 6px 12px) center / 100% 2px no-repeat; margin-right: 22px; }
+.fship { position: absolute; top: 0; font-size: 16px; line-height: 22px; }
+.fend { position: absolute; right: -22px; top: 0; font-size: 15px; line-height: 22px; }
+.fcalm { font-size: 12px; color: var(--muted); line-height: 22px; }
+.fpct { text-align: right; font-size: 13px; font-weight: 700; }
+.fleet.sunk { opacity: .55; } .fleet.champ .fname { color: var(--gold); }
+@media (max-width: 440px) { .fleet { grid-template-columns: 22px minmax(0, 92px) minmax(0, 1fr) 42px; gap: 8px; } .fname { font-size: 12.5px; } }
+.masthead { display: none; }
+
+/* ---------- Grand Line: a parchment skin over light mode, sea-chart ink and a pirate display face ---------- */
+:root[data-skin="grandline"] {
+  --bg: #eadcbc; --surface: #f6ecd3; --sunk: #ecdcb6; --ink: #2a1c0c; --muted: #7a6040; --line: #d8c497;
+  --edge: rgba(74, 48, 16, 0.18); --bar: rgba(240, 226, 194, 0.92); --seg: #fffaf0;
+  --brass: #1d5e86; --brass-soft: rgba(29, 94, 134, 0.14); --gold: #a87400; --gold-soft: rgba(168, 116, 0, 0.16);
+  --win: #2e6b2e; --loss: #a3261c; --win-bg: rgba(46, 107, 46, 0.14); --loss-bg: rgba(163, 38, 28, 0.12);
+  --silver: #6d7480; --rust: #96461f;
+}
+:root[data-theme="light"][data-skin="grandline"] body { background:
+  radial-gradient(ellipse 80% 40% at 15% 0%, rgba(255, 250, 235, .7), transparent 70%),
+  radial-gradient(ellipse 60% 50% at 100% 100%, rgba(122, 80, 30, .16), transparent 70%),
+  repeating-linear-gradient(0deg, rgba(90, 60, 20, .03) 0 1px, transparent 1px 3px),
+  repeating-linear-gradient(90deg, rgba(90, 60, 20, .02) 0 1px, transparent 1px 4px), #eadcbc fixed; }
+:root[data-skin="grandline"] .box, :root[data-skin="grandline"] .infobox { background: var(--surface); border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--edge), 0 2px 10px rgba(74, 48, 16, .10); }
+:root[data-skin="grandline"] .brand h1 { font-family: "Pirata One", Georgia, serif; font-weight: 400; letter-spacing: .01em; font-size: clamp(32px, 5.4vw, 46px); }
+:root[data-skin="grandline"] .vhead h2, :root[data-skin="grandline"] .potitle { font-family: "Pirata One", Georgia, serif; font-weight: 400; letter-spacing: .015em; }
+:root[data-skin="grandline"] .vhead h2 { font-size: clamp(30px, 5vw, 40px); }
+:root[data-skin="grandline"] h3, :root[data-skin="grandline"] .eyebrow, :root[data-skin="grandline"] .bowlhead span { font-family: "IM Fell English", Georgia, serif; letter-spacing: 0; }
+:root[data-skin="grandline"] h3 { font-size: 21px; font-weight: 400; }
+:root[data-skin="grandline"] .eyebrow { font-style: italic; font-size: 14px; text-transform: none; }
+:root[data-skin="grandline"] nav.top, :root[data-skin="grandline"] .tabs { background: rgba(74, 48, 16, .08); box-shadow: inset 0 0 0 1px var(--edge); }
+:root[data-skin="grandline"] nav.top button[aria-current="true"], :root[data-skin="grandline"] .tabs button[aria-current="true"] { background: var(--ink); color: #f6ecd3; }
+:root[data-skin="grandline"] .weekbar button[aria-current="true"] { background: var(--ink); color: #f6ecd3; }
+:root[data-skin="grandline"] .themebtn { background: var(--ink); color: #f6ecd3; }
+/* Manager and team squares as little wanted posters */
+:root[data-skin="grandline"] .badge { border-radius: 3px; box-shadow: inset 0 0 0 1.5px rgba(43, 29, 14, .55), 0 1px 2px rgba(43, 29, 14, .3); filter: sepia(.3) saturate(.85); }
+:root[data-skin="grandline"] .ticker { background: #2a1c0c; color: #f0e2c2; border: 0; font-family: "IM Fell English", Georgia, serif; font-size: 13.5px; }
+:root[data-skin="grandline"] .tk small { color: #d9b56a; font-family: var(--f-body); }
+:root[data-skin="grandline"] .tksep { color: #d9b56a; opacity: 1; }
+/* Morgans' front page: the lead story as the World Economy News */
+:root[data-skin="grandline"] .newscard.paper { background: #f3e7c9; box-shadow: inset 0 0 0 1px var(--edge), 0 3px 12px rgba(74, 48, 16, .16); }
+:root[data-skin="grandline"] .newscard.paper .masthead { display: grid; justify-items: center; gap: 2px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 3px double var(--ink); }
+:root[data-skin="grandline"] .masthead span { font-family: "Pirata One", Georgia, serif; font-size: 28px; line-height: 1; }
+:root[data-skin="grandline"] .masthead small { font-family: "IM Fell English", Georgia, serif; font-style: italic; color: var(--muted); font-size: 12px; }
+:root[data-skin="grandline"] .newscard.paper b { font-family: "IM Fell English", Georgia, serif; font-size: 24px; line-height: 1.15; font-weight: 400; }
+:root[data-skin="grandline"] .newscard.paper .dek { font-family: "IM Fell English", Georgia, serif; font-size: 15px; }
+:root[data-skin="grandline"] .ddm .k { font-family: "IM Fell English", Georgia, serif; font-size: 15px; text-transform: none; letter-spacing: 0; }
+:root[data-skin="grandline"] .routebox { background: radial-gradient(ellipse at 50% 40%, rgba(29, 94, 134, .08), transparent 70%), var(--surface); }
+:root[data-skin="grandline"] .route .rname { font-family: "IM Fell English", Georgia, serif; font-size: 12.5px; font-weight: 400; }
+:root[data-skin="grandline"] .route .risle.lt .rname { font-family: "Pirata One", Georgia, serif; font-size: 16px; }
 </style>
 
 <header class="mast">
@@ -813,6 +908,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
     <nav class="top" id="topnav" aria-label="Sections"></nav>
   </div>
 </header>
+<div class="ticker" id="ticker" aria-label="League ticker"></div>
 <div class="rail"><div class="wrap" id="rail"></div></div>
 <main class="wrap" id="app"></main>
 <footer class="wrap" id="foot"></footer>
@@ -820,12 +916,17 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data.js"></script>
 <script>
-// Light or dark: dark unless this browser chose light (remembered on this device only)
-const setTheme = (t) => { if (t === "light") document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
-  const b = document.getElementById("themebtn"); if (b) b.textContent = t === "light" ? "☾ Dark mode" : "☀ Light mode"; };
+// Dark, light or Grand Line (a parchment skin over light): dark unless this browser chose another (remembered on this device only)
+const THEMES = ["dark", "light", "grandline"], THEME_BTN = { dark: "☾ Dark mode", light: "☀ Light mode", grandline: "🏴‍☠️ Grand Line" };
+let THEME = "dark";
+const setTheme = (t) => { THEME = THEMES.includes(t) ? t : "dark"; const el = document.documentElement;
+  if (THEME === "dark") delete el.dataset.theme; else el.dataset.theme = "light";
+  if (THEME === "grandline") el.dataset.skin = "grandline"; else delete el.dataset.skin;
+  const b = document.getElementById("themebtn"); if (b) b.textContent = THEME_BTN[THEMES[(THEMES.indexOf(THEME) + 1) % THEMES.length]]; };
+const GL = () => THEME === "grandline";
 try { setTheme(localStorage.getItem("bfl-theme")); } catch { setTheme(null); }
 document.getElementById("themebtn").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  const next = THEMES[(THEMES.indexOf(THEME) + 1) % THEMES.length];
   setTheme(next); try { localStorage.setItem("bfl-theme", next); } catch {}
   if (typeof render === "function") render(); // the map and charts pick colors when drawn
 });
@@ -1356,7 +1457,7 @@ function gameHero(s, m) {
   // Two-week games get a line score by NFL week
   const sps = s.spans(m.wk), wkPts = (id, sp) => sum(((s.lineups[sp] || {})[id] || []).filter((e) => e.slot !== "BN" && e.slot !== "IR"), (e) => e.pts || 0);
   const line = sps.length > 1 ? `<table class="hline"><tr><th></th>${sps.map((sp) => `<th>Wk ${sp}</th>`).join("")}<th>T</th></tr>${[m.h, m.a].map((id) => `<tr><td>${esc(s.byId[id].abbrev || nameAt(s.byId[id], m.wk))}</td>${sps.map((sp) => `<td>${f1(wkPts(id, sp))}</td>`).join("")}<td><b>${f1(id === m.h ? m.hp : m.ap)}</b></td></tr>`).join("")}</table>` : "";
-  return `<div class="hero" style="--ha:${hue[ka]};--hb:${hue[kb]}"><span class="grab"></span><div class="hlabel">${roundName(s, m) || `Week ${m.wk}`} · ${s.year}</div>
+  return `<div class="hero" style="--ha:${hue[ka]};--hb:${hue[kb]}"><span class="grab"></span><div class="hlabel">${roundName(s, m) || `Week ${m.wk}`} · ${esc(islandOf(s, m.wk))} · ${s.year}</div>
     <div class="hgrid">${sideH(m.h, m.hp)}<div class="hstat">${status}</div>${sideH(m.a, m.ap)}</div>${line}</div>`;
 }
 // Points by position, bench and against projection, both sides on one bar like Apple's team stats
@@ -1396,11 +1497,11 @@ function weekly(s) {
   const fut = s.done ? [] : [...new Set((s.future || []).filter((m) => m.a).map((m) => m.wk))].filter((w) => !s.weeks.includes(w)).sort((a, b) => a - b), all = [...s.weeks, ...fut];
   const wk = state.week && all.includes(state.week) ? state.week : (s.done ? s.weeks[0] : s.curWeek);
   state.week = wk;
-  const bar = `<div class="weekbar" aria-label="Week">${all.map((w) => `<button data-week="${w}" class="${w > s.regWeeks ? "po" : ""}${fut.includes(w) ? " fut" : ""}" aria-current="${w === wk}">${w === bowlWeek(s) ? "🏆 Bowl" : w > s.regWeeks ? (w === bowlWeek(s) - 1 ? "Semifinals" : "Playoffs R" + (w - s.regWeeks)) : "Wk " + w}</button>`).join("")}</div>`;
+  const bar = `<div class="weekbar" aria-label="Week">${all.map((w) => `<button data-week="${w}" class="${w > s.regWeeks ? "po" : ""}${fut.includes(w) ? " fut" : ""}" aria-current="${w === wk}" title="${esc(islandOf(s, w))}">${w === bowlWeek(s) ? "🏆 Bowl" : w > s.regWeeks ? (w === bowlWeek(s) - 1 ? "Semifinals" : "Playoffs R" + (w - s.regWeeks)) : "Wk " + w}</button>`).join("")}</div>`;
   // An upcoming week: its games with each team's record now and Luffy's early read (the season ratings), not clickable yet
   if (fut.includes(wk)) { const games = s.future.filter((m) => m.wk === wk && m.a).map((m) => ({ ...m, hp: 0, ap: 0, win: null, live: false }));
     const now = Object.fromEntries(asOf(s, Math.max(...s.weeks)).rows.map((x) => [x.t.id, x]));
-    return bar + scoreList(s, wk, games, now, () => "", `Week ${wk} · Upcoming`) + `<p class="note">Not played yet. Records are as they stand now; win chances are Luffy's early read from each team's season so far and firm up once lineups are set that week.</p>`; }
+    return bar + scoreList(s, wk, games, now, () => "", `Week ${wk} · ${esc(islandOf(s, wk))} · Upcoming`) + `<p class="note">Not played yet. Records are as they stand now; win chances are Luffy's early read from each team's season so far and firm up once lineups are set that week.</p>`; }
   const ms = s.matchups.filter((m) => m.wk === wk);
   // Record as it stood after this week's game (or going into it, if it's still live)
   const rec = Object.fromEntries(asOf(s, wk).rows.map((x) => [x.t.id, x]));
@@ -1409,7 +1510,7 @@ function weekly(s) {
   const sheet = om ? (() => { const m = om;
     return `<div class="box game open${stageClass(s, m)}">${stageHead(s, m)}<button data-open="${wk}-${m.h}" aria-expanded="true" class="herobtn" title="Close">${gameHero(s, m)}</button>${gameBar(s, m)}${showdownHtml(s, m)}${gameTabBody(s, m, wk)}</div>`; })() : "";
   const byes = s.byes.filter((b) => b.wk === wk).map((b) => `<span class="pill">${esc(s.byId[b.h].name)} has a bye</span>`).join(" ");
-  const title = wk > s.regWeeks ? (wk === bowlWeek(s) ? "Championship Week" : roundName(s, ms[0] || {}) || "Playoffs") : `Week ${wk}`;
+  const title = `${wk > s.regWeeks ? (wk === bowlWeek(s) ? "Championship Week" : roundName(s, ms[0] || {}) || "Playoffs") : `Week ${wk}`} · ${esc(islandOf(s, wk))}`;
   const grid = sheet + scoreList(s, wk, ms, rec, (m) => `data-open="${wk}-${m.h}"${state.open === `${wk}-${m.h}` ? ' aria-current="true"' : ""}`, title);
   const luffy = ms.some((m) => luffyPick(s, m, m.h) || luffyPick(s, m, m.a));
   return bar + `${grid}${byes ? `<p class="note">${byes}</p>` : ""}${luffy ? `<p class="note">🍖 Luffy's Pick</p>` : ""}<p class="note">Tap a game for its stats, the Bounty Board and both lineups.${ms.some((m) => kickedAt(s.byId[m.h], wk) || kickedAt(s.byId[m.a], wk)) ? " * Kicked for inactivity: the team played on without its manager, and the game still counts on his record." : ""}${!s.done ? " Scores for the week in progress are a snapshot from when the data was last pulled." : ""}</p>`;
@@ -3557,7 +3658,7 @@ function scoreRow(s, wk, m, rec, attr) {
   const team = (id, k) => `<span class="srteam">${badge(s.byId[id], 1)}<small>${champ === id ? "🏆 " : ""}${seeded && champ !== id && s.byId[id].seed ? `<b class="seed">${s.byId[id].seed}</b>` : ""}${esc(D.managers[k] ? D.managers[k].first : "")}${kickedAt(s.byId[id], m.wk) ? "*" : ""}${rec[id] ? `<br>${recStr(rec[id])}` : ""}</small></span>`;
   const fav = teamWin(s, m, m.h), favId = fav == null ? null : fav >= 0.5 ? m.h : m.a, favP = fav == null ? null : Math.max(fav, 1 - fav);
   const sd = showdownOf(s, m);
-  const status = m.showdown ? `<b class="${m.on ? "srlive" : "srshow"}">${m.on ? "● " : "⚔️ "}Showdown</b>` : m.on ? `<b class="srlive">● Live</b>` : m.live ? `<b>In Progress</b>` : done ? `<b>Final</b>` : `<b>${roundName(s, m) || `Week ${wk}`}</b>`;
+  const status = m.showdown ? `<b class="${m.on ? "srlive" : "srshow"}">${m.on ? (GL() ? "🧭 " : "● ") : "⚔️ "}Showdown</b>` : m.on ? `<b class="srlive">${GL() ? "🧭" : "●"} Live</b>` : m.live ? `<b>In Progress</b>` : done ? `<b>Final</b>` : `<b>${roundName(s, m) || `Week ${wk}`}</b>`;
   const bone = favId && !done && luffyPick(s, m, favId) ? ` <span title="Luffy's pick">🍖</span>` : "";
   const sub = done ? (fav != null && m.win !== favId && m.win !== 0 ? `<span style="color:var(--gold);font-weight:700">Upset${sd ? " · ⚔️" : ""}</span>` : sd ? `<span class="srshow">⚔️ Showdown</span>` : roundName(s, m) || "") : favId ? `${esc(s.byId[favId].abbrev || "")} ${winPct(favP)}${bone}${m.live && leftLabel(m) ? `<span class="srleft">${leftLabel(m).replace(/^ · /, "")}</span>` : ""}` : "";
   return `<div class="srow${isBowl(s, m) ? " bowl" : st ? ` st-${st.kind}` : ""}${attr.includes("aria-current") ? " cur" : ""}" ${attr} role="button" tabindex="0">${team(m.h, ka)}<span class="srpts${dim(m.h) ? " dim" : ""}">${m.live || done ? f1(m.hp) : "–"}</span><span class="srmid">${status}<small>${sub}</small></span><span class="srpts${dim(m.a) ? " dim" : ""}">${m.live || done ? f1(m.ap) : "–"}</span>${team(m.a, kb)}</div>`;
@@ -3568,10 +3669,84 @@ function scoreList(s, wk, games, rec, rowAttr, title) {
   const my = games.filter(isMine), rest = games.filter((m) => !isMine(m)).sort((a, b) => isBowl(s, b) - isBowl(s, a));
   const keys = [...new Set(Object.values(s.byId).map((t) => mgrAt(t, wk)))].filter((k) => D.managers[k]); // every team, not just this week's games
   const picker = state.picking ? `<div class="follow">${keys.map((k) => `<button data-follow="${k}" aria-pressed="${mine === k}" title="${mine === k ? "Stop following" : "Follow"} ${esc(D.managers[k].first)}">${mbadge(k)}<small>${esc(D.managers[k].first)}</small></button>`).join("")}</div>` : "";
-  const head = `<div class="slhead"><span>${my.length ? esc(D.managers[mine].first) + "'s Game" : title}</span><button class="followbtn" data-picking aria-expanded="${!!state.picking}">${mine ? "Following" : "Follow"} ${state.picking ? "▴" : "▾"}</button></div>${picker}`;
+  const head = `<div class="slhead"><span>${my.length ? (GL() ? "👒 " : "") + esc(D.managers[mine].first) + "'s Game" : title}</span><button class="followbtn" data-picking aria-expanded="${!!state.picking}">${mine ? "Following" : "Follow"} ${state.picking ? "▴" : "▾"}</button></div>${picker}`;
   return `<div class="box slist">${head}${my.map((m) => scoreRow(s, wk, m, rec, rowAttr(m))).join("")}${my.length ? `<div class="slhead">${title}</div>` : ""}${rest.map((m) => scoreRow(s, wk, m, rec, rowAttr(m))).join("")}</div>`;
 }
 
+// ---------- The Grand Line: islands, the ticker, the Wanted wall and the route to Laugh Tale ----------
+// Each season is one voyage: week 1 is always Loguetown and the Buckaroo Bowl is always Laugh Tale, the stops in
+// story order (Elbaf, where the story is now, stays out); a longer season reaches further into the reserve
+const ISLANDS = ["Loguetown", "Reverse Mountain", "Whisky Peak", "Little Garden", "Drum Island", "Alabasta", "Jaya", "Skypiea", "Water 7", "Enies Lobby", "Thriller Bark", "Sabaody", "Fish-Man Island", "Punk Hazard", "Dressrosa", "Zou", "Whole Cake Island", "Egghead"];
+const PO_ISLANDS = ["Elbaf", "Wano"]; // the rounds before the Bowl, the last one Wano
+const islandOf = (s, wk) => (wk <= s.regWeeks ? ISLANDS[wk - 1] || `Week ${wk}` : wk >= bowlWeek(s) ? "Laugh Tale" : PO_ISLANDS[PO_ISLANDS.length - (bowlWeek(s) - wk)] || "the New World");
+// The week featured on Home and in the ticker: the one in progress, or the last one played
+const featuredWeek = (s) => (s.done ? Math.max(...s.matchups.map((m) => m.wk)) : s.curWeek);
+// Each regular-season week's top score (Rayleigh's Manager of the Week), the flag planted on its island
+function weekFlags(s) {
+  const top = {};
+  for (const m of s.matchups) { if (m.live || m.win == null || !m.a || m.wk > s.regWeeks || s.spans(m.wk).length > 1) continue;
+    for (const [id, p] of [[m.h, m.hp], [m.a, m.ap]]) if (!top[m.wk] || p > top[m.wk].p) top[m.wk] = { p, k: mgrAt(s.byId[id], m.wk) }; }
+  return top;
+}
+// A sports channel's crawl under the header: this week's scores, the latest trade, injuries that matter, the bounty leaders,
+// Luffy's favorite and the newest headline. The second copy only makes the loop seamless
+function tickerHtml() {
+  const s = S[lastYear] || D.seasons[D.seasons.length - 1]; if (!s) return "";
+  const wk = featuredWeek(s), ab = (id) => esc(s.byId[id].abbrev || s.byId[id].name), items = [];
+  for (const m of s.matchups.filter((x) => x.wk === wk && x.a)) { const fin = m.win != null && !m.live, st = playoffStage(s, m), on = fin || (m.live && (m.hp || m.ap));
+    items.push(`<span class="tk"><small>${m.on ? `${GL() ? "🧭" : "●"} LIVE` : fin ? "FINAL" : esc((st && st.name) || islandOf(s, wk)).toUpperCase()}</small> <b>${ab(m.h)}</b>${on ? ` ${f1(m.hp)}` : ""} ${on ? "–" : "vs"} <b>${ab(m.a)}</b>${on ? ` ${f1(m.ap)}` : ""}</span>`); }
+  const o = s.odds, oi = o ? o.weeks.length - 1 : -1;
+  if (o && !s.done) { const f = [...s.teams].sort((a, b) => o.t[b.id].c[oi] - o.t[a.id].c[oi])[0]; items.push(`<span class="tk">🍖 <b>Luffy's favorite:</b> ${esc(f.name)} ${pct1(o.t[f.id].c[oi])}</span>`); }
+  const tr = [...(s.trades || [])].sort((a, b) => b.wk - a.wk)[0];
+  if (tr) items.push(`<span class="tk">⇄ <b>Latest trade</b> (wk ${tr.wk}): ${Object.entries(tr.got).map(([id, g]) => `${ab(+id)} get ${g.map((x) => esc(x.split("|")[0])).join(", ")}`).join(" · ")}</span>`);
+  if (!s.done) for (const [id, ps] of Object.entries(s.rosters || {})) for (const p of ps.filter((q) => ["OUT", "INJURY_RESERVE", "SUSPENSION"].includes(q.inj) && q.pts >= 80).sort((a, b) => b.pts - a.pts).slice(0, 1))
+    items.push(`<span class="tk">🩹 <b>${esc(p.n)}</b> (${ab(+id)}) ${p.injSeason ? "out for the season" : p.inj === "INJURY_RESERVE" ? "on IR" : p.inj === "SUSPENSION" ? "suspended" : "out"}</span>`);
+  const T = Object.entries(treasuries()).filter(([k]) => D.managers[k]).sort((a, b) => b[1].total - a[1].total)[0];
+  if (T) items.push(`<span class="tk">💰 <b>${esc(D.managers[T[0]].first)}</b> leads all bounties at ${berry(T[1].total, 1)}</span>`);
+  const mw = {}; for (const r of wlog().filter((r) => r.s.year === s.year)) mw[r.x.n] = (mw[r.x.n] || 0) + bountyGain(r);
+  const most = Object.entries(mw).sort((a, b) => b[1] - a[1])[0];
+  if (most) items.push(`<span class="tk">🏴‍☠️ <b>Most Wanted</b> ${s.year}: ${esc(most[0])}, ${berry(most[1], 1)}</span>`);
+  if (NEWS[0]) items.push(`<span class="tk">📰 ${esc(NEWS[0].title)}</span>`);
+  if (!items.length) return "";
+  const run = items.join(`<span class="tksep" aria-hidden="true">${GL() ? "☠" : "•"}</span>`);
+  return `<div class="tkrun">${run}<span class="tksep" aria-hidden="true">${GL() ? "☠" : "•"}</span><span aria-hidden="true">${run}</span><span class="tksep" aria-hidden="true">${GL() ? "☠" : "•"}</span></div>`;
+}
+// This week's Bounty Board as wanted posters: the bounty on his head (his career bounty, this week's ฿10M posting included),
+// his Gear 5 line, his points once he plays, and a stamp when he goes Gear 5 or gets Seastoned
+function wantedWall(s, wk) {
+  const picks = s.matchups.filter((m) => m.wk === wk && m.a).flatMap((m) => ((gameWatch(s, m) || {}).watch || []).map((x) => ({ m, x, now: watchNow(s, m, x) })));
+  if (!picks.length) return "";
+  const poster = ({ m, x, now }) => { const fin = m.win != null && !m.live, played = now.g && now.g !== "pre" && !now.gone;
+    return `<button class="wanted${now.gear5 ? " g5" : now.seastone ? " sea" : ""}"${P[slug(x.n)] ? ` data-go="p-${slug(x.n)}"` : ""}><span class="wtop">Wanted</span><span class="wname">${esc(x.n)}</span><span class="wsub">${esc(x.pos)} · ${esc(s.byId[x.id].name)}</span>
+      <span class="wbounty">${berry(bountyOf(x.n) + (fin ? 0 : BOUNTY.posted), 1)}</span><span class="wline">${played ? `${f1(now.pts)} pts · ` : ""}Gear 5 at ${x.boomAt}</span>${now.gear5 ? `<span class="stamp">Gear 5 🔥</span>` : now.seastone ? `<span class="stamp">Seastoned 🪨</span>` : ""}</button>`; };
+  return `<section class="wantedwall"><div class="vhead" style="margin-bottom:10px"><h3 style="margin:0">Wanted: ${wk <= s.regWeeks ? `Week ${wk}` : esc(roundName(s, s.matchups.find((m) => m.wk === wk && m.a)) || "Playoffs")}'s Bounty Board</h3><button class="morebtn" data-go="ow-bounty">Most Wanted →</button></div>
+    <div class="wrow">${picks.map(poster).join("")}</div></section>`;
+}
+// The season as a voyage: every week an island on the route to Laugh Tale (the Buckaroo Bowl), the week's top scorer's
+// flag planted on each island passed, the Log Pose on this week's; then the fleet, each crew's ship as far along as
+// its title odds (a square-root scale, so long shots still leave port), crews out of it anchored in the Calm Belt
+function routeChart(s) {
+  const wk = featuredWeek(s), bw = bowlWeek(s), stops = []; for (let w = 1; w <= bw; w++) stops.push(w);
+  const W = 1000, H = 162, n = stops.length, x = (i) => 46 + (i * (W - 100)) / (n - 1), y = (i) => 70 + 22 * Math.sin(i * 1.15);
+  const flags = weekFlags(s), pts = stops.map((w, i) => [x(i), y(i)]), won = s.done && s.teams.find((t) => t.final === 1), bg = won && s.matchups.find((m) => m.wk === bw && m.tier === "WINNERS_BRACKET" && m.win === won.id);
+  if (won) flags[bw] = { k: mgrAt(won, bw), p: bg ? (bg.h === won.id ? bg.hp : bg.ap) : null, champ: true }; // the champion's flag flies over Laugh Tale
+  const path = pts.map(([a, b], i) => (i ? `S ${a - (W - 90) / (n - 1) / 2} ${b} ${a} ${b}` : `M ${a} ${b}`)).join(" ");
+  const isle = (w, i) => { const [a, b] = pts[i], end = w === bw, here = w === wk && !s.done, past = w < wk || s.done, f = flags[w];
+    const flag = f ? `<g class="rflag"><line x1="${a}" y1="${b - 9}" x2="${a}" y2="${b - 32}"/><rect x="${a}" y="${b - 33}" width="24" height="14" rx="2" style="fill:hsl(${hue[f.k]} 52% 46%)"/><text x="${a + 12}" y="${b - 23}">${esc(initials(f.k))}</text><title>${esc(islandOf(s, w))}: ${esc(D.managers[f.k].first)}, ${f.champ ? "the champion" : `the week's top score (${f1(f.p)})`}</title></g>` : "";
+    return `<g class="risle${end ? " lt" : ""}${past ? " past" : ""}${here ? " here" : ""}" data-goweek="${s.year}|${w}" role="link" tabindex="0" aria-label="${esc(islandOf(s, w))}, ${w > s.regWeeks ? esc(roundName(s, { wk: w, tier: "WINNERS_BRACKET", h: 0, a: 0 }) || "Playoffs") : `week ${w}`}">
+      ${here ? `<circle class="rhere" cx="${a}" cy="${b}" r="18"/>` : ""}<ellipse cx="${a}" cy="${b}" rx="${end ? 16 : 12}" ry="${end ? 10 : 8.5}"/><text class="${end ? "rstar" : "rnum"}" x="${a}" y="${b + 3.5}">${end ? "★" : w > s.regWeeks ? "PO" : w}</text>
+      <line class="rlead" x1="${a}" y1="${b + 10}" x2="${a}" y2="${i % 2 ? 136 : 116}"/><text class="rname" x="${a}" y="${i % 2 ? 148 : 128}">${here ? "🧭 " : ""}${esc(islandOf(s, w))}</text>${flag}</g>`; };
+  const chart = `<svg class="route" viewBox="0 0 ${W} ${H + 10}" role="img" aria-label="The ${s.year} season as a route to Laugh Tale"><path class="rsea" d="${path}"/>${stops.map(isle).join("")}</svg>`;
+  // The fleet
+  const o = s.odds, oi = o ? o.weeks.length - 1 : -1, out = new Set(s.matchups.filter((m) => m.tier === "WINNERS_BRACKET" && m.win != null && !m.live && m.a && m.win !== 0).map((m) => (m.win === m.h ? m.a : m.h)));
+  const champ = s.done && s.teams.find((t) => t.final === 1);
+  const title = (t) => (champ ? (t === champ ? 100 : 0) : o ? o.t[t.id].c[oi] : null);
+  const P2 = o && o.picture, gone = (t) => (champ ? t !== champ : out.has(t.id) || ((P2 && P2.status) || {})[t.id] === "eliminated" || (wk > s.regWeeks && !(t.seed && t.seed <= s.playoffTeams)));
+  const rows = [...s.teams].sort((a, b) => (title(b) ?? 0) - (title(a) ?? 0) || (a.seed || 99) - (b.seed || 99)).map((t) => { const p = title(t), sunk = gone(t), at = p == null ? 0 : Math.sqrt(Math.max(0, p) / 100);
+    return `<div class="fleet${sunk ? " sunk" : ""}${champ === t ? " champ" : ""}">${badge(t, 1)}<span class="fname">${esc(t.name)}</span><span class="ftrack">${sunk ? `<span class="fcalm">⚓ ${champ ? "" : "Calm Belt"}</span>` : `<span class="fship" style="left:calc(${(at * 100).toFixed(1)}% - 9px)" title="${p == null ? "" : pct1(p)}">⛵</span>`}<span class="fend">🏝️</span></span><span class="fpct num">${champ === t ? "🏆" : p == null ? "–" : sunk ? "—" : pct1(p)}</span></div>`; }).join("");
+  return `<section class="routesec"><div class="vhead" style="margin-bottom:10px"><div><h3 style="margin:0">The Route to Laugh Tale</h3><p class="muted" style="margin:2px 0 0">${s.done ? `${esc(champ ? champ.name : "")} reached Laugh Tale.` : `${wk > s.regWeeks ? esc(roundName(s, s.matchups.find((m) => m.wk === wk && m.tier === "WINNERS_BRACKET") || {}) || "Playoffs") : `Week ${wk}`}: ${esc(islandOf(s, wk))}. Flags mark each week's top score.`}</p></div><button class="morebtn" data-go="odds">Title Odds →</button></div>
+    <div class="box routebox"><div class="routescroll">${chart}</div><div class="fleethead"><span>The fleet</span><span>Title odds</span></div>${rows}</div></section>`;
+}
 // Home's playoff banner in a postseason week: the road to the Bowl (or Championship Week), the field with seeds, who's
 // alive and each one's title odds, and the Bum Bowl watch, so the playoffs open the page like the NFL's do
 function playoffBanner(s, wk) {
@@ -3641,10 +3816,11 @@ function home() {
   const champ = prev && prev.teams.find((t) => t.final === 1);
   const fav = o ? [...s.teams].sort((a, b) => odd(b.id) - odd(a.id))[0] : rows[0].t;
 
-  return `<div class="vhead"><div><div class="eyebrow">Buckaroo Bowl ${roman(n)} · ${s.year}</div><h2>${wkName}${anyLive ? ` <span class="pill live" style="vertical-align:middle">● Live</span>` : ""}</h2><p>Scores as of ${when}. ${anyLive ? "Live scores refresh about every 5 minutes while games are on." : ""}</p></div>
+  return `<div class="vhead"><div><div class="eyebrow">Buckaroo Bowl ${roman(n)} · ${s.year} · ${esc(islandOf(s, wk))}</div><h2>${wkName}${anyLive ? ` <span class="pill live" style="vertical-align:middle">${GL() ? "🧭" : "●"} Live</span>` : ""}</h2><p>Scores as of ${when}. ${anyLive ? "Live scores refresh about every 5 minutes while games are on." : ""}</p></div>
     <button class="morebtn" data-goweek="${s.year}|${wk}">All Lineups →</button></div>
-  ${playoffBanner(s, wk)}${scoreCards}
-  ${NEWS.length ? `<section style="margin:0 0 28px"><div class="vhead" style="margin-bottom:12px"><h3 style="margin:0">Top Stories</h3><button class="morebtn" data-go="news">All News →</button></div><div class="topstories">${newsCard(NEWS[0], true)}<div class="newslist">${NEWS.slice(1, 3).map((a) => newsCard(a)).join("")}</div></div></section>` : ""}
+  ${playoffBanner(s, wk)}${scoreCards}${wantedWall(s, wk)}
+  ${NEWS.length ? `<section style="margin:0 0 28px"><div class="vhead" style="margin-bottom:12px"><h3 style="margin:0">Top Stories</h3><button class="morebtn" data-go="news">All News →</button></div><div class="topstories">${newsCard(NEWS[0], true, true)}<div class="newslist">${NEWS.slice(1, 3).map((a) => newsCard(a)).join("")}</div></div></section>` : ""}
+  ${routeChart(s)}
   <div class="homegrid">
     <div class="homemain">
     <section><h3>Standings</h3>${table}<p class="note">${s.done ? "Final standings." : `Dashed line marks the playoff cut. Odds update after each finished week; arrows show the change in playoff odds.${markKey(s, rows.map((x) => x.t.id))}`}</p></section>
@@ -3658,7 +3834,7 @@ function home() {
       </div>` : ""}
       ${stars.length ? `<div class="box rec"><div class="k">Stars of ${wkName.startsWith("Week") ? wkName : "the Week"}</div><ol class="swing">${starList}</ol>${blunder && blunder.p.pts >= 10 ? `<div class="ctx">Bench blunder: ${pn(blunder.p.n)} scored ${f1(blunder.p.pts)} on ${esc(blunder.t.name)}'s bench.</div>` : ""}</div>` : ""}
       ${movers}
-      ${allPosts().length ? `<div class="box rec"><div class="k">From the Feed</div><div class="feed">${allPosts().slice(0, 3).map((x) => postHtml(x.p, x.a)).join("")}</div><button class="morebtn" data-go="social">Open Social →</button></div>` : ""}
+      ${allPosts().length ? `<div class="box rec ddm"><div class="k">${GL() ? "🐌 Den Den Mushi" : "From the Feed"}</div><div class="feed">${allPosts().slice(0, 4).map((x) => postHtml(x.p, x.a)).join("")}</div><button class="morebtn" data-go="social">Open Social →</button></div>` : ""}
     </div>
   </div>`;
 }
@@ -3675,7 +3851,7 @@ const PROFILE = {};
 for (const a of ALL_NEWS) if (a.type === "profile" && a.mgr && !PROFILE[a.mgr]) PROFILE[a.mgr] = a;
 const NEWS_TYPE = { regseason: "Regular Season Review", playoffs: "Playoff Preview", ladder: "Bum Bowl Preview", team: "Season in Review", card: "Report Card", veto: "Buster Call", grades: "Report Card", recap: "Weekly Recap", trade: "Trade", review: "Season in Review", draft: "Draft", preview: "Week Preview", final: "Final Word" };
 const newsWhen = (a) => (a.type === "regseason" ? `${a.year} · After Week ${(S[a.year] || {}).regWeeks || a.wk}` : a.type === "playoffs" || a.type === "ladder" ? `${a.year} · Postseason` : a.type === "team" ? `${a.year} · ${esc(((S[a.year] || {}).byId || {})[a.tid] ? S[a.year].byId[a.tid].name : "Team")}` : a.type === "card" ? `${a.year} · ${a.year >= 2026 ? "Report Cards" : "Postseason Report Card"}` : a.type === "grades" ? `${a.year} · ${a.stage === "final" ? "Final Grades" : "Regular Season Grades"}` : a.type === "review" ? `${a.year} Season` : a.type === "draft" ? `${a.year} Draft · The Reverie` : a.type === "preview" ? `${a.year} · Week ${a.wk} Preview` : a.type === "final" ? `${a.year} · Week ${a.wk} Final Word` : a.type === "trade" ? `${a.year} · Before Week ${a.wk}` : a.type === "veto" ? `${a.year} · Week ${a.wk} · Breaking` : `${a.year} · Week ${a.wk}`);
-const newsCard = (a, big) => `<button class="box newscard${big ? " big" : ""}" data-go="news-${a.id}"><span class="pill${a.type === "trade" ? " gold" : a.type === "veto" ? " l" : ""}">${NEWS_TYPE[a.type]}</span><b>${esc(a.title)}</b><span class="dek">${esc(a.dek)}</span><small class="muted">${bylineOf(a) ? `${esc(bylineOf(a).name)} · ` : ""}${newsWhen(a)}</small></button>`;
+const newsCard = (a, big, paper) => `<button class="box newscard${big ? " big" : ""}${paper ? " paper" : ""}" data-go="news-${a.id}">${paper ? `<span class="masthead" aria-hidden="true"><span>World Economy News</span><small>Morgans, publisher · ${esc(stamp(a.created || D.built).split(",").slice(0, 2).join(","))}</small></span>` : ""}<span class="pill${a.type === "trade" ? " gold" : a.type === "veto" ? " l" : ""}">${NEWS_TYPE[a.type]}</span><b>${esc(a.title)}</b><span class="dek">${esc(a.dek)}</span><small class="muted">${bylineOf(a) ? `${esc(bylineOf(a).name)} · ` : ""}${newsWhen(a)}</small></button>`;
 const hasLogo = (t) => t && t.logo && !/\/images\/default|\/default[^/]*$/.test(t.logo);
 const teamAva = (t, cls = "") => (hasLogo(t) ? `<span class="tava ${cls}"><img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nologo')">${badge(t)}</span>` : badge(t));
 const avatarHue = (handle) => [...handle].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 360, 7);
@@ -4077,13 +4253,16 @@ function oddsView() {
 
 // ---------- Render ----------
 function render() {
-  chrome();
+  chrome(); $("#ticker").innerHTML = tickerHtml();
   if (mapObj) { mapObj.remove(); mapObj = null; }
   const v = state.view;
   $("#app").innerHTML = sectionTabs(v) + (v === "season" ? seasonView() : v === "mgr" ? mgrView() : v === "managers" ? managers() : v === "players" ? playersView() : v === "leaders" ? leadersView() : v === "player" ? playerView() : v === "home" ? home() : v === "news" ? newsView() : v === "rankings" ? rankingsView() : v === "article" ? articleView() : v === "social" ? socialView() : v === "odds" ? oddsView() : v === "map" ? mapView() : v === "overrated" ? overratedView() : v === "transactions" ? txView() : v === "h2h" ? h2h() : v === "ratings" ? ratingsView() : v === "records" ? records() : v === "award" ? awardView() : v === "ow" ? owView() : v === "user" ? userView() : v === "laughtale" ? laughTaleView() : v === "ltclass" ? ltClassView() : v === "game" ? gameView() : v === "awards" ? awardsView("p") : v === "mgrawards" ? awardsView("m") : trophies());
   document.title = "Buckaroo League History";
   if (v === "map") initMap();
   if (v === "season") setTimeout(celebrate, 200);
+  // On a phone the route scrolls sideways: open it on this week's island
+  const rs = $(".routescroll"), here = rs && rs.querySelector(".risle.here");
+  if (here) rs.scrollLeft = here.getBoundingClientRect().left - rs.getBoundingClientRect().left - rs.clientWidth / 2;
   const cur = $(".yr[aria-current=true]"); if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 // Score rows are divs with role="button", so Enter and Space open them too
