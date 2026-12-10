@@ -294,7 +294,7 @@ ol.bums li { counter-increment: r; }
 #map.glmap .leaflet-popup-content-wrapper, #map.glmap .leaflet-popup-tip { background: #f3e7c9; color: #2a1c0c; box-shadow: 0 3px 12px rgba(42, 28, 12, .35); }
 #map.glmap .pinstack .badge { box-shadow: 0 0 0 2px #f3e7c9, 0 2px 6px rgba(42, 28, 12, .5); }
 #map.glmap .pinstack::after { content: "✕"; position: absolute; left: 50%; top: 100%; transform: translate(-50%, -2px); color: #a3261c; font: 700 16px/1 Georgia, serif; text-shadow: 0 0 2px #f3e7c9; }
-#map.glmap .pinstack { position: relative; } #map.glmap .pinstack .was { opacity: .6; }
+#map.glmap .pinstack { position: relative; } #map.glmap .pinstack:not(:has(> span:not(.was)))::after { content: none; } #map.glmap .pinstack .was { opacity: .6; }
 .glchart { position: absolute; inset: 0; z-index: 460; pointer-events: none; }
 .glrose { position: absolute; top: 14px; right: 14px; width: 78px; height: 78px; opacity: .85; }
 .glcart { position: absolute; left: 14px; bottom: 26px; padding: 6px 14px 7px; background: #f3e7c9; border: 2px solid #2a1c0c; outline: 1px solid #2a1c0c; outline-offset: 3px; text-align: center; color: #2a1c0c; }
@@ -547,6 +547,7 @@ td.ru { font-size: 12.5px; white-space: nowrap; }
 @media (max-width: 520px) { .roster .acq { display: none; } }
 .roster .rgroup th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 14px; background: none; }
 #app svg[data-zoom] { cursor: zoom-in; }
+#zoomview .toon { width: min(560px, 82vw); max-width: none; }
 #zoomview { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 #zoomview[hidden] { display: none; }
 .zv-on, .zv-on body { overflow: hidden; }
@@ -3466,14 +3467,14 @@ function playerToon(p) {
   let t = null; if (s) { const L = s.lineups[wk] || {}; for (const id in L) if (L[id].some((e) => sameName(e.n, p.n))) t = s.byId[id]; }
   const h = t ? hue[mgrAt(t, wk)] ?? 210 : 0, sat = t ? 60 : 0, id = "pc" + p.k.replace(/[^a-z0-9]/g, "");
   const bg = t ? `hsl(${h} 55% 45%)` : "#8a8a8a";
-  if (p.pos === "D/ST") return p.pro ? `<svg class="toon" viewBox="0 0 350 254" role="img" aria-label="${esc(p.n)}"><defs><radialGradient id="${id}g" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${bg}" stop-opacity=".45"/><stop offset="1" stop-color="${bg}" stop-opacity="0"/></radialGradient></defs><rect width="350" height="254" fill="url(#${id}g)"/><image href="https://a.espncdn.com/i/teamlogos/nfl/500/${esc(p.pro.toLowerCase())}.png" x="85" y="37" width="180" height="180" onerror="this.closest('.ibimg').remove()"/></svg>` : "";
+  if (p.pos === "D/ST") return p.pro ? `<svg class="toon" data-zoom="p:${p.k}" viewBox="0 0 350 254" role="img" aria-label="${esc(p.n)}"><defs><radialGradient id="${id}g" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${bg}" stop-opacity=".45"/><stop offset="1" stop-color="${bg}" stop-opacity="0"/></radialGradient></defs><rect width="350" height="254" fill="url(#${id}g)"/><image href="https://a.espncdn.com/i/teamlogos/nfl/500/${esc(p.pro.toLowerCase())}.png" x="85" y="37" width="180" height="180" onerror="this.closest('.ibimg').remove()"/></svg>` : "";
   const eid = (D.espnIds || {})[p.n] || (p.names || []).map((n) => (D.espnIds || {})[n]).find(Boolean);
   if (!eid) return "";
   // The team color as a ramp from shadow to highlight, so the photo's shading carries into the new color
   const [d, m, l] = [rgbOf(h, sat, 22), rgbOf(h, sat, 44), rgbOf(h, sat, 78)], tv = (i) => `${(d[i] * 0.7 + m[i] * 0.3).toFixed(3)} ${m[i].toFixed(3)} ${l[i].toFixed(3)}`;
   const label = t ? esc(String(t.abbrev || "BFL").slice(0, 4)) : "FA";
   const src = `https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${eid}.png&amp;w=350&amp;h=254`;
-  return `<svg class="toon" viewBox="0 0 350 254" role="img" aria-label="${esc(p.n)} in ${t ? `${esc(t.name)} colors` : "Impel Down gray (a free agent)"}"><defs>
+  return `<svg class="toon" data-zoom="p:${p.k}" viewBox="0 0 350 254" role="img" aria-label="${esc(p.n)} in ${t ? `${esc(t.name)} colors` : "Impel Down gray (a free agent)"}"><defs>
     <radialGradient id="${id}g" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="${bg}" stop-opacity=".38"/><stop offset="1" stop-color="${bg}" stop-opacity="0"/></radialGradient>
     <filter id="${id}f" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.5" result="soft"/><feColorMatrix in="soft" type="saturate" values="1.25" result="sat"/>
       <feComponentTransfer in="sat" result="flat"><feFuncR type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/><feFuncG type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/><feFuncB type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/></feComponentTransfer>
@@ -4607,13 +4608,16 @@ window.addEventListener("hashchange", () => { if (!history.state) { parseHash();
 function zoomOpen(z) {
   const [kind, v] = z.split(":"), y = +v;
   let art, title, sub, go;
-  if (kind === "r") { const s = S[y], c = s && s.teams.find((t) => t.final === 1); if (!c) return;
+  // A player's photo, full size: its own filter and mask ids (z), since the page's copies keep theirs
+  if (kind === "p") { const p = P[v]; if (!p) return; art = playerToon(p).replace(/(id="|url\(#)(pc[a-z0-9]+)/g, "$1$2z"); if (!art) return;
+    title = esc(p.n); sub = `${esc((POS_NAME[p.pos] || p.pos).replace(/^./, (c) => c.toUpperCase()))}${NFL_TEAMS[p.pro] ? ` · ${esc(NFL_TEAMS[p.pro])}` : ""}</small><small>${toonCaption(p)}`; go = null; }
+  else if (kind === "r") { const s = S[y], c = s && s.teams.find((t) => t.final === 1); if (!c) return;
     art = ringArt(y); title = `Buckaroo Bowl ${roman(y - D.firstYear + 1)} ring`; sub = `${esc(nameAt(c, s.regWeeks))} · ${mgrName(c.mgr)} · ${y}</small><small>${ringDesign(y)}`; go = `bowl-${y}`; }
   else { const a = trInfo(v); if (!a.nm) return; art = trophy(v); title = v === "bowl" ? "The Buckaroo Bowl trophy" : `The ${esc(a.nm)} trophy`.replace("The The", "The");
     sub = v === "bowl" ? "Awarded to the league champion" : `${a.mgr ? "Manager" : "Player"} award · ${esc(a.cat)}`; go = a.go; }
   let el = document.getElementById("zoomview");
   if (!el) { el = document.createElement("div"); el.id = "zoomview"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.appendChild(el); }
-  el.innerHTML = `<div class="zv-card"><button class="zv-x" type="button" aria-label="Close">✕</button>${art}<div class="zv-cap"><b>${title}</b><small>${sub}</small><button class="mlink" data-go="${go}">Read the article →</button></div></div>`;
+  el.innerHTML = `<div class="zv-card"><button class="zv-x" type="button" aria-label="Close">✕</button>${art}<div class="zv-cap"><b>${title}</b><small>${sub}</small>${go ? `<button class="mlink" data-go="${go}">Read the article →</button>` : ""}</div></div>`;
   el.hidden = false; document.documentElement.classList.add("zv-on");
 }
 function zoomClose() { const el = document.getElementById("zoomview"); if (el) el.hidden = true; document.documentElement.classList.remove("zv-on"); }
