@@ -10,7 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
-const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, playoffWeekFacts, postseasonHistory, mgrAt } = require("./news");
+const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, D, playoffWeekFacts, postseasonHistory, mgrAt } = require("./news");
 
 const MODEL = "claude-sonnet-5-5"; // short posts, many times a game day; the articles stay on Opus
 const MAX_BATCHES_PER_DAY = 20;    // keeps a wild Sunday's cost predictable
@@ -243,7 +243,16 @@ if (before && before.rinj) {
 const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "SHOWDOWN", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "BIG PLAY", "TURNOVER", "ODDS", "MOVE"];
 const gain = (e) => +((e.match(/\+([\d.]+)/) || [])[1] || 0);
 events.sort((a, b) => ORDER.findIndex((k) => a.startsWith(k)) - ORDER.findIndex((k) => b.startsWith(k)) || gain(b) - gain(a)).splice(10);
-if (!events.length) { console.log(before && before.wk === W ? "Nothing new since the last update." : "First snapshot saved."); save(); process.exit(0); }
+// Between games the timeline doesn't go quiet: once a day on a day without NFL games, at an hour picked by the date
+// (11am to 8pm ET), a batch of chatter: replies and quote tweets to the last day's posts, hot takes, engagement bait,
+// the way Twitter fills the dead days (Sonny wanted threads and real-Twitter randomness between game days)
+const etDay = (t) => new Date(t).toLocaleDateString("en-US", { timeZone: "America/New_York" }), todayET = etDay(Date.now());
+const etHour = +new Date().toLocaleString("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" });
+const chatHour = 11 + ([...todayET].reduce((x, c) => x * 31 + c.charCodeAt(0), 7) % 10);
+const chatted = (() => { try { return (JSON.parse(fs.readFileSync(FEED, "utf8")).chatter || []).includes(todayET); } catch { return false; } })();
+const CHAT = !events.length && !cur.done && before && !(cur.kicks || []).some((k) => etDay(k) === todayET) && etHour >= chatHour && etHour < 22 && !chatted;
+if (!events.length && !CHAT) { console.log(before && before.wk === W ? "Nothing new since the last update." : "First snapshot saved."); save(); process.exit(0); }
+if (CHAT) console.log(`Between-games chatter (${todayET}, after ${chatHour}:00 ET)`);
 // Award namesakes on the timeline: now and then (about one batch in three, at most two a day, checked below) the namesake
 // of a position award reacts when a player in its race (top three so far) makes a play, the way legends chime in
 const POS_AWARD = { QB: "nami", RB: "sanji", WR: "zoro", TE: "franky", K: "usopp", "D/ST": "jinbe" };
@@ -274,7 +283,9 @@ const POSTS = { type: "object", additionalProperties: false, required: ["posts"]
   required: SOCIAL.items.required.filter((k) => k !== "when").concat("minutes_ago"),
   properties: { ...Object.fromEntries(Object.entries(SOCIAL.items.properties).filter(([k]) => k !== "when")), minutes_ago: { type: "integer" }, event: { type: "integer" } } } } } };
 POSTS.properties.posts.items.required.push("event");
-const recent = feed.social.slice(-10);
+// What the timeline has been saying: the live feed's last posts, and for chatter the last day of every story's posts too
+const recent = CHAT ? [...D.news.articles.flatMap((a) => a.social || []), ...feed.social].filter((p) => p.at && Date.now() - new Date(p.at).getTime() < 30 * 3600e3 && new Date(p.at).getTime() <= Date.now() && p.text)
+  .sort((a, b) => a.at.localeCompare(b.at)).slice(-20) : feed.social.slice(-10);
 const scoreboard = games.map((m) => `${(stageOf(cur, m) || {}).name ? `${stageOf(cur, m).name} (${stageOf(cur, m).stakes}): ` : ""}${team(m.h)} ${m.hp} vs ${team(m.a)} ${m.ap}${m.win != null ? " (final)" : m.psim != null ? `, ${nameAt(cur.byId[m.h], W)} win chance ${pct(m.psim)}` : ""}`);
 // Every starter's game status, so a post never waits on a player who already played (or cheers one who hasn't)
 const where = (id) => { const by = { done: [], on: [], pre: [] }; for (const p of starters(id)) if (p.g) by[p.g].push(`${p.n}${p.g === "pre" ? "" : ` ${p.pts}`}${p.inj ? ` (${injured(p.inj)})` : ""}`);
@@ -305,6 +316,21 @@ ${lineups.length ? `\nStarters by game status:\n${lineups.join("\n")}\n` : ""}${
 ${cameo ? `\nOne of the posts comes from an award's namesake: ${cameo.who.name} (${cameo.who.handle}, kind pundit, heat 2 to 5), the namesake of the ${cameo.award} award, reacting to event ${cameo.i + 1} because ${cameo.player} is in the race for it (${cameo.race.join("; ")}). In character (${cameo.who.style}), a short reaction the way a legend chimes in on someone chasing his award. Stay fully in character: their own voice, quirks and obsessions (Zoro lost but certain, Nami counting berries, Sanji\'s kitchen, Usopp\'s tall tales, Karoo mostly quacks), never a generic sports take that anyone could have written; a parody that never quotes the series.\n` : ""}Recent live posts, so you don't repeat them; reply to one or quote-tweet it with reply_to or quote_of set to its number (101 and up), or to a post in your own batch by its number from 1, the way the timeline argues back and forth:
 ${recent.map((p, i) => `${101 + i}. ${p.author} (${p.handle}): ${p.text}`).join("\n") || "(none yet)"}`;
 
+// Between-games chatter: no events, just the timeline being the timeline
+const standing = cur.teams.map((t) => { const P = cur.odds && cur.odds.picture, st = P && (P.status || {})[t.id]; return `${team(t.id)} ${t.w}-${t.l}${t.t ? `-${t.t}` : ""}${t.seed ? `, seed ${t.seed}` : ""}${st ? `, ${st}` : ""}`; });
+const chatAsk = `It's ${clock} ET in week ${W}, a day without NFL games, and the league's timeline doesn't go quiet. Write 5 to 8 posts of between-games chatter, the way Twitter fills a dead day:
+- About half answer the recent posts below with reply_to or quote_of (their numbers, 101 and up), or each other (your own posts by number from 1): rival fans picking a fight in a team account's replies, ratio attempts, digging up a bad take and quote-tweeting it, a two- or three-post argument between fan bases, a panelist getting dunked on for a pick.
+- The rest are fresh posts with no news hook, the stuff real timelines are made of: engagement bait ("Name a worse lineup decision this season. I'll wait.", "Rank the 8 teams, wrong answers only", "Reply with your team and I'll tell you how it ends"), hot takes, a smug stat flex, a fan posting through a bad week, a shitpost, a prediction someone will regret. Don't copy those examples; find the league's own versions.
+Fan bases move as packs. Keep it about the fantasy teams, the standings and the managers' football decisions, same rules as always; use only the facts below and the posts, never invent a result or a move. event is 0 for every post; minutes_ago 0 to 90.
+
+Standings:
+${standing.join("\n")}
+
+This week's games:
+${scoreboard.join("\n")}
+${(() => { const x = missingStars(cur, W); return x.length ? `\nStars teams are without:\n${x.join("\n")}\n` : ""; })()}
+Recent posts (reply or quote with these numbers):
+${recent.map((p, i) => `${101 + i}. ${p.author} (${p.handle}): ${p.text}`).join("\n") || "(none yet)"}`;
 (async () => {
   const client = new Anthropic();
   try {
@@ -316,15 +342,17 @@ ${recent.map((p, i) => `${101 + i}. ${p.author} (${p.handle}): ${p.text}`).join(
       cache_control: { type: "ephemeral" },
       system: SYSTEM,
       output_config: { effort: "low", format: { type: "json_schema", schema: POSTS } },
-      messages: [{ role: "user", content: ask }],
+      messages: [{ role: "user", content: CHAT ? chatAsk : ask }],
     });
     if (res.stop_reason !== "end_turn") { console.log(`::warning::Live posts: stopped (${res.stop_reason}), skipping`); save(); return; }
     const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
     const t = Date.now();
     // Posts about a roster move go up shortly after the move itself; the rest within the last 15 minutes
-    const when = (p) => { const m = moveAt[events[p.event - 1]], ago = Math.min(14, Math.max(0, p.minutes_ago)); return m ? Math.min(t, m + (3 + (14 - ago) * 4) * 60e3) : t - ago * 60e3; };
-    feed.social.push(...threadPosts(out.posts, recent, true).map(({ minutes_ago, event, ...p }) => ({ ...p, about: (events[event - 1] || "").startsWith("MOVE") ? "move" : "game", at: new Date(when({ minutes_ago, event })).toISOString() })));
+    for (const p of out.posts) for (const n of [p.reply_to, p.quote_of]) { const r = n >= 101 && recent[n - 101]; if (r && r.at) p.minutes_ago = Math.min(p.minutes_ago, Math.max(0, Math.floor((t - new Date(r.at).getTime()) / 60e3) - 2)); }
+    const when = (p) => { const m = moveAt[events[p.event - 1]], ago = Math.min(CHAT ? 90 : 14, Math.max(0, p.minutes_ago)); return m ? Math.min(t, m + (3 + (14 - ago) * 4) * 60e3) : t - ago * 60e3; };
+    feed.social.push(...threadPosts(out.posts, recent, true).map(({ minutes_ago, event, ...p }) => ({ ...p, about: CHAT ? "chatter" : (events[event - 1] || "").startsWith("MOVE") ? "move" : "game", at: new Date(when({ minutes_ago, event })).toISOString() })));
     feed.batches.push(new Date(t).toISOString());
+    if (CHAT) (feed.chatter = feed.chatter || []).push(todayET);
     // Token use per call, cached input included, for working out what live posts cost
     (feed.usage = feed.usage || []).push({ at: new Date(t).toISOString(), model: res.model, ...{ input: res.usage.input_tokens, output: res.usage.output_tokens, cache_write: res.usage.cache_creation_input_tokens || 0, cache_read: res.usage.cache_read_input_tokens || 0 } });
     fs.mkdirSync(NEWS, { recursive: true });
