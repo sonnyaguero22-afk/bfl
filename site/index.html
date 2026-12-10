@@ -856,6 +856,13 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .fleet.sunk { opacity: .55; } .fleet.champ .fname { color: var(--gold); }
 @media (max-width: 440px) { .fleet { grid-template-columns: 22px minmax(0, 92px) minmax(0, 1fr) 42px; gap: 8px; } .fname { font-size: 12.5px; } }
 .masthead { display: none; }
+.haki { display: grid; gap: 6px; padding: 4px 0; }
+.hk { display: grid; grid-template-columns: 112px minmax(40px, 1fr) 28px 62px; gap: 8px; align-items: center; font-size: 12.5px; }
+.hkbar { height: 6px; border-radius: 99px; background: var(--sunk); overflow: hidden; } .hkbar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brass), var(--gold)); }
+.hk b { text-align: right; } .hk small { color: var(--muted); }
+.fruit { display: inline-block; font-size: 12px; font-weight: 600; color: #8e4ec6; white-space: nowrap; }
+:root[data-skin="grandline"] .fruit { color: #6b2f8a; font-family: "IM Fell English", Georgia, serif; font-size: 13px; }
+.gltable td { white-space: nowrap; } .glname { display: inline-flex; align-items: center; gap: 6px; }
 
 /* ---------- Grand Line: a parchment skin over light mode, sea-chart ink and a pirate display face ---------- */
 :root[data-skin="grandline"] {
@@ -1881,9 +1888,97 @@ function trophies() {
     <section><h3>Rings by Manager</h3>${champs.length ? `<div class="box scroll"><table><tbody>${champs.map(([k, n]) => `<tr><td><button class="mlink team" data-go="mgr-${k}">${mbadge(k)}<b>${mgrName(k)}</b></button></td><td class="n rings">${"🏆".repeat(n)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">No completed seasons loaded yet. Champions show up here as past seasons are added.</p>`}</section>`;
 }
 
+// ---------- Haki, Devil Fruits and the Four Emperors: lore from the numbers ----------
+// Haki, three ratings per manager and season, each a percentile against every manager-season since 2023 (so 90 means
+// better than 90% of them): Observation for lineup calls (starter points as a share of the best lineup he could have
+// set), Armament for raw power (the share of the week's other teams his score beat), Conqueror's for the big moments
+// (games decided by under 10, playoff games and Showdowns, with three .500 games added so 2-0 doesn't read as perfect)
+const HAKI_KINDS = [["obs", "👁️", "Observation", "Lineup calls: starter points as a share of the best lineup he could have set"], ["arm", "🛡️", "Armament", "Raw power: the share of the week's other teams his score beat"], ["con", "👑", "Conqueror's", "The big moments: games decided by under 10, playoff games and Showdowns"]];
+const hakiTier = (v) => (v >= 90 ? "Master" : v >= 75 ? "Advanced" : v >= 50 ? "Trained" : v >= 25 ? "Awakened" : "Dormant");
+// The best lineup from a week's roster: each slot's position, then the flexes (FLEX takes RB/WR/TE; a superflex, OP, any of those or a QB)
+function bestLineup(es) {
+  const st = es.filter((e) => e.slot !== "BN" && e.slot !== "IR"), used = new Set(), FX = { FLEX: ["RB", "WR", "TE"], OP: ["QB", "RB", "WR", "TE"] };
+  const take = (ok) => { const c = es.filter((e) => e.slot !== "IR" && !used.has(e) && ok(e)).sort((a, b) => (b.pts || 0) - (a.pts || 0))[0]; if (c) used.add(c); return c ? c.pts || 0 : 0; };
+  let pts = 0;
+  for (const sl of st.filter((e) => !FX[e.slot])) pts += take((e) => e.pos === sl.slot);
+  for (const sl of st.filter((e) => FX[e.slot])) pts += take((e) => FX[sl.slot].includes(e.pos));
+  return pts;
+}
+let HAKI = null;
+function hakiAll() {
+  if (HAKI) return HAKI;
+  const raw = {}; // raw[year][k] = { obs: [actual, best], arm: [beat, of], con: [w, g] }
+  for (const s of D.seasons) {
+    const R = (raw[s.year] = {}), at = (k) => (R[k] = R[k] || { obs: [0, 0], arm: [0, 0], con: [0, 0], g: 0 });
+    for (const m of s.played.filter((x) => x.a)) {
+      const sps = s.spans(m.wk), single = sps.length === 1, all = single ? s.played.filter((x) => x.wk === m.wk && x.a).flatMap((x) => [x.hp, x.ap]) : null;
+      const close = Math.abs(m.hp - m.ap) < 10 || (m.tier && m.tier !== "NONE") || m.showdown || ((s.showdowns || {})[`${m.wk}-${m.h}-${m.a}`]);
+      for (const [id, me] of [[m.h, m.hp], [m.a, m.ap]]) { const k = mgrAt(s.byId[id], m.wk); if (!D.managers[k] || k === "nomanager") continue; const r = at(k); r.g++;
+        for (const sp of sps) { const es = (s.lineups[sp] || {})[id] || []; r.obs[0] += sum(es.filter((e) => e.slot !== "BN" && e.slot !== "IR"), (e) => e.pts || 0); r.obs[1] += bestLineup(es); }
+        if (all) { r.arm[0] += all.filter((p) => p < me).length + 0.5 * (all.filter((p) => p === me).length - 1); r.arm[1] += all.length - 1; }
+        if (close) { r.con[1]++; if (m.win === id) r.con[0]++; else if (m.win === 0) r.con[0] += 0.5; } } }
+  }
+  const val = { obs: (r) => (r.obs[1] ? r.obs[0] / r.obs[1] : null), arm: (r) => (r.arm[1] ? r.arm[0] / r.arm[1] : null), con: (r) => (r.con[0] + 1.5) / (r.con[1] + 3) };
+  const pool = Object.values(raw).flatMap((R) => Object.values(R)).filter((r) => r.g >= 4);
+  const pctl = (key, v) => { const xs = pool.map(val[key]).filter((x) => x != null); return v == null || !xs.length ? null : Math.round((100 * (xs.filter((x) => x < v).length + 0.5 * xs.filter((x) => x === v).length)) / xs.length); };
+  const out = {};
+  for (const [y, R] of Object.entries(raw)) for (const [k, r] of Object.entries(R)) if (r.g) (out[y] = out[y] || {})[k] = { g: r.g, raw: { obs: val.obs(r), arm: val.arm(r), con: val.con(r), close: `${r.con[0]}-${r.con[1] - r.con[0]}` }, obs: pctl("obs", val.obs(r)), arm: pctl("arm", val.arm(r)), con: pctl("con", val.con(r)) };
+  return (HAKI = out);
+}
+const hakiOf = (k, y) => (hakiAll()[y] || {})[k] || null;
+// Devil Fruits: each season every manager "eats" the fruit that fits how he played, by his standout trait in that
+// season (how far above the league he was, in standard deviations), one fruit per manager and no fruit twice
+const FRUITS = {
+  ope: ["Ope Ope no Mi", "Op-Op Fruit", "Opens a Room and swaps whatever is inside it: the season's busiest trader."],
+  hana: ["Hana Hana no Mi", "Flower-Flower Fruit", "Sprouts extra hands anywhere: the one grabbing everything on the waiver wire."],
+  gura: ["Gura Gura no Mi", "Tremor-Tremor Fruit", "Shakes the whole sea: the league's heaviest hitter, week after week."],
+  goro: ["Goro Goro no Mi", "Rumble-Rumble Fruit", "Hears everything on the island: the sharpest lineup caller."],
+  gomu: ["Gomu Gomu no Mi", "Gum-Gum Fruit", "Stretches just far enough when it counts: wins the close ones and the big ones."],
+  yami: ["Yami Yami no Mi", "Dark-Dark Fruit", "Pulls in wins it has no business taking: the luckiest record on the sea."],
+  mane: ["Mane Mane no Mi", "Clone-Clone Fruit", "Looks like a winner every week and still loses: the unluckiest record around."],
+  bane: ["Bane Bane no Mi", "Spring-Spring Fruit", "Bounces off the wrong wall: the most points left springing off the bench."],
+  hito: ["Hito Hito no Mi", "Human-Human Fruit", "No strange powers, just steady work: a season without a single extreme."],
+};
+let FRUIT = {};
+function devilFruits(s) {
+  if (FRUIT[s.year]) return FRUIT[s.year];
+  const ks = [...new Set(s.played.flatMap((m) => [mgrAt(s.byId[m.h], m.wk), m.a ? mgrAt(s.byId[m.a], m.wk) : null]))].filter((k) => D.managers[k] && k !== "nomanager");
+  const H = (k) => hakiOf(k, s.year) || { raw: {} }, cnt = (f) => Object.fromEntries(ks.map((k) => [k, 0])), trades = cnt(), adds = cnt(), lucky = cnt(), unlucky = cnt(), left = cnt();
+  for (const t of s.trades || []) for (const id of t.teams) if (s.byId[id]) trades[mgrAt(s.byId[id], t.wk)] = (trades[mgrAt(s.byId[id], t.wk)] || 0) + 1;
+  for (const m of s.moves || []) if (s.byId[m.tm]) adds[mgrAt(s.byId[m.tm], m.wk)] = (adds[mgrAt(s.byId[m.tm], m.wk)] || 0) + m.add.length;
+  for (let wk = 1; wk <= s.regWeeks; wk++) { const ms = s.played.filter((m) => m.wk === wk && m.a); if (!ms.length) continue;
+    const sc = ms.flatMap((m) => [m.hp, m.ap]).sort((a, b) => a - b), med = (sc[(sc.length - 1) >> 1] + sc[sc.length >> 1]) / 2;
+    for (const m of ms) for (const [id, me] of [[m.h, m.hp], [m.a, m.ap]]) { const k = mgrAt(s.byId[id], wk); if (m.win === id && me < med) lucky[k]++; if (m.win !== id && m.win !== 0 && me > med) unlucky[k]++; } }
+  for (const k of ks) { const r = H(k).raw; left[k] = r.obs != null ? 1 - r.obs : 0; }
+  const trait = { ope: trades, hana: adds, gura: Object.fromEntries(ks.map((k) => [k, H(k).raw.arm ?? 0])), goro: Object.fromEntries(ks.map((k) => [k, H(k).raw.obs ?? 0])), gomu: Object.fromEntries(ks.map((k) => [k, H(k).raw.con ?? 0])), yami: lucky, mane: unlucky, bane: left };
+  const z = (o) => { const v = ks.map((k) => o[k] || 0), mu = v.reduce((a, b) => a + b, 0) / v.length, sd = Math.sqrt(v.reduce((a, b) => a + (b - mu) ** 2, 0) / v.length) || 1; return Object.fromEntries(ks.map((k) => [k, ((o[k] || 0) - mu) / sd])); };
+  const Z = Object.fromEntries(Object.entries(trait).map(([f, o]) => [f, z(o)]));
+  const pairs = Object.entries(Z).flatMap(([f, o]) => ks.map((k) => ({ f, k, z: o[k] }))).sort((a, b) => b.z - a.z), out = {}, taken = new Set();
+  for (const p of pairs) if (!out[p.k] && !taken.has(p.f) && p.z >= 0.5) { out[p.k] = p.f; taken.add(p.f); }
+  for (const k of ks) if (!out[k]) out[k] = "hito";
+  return (FRUIT[s.year] = out);
+}
+const fruitOf = (k, y) => (S[y] ? devilFruits(S[y])[k] : null);
+const fruitTag = (f) => f ? `<span class="fruit" title="${esc(FRUITS[f][1])}: ${esc(FRUITS[f][2])}">🍈 ${esc(FRUITS[f][0])}</span>` : "";
+// The Four Emperors: the four highest Laboon ratings among the latest season's managers, a crown you can lose any week
+function emperors() {
+  return Object.entries(ELO.hist).filter(([k, h]) => k !== "nomanager" && h[h.length - 1].y === lastYear).sort((a, b) => b[1][b[1].length - 1].r - a[1][a[1].length - 1].r).slice(0, 4).map(([k, h]) => ({ k, r: Math.round(h[h.length - 1].r) }));
+}
+const isEmperor = (k) => emperors().some((e) => e.k === k);
+// A manager's Haki bars, for his page and the Managers page
+const hakiBars = (h) => `<div class="haki">${HAKI_KINDS.map(([key, e, nm, why]) => { const v = h[key]; return `<div class="hk" title="${esc(why)}"><span>${e} ${nm}</span><span class="hkbar"><i style="width:${v ?? 0}%"></i></span><b class="num">${v ?? "–"}</b><small>${v == null ? "" : hakiTier(v)}</small></div>`; }).join("")}</div>`;
+// The Grand Line's rankings: this season's Emperors, every manager's Haki and Devil Fruit
+function grandLineBox() {
+  const s = S[lastYear]; if (!s) return "";
+  const em = emperors(), ks = Object.keys(hakiAll()[lastYear] || {}).sort((a, b) => (em.findIndex((e) => e.k === b) >= 0) - (em.findIndex((e) => e.k === a) >= 0) || (ELO.r[b] || 0) - (ELO.r[a] || 0));
+  return `<section style="margin:0 0 24px"><div class="vhead" style="margin-bottom:10px"><div><h3 style="margin:0">The Grand Line, ${lastYear}</h3><p class="muted" style="margin:2px 0 0">The Four Emperors hold the top four Laboon ratings right now. Haki is a percentile against every manager-season since ${D.firstYear}; the Devil Fruit fits how each one has played this season.</p></div></div>
+    <div class="box scroll"><table class="compact gltable"><thead><tr><th>Manager</th><th class="n">Laboon</th><th class="n" title="${esc(HAKI_KINDS[0][3])}">👁️ Obs.</th><th class="n" title="${esc(HAKI_KINDS[1][3])}">🛡️ Arm.</th><th class="n" title="${esc(HAKI_KINDS[2][3])}">👑 Conq.</th><th>Devil Fruit</th></tr></thead><tbody>
+    ${ks.map((k) => { const h = hakiOf(k, lastYear), e = em.findIndex((x) => x.k === k); return `<tr><td><span class="glname">${mbadge(k, 1)} <button class="mlink" data-go="mgr-${k}">${esc(D.managers[k].first)}</button>${e >= 0 ? ` <span class="pill gold" title="One of the Four Emperors">👑 Emperor</span>` : ""}</span></td><td class="n">${Math.round(ELO.r[k] || 1500)}</td>${HAKI_KINDS.map(([key]) => `<td class="n">${h[key] ?? "–"}</td>`).join("")}<td>${fruitTag(fruitOf(k, lastYear))}</td></tr>`; }).join("")}</tbody></table></div></section>`;
+}
 function managers() {
   const rows = PEOPLE.map((k) => ({ k, ...mgrStats(k) })).sort((a, b) => b.titles.length - a.titles.length || (b.w / (b.w + b.l || 1)) - (a.w / (a.w + a.l || 1)));
   return `<div class="vhead"><div><div class="eyebrow">All-Time</div><h2>Managers</h2><p>Career regular-season numbers across every loaded season.</p></div></div>
+  ${grandLineBox()}
   <div class="mgrs">${rows.map((r) => `<button class="box mgr" data-go="mgr-${r.k}"><div class="top">${mbadge(r.k)}<span><b>${mgrName(r.k)}</b><small class="muted">${r.seasons.length} season${r.seasons.length === 1 ? "" : "s"} · now “${esc(r.seasons[r.seasons.length - 1].teams.find((t) => t.mgr === r.k).name)}”</small></span></div>
     <div class="nums"><div>Record<b>${r.w}-${r.l}${r.t ? "-" + r.t : ""}${hasKick(r.k) ? "*" : ""}</b></div><div>Win %<b>${pct(r.w, r.l, r.t)}</b></div><div>Pts/Gm<b>${f1(r.ppg)}</b></div></div>
     <div class="rings">${r.titles.length ? "🏆".repeat(r.titles.length) + " " + r.titles.join(", ") : `<span class="muted" style="font-weight:400">No titles yet</span>`}</div><div class="treas">💰 ${berry((treasuries()[r.k] || { total: 0 }).total, 1)} <span class="muted">Bounty</span></div></button>`).join("")}</div>
@@ -1925,7 +2020,9 @@ function mgrWiki(k, r) {
     ${row("Playoffs", r.playoffs ? `${r.playoffs} appearance${r.playoffs === 1 ? "" : "s"}${r.pw + r.pl ? ` · ${r.pw}–${r.pl}` : ""}` : "None yet")}
     ${row("Points per game", f1(r.ppg))}
     ${((w) => (w.length ? row(`🫧 ${awLink("rayleigh", "Rayleigh's MOTW")}`, `${w.length}× <small class="muted">(${w.map((x) => `${x.y} wk ${x.wk}`).join(", ")})</small>`) : ""))(D.seasons.flatMap((z) => mowWeeks(z).filter((x) => x.k === k).map((x) => ({ ...x, y: z.year }))))}
-    ${row("Laboon", now ? `${Math.round(now.r)}${lrank ? ` <span class="muted">(${nth(lrank)})</span>` : ""}` : "")}
+    ${row("Laboon", now ? `${Math.round(now.r)}${lrank ? ` <span class="muted">(${nth(lrank)})</span>` : ""}${isEmperor(k) ? `<br><span class="pill gold">👑 One of the Four Emperors</span>` : ""}` : "")}
+    ${((y) => { const h = hakiOf(k, y); return h ? `<tr><th colspan="2" class="ibsec">Haki, ${y}</th></tr><tr><td colspan="2">${hakiBars(h)}</td></tr>` : ""; })(ys[ys.length - 1])}
+    ${row("Devil Fruits", ys.slice().reverse().map((y) => fruitOf(k, y) ? `${fruitTag(fruitOf(k, y))} <span class="muted">${y}${y === lastYear && !S[y].done ? ", so far" : ""}</span>` : "").filter(Boolean).join("<br>"))}
     ${((t) => (t ? row("Bounty", `💰 <b>${berry(t.total)}</b><br><small class="muted">${Object.entries(t.why).sort((a, b) => b[1] - a[1]).map(([w, v]) => `${w} ${berry(v, 1)}`).join(" · ")}</small>`) : ""))(treasuries()[k])}
     ${bowls.length || grouped.length ? `<tr><th colspan="2" class="ibsec">Honors</th></tr><tr><td colspan="2">${r.titles.map((y) => `<div class="ibh gold">🏆 <button class="mlink" data-go="bowl-${y}">Buckaroo Bowl ${roman(y - D.firstYear + 1)}</button> Champion</div>`).join("")}${grouped.map((a) => `<div class="ibh${a.key === "bellamy" ? " l" : ""}">${a.e} ${awLink(a.key)} <span class="muted">${yrs(a.ys)}</span></div>`).join("")}</td></tr>` : ""}
     ${ltBlock(`m-${k}`)}
@@ -3832,6 +3929,7 @@ function home() {
         ${champ ? `<button class="box stat" data-go="trophies" style="text-align:left;cursor:pointer"><div class="k">Defending Champ</div><div class="v" style="font-size:19px">${esc(champ.name)}</div><div class="s">${mgrName(champ.mgr)} · Bowl ${roman(prev.year - D.firstYear + 1)}</div></button>` : ""}
         ${!s.done && fav ? `<button class="box stat" data-go="odds" style="text-align:left;cursor:pointer"><div class="k">Title Favorite</div><div class="v" style="font-size:19px">${esc(fav.name)}</div><div class="s">${mgrName(fav.mgr)}${odd(fav.id) != null ? ` · ${pct1(odd(fav.id))}` : ""}</div></button>` : ""}
       </div>` : ""}
+      ${((em) => em.length === 4 ? `<div class="box rec emps"><div class="k">👑 The Four Emperors</div><ol class="swing">${em.map((e) => `<li><span>${mbadge(e.k, 1)} <button class="mlink" data-go="mgr-${e.k}">${esc(D.managers[e.k].first)}</button><small class="ctx sub">${fruitTag(fruitOf(e.k, lastYear))}</small></span><span class="num">${e.r}</span></li>`).join("")}</ol><button class="morebtn" data-go="managers">The Grand Line →</button></div>` : "")(emperors())}
       ${stars.length ? `<div class="box rec"><div class="k">Stars of ${wkName.startsWith("Week") ? wkName : "the Week"}</div><ol class="swing">${starList}</ol>${blunder && blunder.p.pts >= 10 ? `<div class="ctx">Bench blunder: ${pn(blunder.p.n)} scored ${f1(blunder.p.pts)} on ${esc(blunder.t.name)}'s bench.</div>` : ""}</div>` : ""}
       ${movers}
       ${allPosts().length ? `<div class="box rec ddm"><div class="k">${GL() ? "🐌 Den Den Mushi" : "From the Feed"}</div><div class="feed">${allPosts().slice(0, 4).map((x) => postHtml(x.p, x.a)).join("")}</div><button class="morebtn" data-go="social">Open Social →</button></div>` : ""}

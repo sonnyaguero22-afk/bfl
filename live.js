@@ -76,6 +76,8 @@ const now = {
   seed: Object.fromEntries(cur.teams.map((t) => [t.id, t.seed || null])),
   // Games down to a Showdown (one NFL game left, both sides in it), so each one is announced once
   showdowns: games.filter((m) => m.showdown).map((m) => `${m.h}-${m.a}`),
+  // The Four Emperors (the top four Laboon ratings, from the site's own code), so a crown changing hands is news
+  emperors: (() => { try { return JSON.parse(require("./sitecode").run("JSON.stringify(emperors().map((e) => e.k))")); } catch { return null; } })(),
   podds: Object.fromEntries(cur.teams.map((t) => { const o = cur.odds && cur.odds.t && cur.odds.t[t.id]; return [t.id, o ? Math.round(o.p[o.p.length - 1]) : null]; })),
   at: Date.now(),
 };
@@ -167,6 +169,12 @@ if (before && before.status) {
     const a = before.podds[id], b = now.podds[id];
     if (a != null && b != null && Math.abs(b - a) >= 15 && !now.status[id]) events.push(`ODDS: ${team(id)}'s playoff odds went ${a}% to ${b}% at ${rec(id)}`); }
 }
+// A new Emperor: someone climbed into the top four Laboon ratings and knocked someone out
+if (before && before.emperors && now.emperors) {
+  const mt = (k) => { const t = cur.teams.find((x) => mgrAt(x, W) === k); return t ? team(t.id) : k; };
+  const up = now.emperors.filter((k) => !before.emperors.includes(k)), down = before.emperors.filter((k) => !now.emperors.includes(k));
+  up.forEach((k, i) => events.push(`EMPEROR: ${mt(k)}'s manager is now one of the Four Emperors (the league's top four Laboon ratings)${down[i] ? `, taking the crown from ${mt(down[i])}'s manager` : ""}`));
+}
 // A Showdown: a matchup down to one NFL game with players on both sides in it (build.js). The matchup comes first: who's
 // left, the score, what one side needs; then what's riding on it; how the players got there only as a footnote
 const sdLine = (m) => { const sd = m.showdown, d = Math.round((m.hp - m.ap) * 100) / 100, lead = d > 0 ? m.h : d < 0 ? m.a : null, chase = lead === m.h ? m.a : m.h;
@@ -231,7 +239,7 @@ if (before && before.rinj) {
   }
 }
 // Most important first, and at most 10 per update: finals, lead changes, touchdowns, injuries, swings, the Bounty Board's Gear 5s and Seastoneds, the biggest plays, turnovers, then moves
-const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "SHOWDOWN", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "BIG PLAY", "TURNOVER", "ODDS", "MOVE"];
+const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "SHOWDOWN", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "BIG PLAY", "TURNOVER", "ODDS", "MOVE"];
 const gain = (e) => +((e.match(/\+([\d.]+)/) || [])[1] || 0);
 events.sort((a, b) => ORDER.findIndex((k) => a.startsWith(k)) - ORDER.findIndex((k) => b.startsWith(k)) || gain(b) - gain(a)).splice(10);
 if (!events.length) { console.log(before && before.wk === W ? "Nothing new since the last update." : "First snapshot saved."); save(); process.exit(0); }
