@@ -1278,7 +1278,9 @@ async function write(client, job) {
 
 // Bios: every fan and pundit account writes its own, once, from what it posts (its voice, its bits, its team), the way
 // people personalize a profile, instead of one template for everyone. Saved to history/bios.json and served by build.js;
-// one Sonnet call a run at most, for up to 16 accounts with 2+ posts that don't have one yet
+// one Sonnet call a run at most, for up to 16 accounts with 2+ posts that don't have one yet. Each also picks its own
+// display-name emoji (or none), the random kind real accounts carry for some bit or web joke; older entries were just
+// the bio, and get an emoji the next time without their bio changing
 const BIOS = path.join(__dirname, "history", "bios.json");
 async function writeBios(client) {
   const have = fs.existsSync(BIOS) ? JSON.parse(fs.readFileSync(BIOS, "utf8")) : {}, hk = (h) => String(h).replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_]/g, "");
@@ -1289,19 +1291,23 @@ async function writeBios(client) {
   const by = {};
   for (const a of arts) for (const p of a.social || []) { if (!["fan", "pundit"].includes(p.kind) || !p.handle) continue; const k = hk(p.handle); if (fixed.has(k)) continue;
     (by[k] = by[k] || { author: p.author, handle: p.handle, kind: p.kind, posts: [] }).posts.push(p.text); }
-  const todo = Object.entries(by).filter(([k, u]) => !have[k] && u.posts.length >= 2).sort((a, b) => b[1].posts.length - a[1].posts.length).slice(0, 16);
+  const bioOf = (k) => (typeof have[k] === "string" ? have[k] : (have[k] || {}).bio), done = (k) => have[k] && typeof have[k] === "object" && "emoji" in have[k];
+  const todo = Object.entries(by).filter(([k, u]) => !done(k) && u.posts.length >= 2).sort((a, b) => !!bioOf(a[0]) - !!bioOf(b[0]) || b[1].posts.length - a[1].posts.length).slice(0, 16);
   if (!todo.length) return;
-  const accounts = todo.map(([k, u]) => ({ handle: u.handle, name: u.author, kind: u.kind, team: FAN_TEAM[k] || undefined, some_posts: u.posts.slice(-8) }));
-  const schema = { type: "object", additionalProperties: false, required: ["bios"], properties: { bios: { type: "array", items: { type: "object", additionalProperties: false, required: ["handle", "bio"], properties: { handle: str, bio: str } } } } };
+  const accounts = todo.map(([k, u]) => ({ handle: u.handle, name: u.author, kind: u.kind, team: FAN_TEAM[k] || undefined, current_bio: bioOf(k), some_posts: u.posts.slice(-8) }));
+  const schema = { type: "object", additionalProperties: false, required: ["bios"], properties: { bios: { type: "array", items: { type: "object", additionalProperties: false, required: ["handle", "bio", "emoji"], properties: { handle: str, bio: str, emoji: str } } } } };
   const res = await client.messages.create({ model: "claude-sonnet-5-5", max_tokens: 4000, system: SYSTEM, output_config: { effort: "low", format: { type: "json_schema", schema } },
-    messages: [{ role: "user", content: `Write a Twitter bio for each of these made-up accounts on the league's timeline, the way real fan and pundit accounts personalize their profiles. Each one is its own person: build it from that account's voice and running bits in its posts, and its team if given (a fan's bio should make the team obvious, the way real fans do with an emoji, a slogan or a "since 2023"). Vary the shapes: some a one-liner, some a few fragments split by | or ·, some with emojis, a fake credential ("Certified Habib truther", "Waiver wire analyst (self-appointed)"), a pinned grudge, a joke disclaimer or a rival they can't stand. At most 140 characters each, no hashtags spam (one at most), no real people, no real locations or personal details, nothing about anyone's real life, and never the words "opinions are my own". Use each handle exactly as given.
+    messages: [{ role: "user", content: `Write a Twitter bio for each of these made-up accounts on the league's timeline, the way real fan and pundit accounts personalize their profiles. Each one is its own person: build it from that account's voice and running bits in its posts, and its team if given (a fan's bio should make the team obvious, the way real fans do with an emoji, a slogan or a "since 2023"). Vary the shapes: some a one-liner, some a few fragments split by | or ·, some with emojis, a fake credential ("Certified Habib truther", "Waiver wire analyst (self-appointed)"), a pinned grudge, a joke disclaimer or a rival they can't stand. At most 140 characters each, no hashtags spam (one at most), no real people, no real locations or personal details, nothing about anyone's real life, and never the words "opinions are my own". Use each handle exactly as given; an account with a current_bio keeps it, so return that bio unchanged.
+
+Also give each account its display-name emoji (emoji): about half of them get one or two, the rest an empty string. Make them the random ones real accounts carry for a reason only their followers get: a bit from their own posts, a grudge, a web joke (🪑 🦐 🪿 🧃 🗿 🫠 🧌 🥀 🪦 🍞 🦆 🛞 🧱 🫡 kinds of picks, not those exact ones every time), never the obvious one for their team, never a flag, a skin tone or anything about a real person. Vary them across accounts.
 
 Accounts (JSON):
 ${JSON.stringify(accounts)}` }],
   });
   if (res.stop_reason !== "end_turn") { console.log(`::warning::Bios: stopped (${res.stop_reason})`); return; }
   const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
-  let n = 0; for (const b of out.bios || []) { const k = hk(b.handle); if (by[k] && !have[k] && b.bio) { have[k] = b.bio.slice(0, 160); n++; } }
+  let n = 0; for (const b of out.bios || []) { const k = hk(b.handle); if (!by[k] || done(k) || !(bioOf(k) || b.bio)) continue;
+    have[k] = { bio: (bioOf(k) || b.bio).slice(0, 160), emoji: [...(b.emoji || "").replace(/[\w\s@#.,!?'"-]/g, "")].slice(0, 4).join("") }; n++; }
   fs.mkdirSync(path.dirname(BIOS), { recursive: true }); fs.writeFileSync(BIOS, JSON.stringify(have, null, 1));
   console.log(`::notice::Wrote ${n} account bios (${res.usage.input_tokens} in / ${res.usage.output_tokens} out tokens)`);
 }
