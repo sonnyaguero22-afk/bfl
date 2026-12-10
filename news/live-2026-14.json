@@ -117,12 +117,53 @@
    "team": "",
    "about": "move",
    "at": "2026-12-09T10:11:29.081Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny pulled Chase Brown off waivers, the same Chase Brown Kaushal cut a few days ago. Kaushal's loss, a rival's gain, and I was in the room for it. The curtain was very comfortable.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-10T09:22:22.233Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Kaushal cuts Chase Brown and Sonny scoops him up before the ink dries. Great, now the guy I loved is on a team I can't root for.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-10T09:23:06.206Z"
+  },
+  {
+   "author": "The Horse is Hea",
+   "handle": "@TheHorseisHea",
+   "text": "Welcome to the stable, Chase Brown. 🐎 The running back joins The Horse is Hea off waivers.",
+   "heat": 2,
+   "kind": "team",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-10T09:23:06.206Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Sonny picks up Chase Brown at 4 AM like it's a normal thing to do, and Luffy still has him at 58% against us. Fine. Randy, please hold on to somebody tonight.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-10T09:23:06.206Z"
   }
  ],
  "batches": [
   "2026-12-08T13:40:34.684Z",
   "2026-12-08T15:03:58.055Z",
-  "2026-12-09T10:34:26.367Z"
+  "2026-12-09T10:34:26.367Z",
+  "2026-12-10T09:23:06.206Z"
  ],
  "usage": [
   {
@@ -147,6 +188,14 @@
    "input": 4,
    "output": 548,
    "cache_write": 11633,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-10T09:23:06.206Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 499,
+   "cache_write": 11544,
    "cache_read": 0
   }
  ]
