@@ -648,8 +648,8 @@ aside.infobox.box th, aside.infobox.box td { padding-top: 8px; padding-bottom: 8
 /* The playoffs in silver, the Bum Bowl in rust; consolation games get a quiet banner */
 .pogame { background: linear-gradient(135deg, var(--silver-soft), var(--surface) 70%); border: 1.5px solid var(--silver); box-shadow: 0 0 0 4px var(--silver-soft); }
 .bumgame { background: linear-gradient(135deg, var(--rust-soft), var(--surface) 70%); border: 1.5px solid var(--rust); }
-.bowlhead.st-playoff { color: var(--silver); } .bowlhead.st-bum { color: var(--rust); } .bowlhead.st-place, .bowlhead.st-ladder { color: var(--muted); }
-.srow.st-playoff { box-shadow: inset 3px 0 0 var(--silver); } .srow.st-bum { box-shadow: inset 3px 0 0 var(--rust); }
+.bowlhead.st-playoff, .bowlhead.st-winin { color: var(--silver); } .bowlhead.st-bum { color: var(--rust); } .bowlhead.st-place, .bowlhead.st-ladder { color: var(--muted); }
+.srow.st-playoff, .srow.st-winin { box-shadow: inset 3px 0 0 var(--silver); } .srow.st-bum { box-shadow: inset 3px 0 0 var(--rust); }
 .seed { display: inline-block; min-width: 14px; margin-right: 4px; font-size: 10px; font-weight: 800; color: var(--muted); text-align: center; }
 .pobanner { margin-bottom: 14px; padding-bottom: 12px; }
 .potitle { padding: 4px 16px 10px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
@@ -1407,7 +1407,11 @@ const isBowl = (s, m) => m.tier === "WINNERS_BRACKET" && m.wk === bowlWeek(s);
 // is the last round's ladder game between two teams that already lost a ladder game, until the season is done and
 // bumGame knows it from the final standings (2023-24 played the same two teams twice).
 function playoffStage(s, m) {
-  if (!m || !m.tier || m.tier === "NONE" || m.wk <= s.regWeeks) return null;
+  if (!m) return null;
+  // A Win and In game (build.js): a regular-season game both teams need, a playoff game in all but name
+  if (m.winin && m.wk <= s.regWeeks) { const fin = m.win != null && m.win !== 0 && !m.live && !!m.a;
+    return { kind: "winin", name: "Win and In", stakes: "Winner takes the playoff spot · loser is eliminated", after: fin ? `${s.byId[m.win].name} move on · ${s.byId[m.win === m.h ? m.a : m.h].name} eliminated` : null }; }
+  if (!m.tier || m.tier === "NONE" || m.wk <= s.regWeeks) return null;
   const bw = bowlWeek(s), B = `Buckaroo Bowl ${roman(s.year - D.firstYear + 1)}`, fin = m.win != null && m.win !== 0 && !m.live && !!m.a;
   const W = fin ? s.byId[m.win].name : null, L = fin ? s.byId[m.win === m.h ? m.a : m.h].name : null;
   const lostLadder = (id) => s.matchups.some((x) => x.tier === "LOSERS_CONSOLATION_LADDER" && x.wk < m.wk && x.win != null && x.win !== 0 && !x.live && (x.h === id || x.a === id) && x.win !== id);
@@ -1428,8 +1432,8 @@ const roundName = (s, m) => { const st = playoffStage(s, m); return st ? st.name
 // Every postseason game's stage in a season, keyed week-home-away, for news.js and live.js
 const stagesOf = (y) => Object.fromEntries(S[y].matchups.map((m) => [`${m.wk}-${m.h}-${m.a}`, playoffStage(S[y], m)]).filter(([, x]) => x));
 // A postseason game sheet's banner and frame: gold for the Bowl, silver for the playoffs, rust for the Bum Bowl
-const STAGE_ICON = { bowl: "🏆", playoff: "🏈", bum: "🗑️", place: "🎖️", ladder: "🪜" };
-const stageClass = (s, m) => ({ bowl: " bowlgame", playoff: " pogame", bum: " bumgame" })[(playoffStage(s, m) || {}).kind] || "";
+const STAGE_ICON = { bowl: "🏆", playoff: "🏈", winin: "🎟️", bum: "🗑️", place: "🎖️", ladder: "🪜" };
+const stageClass = (s, m) => ({ bowl: " bowlgame", playoff: " pogame", winin: " pogame", bum: " bumgame" })[(playoffStage(s, m) || {}).kind] || "";
 function stageHead(s, m) {
   const st = playoffStage(s, m); if (!st) return "";
   return `<div class="bowlhead st-${st.kind}"><span>${STAGE_ICON[st.kind]} ${esc(st.name)}</span><small>${esc(st.after || st.stakes)} · ${s.year}</small></div>`;
@@ -3714,7 +3718,7 @@ function scoreRow(s, wk, m, rec, attr) {
   const ka = mgrAt(s.byId[m.h], m.wk), kb = mgrAt(s.byId[m.a], m.wk), done = m.win !== null && !m.live;
   const lead = m.hp === m.ap ? 0 : m.hp > m.ap ? m.h : m.a;
   const dim = (id) => (done ? m.win !== id && m.win !== 0 : m.live && lead && lead !== id);
-  const champ = done && isBowl(s, m) && m.win ? m.win : null, st = playoffStage(s, m), seeded = st && (st.kind === "playoff" || st.kind === "bowl");
+  const champ = done && isBowl(s, m) && m.win ? m.win : null, st = playoffStage(s, m), seeded = st && (st.kind === "playoff" || st.kind === "bowl" || st.kind === "winin");
   const team = (id, k) => `<span class="srteam">${badge(s.byId[id], 1)}<small>${champ === id ? "🏆 " : ""}${seeded && champ !== id && s.byId[id].seed ? `<b class="seed">${s.byId[id].seed}</b>` : ""}${esc(D.managers[k] ? D.managers[k].first : "")}${kickedAt(s.byId[id], m.wk) ? "*" : ""}${rec[id] ? `<br>${recStr(rec[id])}` : ""}</small></span>`;
   const fav = teamWin(s, m, m.h), favId = fav == null ? null : fav >= 0.5 ? m.h : m.a, favP = fav == null ? null : Math.max(fav, 1 - fav);
   const sd = showdownOf(s, m);

@@ -656,6 +656,25 @@ for (const s of seasons) {
   for (const m of s.matchups) if (m.showdown) console.log(`::notice::Showdown, week ${m.wk}: ${nm(m.h)} (${m.showdown.h.map((p) => p.n).join(", ")}) ${m.hp} vs ${nm(m.a)} (${m.showdown.a.map((p) => p.n).join(", ")}) ${m.ap}, all in ${m.showdown.game}`);
 }
 
+// Win and In: a regular-season game both teams go into needing (playoff odds 90%+ with a win and 10% or less with a
+// loss, neither already in or out), a playoff game in all but name, like Kaushal vs Mekhi in 2026 week 14 with the 4 seed
+// on it (Sonny wanted it treated like a Showdown). Saved when first seen (history/winin_<year>.json): once the week is
+// final the odds move on, and the recap and the site still need to know
+for (const s of seasons) {
+  const f = path.join(HISTORY, `winin_${s.year}.json`), saved = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}, P = s.odds && s.odds.picture;
+  let changed = false;
+  if (!s.done && P) for (const m of s.matchups.filter((x) => x.wk === P.week + 1 && x.wk <= s.regWeeks && x.a)) {
+    const need = (id) => { const t = P.teams[id]; return t && !(P.status || {})[id] && t.ifWin.p >= 90 && t.ifLose.p <= 10; }, k = `${m.wk}-${m.h}-${m.a}`;
+    if (!need(m.h) || !need(m.a)) continue;
+    m.winin = true;
+    if (!saved[k] && process.env.GITHUB_ACTIONS === "true") { saved[k] = { at: new Date().toISOString(), h: [P.teams[m.h].ifWin.p, P.teams[m.h].ifLose.p], a: [P.teams[m.a].ifWin.p, P.teams[m.a].ifLose.p] }; changed = true; }
+  }
+  if (changed) { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(saved)); }
+  for (const m of s.matchups) if (saved[`${m.wk}-${m.h}-${m.a}`]) m.winin = true;
+  const nm = (id) => s.teams.find((t) => t.id === id).name;
+  for (const m of s.matchups.filter((x) => x.winin && !s.done && x.wk === s.curWeek)) console.log(`::notice::Win and In, week ${m.wk}: ${nm(m.h)} vs ${nm(m.a)}`);
+}
+
 // The site's look back at past Ones to Watch: the picks frozen at kickoff, for every season that has them
 for (const s of seasons) {
   const f = path.join(HISTORY, `pregame_${s.year}.json`);
