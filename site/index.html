@@ -287,6 +287,19 @@ ol.bums li { counter-increment: r; }
 /* Map */
 .mapwrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 #map { height: 520px; overflow: hidden; isolation: isolate; z-index: 0; background: var(--sunk); }
+/* Grand Line: the map as an antique sea chart */
+#map.glmap { background: #d9c79e; } #map.glmap .leaflet-tile-pane { filter: sepia(.8) saturate(.75) contrast(.9) brightness(1.04); }
+#map.glmap::after { content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none; box-shadow: inset 0 0 70px rgba(74, 48, 16, .55); background: repeating-linear-gradient(0deg, rgba(90, 60, 20, .04) 0 1px, transparent 1px 3px); }
+#map.glmap .leaflet-container, #map.glmap .leaflet-popup-content { font-family: var(--f-body); }
+#map.glmap .leaflet-popup-content-wrapper, #map.glmap .leaflet-popup-tip { background: #f3e7c9; color: #2a1c0c; box-shadow: 0 3px 12px rgba(42, 28, 12, .35); }
+#map.glmap .pinstack .badge { box-shadow: 0 0 0 2px #f3e7c9, 0 2px 6px rgba(42, 28, 12, .5); }
+#map.glmap .pinstack::after { content: "✕"; position: absolute; left: 50%; top: 100%; transform: translate(-50%, -2px); color: #a3261c; font: 700 16px/1 Georgia, serif; text-shadow: 0 0 2px #f3e7c9; }
+#map.glmap .pinstack { position: relative; } #map.glmap .pinstack .was { opacity: .6; }
+.glchart { position: absolute; inset: 0; z-index: 460; pointer-events: none; }
+.glrose { position: absolute; top: 14px; right: 14px; width: 78px; height: 78px; opacity: .85; }
+.glcart { position: absolute; left: 14px; bottom: 26px; padding: 6px 14px 7px; background: #f3e7c9; border: 2px solid #2a1c0c; outline: 1px solid #2a1c0c; outline-offset: 3px; text-align: center; color: #2a1c0c; }
+.glcart b { display: block; font: 400 20px/1 "Pirata One", Georgia, serif; } .glcart small { font: italic 12px "IM Fell English", Georgia, serif; }
+@media (max-width: 760px) { .glrose { width: 54px; height: 54px; } .glcart b { font-size: 16px; } }
 .maplist { display: grid; gap: 10px; max-height: 520px; overflow-y: auto; }
 .maprows { display: grid; gap: 8px; }
 .maprows small { display: block; color: var(--muted); font-size: 12px; }
@@ -3664,11 +3677,18 @@ function initMap() {
   if (!window.L) { el.innerHTML = `<p class="muted" style="padding:16px">The map couldn't load right now. The list shows where everyone is.</p>`; return; }
   const light = document.documentElement.dataset.theme === "light";
   mapObj = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
-  // Esri's gray canvas basemap (free, no key) plus its place-name labels on top
+  // Esri's gray canvas basemap (free, no key) plus its place-name labels on top. Grand Line makes it an antique sea
+  // chart: Esri's ocean map (sea floor and coastlines) aged to sepia by CSS, a compass rose and a title cartouche,
+  // moves drawn as dotted treasure-map trails and a red X under where everyone is now
   const esri = (name) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${name}/MapServer/tile/{z}/{y}/{x}`;
-  const shade = light ? "Light" : "Dark";
-  L.tileLayer(esri(`World_${shade}_Gray_Base`), { attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 12 }).addTo(mapObj);
+  const shade = light ? "Light" : "Dark", gl = GL();
+  el.classList.toggle("glmap", gl);
+  if (gl) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri, GEBCO, NOAA, Garmin, HERE", maxZoom: 10 }).addTo(mapObj);
+  else L.tileLayer(esri(`World_${shade}_Gray_Base`), { attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 12 }).addTo(mapObj);
   L.tileLayer(esri(`World_${shade}_Gray_Reference`), { maxZoom: 12 }).addTo(mapObj);
+  if (gl) el.insertAdjacentHTML("beforeend", `<div class="glchart" aria-hidden="true"><svg class="glrose" viewBox="-50 -62 100 112">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M0 ${a % 90 ? -26 : -44}L${a % 90 ? 4 : 7} 0L0 6L${a % 90 ? -4 : -7} 0z" transform="rotate(${a})" fill="${a % 90 ? "#7a6040" : a === 0 ? "#a3261c" : "#2a1c0c"}"/>`).join("")}<circle r="5" fill="#f3e7c9" stroke="#2a1c0c" stroke-width="1.5"/><text y="-49" text-anchor="middle" font-size="14" font-family="IM Fell English, serif" fill="#2a1c0c">N</text></svg>
+    <div class="glcart"><b>The Buckaroo Sea</b><small>${state.mapYear === "all" ? "Every voyage since " + D.firstYear : "Chart of " + state.mapYear}</small></div></div>`);
+  const trail = (k, wt) => (gl ? { color: `hsl(${hue[k]} 60% 32%)`, weight: wt, dashArray: "1 7", lineCap: "round", opacity: 0.95 } : null);
   const pts = [];
   const pin = (html) => L.divIcon({ className: "pin", html: `<div class="pinstack">${html}</div>`, iconSize: null });
   if (state.mapYear !== "all") {
@@ -3677,7 +3697,7 @@ function initMap() {
       const ps = placesOf(y, k);
       ps.forEach((pk, i) => { if (mapped(pk)) (at[pk] = at[pk] || []).push({ k, past: i < ps.length - 1 }); });
       const pm = ps.filter(mapped);
-      for (let i = 1; i < pm.length; i++) L.polyline([ll(pm[i - 1]), ll(pm[i])], { color: mgrColor(k), weight: 2, dashArray: "6 6", opacity: 0.8 }).addTo(mapObj);
+      for (let i = 1; i < pm.length; i++) L.polyline([ll(pm[i - 1]), ll(pm[i])], trail(k, 3) || { color: mgrColor(k), weight: 2, dashArray: "6 6", opacity: 0.8 }).addTo(mapObj);
     }
     for (const pk in at) {
       const html = at[pk].map((x) => `<span class="${x.past ? "was" : ""}">${mbadge(x.k, 0, initials(x.k))}</span>`).join("");
@@ -3690,8 +3710,8 @@ function initMap() {
     for (const k of mgrKeys) {
       const j = journey(k).filter((x) => mapped(x.pk));
       if (!j.length) continue;
-      if (j.length > 1) L.polyline(j.map((s) => ll(s.pk)), { color: mgrColor(k), weight: 3, opacity: 0.85 }).addTo(mapObj);
-      for (const s of j.slice(0, -1)) L.circleMarker(ll(s.pk), { radius: 4, color: mgrColor(k), fillColor: mgrColor(k), fillOpacity: 1, weight: 0 }).addTo(mapObj).bindPopup(`${mgrName(k)}: ${placeLabel(s.pk)} (${yearSpan(s.years)})`);
+      if (j.length > 1) L.polyline(j.map((s) => ll(s.pk)), trail(k, 3.5) || { color: mgrColor(k), weight: 3, opacity: 0.85 }).addTo(mapObj);
+      for (const s of j.slice(0, -1)) L.circleMarker(ll(s.pk), gl ? { radius: 3.5, color: "#2a1c0c", fillColor: "#f3e7c9", fillOpacity: 1, weight: 1.5 } : { radius: 4, color: mgrColor(k), fillColor: mgrColor(k), fillOpacity: 1, weight: 0 }).addTo(mapObj).bindPopup(`${mgrName(k)}: ${placeLabel(s.pk)} (${yearSpan(s.years)})`);
       const end = j[j.length - 1].pk;
       (last[end] = last[end] || []).push(k);
       j.forEach((s) => pts.push(ll(s.pk)));
