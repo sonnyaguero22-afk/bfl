@@ -287,6 +287,8 @@ ol.bums li { counter-increment: r; }
 /* Map */
 .mapwrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 #map { height: 520px; overflow: hidden; isolation: isolate; z-index: 0; background: var(--sunk); }
+#map::before { content: "Click the map, then scroll to zoom"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000; padding: 8px 14px; border-radius: 999px; background: rgba(0, 0, 0, .72); color: #fff; font-size: 13px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+#map.wheelhint::before { opacity: 1; }
 /* Grand Line: the map as an antique sea chart */
 #map.glmap { background: #d9c79e; } #map.glmap .leaflet-tile-pane { filter: sepia(.8) saturate(.75) contrast(.9) brightness(1.04); }
 #map.glmap::after { content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none; box-shadow: inset 0 0 70px rgba(74, 48, 16, .55); background: repeating-linear-gradient(0deg, rgba(90, 60, 20, .04) 0 1px, transparent 1px 3px); }
@@ -3721,6 +3723,12 @@ function initMap() {
       .bindPopup(`<b>${placeLabel(pk)}</b><br>Now: ${last[pk].map(mgrName).join(", ")}`);
   }
   if (pts.length) mapObj.fitBounds(pts, { padding: [36, 36], maxZoom: 7 });
+  // The scroll wheel zooms once the map is clicked, and scrolls the page again when the mouse leaves, so scrolling
+  // past the map doesn't zoom it by accident; a wheel turn before that says how
+  const wheelOn = () => { mapObj.scrollWheelZoom.enable(); el.classList.add("wheelon"); }, wheelOff = () => { mapObj.scrollWheelZoom.disable(); el.classList.remove("wheelon"); };
+  mapObj.on("click", wheelOn); el.addEventListener("mouseleave", wheelOff);
+  let hintT = 0;
+  el.addEventListener("wheel", () => { if (mapObj.scrollWheelZoom.enabled()) return; el.classList.add("wheelhint"); clearTimeout(hintT); hintT = setTimeout(() => el.classList.remove("wheelhint"), 1400); }, { passive: true });
 }
 
 // ---------- All-time transactions ----------
