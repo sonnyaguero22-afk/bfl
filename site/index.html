@@ -3471,7 +3471,7 @@ function playerToon(p) {
     <rect width="350" height="254" fill="url(#${id}g)"/>
     <g class="pcface"><image href="${src}" width="350" height="254" filter="url(#${id}f)" onerror="this.closest('.ibimg').remove()"/>
     <image href="${src}" width="350" height="254" filter="url(#${id}t)" mask="url(#${id}m)"/>
-    ${lgCloth(157, 229, 36, 22, 1.5)}${lgEmblem(175, 240, 0.15)}
+    ${lgCloth(156, 228, 38, 24, 1.5)}${lgEmblem(175, 240.5, 0.23)}
     <g transform="translate(262 222) rotate(-4)"><rect x="-24" y="-11" width="48" height="22" rx="4" fill="${t ? `hsl(${h} 45% 92%)` : "#eee"}" stroke="#1b1208" stroke-width="2"/><text y="5.5" text-anchor="middle" font-size="${label.length > 3 ? 13 : 15}" font-weight="900" fill="${t ? `hsl(${h} 55% 26%)` : "#333"}" font-family="var(--f-score)">${label}</text></g></g></svg>`;
 }
 const toonCaption = (p) => { const s = S[lastYear], wk = s ? Math.max(0, ...Object.keys(s.lineups).map(Number)) : 0; let t = null;
