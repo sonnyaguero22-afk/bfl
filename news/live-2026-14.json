@@ -157,13 +157,44 @@
    "team": "",
    "about": "move",
    "at": "2026-12-10T09:23:06.206Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Sonny swaps the Buccaneers defense for the Browns defense and I'm choosing to believe that was research. Fifteen points either way, so it's a vibes upgrade.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-10T19:04:28.759Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny sent the Buccaneers D/ST to Impel Down and brought in the Browns D/ST. Same fifteen points, different logo. I was in the room. The chair was warm.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-10T19:16:28.759Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Sonny is rearranging defenses an hour before kickoff while Randy sits there with Caleb and the Bears D. We are being outworked by a commissioner with free time.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-10T19:28:28.759Z"
   }
  ],
  "batches": [
   "2026-12-08T13:40:34.684Z",
   "2026-12-08T15:03:58.055Z",
   "2026-12-09T10:34:26.367Z",
-  "2026-12-10T09:23:06.206Z"
+  "2026-12-10T09:23:06.206Z",
+  "2026-12-10T19:36:09.173Z"
  ],
  "usage": [
   {
@@ -196,6 +227,14 @@
    "input": 4,
    "output": 499,
    "cache_write": 11544,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-10T19:36:09.173Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 372,
+   "cache_write": 11694,
    "cache_read": 0
   }
  ]
