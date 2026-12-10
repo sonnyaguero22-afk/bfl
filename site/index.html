@@ -407,6 +407,8 @@ table.compact .team { min-width: 0; }
 .profile { padding: 18px; } .prtop { display: flex; align-items: center; gap: 14px; } .prtop .avatar, .prtop .badge { width: 64px; height: 64px; font-size: 22px; flex: none; }
 .prtop h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; } .prbio { margin: 12px 0 8px; }
 .prextra { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; margin-bottom: 10px; } .prextra span { display: inline-flex; align-items: center; gap: 6px; }
+.prextra .fby { display: inline; font-style: normal; color: var(--muted); } .prextra .fby .mlink { font-size: inherit; }
+.thread .postsrc[data-go^="th-"] { display: none; }
 .prnums { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); } .prnums b { color: var(--ink); }
 .pinned { font-size: 12px; margin-bottom: -4px; }
 .wtfbox { padding: 12px 14px 6px; margin-bottom: 14px; } .wtfbox .k { font-weight: 700; margin-bottom: 4px; }
@@ -730,7 +732,10 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .acstrip small { font-size: 11px; color: var(--muted); max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acstrip button:hover small { color: var(--ink); }
 .acl { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); align-self: center; padding: 0 2px; flex: none; }
 .acsep { flex: none; width: 1px; align-self: stretch; background: var(--line); margin: 4px 8px; }
-.socialfeed .post + .post { border-top: 1px solid var(--line); padding-top: 14px; }
+.socialfeed .post + .post, .socialfeed .thread + .thread, .socialfeed .thread + .post, .socialfeed .post + .thread, .socialfeed .wtfin + .thread { border-top: 1px solid var(--line); padding-top: 14px; }
+.fanmark { display: inline-block; vertical-align: -5px; margin-left: 4px; transform: scale(.72); transform-origin: left center; width: 16px; } .thread { display: grid; gap: 12px; } .socialfeed .thread .post + .post { border-top: 0; padding-top: 0; }
+.thread .post { position: relative; } .thread .post.tl::before { content: ""; position: absolute; left: 17px; top: 42px; bottom: -10px; width: 2px; border-radius: 2px; background: var(--muted); opacity: .45; }
+.thread .post.focus .pbody > p { font-size: 17px; } .thmore { margin-left: 46px; font-size: 13px; color: var(--brass); justify-self: start; }
 .bio { max-width: 640px; font-size: 14.5px; margin: 8px 0 0; }
 @media (max-width: 860px) { .newsgrid, .topstories { grid-template-columns: 1fr; } }
 .callout { background: var(--brass-soft); border-radius: 12px; padding: 12px 16px; font-size: 14px; margin: 0 0 20px; max-width: 760px; }
@@ -1136,6 +1141,7 @@ function parseHash() {
   else if ((m = h.match(/^aw-([a-z]+)$/)) && awInfo(m[1])) { state.view = "award"; state.aw = m[1]; }
   else if ((m = h.match(/^lt-(founding|\d{4})$/))) { state.view = "ltclass"; state.ltClass = m[1]; }
   else if ((m = h.match(/^u-([a-z0-9_]+)$/))) { state.view = "user"; state.user = m[1]; }
+  else if ((m = h.match(/^th-([a-z0-9]+)$/))) { state.view = "thread"; state.thread = m[1]; }
   else if ((m = h.match(/^ow-([a-z0-9]+)$/)) && OW[m[1] === "buggyd" ? "seastone" : m[1]]) { state.view = "ow"; state.ow = m[1] === "buggyd" ? "seastone" : m[1]; } // Seastoned was briefly Buggy'd
   else if ((m = h.match(/^(bowl|bum)-(\d{4})$/)) && S[+m[2]] && S[+m[2]].done) { state.view = "game"; state.gameKind = m[1]; state.year = +m[2]; }
   else if ((m = h.match(/^news-([a-z0-9-]+)$/)) && NEWS.some((a) => a.id === m[1])) { state.view = "article"; state.newsId = m[1]; }
@@ -1159,7 +1165,7 @@ const SECTIONS = {
   awards: [["awards", "Players"], ["mgrawards", "Managers"]],
   trophies: [["trophies", "Buckaroo Bowls"], ["laughtale", "Laugh Tale"], ["records", "Record Book"]],
 };
-const groupOf = (v) => (v === "game" || v === "ltclass" ? "trophies" : v === "award" || v === "ow" ? "awards" : v === "mgr" ? "managers" : v === "player" ? "players" : v === "article" || v === "user" ? "news" : Object.keys(SECTIONS).find((g) => SECTIONS[g].some(([k]) => k === v)) || v);
+const groupOf = (v) => (v === "game" || v === "ltclass" ? "trophies" : v === "award" || v === "ow" ? "awards" : v === "mgr" ? "managers" : v === "player" ? "players" : v === "article" || v === "user" || v === "thread" ? "news" : Object.keys(SECTIONS).find((g) => SECTIONS[g].some(([k]) => k === v)) || v);
 // The section tabs for the page's group, shown above its content
 const sectionTabs = (v) => { const g = groupOf(v), list = SECTIONS[g]; if (!list || !list.some(([k]) => k === v)) return "";
   return `<div class="tabs sectiontabs" role="tablist">${list.map(([k, l]) => `<button data-go="${k}" aria-current="${v === k}">${l}</button>`).join("")}</div>`; };
@@ -3948,7 +3954,7 @@ function buzz(p) {
 const kfmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n));
 // The LIVE tag: only on game posts from the last few hours, while NFL games are being played
 const liveNow = (a, p) => p.about !== "move" && S[a.year] && S[a.year].on && p.at && Date.now() - new Date(p.at).getTime() < 3 * 3600e3;
-const postHtml = (p, a, src = a) => { const tm = postTeam(p, src), u = `data-go="u-${hkey(p.handle)}"`; return `<div class="post"><button class="pava" ${u} aria-label="${esc(p.author)}'s profile">${tm ? teamAva(tm) : `${letterAva(p.author, p.handle)}`}</button><div class="pbody"><div class="phead"><button class="plink" ${u}><b>${esc(p.author)}</b>${OFFICIAL[p.kind] ? ` <span class="tick" title="Verified">✓</span>` : ""} <span class="muted">${esc(p.handle.startsWith("@") ? p.handle : "@" + p.handle)}</span></button>${OFFICIAL[p.kind] ? ` <span class="pill gold">${OFFICIAL[p.kind]}</span>` : ""}${p.at ? ` <span class="muted">· ${stamp(p.at)}</span>` : ""}</div>${p.re ? `<div class="replyto">Replying to <button class="mlink" data-go="u-${hkey(p.re.handle)}">${esc(atHandle(p.re.handle))}</button></div>` : ""}<p>${esc(p.text)}</p>${p.qt ? qtCard(p.qt) : ""}${(() => { const b = buzz(p), ratio = ratioed(p, b); return `<div class="buzz">${b.viral ? `<span class="pill gold">🔥 Viral</span>` : ""}${ratio ? `<span class="pill l" title="More likes than the post it answered">📉 Ratio</span>` : ""}<span>💬 ${kfmt(b.replies)}</span><span>🔁 ${kfmt(b.reposts)}</span><span>♥ ${kfmt(b.likes)}</span></div>`; })()}${a ? a.type === "live" ? `<button class="mlink postsrc" data-go="${a.year}-weekly">${liveNow(a, p) ? `<span class="pill live" style="padding:0 6px;font-size:10px">LIVE</span> ` : ""}Week ${a.wk} · ${p.about === "move" ? "Roster moves" : "Game day"}</button>` : `<button class="mlink postsrc" data-go="news-${a.id}">${newsWhen(a)} · ${esc(a.title)}</button>` : ""}</div></div>`; };
+const postHtml = (p, a, src = a) => { const tm = postTeam(p, src), u = `data-go="u-${hkey(p.handle)}"`; return `<div class="post"><button class="pava" ${u} aria-label="${esc(p.author)}'s profile">${tm ? teamAva(tm) : `${letterAva(p.author, p.handle)}`}</button><div class="pbody"><div class="phead"><button class="plink" ${u}><b>${esc(p.author)}</b>${p.kind === "fan" ? ((t) => (t ? `<span class="fanmark" title="Fan of ${esc(t.name)}">${badge(t, 1)}</span>` : ""))(fanTeam(p.handle)) : ""}${OFFICIAL[p.kind] ? ` <span class="tick" title="Verified">✓</span>` : ""} <span class="muted">${esc(p.handle.startsWith("@") ? p.handle : "@" + p.handle)}</span></button>${OFFICIAL[p.kind] ? ` <span class="pill gold">${OFFICIAL[p.kind]}</span>` : ""}${p.at ? ` <span class="muted">· ${stamp(p.at)}</span>` : ""}</div>${p.re ? `<div class="replyto">Replying to <button class="mlink" data-go="u-${hkey(p.re.handle)}">${esc(atHandle(p.re.handle))}</button></div>` : ""}<p>${esc(p.text)}</p>${p.qt ? qtCard(p.qt) : ""}${(() => { const b = buzz(p), ratio = ratioed(p, b); return `<div class="buzz">${b.viral ? `<span class="pill gold">🔥 Viral</span>` : ""}${ratio ? `<span class="pill l" title="More likes than the post it answered">📉 Ratio</span>` : ""}<span>💬 ${kfmt(b.replies)}</span><span>🔁 ${kfmt(b.reposts)}</span><span>♥ ${kfmt(b.likes)}</span></div>`; })()}${(() => { const T = threads(); return T.parent.has(p) || T.kids.has(p) ? `<button class="mlink postsrc" data-go="th-${postId(p)}">💬 View thread</button>` : ""; })()}${a ? a.type === "live" ? `<button class="mlink postsrc" data-go="${a.year}-weekly">${liveNow(a, p) ? `<span class="pill live" style="padding:0 6px;font-size:10px">LIVE</span> ` : ""}Week ${a.wk} · ${p.about === "move" ? "Roster moves" : "Game day"}</button>` : `<button class="mlink postsrc" data-go="news-${a.id}">${newsWhen(a)} · ${esc(a.title)}</button>` : ""}</div></div>`; };
 // Replies and quote tweets (news.js keeps a snapshot of the post answered): the quoted post as a card, and a reply
 // that out-likes the post it answered is a ratio, the timeline's oldest scoreboard
 const atHandle = (h) => (h.startsWith("@") ? h : "@" + h);
@@ -4040,11 +4046,18 @@ function letterAva(author, handle) { const st = STAFF_KEY[hkey(handle)];
   if (hkey(handle) === "buckaroofl") return `<span class="avatar lgava" aria-hidden="true"><svg viewBox="-64 -64 128 128" xmlns="http://www.w3.org/2000/svg">${lgEmblem(0, 0, 1)}</svg></span>`;
   return st ? `<span class="avatar staff" aria-hidden="true">${st.e}</span>` : `<span class="avatar" style="--h:${avatarHue(handle)}" aria-hidden="true">${esc((String(author).match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}</span>`; }
 const PANEL_BIO = { "Brannew": "GLSN insider on the preview panel. Briefing begins now.", "Crocus": "GLSN columnist. Kept the lighthouse fifty years. I've seen your team's story before.", "Shakky": "I set the lines. Information costs extra.", "Professor Clover": "GLSN analytics. The evidence says otherwise.", "Dana Whitfield": "League insider. If it's happening in the BFL, I heard it first.", "Marcus Pell": "Columnist. Long takes on short benches.", "Sal Benedetto": "I bet on everything. Ask me about my locks.", "Dr. Nina Kessler": "Analytics. In Luffy we trust (mostly)." };
+// A team account's bio from the numbers: its manager, his titles, this season's record, how long he's been in the league
+function teamBio(t, y) {
+  const s = S[y], k = mgrAt(t, s.curWeek || s.regWeeks), m = D.managers[k], r = asOf(s, null).rows.find((x) => x.t.id === t.id);
+  const titles = D.seasons.filter((z) => z.done && z.teams.some((u) => u.final === 1 && mgrAt(u, 99) === k)).map((z) => z.year);
+  const since = (D.seasons.find((z) => z.teams.some((u) => mgrAt(u, 1) === k || mgrAt(u, 99) === k)) || s).year;
+  return `Official account of ${esc(t.name)} ⚓ ${m ? `${esc(m.first)}'s crew` : ""}${titles.length ? ` · ${"🏆".repeat(titles.length)} ${titles.join(", ")}` : ""}${r ? ` · ${recStr(r)} in ${y}` : ""} · BFL since ${since}`;
+}
 function userView() {
   const u = accounts()[state.user] || accounts()[ACCT_ALIAS[state.user]];
   if (!u) return `<div class="vhead"><div><div class="eyebrow">Social</div><h2>Account not found</h2></div></div><p><button class="mlink" data-go="social">← Back to Social</button></p>`;
   const tm = u.team && u.team.t, fan = u.kind === "fan" || u.kind === "pundit" ? fanOf(u) : null, panel = PANEL_BIO[u.author] || GUEST_BIO[u.author] || NAMESAKE_BIO[u.author], st = STAFF_KEY[u.k];
-  const bio = (st && st.bio) || panel || (u.kind === "league" ? "The official account of the Buckaroo Football League. Est. 2023." : tm ? `The official account of ${esc(tm.name)}.` : u.kind === "reporter" ? "Covering the Buckaroo Football League." : u.kind === "pundit" ? "Fantasy football opinions, free of charge and worth it." : fan ? `${esc(fan.name)} fan. Opinions are my own and correct.` : "Fantasy football fan. Here for the takes.");
+  const bio = (st && st.bio) || panel || ((u.kind === "fan" || u.kind === "pundit") && D.fanBios && D.fanBios[u.k] ? esc(D.fanBios[u.k]) : null) || (u.kind === "league" ? "The official account of the Buckaroo Football League. Est. 2023." : tm ? teamBio(tm, u.team.y) : u.kind === "reporter" ? "Covering the Buckaroo Football League." : u.kind === "pundit" ? "Fantasy football opinions, free of charge and worth it." : fan ? `${esc(fan.name)} fan. Opinions are my own and correct.` : "Fantasy football fan. Here for the takes.");
   const ava = tm ? teamAva(tm, "big") : `${letterAva(u.author, u.handle)}`;
   // Extras by kind: a team's season, a panelist's picks and berries
   const extra = [];
@@ -4055,6 +4068,8 @@ function userView() {
   else if (panel && !NAMESAKE_BIO[u.author]) { const y = Math.max(...NEWS.filter((a) => a.type === "preview").map((a) => a.year), 0), r = panelRecord(y, 99)[u.author];
     if (r) extra.push(`${y} picks <b>${r.w}-${r.l}</b>`, `locks <b>${r.lw}-${r.ll}</b>`, `<b>${berry(r.b, 1)}</b> bankroll`); }
   if (fan) extra.push(`Fan of ${badge(fan, 1)} <b>${esc(fan.name)}</b>`);
+  // Fellow fans, the way Twitter shows "Followed by" people you know
+  if (fan) { const mates = fanBase(fan.id).filter((x) => x.k !== u.k); if (mates.length) extra.push(`<i class="fby">Followed by ${mates.slice(0, 2).map((x) => `<button class="mlink" data-go="u-${x.k}">${esc(x.author)}</button>`).join(", ")}${mates.length > 2 ? ` and ${mates.length - 2} more ${esc(fan.name)} fan${mates.length - 2 === 1 ? "" : "s"}` : ""}</i>`); }
   if (st && st.role) extra.unshift(`GLSN ${esc(st.role)}`, `Covers: ${esc(st.beat)}`);
   // A staffer's stories, newest first (bylines by story type)
   const mine = st && st.role ? ALL_NEWS.filter((a) => bylineOf(a) === st && a.type !== "live") : [];
@@ -4198,6 +4213,44 @@ function articleView() {
     ${aiNote}
     ${newer || older ? `<section><h3>More Stories</h3><div class="newslist">${[newer, older].filter(Boolean).map((x) => newsCard(x)).join("")}</div></section>` : ""}</article>`;
 }
+// ---------- Threads and fan bases, the way Twitter has them ----------
+// Threads: a reply hangs under the post it answered (news.js keeps a snapshot of it), joined by a line between the
+// avatars; the feed shows each conversation from its first post, a thread page (#th-<id>) shows all of it
+let THR = null;
+const pkey = (p) => hkey(p.handle) + "|" + p.text;
+const postId = (p) => Math.floor(seed(pkey(p)) * 2 ** 32).toString(36);
+function threads() {
+  if (THR) return THR;
+  const all = allPosts(), byKey = postIdx(), kids = new Map(), parent = new Map(), byId = {}, of = new Map();
+  for (const x of all) { byId[postId(x.p)] = x; of.set(x.p, x); }
+  for (const x of all) if (x.p.re) { const o = byKey.get(hkey(x.p.re.handle) + "|" + x.p.re.text); if (o && o !== x.p) { parent.set(x.p, o); if (!kids.has(o)) kids.set(o, []); kids.get(o).push(x); } }
+  for (const l of kids.values()) l.sort((a, b) => (a.p.at || "").localeCompare(b.p.at || ""));
+  const rootOf = (p) => { let r = p, n = 0; while (parent.has(r) && n++ < 50) r = parent.get(r); return r; };
+  // Every post under a root, depth first, oldest reply first
+  const under = (p, out = []) => { for (const k of kids.get(p) || []) { out.push(k); under(k.p, out); } return out; };
+  return (THR = { kids, parent, byId, of, rootOf, under });
+}
+// Fan bases: a fan account's team (its posts clearly back one, as on its profile), shown beside its name on every post
+// like the team emoji people put in their display names; fanBase lists a team's fans for "Followed by" on profiles
+let FANTEAM = null;
+const fanTeam = (handle) => { if (!FANTEAM) { FANTEAM = {}; for (const u of Object.values(accounts())) if (u.kind === "fan" || u.kind === "pundit") { const t = fanOf(u); if (t) FANTEAM[u.k] = t; } } return FANTEAM[ACCT_ALIAS[hkey(handle)] || hkey(handle)] || null; };
+const fanBase = (tid) => Object.values(accounts()).filter((u) => (fanTeam(u.handle || u.k) || {}).id === tid).sort((a, b) => b.followers - a.followers);
+// One conversation, its posts joined by a line; the feed shows the first few replies and links the rest
+function threadHtml(root, max = 3) {
+  const T = threads(), rest = T.under(root.p), shown = rest.slice(0, max), more = rest.length - shown.length;
+  const list = [root, ...shown];
+  return `<div class="thread">${list.map((x, i) => postHtml(x.p, x.a).replace('<div class="post">', `<div class="post${i < list.length - 1 ? " tl" : ""}${i ? " reply" : ""}">`)).join("")}${more > 0 ? `<button class="mlink thmore" data-go="th-${postId(root.p)}">Show ${more} more repl${more === 1 ? "y" : "ies"}</button>` : ""}</div>`;
+}
+// The feed of conversations: each one once, from its first post, wherever its replies landed
+const feedThreads = (posts) => { const T = threads(), seen = new Set(), out = [];
+  for (const x of posts) { const r = T.rootOf(x.p); if (seen.has(r)) continue; seen.add(r); out.push(T.of.get(r) || x); } return out; };
+function threadView() {
+  const T = threads(), x = T.byId[state.thread];
+  if (!x) return `${newsHead("social")}<p class="muted">That post isn't on the timeline anymore.</p>`;
+  const root = T.of.get(T.rootOf(x.p)) || x, all = [root, ...T.under(root.p)];
+  return `<div class="vhead"><div><div class="eyebrow"><button class="mlink" data-go="social">← Social</button></div><h2>Thread</h2><p>${all.length} post${all.length === 1 ? "" : "s"}, from ${esc(root.p.author)}'s</p></div></div>
+    <div class="box rec socialfeed" style="max-width:640px"><div class="feed"><div class="thread">${all.map((y, i) => postHtml(y.p, y.a).replace('<div class="post">', `<div class="post${i < all.length - 1 ? " tl" : ""}${i ? " reply" : ""}${y === x ? " focus" : ""}">`)).join("")}</div></div></div>`;
+}
 function socialView() {
   const hot = state.feedSort === "trending";
   // Trending: the most-liked posts from the last two days
@@ -4205,7 +4258,8 @@ function socialView() {
   const sort = `<div class="weekbar" style="margin:0 0 14px"><button data-feedsort="latest" aria-current="${!hot}">Latest</button><button data-feedsort="trending" aria-current="${hot}">🔥 Trending</button></div>`;
   if (!posts.length) return `${newsHead("social")}${sort}${newsEmpty}`;
   // One swipeable strip of accounts up top; Who to Follow in a side column on desktop, inside the feed on phones
-  const wtf = whoToFollow(), feed = posts.map((x, i) => postHtml(x.p, x.a) + (i === 4 && wtf ? `<div class="mob-only wtfin">${wtf}</div>` : "")).join("");
+  // Latest shows conversations, each from its first post with its replies under it; Trending shows single posts
+  const wtf = whoToFollow(), feed = (hot ? posts : feedThreads(posts)).map((x, i) => (hot ? postHtml(x.p, x.a) : threadHtml(x)) + (i === 4 && wtf ? `<div class="mob-only wtfin">${wtf}</div>` : "")).join("");
   return `${newsHead("social")}${accountStrip()}<div class="socgrid"><div>${sort}<div class="box rec socialfeed"><div class="feed">${feed}</div></div>${aiNote}</div><aside class="socside">${wtf}</aside></div>`;
 }
 
@@ -4332,7 +4386,7 @@ function render() {
   chrome(); $("#ticker").innerHTML = tickerHtml();
   if (mapObj) { mapObj.remove(); mapObj = null; }
   const v = state.view;
-  $("#app").innerHTML = sectionTabs(v) + (v === "season" ? seasonView() : v === "mgr" ? mgrView() : v === "managers" ? managers() : v === "players" ? playersView() : v === "leaders" ? leadersView() : v === "player" ? playerView() : v === "home" ? home() : v === "news" ? newsView() : v === "rankings" ? rankingsView() : v === "article" ? articleView() : v === "social" ? socialView() : v === "odds" ? oddsView() : v === "map" ? mapView() : v === "overrated" ? overratedView() : v === "transactions" ? txView() : v === "h2h" ? h2h() : v === "ratings" ? ratingsView() : v === "records" ? records() : v === "award" ? awardView() : v === "ow" ? owView() : v === "user" ? userView() : v === "laughtale" ? laughTaleView() : v === "ltclass" ? ltClassView() : v === "game" ? gameView() : v === "awards" ? awardsView("p") : v === "mgrawards" ? awardsView("m") : trophies());
+  $("#app").innerHTML = sectionTabs(v) + (v === "thread" ? threadView() : v === "season" ? seasonView() : v === "mgr" ? mgrView() : v === "managers" ? managers() : v === "players" ? playersView() : v === "leaders" ? leadersView() : v === "player" ? playerView() : v === "home" ? home() : v === "news" ? newsView() : v === "rankings" ? rankingsView() : v === "article" ? articleView() : v === "social" ? socialView() : v === "odds" ? oddsView() : v === "map" ? mapView() : v === "overrated" ? overratedView() : v === "transactions" ? txView() : v === "h2h" ? h2h() : v === "ratings" ? ratingsView() : v === "records" ? records() : v === "award" ? awardView() : v === "ow" ? owView() : v === "user" ? userView() : v === "laughtale" ? laughTaleView() : v === "ltclass" ? ltClassView() : v === "game" ? gameView() : v === "awards" ? awardsView("p") : v === "mgrawards" ? awardsView("m") : trophies());
   document.title = "Buckaroo League History";
   if (v === "map") initMap();
   if (v === "season") setTimeout(celebrate, 200);

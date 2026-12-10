@@ -1014,6 +1014,11 @@ const LORE = [(process.env.LEAGUE_LORE || (fs.existsSync(LORE_FILE) ? fs.readFil
   LORE_EXTRA && `Later additions from the league. These take priority over anything above they conflict with, including how often a joke or label comes up:\n${LORE_EXTRA}`].filter(Boolean).join("\n\n");
 // The fans who post most, so most fan posts come from a recurring cast (fans.js)
 const REGULARS = require("./fans").fanRegulars(NEWS);
+// Each regular's team, from the site's own fan-of reading of his posts (sitecode.js), so fan bases stay fan bases:
+// they defend their own and pile on rivals together, like a real team's fans on Twitter
+let FAN_TEAM = {};
+try { const { run } = require("./sitecode"), ft = (FAN_TEAM = JSON.parse(run("JSON.stringify(Object.fromEntries(Object.values(accounts()).filter((u) => u.kind === 'fan').map((u) => [u.k, (fanOf(u) || {}).name || ''])))")));
+  for (const r of REGULARS) r.team = ft[r.handle.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_]/g, "")] || ""; } catch (e) { console.log(`::warning::Fan bases unavailable: ${e.message}`); }
 const SYSTEM = `You are the newsroom of the Buckaroo Football League: its beat writer and its social media desk. Your stories appear on the league's website, which the league's managers and their friends read.
 
 Voice: a sharp, funny sports columnist covering a league of friends. Lovingly roast the managers' decisions, celebrate big performances, build up rivalries and storylines, and treat the Buckaroo Bowl like the Super Bowl. Keep it PG-13 and good-natured; the jokes are about fantasy football, never about anyone's life outside it.
@@ -1036,7 +1041,7 @@ Rules:
   - kind "network": GLSN (${GLSN.handle}), the network's official account, posting like a real sports network: 🚨 BREAKING alerts, finals, a stat of the week written out as a graphic would read, and story links that credit the writer's handle ("📰 New from @...").
   - kind "reporter": a GLSN writer or panelist, by name and handle. The writers are listed above; the preview panel (pundits who pick games, not writers) is ${PANEL.map((p) => `${p.name} (${p.handle}), ${p.role.toLowerCase()}: ${p.style}`).join("; ")}. They tweet like real reporters and TV analysts: the story's own writer usually shares it with a take, and the others chime in with opinions, hot takes, disagreements with each other and the odd reply to a fan. In a preview with a guest, the guest may post too, as kind "pundit" with their handle (${GUESTS.map((g) => `${g.name} ${g.handle}`).join(", ")}); guests never post in other weeks.
   - Keep the same name and handle for the same account every time. Set team to "" for every post that isn't kind "team".
-- Fans are a recurring cast, like the regulars on any real timeline: most fan posts (about three in four) come from the regulars below, each with exactly the name and handle shown and the voice of their line. At most one new fan account per story or live update, with a name and handle no regular already uses (no near-copies like a second "Habib Hive").${REGULARS.length ? ` The regulars (name, handle, a line of theirs): ${REGULARS.map((r) => `${r.author} ${r.handle} ("${r.last.slice(0, 90)}")`).join("; ")}.` : ""}
+- Fans are a recurring cast, like the regulars on any real timeline: most fan posts (about three in four) come from the regulars below, each with exactly the name and handle shown and the voice of their line. At most one new fan account per story or live update, with a name and handle no regular already uses (no near-copies like a second "Habib Hive").${REGULARS.length ? ` The regulars (name, handle, a line of theirs): ${REGULARS.map((r) => `${r.author} ${r.handle}${r.team ? ` (${r.team} fan)` : ""} ("${r.last.slice(0, 90)}")`).join("; ")}. A fan with a team is part of that fan base: he backs it every time, never switches sides, and its fans show up together (defending their team in its replies, piling onto a rival's account, quote-tweeting the same bad take), the way a real team's fans move as a pack on Twitter.` : ""}
 - Each social post has a "heat" from 1 to 10: how likely it is to blow up online, which is about how inflammatory or funny it is, not how important the news is. Official accounts (league, team, network) are 1 to 3 however big the news: they report it, they don't go viral. GLSN staff (reporter) are 1 to 6: they have opinions. Fans and pundits run the range: most are 2 to 5, a sharp dunk or hot take 6 or 7, and rage bait, trolling, unhinged takes, brutal one-liners and the dumbest possible jokes 8 to 10. Give at most two posts 8 or more per story or live update; when something embarrassing or dramatic just happened (a dud, a fumble, a benched star going off, a blown lead), a troll is usually worth it.
 - Each social post has a "when": the minutes before (negative) or after the story goes up that it was posted, from -2880 to 2880. Spread them out like a real timeline: live reactions during the games come before a recap, takes and replies after, official accounts at sensible hours, and fans whenever they feel it, including the middle of the night (a 3 AM rant after a bad beat is on brand).
 - A player marked "on bye" or "did not play" scored nothing because he didn't play. Say so plainly; never treat it as a bad game or a bust. Starting one is the manager's lineup mistake, not the player's.
@@ -1271,6 +1276,36 @@ async function write(client, job) {
   };
 }
 
+// Bios: every fan and pundit account writes its own, once, from what it posts (its voice, its bits, its team), the way
+// people personalize a profile, instead of one template for everyone. Saved to history/bios.json and served by build.js;
+// one Sonnet call a run at most, for up to 16 accounts with 2+ posts that don't have one yet
+const BIOS = path.join(__dirname, "history", "bios.json");
+async function writeBios(client) {
+  const have = fs.existsSync(BIOS) ? JSON.parse(fs.readFileSync(BIOS, "utf8")) : {}, hk = (h) => String(h).replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_]/g, "");
+  const arts = fs.existsSync(NEWS) ? fs.readdirSync(NEWS).filter((f) => f.endsWith(".json")).map((f) => { try { return JSON.parse(fs.readFileSync(path.join(NEWS, f), "utf8")); } catch { return null; } }).filter(Boolean) : [];
+  require("./fans").mergeFans(arts); // one account per fan, as on the site
+  // Accounts with a set bio on the site (GLSN, the panel, guests, namesakes) keep theirs
+  const fixed = new Set([...STAFF, ...PANEL, ...GUESTS, ...Object.values(NAMESAKES), GLSN].map((x) => hk(x.handle)));
+  const by = {};
+  for (const a of arts) for (const p of a.social || []) { if (!["fan", "pundit"].includes(p.kind) || !p.handle) continue; const k = hk(p.handle); if (fixed.has(k)) continue;
+    (by[k] = by[k] || { author: p.author, handle: p.handle, kind: p.kind, posts: [] }).posts.push(p.text); }
+  const todo = Object.entries(by).filter(([k, u]) => !have[k] && u.posts.length >= 2).sort((a, b) => b[1].posts.length - a[1].posts.length).slice(0, 16);
+  if (!todo.length) return;
+  const accounts = todo.map(([k, u]) => ({ handle: u.handle, name: u.author, kind: u.kind, team: FAN_TEAM[k] || undefined, some_posts: u.posts.slice(-8) }));
+  const schema = { type: "object", additionalProperties: false, required: ["bios"], properties: { bios: { type: "array", items: { type: "object", additionalProperties: false, required: ["handle", "bio"], properties: { handle: str, bio: str } } } } };
+  const res = await client.messages.create({ model: "claude-sonnet-5-5", max_tokens: 4000, system: SYSTEM, output_config: { effort: "low", format: { type: "json_schema", schema } },
+    messages: [{ role: "user", content: `Write a Twitter bio for each of these made-up accounts on the league's timeline, the way real fan and pundit accounts personalize their profiles. Each one is its own person: build it from that account's voice and running bits in its posts, and its team if given (a fan's bio should make the team obvious, the way real fans do with an emoji, a slogan or a "since 2023"). Vary the shapes: some a one-liner, some a few fragments split by | or ·, some with emojis, a fake credential ("Certified Habib truther", "Waiver wire analyst (self-appointed)"), a pinned grudge, a joke disclaimer or a rival they can't stand. At most 140 characters each, no hashtags spam (one at most), no real people, no real locations or personal details, nothing about anyone's real life, and never the words "opinions are my own". Use each handle exactly as given.
+
+Accounts (JSON):
+${JSON.stringify(accounts)}` }],
+  });
+  if (res.stop_reason !== "end_turn") { console.log(`::warning::Bios: stopped (${res.stop_reason})`); return; }
+  const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
+  let n = 0; for (const b of out.bios || []) { const k = hk(b.handle); if (by[k] && !have[k] && b.bio) { have[k] = b.bio.slice(0, 160); n++; } }
+  fs.mkdirSync(path.dirname(BIOS), { recursive: true }); fs.writeFileSync(BIOS, JSON.stringify(have, null, 1));
+  console.log(`::notice::Wrote ${n} account bios (${res.usage.input_tokens} in / ${res.usage.output_tokens} out tokens)`);
+}
+
 // The Report Cards page (2026 on): once every team's season review is out, their cards gathered into card-<year>, the
 // page the season overview and News link to (each card links back to its review). Built here, no API call.
 function cardIndex() {
@@ -1292,7 +1327,7 @@ if (require.main === module) (async () => {
   console.log(`::notice::Lore: LEAGUE_LORE ${(process.env.LEAGUE_LORE || "").trim().length} characters, LEAGUE_LORE_EXTRA ${LORE_EXTRA.length} characters`);
   if (!DRY) cardIndex();
   const todo = pending();
-  if (!todo.length) { console.log("News is up to date."); return; }
+  if (!todo.length) { console.log("News is up to date."); if (!DRY && process.env.ANTHROPIC_API_KEY && LORE) try { await writeBios(new Anthropic()); } catch (err) { console.log(`::warning::Bios: ${err.message}`); } return; }
   console.log(`${todo.length} stories to write: ${todo.map((j) => j.id).join(", ")}`);
   if (DRY) { for (const j of [todo[0], todo[todo.length - 1]]) console.log(`\n--- ${j.id} ---\n${JSON.stringify(j.facts(), null, 1).slice(0, 3000)}`); console.log(`\nSystem prompt:\n${SYSTEM}`); return; }
   if (!process.env.ANTHROPIC_API_KEY) { console.log("No ANTHROPIC_API_KEY set, skipping news."); return; }
@@ -1320,6 +1355,7 @@ if (require.main === module) (async () => {
     }
   }
   cardIndex(); // the last team review may have just been written
+  try { await writeBios(client); } catch (err) { console.log(`::warning::Bios: ${err.message}`); }
 })();
 
 module.exports = { threadPosts, stageOf, playoffGameFacts, playoffWeekFacts, bowlTitle, postseasonHistory, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, D, S, SYSTEM, SOCIAL, PANEL, STAFF, GLSN, GUESTS, guestFor, LORE, NEWS, who, mgrAt, nameAt };
