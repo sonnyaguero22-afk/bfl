@@ -399,6 +399,8 @@ table.compact .team { min-width: 0; }
 .replyto { font-size: 12.5px; color: var(--muted); margin-top: 1px; } .replyto .mlink { font-size: inherit; color: var(--brass); }
 .qt { display: grid; gap: 2px; width: 100%; margin: 2px 0 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 14px; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
 .qt:hover { background: var(--sunk); }
+.ibimg { padding: 8px 8px 2px; text-align: center; } .toon { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+.ibcap { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .linkcard { display: grid; gap: 3px; width: 100%; margin: 2px 0 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); text-align: left; cursor: pointer; font: inherit; color: inherit; }
 .linkcard small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; } .linkcard b { font-size: 14px; line-height: 1.3; } .linkcard span { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .qth { font-size: 13px; } .qtx { font-size: 13.5px; line-height: 1.4; }
 .pava, .plink { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: inherit; font: inherit; }
@@ -3439,6 +3441,40 @@ const notesFacts = (y) => seasonNotes(S[y]).map((n) => ({ note: n.text, week: n.
 
 // Is he on a league roster right now? (in a lineup, starting or bench, in the newest week of the newest season)
 const lastOnRoster = (p) => { const s = S[lastYear]; if (!s) return false; const wk = Math.max(0, ...Object.keys(s.lineups).map(Number)); return Object.values(s.lineups[wk] || {}).some((L) => L.some((e) => sameName(e.n, p.n))); };
+// The player's photo for his page's infobox, Muse-style (Sonny asked for it, player pages only): his ESPN headshot
+// (D.espnIds from build.js) with a light cartoon look (a few flat tones, an inked outline), and the jersey in it recolored
+// to his BFL team's color, keeping the photo's folds and shading (ESPN frames every headshot the same, so the jersey is
+// always the bottom of the frame; the neckline is cut out so skin stays as it is), with the team's abbreviation as a
+// chest patch. A free agent's jersey goes Impel Down gray; a D/ST shows its NFL team's logo; no headshot, no picture
+const rgbOf = (h, s, l) => { s /= 100; l /= 100; const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0), f(8), f(4)]; };
+function playerToon(p) {
+  const s = S[lastYear], wk = s ? Math.max(0, ...Object.keys(s.lineups).map(Number)) : 0;
+  let t = null; if (s) { const L = s.lineups[wk] || {}; for (const id in L) if (L[id].some((e) => sameName(e.n, p.n))) t = s.byId[id]; }
+  const h = t ? hue[mgrAt(t, wk)] ?? 210 : 0, sat = t ? 60 : 0, id = "pc" + p.k.replace(/[^a-z0-9]/g, "");
+  const bg = t ? `hsl(${h} 55% 45%)` : "#8a8a8a";
+  if (p.pos === "D/ST") return p.pro ? `<svg class="toon" viewBox="0 0 350 254" role="img" aria-label="${esc(p.n)}"><defs><radialGradient id="${id}g" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${bg}" stop-opacity=".45"/><stop offset="1" stop-color="${bg}" stop-opacity="0"/></radialGradient></defs><rect width="350" height="254" fill="url(#${id}g)"/><image href="https://a.espncdn.com/i/teamlogos/nfl/500/${esc(p.pro.toLowerCase())}.png" x="85" y="37" width="180" height="180" onerror="this.closest('.ibimg').remove()"/></svg>` : "";
+  const eid = (D.espnIds || {})[p.n] || (p.names || []).map((n) => (D.espnIds || {})[n]).find(Boolean);
+  if (!eid) return "";
+  // The team color as a ramp from shadow to highlight, so the photo's shading carries into the new color
+  const [d, m, l] = [rgbOf(h, sat, 22), rgbOf(h, sat, 44), rgbOf(h, sat, 78)], tv = (i) => `${(d[i] * 0.7 + m[i] * 0.3).toFixed(3)} ${m[i].toFixed(3)} ${l[i].toFixed(3)}`;
+  const label = t ? esc(String(t.abbrev || "BFL").slice(0, 4)) : "FA";
+  const src = `https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${eid}.png&amp;w=350&amp;h=254`;
+  return `<svg class="toon" viewBox="0 0 350 254" role="img" aria-label="${esc(p.n)} in ${t ? `${esc(t.name)} colors` : "Impel Down gray (a free agent)"}"><defs>
+    <radialGradient id="${id}g" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="${bg}" stop-opacity=".38"/><stop offset="1" stop-color="${bg}" stop-opacity="0"/></radialGradient>
+    <filter id="${id}f" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.5" result="soft"/><feColorMatrix in="soft" type="saturate" values="1.25" result="sat"/>
+      <feComponentTransfer in="sat" result="flat"><feFuncR type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/><feFuncG type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/><feFuncB type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/></feComponentTransfer>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="fat"/><feFlood flood-color="#1b1208"/><feComposite in2="fat" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="flat"/></feMerge></filter>
+    <filter id="${id}t" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="${tv(0)}"/><feFuncG type="table" tableValues="${tv(1)}"/><feFuncB type="table" tableValues="${tv(2)}"/></feComponentTransfer></filter>
+    <filter id="${id}b"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <mask id="${id}m"><path d="M0 254V196L118 164L138 166L175 224L212 166L232 164L350 196V254Z" fill="#fff" filter="url(#${id}b)"/></mask></defs>
+    <rect width="350" height="254" fill="url(#${id}g)"/>
+    <g class="pcface"><image href="${src}" width="350" height="254" filter="url(#${id}f)" onerror="this.closest('.ibimg').remove()"/>
+    <image href="${src}" width="350" height="254" filter="url(#${id}t)" mask="url(#${id}m)"/>
+    <g transform="translate(262 222) rotate(-4)"><rect x="-24" y="-11" width="48" height="22" rx="4" fill="${t ? `hsl(${h} 45% 92%)` : "#eee"}" stroke="#1b1208" stroke-width="2"/><text y="5.5" text-anchor="middle" font-size="${label.length > 3 ? 13 : 15}" font-weight="900" fill="${t ? `hsl(${h} 55% 26%)` : "#333"}" font-family="var(--f-score)">${label}</text></g></g></svg>`;
+}
+const toonCaption = (p) => { const s = S[lastYear], wk = s ? Math.max(0, ...Object.keys(s.lineups).map(Number)) : 0; let t = null;
+  if (s) { const L = s.lineups[wk] || {}; for (const id in L) if (L[id].some((e) => sameName(e.n, p.n))) t = s.byId[id]; }
+  return t ? `In ${esc(t.name)} colors, ${lastYear}` : "Not on a BFL roster"; };
 function wikiHtml(p, best) {
   const nfl = NFL_TEAMS[p.pro], rings = ringsOf(p), aw = awardsOf(p);
   const tm = (t, y, wk) => `<b>${esc(nameAt(t, wk || 1))}</b> (${mgrName(mgrAt(t, wk || 1))})`;
@@ -3470,7 +3506,7 @@ function wikiHtml(p, best) {
   // Fantasy shorthand: 6.09 is round 6, 9th pick of the round; the full pick shows on hover
   const drafted = p.ev.filter((e) => e.type === "draft").map((e) => `${e.y}: <span title="Round ${e.rd}, pick ${e.rp} (${ordinal(e.o)} overall)">${e.rd}.${String(e.rp).padStart(2, "0")}</span> · ${esc(nameAt(e.t, 1))}`);
   const row = (k, v) => (v ? `<tr><th>${k}</th><td>${v}</td></tr>` : "");
-  const info = `<aside class="infobox box"><div class="ibhead">${esc(p.n)}</div><div class="ibsub">${posTag(p.pos)} ${nfl ? esc(nfl) : esc(p.pro)}</div><table>
+  const info = `<aside class="infobox box"><div class="ibhead">${esc(p.n)}</div>${((x) => (x ? `<div class="ibimg">${x}<div class="ibcap">${toonCaption(p)}</div></div>` : ""))(playerToon(p))}<div class="ibsub">${posTag(p.pos)} ${nfl ? esc(nfl) : esc(p.pro)}</div><table>
     ${row("NFL status", st === "r" ? "Retired" : st === "f" ? "Free agent" : nowTeam ? esc(nowTeam) : "")}
     ${row("BFL seasons", yrs(p.years))}
     ${row("Managers", p.mgrs.map((k) => `<span class="ibm">${mbadge(k, 1)} <button class="mlink" data-go="mgr-${k}">${mgrName(k)}</button></span>`).join(""))}

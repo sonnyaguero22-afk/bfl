@@ -34,6 +34,8 @@ const pendingHistory = []; // in-game win chances to save once the player sim ha
 const managers = {};
 const years = fs.readdirSync(DATA).map((f) => (f.match(/^league_(\d{4})\.json$/) || [])[1]).filter(Boolean).sort();
 
+// ESPN's player ids by name, so a player page can show his headshot (public ids, nothing about the league's accounts)
+const ESPN_ID = {};
 for (const year of years) {
   const L = load(`league_${year}.json`);
   if (!L.teams) { console.log(`skip ${year} (no data)`); continue; }
@@ -123,6 +125,7 @@ for (const year of years) {
           const pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === w);
           // st: "bye", or "out" when he has no stats for the week (settled below, once his game is over)
           const act = (p.stats || []).find((x) => x.statSourceId === 0 && x.scoringPeriodId === w);
+          if (p.id > 0 && p.fullName) ESPN_ID[p.fullName] = p.id; // for the player pages' headshots
           const st = nflBye[p.proTeamId] === w ? "bye" : !(act && Object.keys(act.stats || {}).length) && !e.playerPoolEntry.appliedStatTotal ? "dnp" : undefined;
           return { n: p.fullName, pos: POS[p.defaultPositionId] || "", pro: PRO[p.proTeamId] || "", slot: SLOT[e.lineupSlotId] || "BN", pts: r2(e.playerPoolEntry.appliedStatTotal || 0), proj: pj ? r2(pj.appliedTotal) : null, st, _pt: p.proTeamId, _x: act && act.stats, _inj: p.injuryStatus || (injById[p.id] || {}).s };
         });
@@ -458,6 +461,7 @@ const nflStatus = (() => { try {
     if (/D\/ST$/.test(n)) continue;
     const p = pick(n);
     if (!p) continue; // not found is usually a name change ("Hollywood" Brown), not a retirement
+    if (p.id > 0 && !ESPN_ID[n]) ESPN_ID[n] = p.id; // past players' headshots, the right namesake
     out[n] = p.active === false ? "r" : p.proTeamId ? `t:${PRO[p.proTeamId] || "?"}` : "f";
   }
   const c = { t: 0, f: 0, r: 0 }; for (const v of Object.values(out)) c[v[0]]++;
@@ -735,7 +739,7 @@ const decks = (() => { const dir = path.join(__dirname, "archive", "decks"); if 
   return fs.readdirSync(dir).filter((f) => /^awards-\d{4}\.pptx$/.test(f)).map((f) => { fs.copyFileSync(path.join(dir, f), path.join(__dirname, "public", "decks", f)); return +f.match(/\d{4}/)[0]; }); })();
 // Account bios the fans and pundits wrote for themselves (news.js, history/bios.json)
 const fanBios = fs.existsSync(path.join(HISTORY, "bios.json")) ? JSON.parse(fs.readFileSync(path.join(HISTORY, "bios.json"), "utf8")) : {};
-const dataJs = "window.LEAGUE = " + JSON.stringify({ league: "Buckaroo Football League", firstYear: 2023, built: new Date().toISOString(), managers: orderedManagers, seasons, locations, news, nflStatus, decks, fanBios }) + ";\n";
+const dataJs = "window.LEAGUE = " + JSON.stringify({ league: "Buckaroo Football League", firstYear: 2023, built: new Date().toISOString(), managers: orderedManagers, seasons, locations, news, nflStatus, decks, fanBios, espnIds: ESPN_ID }) + ";\n";
 fs.mkdirSync(path.join(__dirname, "site"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "site", "data.js"), dataJs);
 // public/ is the standalone website: site/index.html is a page body, so give it a full document shell
