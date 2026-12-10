@@ -39,22 +39,70 @@
   "bio": "Dawgs 🐕 Daily dispatches from the Pound | Kai breathes, I breathe | Please don't let it come down to a kicker",
   "emoji": ""
  },
- "habibnationga": "Habib Nation 🍑 UGA brain, Habibsters heart | This season owes us one | Pull it out, Puka",
- "horsesensebfl": "🐴 The Horse is Hea, worst to first, reigning champs | Stable genius (self-appointed) | Don't measure us in Luffy percentages",
- "hulksmashcentral": "The Horse is Hea fan 🐴 Mostly here to watch Brucie's team get picked apart | Will gladly take a Bounty Board upset",
- "phillyphaithful": "Team Pillbert 🦅 Proud Philly stan since 2023 | Gibbs is my love language | The bad guys are winning and I'm thrilled",
- "horseheahank": "The Horse is Hea 🐴 Sonny's lead = my blood pressure | Backfield built from other people's trades | Exhaling since Week 1",
- "gabbywebszn": "Ghostu-Spider SZN 🕸️ Zoey's #1 stan | Lost feeling in my hands by 0.82 | Refreshing until Saquon plays",
- "dawgpounddreff": "Dawgs 🐾 Kai's lineup is a treasure map and I'm the guy holding the shovel | Still not over the 2 points Chase gave us",
- "hulksmashreport": "Green machine correspondent 💚 Tracking every Brucie lead and every Sonny panic | Certified rubbernecker of other people's deficits",
- "pillbertpulse": "Team Pillbert fan · Philly's villain arc is my favorite show · Refreshing the app from the couch since Week 1",
- "zsquarednation": "Ghostu-Spider SZN 🕷️ Z² season ticket holder | Rookie of the year, no vote needed | Wapol crown pending",
- "stablehank": "The Horse is Hea 🐎 Pacing the kitchen every Sunday | Believer in the churn of Impel Down | Sonny's lineup is my cardio",
- "kennelkai": "Dawgs 🐾 Kai's loyal kennel keeper | Doing math with my hands since September | One point from sanity",
- "gridirongaryff": "Fantasy pundit (self-appointed) | Variance is undefeated | Fantasy football is not a fair sport and I have receipts",
- "beardownbrenda": "The fumblers till the end 🐻 Randy won't trade and neither will I | Watching from the garage with the lights off",
- "gammaraygang": "No Banner only HULK 💚 8-2 and counting | Here for Brucie's victory laps | Doubters can take it up with the scoreboard",
- "stablehandsteveff": "The Horse is Hea 🐎 Saddle up, don't read the model | Bench points are a lifestyle | Back in the saddle every week",
+ "habibnationga": {
+  "bio": "Habib Nation 🍑 UGA brain, Habibsters heart | This season owes us one | Pull it out, Puka",
+  "emoji": "🫠"
+ },
+ "horsesensebfl": {
+  "bio": "🐴 The Horse is Hea, worst to first, reigning champs | Stable genius (self-appointed) | Don't measure us in Luffy percentages",
+  "emoji": "🧃"
+ },
+ "hulksmashcentral": {
+  "bio": "The Horse is Hea fan 🐴 Mostly here to watch Brucie's team get picked apart | Will gladly take a Bounty Board upset",
+  "emoji": ""
+ },
+ "phillyphaithful": {
+  "bio": "Team Pillbert 🦅 Proud Philly stan since 2023 | Gibbs is my love language | The bad guys are winning and I'm thrilled",
+  "emoji": ""
+ },
+ "horseheahank": {
+  "bio": "The Horse is Hea 🐴 Sonny's lead = my blood pressure | Backfield built from other people's trades | Exhaling since Week 1",
+  "emoji": "🪑"
+ },
+ "gabbywebszn": {
+  "bio": "Ghostu-Spider SZN 🕸️ Zoey's #1 stan | Lost feeling in my hands by 0.82 | Refreshing until Saquon plays",
+  "emoji": "🦆"
+ },
+ "dawgpounddreff": {
+  "bio": "Dawgs 🐾 Kai's lineup is a treasure map and I'm the guy holding the shovel | Still not over the 2 points Chase gave us",
+  "emoji": "🪦"
+ },
+ "hulksmashreport": {
+  "bio": "Green machine correspondent 💚 Tracking every Brucie lead and every Sonny panic | Certified rubbernecker of other people's deficits",
+  "emoji": "🧱"
+ },
+ "pillbertpulse": {
+  "bio": "Team Pillbert fan · Philly's villain arc is my favorite show · Refreshing the app from the couch since Week 1",
+  "emoji": ""
+ },
+ "zsquarednation": {
+  "bio": "Ghostu-Spider SZN 🕷️ Z² season ticket holder | Rookie of the year, no vote needed | Wapol crown pending",
+  "emoji": "🧌"
+ },
+ "stablehank": {
+  "bio": "The Horse is Hea 🐎 Pacing the kitchen every Sunday | Believer in the churn of Impel Down | Sonny's lineup is my cardio",
+  "emoji": ""
+ },
+ "kennelkai": {
+  "bio": "Dawgs 🐾 Kai's loyal kennel keeper | Doing math with my hands since September | One point from sanity",
+  "emoji": "🍞"
+ },
+ "gridirongaryff": {
+  "bio": "Fantasy pundit (self-appointed) | Variance is undefeated | Fantasy football is not a fair sport and I have receipts",
+  "emoji": "🗿"
+ },
+ "beardownbrenda": {
+  "bio": "The fumblers till the end 🐻 Randy won't trade and neither will I | Watching from the garage with the lights off",
+  "emoji": ""
+ },
+ "gammaraygang": {
+  "bio": "No Banner only HULK 💚 8-2 and counting | Here for Brucie's victory laps | Doubters can take it up with the scoreboard",
+  "emoji": "🛞"
+ },
+ "stablehandsteveff": {
+  "bio": "The Horse is Hea 🐎 Saddle up, don't read the model | Bench points are a lifestyle | Back in the saddle every week",
+  "emoji": ""
+ },
  "habibstillbelieves": "Dawgs fan, Kai truther 🐾 Thursday night optimist | Still not saying I'm not sorry about anybody's injury",
  "habibshopeful": "Horse is Hea 🐎 Professional optimist | Staring at the wall until Monday | Please let one thing go right",
  "horseheaheads": "Horse is Hea 🐎 Kitchen pacer since 2023 | Commish abuse of power? Only when it helps us | Pickens, please be weird",
