@@ -1,14 +1,44 @@
 {
- "habibhive": "Certified Habib truther 🐝 Two rings, one very unlucky season | Watching Jefferson through my fingers | Habibsters until the hive dies",
- "fumblerfaithful": "The fumblers 🐻 Randy, please trade somebody. Anybody. | Bears D/ST apologist | Gripping the couch since 2023",
- "windycityfumble": "Windy City Fumble 🌬️ Bears fan, The fumblers fan, professional exhaler-in-waiting | Not comfortable. Never comfortable.",
- "zsquaredszn": "Z² is coming 🕷️ Ghostu-Spider SZN since day one | Love to Kraft | 72% means nothing on a Sunday",
- "sonnyhateslosing": "Team Pillbert fan, reluctantly · Refreshing the app is my cardio · Don't tell me the win chance, I'll just panic",
- "habibsternation": "Habibsters 🏆🏆 Two rings, zero luck this year | 3 AM lineup mathematician | Waiver wire is a love language",
- "fumblersforever": "The fumblers till the end 🐻 Up at 3 AM refreshing box scores | Randy trades once a year and I'm still processing it",
- "dawgsdenbfl": "🐶 Dawgs fan, Mekhi truster | Impel Down is a drive-thru | Waiver king's loudest defender | Bowers in a hoodie, still waiting",
- "bruciewatch": "Watching Brucie win so you don't have to 👀 No Banner only HULK reality check | Bills-pilled | Here for the discourse and the 54-point margins",
- "dawgpounddispatch": "Dawgs 🐕 Daily dispatches from the Pound | Kai breathes, I breathe | Please don't let it come down to a kicker",
+ "habibhive": {
+  "bio": "Certified Habib truther 🐝 Two rings, one very unlucky season | Watching Jefferson through my fingers | Habibsters until the hive dies",
+  "emoji": "🫠"
+ },
+ "fumblerfaithful": {
+  "bio": "The fumblers 🐻 Randy, please trade somebody. Anybody. | Bears D/ST apologist | Gripping the couch since 2023",
+  "emoji": ""
+ },
+ "windycityfumble": {
+  "bio": "Windy City Fumble 🌬️ Bears fan, The fumblers fan, professional exhaler-in-waiting | Not comfortable. Never comfortable.",
+  "emoji": "🪦"
+ },
+ "zsquaredszn": {
+  "bio": "Z² is coming 🕷️ Ghostu-Spider SZN since day one | Love to Kraft | 72% means nothing on a Sunday",
+  "emoji": "🧀"
+ },
+ "sonnyhateslosing": {
+  "bio": "Team Pillbert fan, reluctantly · Refreshing the app is my cardio · Don't tell me the win chance, I'll just panic",
+  "emoji": ""
+ },
+ "habibsternation": {
+  "bio": "Habibsters 🏆🏆 Two rings, zero luck this year | 3 AM lineup mathematician | Waiver wire is a love language",
+  "emoji": "🦐"
+ },
+ "fumblersforever": {
+  "bio": "The fumblers till the end 🐻 Up at 3 AM refreshing box scores | Randy trades once a year and I'm still processing it",
+  "emoji": ""
+ },
+ "dawgsdenbfl": {
+  "bio": "🐶 Dawgs fan, Mekhi truster | Impel Down is a drive-thru | Waiver king's loudest defender | Bowers in a hoodie, still waiting",
+  "emoji": "🥀"
+ },
+ "bruciewatch": {
+  "bio": "Watching Brucie win so you don't have to 👀 No Banner only HULK reality check | Bills-pilled | Here for the discourse and the 54-point margins",
+  "emoji": "🛞"
+ },
+ "dawgpounddispatch": {
+  "bio": "Dawgs 🐕 Daily dispatches from the Pound | Kai breathes, I breathe | Please don't let it come down to a kicker",
+  "emoji": ""
+ },
  "habibnationga": "Habib Nation 🍑 UGA brain, Habibsters heart | This season owes us one | Pull it out, Puka",
  "horsesensebfl": "🐴 The Horse is Hea, worst to first, reigning champs | Stable genius (self-appointed) | Don't measure us in Luffy percentages",
  "hulksmashcentral": "The Horse is Hea fan 🐴 Mostly here to watch Brucie's team get picked apart | Will gladly take a Bounty Board upset",
@@ -174,5 +204,29 @@
  "wendywebslings": {
   "bio": "Counting or not Counting GV | Jordan's biggest fan | Victory laps pre-planned 🕷️",
   "emoji": "🥀"
+ },
+ "fumblerfran": {
+  "bio": "Fumblers Faithful, now watching from the Brucie side of the bracket | Three percent is a vibe | Flowers season ticket holder",
+  "emoji": "🧃"
+ },
+ "denofmonsters": {
+  "bio": "The fumblers 🐻 Den keeper | Loveland and Diggs believer | Randy complains, I cope | Do not call it yet",
+  "emoji": "🗿"
+ },
+ "whodeyjmoney": {
+  "bio": "Burrow bandwagon, Cincinnati stripes, one eye on JMoney's lead | Here for the touchdowns, not the feelings",
+  "emoji": ""
+ },
+ "windywaiverhawk": {
+  "bio": "The fumblers fan | Waiting for Randy to trade somebody since 2023 | Will believe it when pigs fly",
+  "emoji": "🪿"
+ },
+ "benchmobbfl": {
+  "bio": "Bench points are still points (not in this league) · Daily bench bulletin · Habib's lineup is my content",
+  "emoji": "🪑"
+ },
+ "silversrayleigh": {
+  "bio": "Old pirate, sharp eye. Weekly award commentary from the quiet end of the bar. A lead of 2.6 is a rumor.",
+  "emoji": ""
  }
 }
