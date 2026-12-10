@@ -167,12 +167,30 @@
   "bio": "Wednesday waiver wire analyst (self-appointed) | Impel Down tourist | I watch the adds so you don't have to",
   "emoji": "🍞"
  },
- "windycitywaivers": "🐻 The fumblers | Tracking Randy's waiver claims and his zero trades | Cutting is fine, trading is scary",
- "pillbertpete": "Philly watcher | Looks for cracks in every lead | Never sure if Alan is a genius or just bored",
- "hulksmashhannah": "🐻 The fumblers till the end | Randy won't trade, so I'll complain for him | Luffy and I are not speaking",
- "dawgpounddana": "🐾 Dawgs fan | Kai's waiver work deserves a statue | Mekhi's draft timing: not my fault | Philly can wait",
- "webslingerweekly": "🕷️ Ghostu-Spider SZN weekly recap, rookie edition | In Zoe's lineup since the first snap | Tired but loyal",
- "banneredup": "The fumblers fan 🐻 | Hulk Smash Brucie, but only in name | Randy's one good defense is my favorite memory",
+ "windycitywaivers": {
+  "bio": "🐻 The fumblers | Tracking Randy's waiver claims and his zero trades | Cutting is fine, trading is scary",
+  "emoji": "🪑"
+ },
+ "pillbertpete": {
+  "bio": "Philly watcher | Looks for cracks in every lead | Never sure if Alan is a genius or just bored",
+  "emoji": ""
+ },
+ "hulksmashhannah": {
+  "bio": "🐻 The fumblers till the end | Randy won't trade, so I'll complain for him | Luffy and I are not speaking",
+  "emoji": "🧃"
+ },
+ "dawgpounddana": {
+  "bio": "🐾 Dawgs fan | Kai's waiver work deserves a statue | Mekhi's draft timing: not my fault | Philly can wait",
+  "emoji": ""
+ },
+ "webslingerweekly": {
+  "bio": "🕷️ Ghostu-Spider SZN weekly recap, rookie edition | In Zoe's lineup since the first snap | Tired but loyal",
+  "emoji": "🫠"
+ },
+ "banneredup": {
+  "bio": "The fumblers fan 🐻 | Hulk Smash Brucie, but only in name | Randy's one good defense is my favorite memory",
+  "emoji": "🦆"
+ },
  "pillbertwatchwes": {
   "bio": "Rooting against Philly since day one | Staying up for the finish anyway | Certified reluctant spectator",
   "emoji": "🧃"
