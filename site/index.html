@@ -3525,7 +3525,7 @@ function wikiHtml(p, best) {
     ${row("Moves", `${p.drafts} drafted · ${p.adds} pickup${p.adds === 1 ? "" : "s"} · ${p.drops} drop${p.drops === 1 ? "" : "s"} · ${p.trades} trade${p.trades === 1 ? "" : "s"}`)}
     ${ltBlock(`p-${p.k}`)}
   </table></aside>`;
-  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"')}<h3 class="wikisub">BFL Career</h3>${career}${grouped.length || rings.length ? `<h3 class="wikisub">Trophy Case</h3>${trophyCase([...rings.map((r) => ({ ring: r.y })), ...grouped])}` : ""}${news}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
+  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"').replace(/(id="|url\(#)(pc[a-z0-9]+)/g, "$1$2m")}<h3 class="wikisub">BFL Career</h3>${career}${grouped.length || rings.length ? `<h3 class="wikisub">Trophy Case</h3>${trophyCase([...rings.map((r) => ({ ring: r.y })), ...grouped])}` : ""}${news}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
 }
 
 function playerView() {
