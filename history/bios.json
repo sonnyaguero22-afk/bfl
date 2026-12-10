@@ -103,22 +103,70 @@
   "bio": "The Horse is Hea 🐎 Saddle up, don't read the model | Bench points are a lifestyle | Back in the saddle every week",
   "emoji": ""
  },
- "habibstillbelieves": "Dawgs fan, Kai truther 🐾 Thursday night optimist | Still not saying I'm not sorry about anybody's injury",
- "habibshopeful": "Horse is Hea 🐎 Professional optimist | Staring at the wall until Monday | Please let one thing go right",
- "horseheaheads": "Horse is Hea 🐎 Kitchen pacer since 2023 | Commish abuse of power? Only when it helps us | Pickens, please be weird",
- "benchptsbetty": "Weekly bench report 📋 Counting the points nobody started | Lineup regret is my love language",
- "ghostuspiderfans": "Ghostu-Spider SZN 🕷️🧀 Spinning the web since Week 1 | Cheese stays undefeated in our hearts | Checked the app 40 times already",
- "fumblesznforever": "The fumblers | Most points, worst luck | Up at 3 AM staring at the lineup page | Randy, please trade someone",
- "stablereport": "🐴 The Horse is Hea, since day one | Refreshing the live scoreboard every 4 seconds | Lead of 1.7? Still checking the bench.",
- "horsehayhank": "Lives in the barn, dies in the barn 🐴 | Pro at bargaining with tight ends | Never doubted. Was just very nervous.",
- "gvfaithful": "Counting or not Counting GV loyalist | 2-8 and still here | Spoiler role enthusiast | Zero is just a starting point",
- "habibhurtsdaily": "Habibsters fan, daily suffering edition | Starting every week in a hole | Will accept any good news, even someone else's bad news",
- "habibhivedale": "🐝 Habibsters since 2023 | Two banners, one very rough season | Certified Habib believer, universe skeptic",
- "dawgpoundbfl": "🐶 Dawgs through and through | Kai plays on hard mode and wins anyway | Stay calm, Dawg Pound",
- "zsquaredfanclub": "🕸️ Ghostu-Spider SZN | Z² believer since week 1 | Rookie season, veteran swagger | Always on Zoe's side",
- "pillbertpileon": "Team Pillbert fan, reluctantly | I hate how good this looks | Philly wins, I stare at the wall | Pile-on specialist",
- "bruciebandwagon": "Hopped on the Brucie bandwagon early 🚌 | No Banner only HULK | Seats still open, everyone else is cooked",
- "gusonthegrid": "Wednesday waiver wire analyst (self-appointed) | Impel Down tourist | I watch the adds so you don't have to",
+ "habibstillbelieves": {
+  "bio": "Dawgs fan, Kai truther 🐾 Thursday night optimist | Still not saying I'm not sorry about anybody's injury",
+  "emoji": "🧃"
+ },
+ "habibshopeful": {
+  "bio": "Horse is Hea 🐎 Professional optimist | Staring at the wall until Monday | Please let one thing go right",
+  "emoji": ""
+ },
+ "horseheaheads": {
+  "bio": "Horse is Hea 🐎 Kitchen pacer since 2023 | Commish abuse of power? Only when it helps us | Pickens, please be weird",
+  "emoji": "🪑"
+ },
+ "benchptsbetty": {
+  "bio": "Weekly bench report 📋 Counting the points nobody started | Lineup regret is my love language",
+  "emoji": "🪦"
+ },
+ "ghostuspiderfans": {
+  "bio": "Ghostu-Spider SZN 🕷️🧀 Spinning the web since Week 1 | Cheese stays undefeated in our hearts | Checked the app 40 times already",
+  "emoji": ""
+ },
+ "fumblesznforever": {
+  "bio": "The fumblers | Most points, worst luck | Up at 3 AM staring at the lineup page | Randy, please trade someone",
+  "emoji": "🫠"
+ },
+ "stablereport": {
+  "bio": "🐴 The Horse is Hea, since day one | Refreshing the live scoreboard every 4 seconds | Lead of 1.7? Still checking the bench.",
+  "emoji": ""
+ },
+ "horsehayhank": {
+  "bio": "Lives in the barn, dies in the barn 🐴 | Pro at bargaining with tight ends | Never doubted. Was just very nervous.",
+  "emoji": "🦆"
+ },
+ "gvfaithful": {
+  "bio": "Counting or not Counting GV loyalist | 2-8 and still here | Spoiler role enthusiast | Zero is just a starting point",
+  "emoji": "🧱"
+ },
+ "habibhurtsdaily": {
+  "bio": "Habibsters fan, daily suffering edition | Starting every week in a hole | Will accept any good news, even someone else's bad news",
+  "emoji": "🥀"
+ },
+ "habibhivedale": {
+  "bio": "🐝 Habibsters since 2023 | Two banners, one very rough season | Certified Habib believer, universe skeptic",
+  "emoji": ""
+ },
+ "dawgpoundbfl": {
+  "bio": "🐶 Dawgs through and through | Kai plays on hard mode and wins anyway | Stay calm, Dawg Pound",
+  "emoji": "🫡"
+ },
+ "zsquaredfanclub": {
+  "bio": "🕸️ Ghostu-Spider SZN | Z² believer since week 1 | Rookie season, veteran swagger | Always on Zoe's side",
+  "emoji": "🦐"
+ },
+ "pillbertpileon": {
+  "bio": "Team Pillbert fan, reluctantly | I hate how good this looks | Philly wins, I stare at the wall | Pile-on specialist",
+  "emoji": "🗿"
+ },
+ "bruciebandwagon": {
+  "bio": "Hopped on the Brucie bandwagon early 🚌 | No Banner only HULK | Seats still open, everyone else is cooked",
+  "emoji": ""
+ },
+ "gusonthegrid": {
+  "bio": "Wednesday waiver wire analyst (self-appointed) | Impel Down tourist | I watch the adds so you don't have to",
+  "emoji": "🍞"
+ },
  "windycitywaivers": "🐻 The fumblers | Tracking Randy's waiver claims and his zero trades | Cutting is fine, trading is scary",
  "pillbertpete": "Philly watcher | Looks for cracks in every lead | Never sure if Alan is a genius or just bored",
  "hulksmashhannah": "🐻 The fumblers till the end | Randy won't trade, so I'll complain for him | Luffy and I are not speaking",
