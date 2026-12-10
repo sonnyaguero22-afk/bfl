@@ -732,6 +732,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 @media (max-width: 980px) { .socgrid { grid-template-columns: minmax(0, 1fr); } .socside { display: none; } .mob-only { display: block; } }
 .acstrip { display: flex; align-items: flex-start; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 0 14px; padding: 4px 0 6px; max-width: 960px; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
 .acstrip::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) { .acstrip { flex-wrap: wrap; row-gap: 10px; overflow: visible; -webkit-mask-image: none; mask-image: none; } .acstrip .acsep { flex-basis: 100%; height: 0; margin: 0; border: 0; background: none; } }
 .acstrip button { all: unset; cursor: pointer; flex: 0 0 62px; display: grid; justify-items: center; gap: 4px; }
 .acstrip button .avatar, .acstrip button .tava.sm, .acstrip button .tava.sm .badge, .acstrip button > .badge { width: 44px; height: 44px; } .acstrip .avatar.staff { font-size: 22px; }
 .acstrip small { font-size: 11px; color: var(--muted); max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acstrip button:hover small { color: var(--ink); }
@@ -3445,7 +3446,7 @@ const lastOnRoster = (p) => { const s = S[lastYear]; if (!s) return false; const
 // (D.espnIds from build.js) with a light cartoon look (a few flat tones, an inked outline), and the jersey in it recolored
 // to his BFL team's color, keeping the photo's folds and shading (ESPN frames every headshot the same, so the jersey is
 // always the bottom of the frame; the neckline is cut out so skin stays as it is), with the team's abbreviation as a
-// chest patch. A free agent's jersey goes Impel Down gray; a D/ST shows its NFL team's logo; no headshot, no picture
+// chest patch and the league flag over the NFL shield on the collar. A free agent's jersey goes Impel Down gray; a D/ST shows its NFL team's logo; no headshot, no picture
 const rgbOf = (h, s, l) => { s /= 100; l /= 100; const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0), f(8), f(4)]; };
 function playerToon(p) {
   const s = S[lastYear], wk = s ? Math.max(0, ...Object.keys(s.lineups).map(Number)) : 0;
@@ -3465,11 +3466,12 @@ function playerToon(p) {
       <feComponentTransfer in="sat" result="flat"><feFuncR type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/><feFuncG type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/><feFuncB type="discrete" tableValues="0.08 0.28 0.46 0.62 0.78 0.92"/></feComponentTransfer>
       <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="fat"/><feFlood flood-color="#1b1208"/><feComposite in2="fat" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="flat"/></feMerge></filter>
     <filter id="${id}t" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="${tv(0)}"/><feFuncG type="table" tableValues="${tv(1)}"/><feFuncB type="table" tableValues="${tv(2)}"/></feComponentTransfer></filter>
-    <filter id="${id}b"><feGaussianBlur stdDeviation="2.5"/></filter>
-    <mask id="${id}m"><path d="M0 254V196L118 164L138 166L175 224L212 166L232 164L350 196V254Z" fill="#fff" filter="url(#${id}b)"/></mask></defs>
+    <filter id="${id}b"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <mask id="${id}m"><path d="M0 254V200L110 172L130 176L175 230L220 176L240 172L350 200V254Z" fill="#fff" filter="url(#${id}b)"/></mask></defs>
     <rect width="350" height="254" fill="url(#${id}g)"/>
     <g class="pcface"><image href="${src}" width="350" height="254" filter="url(#${id}f)" onerror="this.closest('.ibimg').remove()"/>
     <image href="${src}" width="350" height="254" filter="url(#${id}t)" mask="url(#${id}m)"/>
+    ${lgCloth(157, 229, 36, 22, 1.5)}${lgEmblem(175, 240, 0.15)}
     <g transform="translate(262 222) rotate(-4)"><rect x="-24" y="-11" width="48" height="22" rx="4" fill="${t ? `hsl(${h} 45% 92%)` : "#eee"}" stroke="#1b1208" stroke-width="2"/><text y="5.5" text-anchor="middle" font-size="${label.length > 3 ? 13 : 15}" font-weight="900" fill="${t ? `hsl(${h} 55% 26%)` : "#333"}" font-family="var(--f-score)">${label}</text></g></g></svg>`;
 }
 const toonCaption = (p) => { const s = S[lastYear], wk = s ? Math.max(0, ...Object.keys(s.lineups).map(Number)) : 0; let t = null;
