@@ -549,7 +549,8 @@ td.ru { font-size: 12.5px; white-space: nowrap; }
 @media (max-width: 520px) { .roster .acq { display: none; } }
 .roster .rgroup th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 14px; background: none; }
 #app svg[data-zoom] { cursor: zoom-in; }
-#zoomview .toon { width: min(560px, 82vw); max-width: none; }
+/* A player's photo is wide, not tall like a trophy: a wider card, the whole photo in it */
+#zoomview .zv-card:has(.toon) { width: min(640px, 100%); } #zoomview .zv-card svg.toon { width: 100%; max-width: none; height: auto; max-height: 60vh; }
 #zoomview { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 #zoomview[hidden] { display: none; }
 .zv-on, .zv-on body { overflow: hidden; }
@@ -4478,6 +4479,7 @@ function oddsView() {
 
 // ---------- Render ----------
 function render() {
+  zoomClose(); // a new page (Back included) never keeps the last page's viewer open
   chrome(); $("#ticker").innerHTML = tickerHtml();
   if (mapObj) { mapObj.remove(); mapObj = null; }
   const v = state.view;
