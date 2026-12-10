@@ -10,7 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
-const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, stageOf, playoffWeekFacts, postseasonHistory, mgrAt } = require("./news");
+const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, playoffWeekFacts, postseasonHistory, mgrAt } = require("./news");
 
 const MODEL = "claude-sonnet-5-5"; // short posts, many times a game day; the articles stay on Opus
 const MAX_BATCHES_PER_DAY = 20;    // keeps a wild Sunday's cost predictable
@@ -274,6 +274,7 @@ const POSTS = { type: "object", additionalProperties: false, required: ["posts"]
   required: SOCIAL.items.required.filter((k) => k !== "when").concat("minutes_ago"),
   properties: { ...Object.fromEntries(Object.entries(SOCIAL.items.properties).filter(([k]) => k !== "when")), minutes_ago: { type: "integer" }, event: { type: "integer" } } } } } };
 POSTS.properties.posts.items.required.push("event");
+const recent = feed.social.slice(-10);
 const scoreboard = games.map((m) => `${(stageOf(cur, m) || {}).name ? `${stageOf(cur, m).name} (${stageOf(cur, m).stakes}): ` : ""}${team(m.h)} ${m.hp} vs ${team(m.a)} ${m.ap}${m.win != null ? " (final)" : m.psim != null ? `, ${nameAt(cur.byId[m.h], W)} win chance ${pct(m.psim)}` : ""}`);
 // Every starter's game status, so a post never waits on a player who already played (or cheers one who hasn't)
 const where = (id) => { const by = { done: [], on: [], pre: [] }; for (const p of starters(id)) if (p.g) by[p.g].push(`${p.n}${p.g === "pre" ? "" : ` ${p.pts}`}${p.inj ? ` (${injured(p.inj)})` : ""}`);
@@ -301,8 +302,8 @@ Scoreboard now:
 ${scoreboard.join("\n")}
 ${sdAsk}${poAsk}${sdNow}
 ${lineups.length ? `\nStarters by game status:\n${lineups.join("\n")}\n` : ""}${(() => { const x = missingStars(cur, W); return x.length ? `\nStars teams are playing without (background, not news: now and then, not every time, a fan can miss one, mostly when his team is struggling or the guy filling in flops; yearning, nostalgia, counting the days to his return, an old highlight):\n${x.join("\n")}\n` : ""; })()}
-${cameo ? `\nOne of the posts comes from an award's namesake: ${cameo.who.name} (${cameo.who.handle}, kind pundit, heat 2 to 5), the namesake of the ${cameo.award} award, reacting to event ${cameo.i + 1} because ${cameo.player} is in the race for it (${cameo.race.join("; ")}). In character (${cameo.who.style}), a short reaction the way a legend chimes in on someone chasing his award. Stay fully in character: their own voice, quirks and obsessions (Zoro lost but certain, Nami counting berries, Sanji\'s kitchen, Usopp\'s tall tales, Karoo mostly quacks), never a generic sports take that anyone could have written; a parody that never quotes the series.\n` : ""}Recent live posts, so you don't repeat them:
-${JSON.stringify(feed.social.slice(-10).map((p) => `${p.author}: ${p.text}`))}`;
+${cameo ? `\nOne of the posts comes from an award's namesake: ${cameo.who.name} (${cameo.who.handle}, kind pundit, heat 2 to 5), the namesake of the ${cameo.award} award, reacting to event ${cameo.i + 1} because ${cameo.player} is in the race for it (${cameo.race.join("; ")}). In character (${cameo.who.style}), a short reaction the way a legend chimes in on someone chasing his award. Stay fully in character: their own voice, quirks and obsessions (Zoro lost but certain, Nami counting berries, Sanji\'s kitchen, Usopp\'s tall tales, Karoo mostly quacks), never a generic sports take that anyone could have written; a parody that never quotes the series.\n` : ""}Recent live posts, so you don't repeat them; reply to one or quote-tweet it with reply_to or quote_of set to its number (101 and up), or to a post in your own batch by its number from 1, the way the timeline argues back and forth:
+${recent.map((p, i) => `${101 + i}. ${p.author} (${p.handle}): ${p.text}`).join("\n") || "(none yet)"}`;
 
 (async () => {
   const client = new Anthropic();
@@ -322,7 +323,7 @@ ${JSON.stringify(feed.social.slice(-10).map((p) => `${p.author}: ${p.text}`))}`;
     const t = Date.now();
     // Posts about a roster move go up shortly after the move itself; the rest within the last 15 minutes
     const when = (p) => { const m = moveAt[events[p.event - 1]], ago = Math.min(14, Math.max(0, p.minutes_ago)); return m ? Math.min(t, m + (3 + (14 - ago) * 4) * 60e3) : t - ago * 60e3; };
-    feed.social.push(...out.posts.map(({ minutes_ago, event, ...p }) => ({ ...p, about: (events[event - 1] || "").startsWith("MOVE") ? "move" : "game", at: new Date(when({ minutes_ago, event })).toISOString() })));
+    feed.social.push(...threadPosts(out.posts, recent, true).map(({ minutes_ago, event, ...p }) => ({ ...p, about: (events[event - 1] || "").startsWith("MOVE") ? "move" : "game", at: new Date(when({ minutes_ago, event })).toISOString() })));
     feed.batches.push(new Date(t).toISOString());
     // Token use per call, cached input included, for working out what live posts cost
     (feed.usage = feed.usage || []).push({ at: new Date(t).toISOString(), model: res.model, ...{ input: res.usage.input_tokens, output: res.usage.output_tokens, cache_write: res.usage.cache_creation_input_tokens || 0, cache_read: res.usage.cache_read_input_tokens || 0 } });

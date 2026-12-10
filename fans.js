@@ -21,6 +21,11 @@ function mergeFans(articles) {
     acct.n++; acct.last = p.text;
     p.author = acct.author; p.handle = acct.handle;
   }
+  // Replies and quote tweets keep a snapshot of the post they answer: point a fan's at his one account too
+  for (const a of order) for (const p of a.social || []) for (const x of [p.re, p.qt]) {
+    if (!x || x.kind !== "fan" || !x.author || !x.handle) continue;
+    const acct = byName[nkey(x.author)] || byHandle[hkey(x.handle)]; if (acct) { x.author = acct.author; x.handle = acct.handle; }
+  }
   return accts;
 }
 
