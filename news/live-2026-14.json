@@ -233,6 +233,42 @@
    },
    "about": "game",
    "at": "2026-12-11T01:22:55.704Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@HabibStillBelieves",
+   "text": "Aaron Jones puts Jordan in front 4.7 to 4 and Luffy still has him at 12%. Brucie has Christian McCaffrey, Kenneth Walker and Josh Allen sitting there and he's behind by a Jones carry. Don't relax.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-11T01:52:56.925Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Jordan leads by seven tenths with Rhamondre and Hockenson already on the board and Brucie's real lineup hasn't started. Enjoy the lead, JMoney. It's a loaner.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-11T01:55:56.925Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A lead of seven tenths for Counting or not Counting GV, but the 12% holds because No Banner only HULK still has McCaffrey, Walker, Flowers and Allen to play. A small break in the clouds, not a change in the climate.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "qt": {
+    "author": "Dawg Pound Dan",
+    "handle": "@HabibStillBelieves",
+    "kind": "fan",
+    "text": "Aaron Jones puts Jordan in front 4.7 to 4 and Luffy still has him at 12%. Brucie has Christian McCaffrey, Kenneth Walker and Josh Allen sitting there and he's behind by a Jones carry. Don't relax."
+   },
+   "about": "game",
+   "at": "2026-12-11T01:58:56.925Z"
   }
  ],
  "batches": [
@@ -241,7 +277,8 @@
   "2026-12-09T10:34:26.367Z",
   "2026-12-10T09:23:06.206Z",
   "2026-12-10T19:36:09.173Z",
-  "2026-12-11T01:22:55.704Z"
+  "2026-12-11T01:22:55.704Z",
+  "2026-12-11T02:01:56.925Z"
  ],
  "usage": [
   {
@@ -290,6 +327,14 @@
    "input": 4,
    "output": 532,
    "cache_write": 12515,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-11T02:01:56.925Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 481,
+   "cache_write": 12408,
    "cache_read": 0
   }
  ]
