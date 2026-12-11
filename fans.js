@@ -1,26 +1,30 @@
 // Fan accounts the writers make up, kept to one account per fan. The writers kept inventing new fans and reusing names
 // under new handles (Sonny saw the same "Pillbert Pessimist" under five handles), so build.js merges them (the same name,
-// or the same handle, is the account first seen with it) and news.js and live.js get the regulars to write as.
+// or the same handle, is one account: its first name and its most-used handle) and news.js and live.js get the regulars to write as.
 const fs = require("fs");
 const path = require("path");
 
 const hkey = (h) => String(h || "").replace(/^@/, "").toLowerCase();
 const nkey = (n) => String(n || "").trim().toLowerCase();
 
-// articles: story objects with social posts. Rewrites each fan post's author and handle to its account's first ones
-// and returns the accounts, each with its post count and latest post
+// articles: story objects with social posts. Rewrites each fan post's author and handle to its account's and returns
+// the accounts, each with its post count and latest post. An account keeps the name it first had and the handle it's
+// used most (the first seen on a tie): a writer once gave Dawg Pound Dan's very first post a Habib fan's handle,
+// @HabibStillBelieves, and with the first handle winning, every post of his after read like a Dawgs fan on a Habib account
 function mergeFans(articles) {
-  const byName = {}, byHandle = {}, accts = [];
+  const byName = {}, byHandle = {}, accts = [], posts = [];
   const order = [...articles].sort((a, b) => String(a.created || "").localeCompare(String(b.created || "")));
   for (const a of order) for (const p of a.social || []) {
     if (p.kind !== "fan" || !p.author || !p.handle) continue;
     const n = nkey(p.author), h = hkey(p.handle);
     let acct = byName[n] || byHandle[h];
-    if (!acct) { acct = { author: p.author.trim(), handle: `@${p.handle.replace(/^@/, "")}`, n: 0, last: "" }; accts.push(acct); }
+    if (!acct) { acct = { author: p.author.trim(), handle: `@${p.handle.replace(/^@/, "")}`, n: 0, last: "", uses: new Map() }; accts.push(acct); }
     byName[n] = byName[n] || acct; byHandle[h] = byHandle[h] || acct;
-    acct.n++; acct.last = p.text;
-    p.author = acct.author; p.handle = acct.handle;
+    const hs = `@${p.handle.replace(/^@/, "")}`; acct.uses.set(hs, (acct.uses.get(hs) || 0) + 1);
+    acct.n++; acct.last = p.text; posts.push([p, acct]);
   }
+  for (const acct of accts) { let best = acct.handle, top = 0; for (const [h, c] of acct.uses) if (c > top) { best = h; top = c; } acct.handle = best; delete acct.uses; }
+  for (const [p, acct] of posts) { p.author = acct.author; p.handle = acct.handle; }
   // Replies and quote tweets keep a snapshot of the post they answer: point a fan's at his one account too
   for (const a of order) for (const p of a.social || []) for (const x of [p.re, p.qt]) {
     if (!x || x.kind !== "fan" || !x.author || !x.handle) continue;

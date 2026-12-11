@@ -103,10 +103,6 @@
   "bio": "The Horse is Hea 🐎 Saddle up, don't read the model | Bench points are a lifestyle | Back in the saddle every week",
   "emoji": ""
  },
- "habibstillbelieves": {
-  "bio": "Dawgs fan, Kai truther 🐾 Thursday night optimist | Still not saying I'm not sorry about anybody's injury",
-  "emoji": "🧃"
- },
  "habibshopeful": {
   "bio": "Horse is Hea 🐎 Professional optimist | Staring at the wall until Monday | Please let one thing go right",
   "emoji": ""
@@ -342,5 +338,9 @@
  "silversrayleigh": {
   "bio": "Old pirate, sharp eye. Weekly award commentary from the quiet end of the bar. A lead of 2.6 is a rumor.",
   "emoji": ""
+ },
+ "dawgpounddan": {
+  "bio": "Dawgs fan, Kai truther 🐾 Thursday night optimist | Still not saying I'm not sorry about anybody's injury",
+  "emoji": "🧃"
  }
 }
