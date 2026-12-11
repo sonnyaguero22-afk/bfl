@@ -399,6 +399,122 @@
    "team": "",
    "about": "game",
    "at": "2026-12-11T16:51:54.152Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Windy City, your whole season is a doubtful tag. Meanwhile the Horse is Hea has a clinched seed and a 60% edge. Enjoy the Loveland update.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Gordon doubtful against the Bears is the best news Randy has had all week. Caleb gets a Miami back who might not even suit up. Williams is smiling."
+   },
+   "about": "chatter",
+   "at": "2026-12-11T16:48:45.925Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Clinched a seed in a league where the Bears fan is 3-10 and still not trading anyone. We have standards. Also Caleb is fine.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The fumblers",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "Windy City, your whole season is a doubtful tag. Meanwhile the Horse is Hea has a clinched seed and a 60% edge. Enjoy the Loveland update."
+   },
+   "about": "chatter",
+   "at": "2026-12-11T16:49:45.925Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Philly is 9-4 with the 2 seed and I still can't explain the Vaki move. Winning ugly is still ugly. Ask me again when Gibbs finishes.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Vaki fills a spot on the bench. Philly has Purdy and Gibbs coming and a 75% edge over Z², and everyone is mad about a handcuff-sized move. Relax."
+   },
+   "about": "chatter",
+   "at": "2026-12-11T16:51:45.925Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "18% means 1 in 5 or so. Kai's whole season has been one in five. Win and In, Habibsters. Put the forecast in a drawer.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "Habibsters",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "The lead has changed hands, but Counting or not Counting GV is still at 11%. A single gust from Stevenson moves the clouds only a little. McCaffrey, Walker and Allen are the real storm still to come."
+   },
+   "about": "chatter",
+   "at": "2026-12-11T17:03:45.925Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@DawgPoundDan",
+   "text": "Habibster Nation up 13 to 0 and talking like they won something. Wake me when the Dawgs start playing. We've done this before.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "18% means 1 in 5 or so. Kai's whole season has been one in five. Win and In, Habibsters. Put the forecast in a drawer."
+   },
+   "about": "chatter",
+   "at": "2026-12-11T17:11:45.925Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Rank the 8 teams, wrong answers only. I'll start: 1. No Banner only HULK 2. No Banner only HULK 3. No Banner only HULK. You can take it from there.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "chatter",
+   "at": "2026-12-11T17:23:45.925Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Ghostu-Spider SZN is at 0 against Philly's 11.8 and I am calm. Z² has been written off all season. Nobody tell Alan the week isn't over.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "chatter",
+   "at": "2026-12-11T17:38:45.925Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "JMoney at 14% against us is a bold way to spend a Friday. Brucie 11-2 and the band director wants a miracle.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "The lead has changed hands, but Counting or not Counting GV is still at 11%. A single gust from Stevenson moves the clouds only a little. McCaffrey, Walker and Allen are the real storm still to come."
+   },
+   "about": "chatter",
+   "at": "2026-12-11T17:45:45.925Z"
   }
  ],
  "batches": [
@@ -411,7 +527,8 @@
   "2026-12-11T02:01:56.925Z",
   "2026-12-11T02:29:50.111Z",
   "2026-12-11T04:38:36.988Z",
-  "2026-12-11T16:53:54.152Z"
+  "2026-12-11T16:53:54.152Z",
+  "2026-12-11T17:53:45.925Z"
  ],
  "usage": [
   {
@@ -493,6 +610,17 @@
    "output": 589,
    "cache_write": 12645,
    "cache_read": 0
+  },
+  {
+   "at": "2026-12-11T17:53:45.925Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1125,
+   "cache_write": 11854,
+   "cache_read": 0
   }
+ ],
+ "chatter": [
+  "12/11/2026"
  ]
 }
