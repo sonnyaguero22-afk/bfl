@@ -187,6 +187,52 @@
    "team": "",
    "about": "move",
    "at": "2026-12-10T19:28:28.759Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Vikings defense just scored and we're up 10 to nothing in a game where the loser's season is over. I'm not blinking until Drake London plays.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-11T01:19:55.704Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Ten points down before Chase, Taylor or Bowers have even played. Nobody on this team has touched the ball yet. Calm down, everyone.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-11T01:20:55.704Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A Vikings score and the Habibsters go from a cloudy 25% to a clearer sky, though a lot of weather remains for the Dawgs to play. Ten points is a front, not a season.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-11T01:21:55.704Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Ten points is one Ja'Marr Chase catch and a half. Habib enjoy it while it lasts.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Dawgs Den",
+    "handle": "@DawgsDenBFL",
+    "kind": "fan",
+    "text": "Ten points down before Chase, Taylor or Bowers have even played. Nobody on this team has touched the ball yet. Calm down, everyone."
+   },
+   "about": "game",
+   "at": "2026-12-11T01:22:55.704Z"
   }
  ],
  "batches": [
@@ -194,7 +240,8 @@
   "2026-12-08T15:03:58.055Z",
   "2026-12-09T10:34:26.367Z",
   "2026-12-10T09:23:06.206Z",
-  "2026-12-10T19:36:09.173Z"
+  "2026-12-10T19:36:09.173Z",
+  "2026-12-11T01:22:55.704Z"
  ],
  "usage": [
   {
@@ -235,6 +282,14 @@
    "input": 4,
    "output": 372,
    "cache_write": 11694,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-11T01:22:55.704Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 532,
+   "cache_write": 12515,
    "cache_read": 0
   }
  ]
