@@ -311,6 +311,42 @@
    "team": "",
    "about": "game",
    "at": "2026-12-11T02:28:50.111Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Philly dropped Joe Milton III for Sione Vaki an hour before Gibbs and Purdy even play. A running back with zero points on the year, and a quarterback who put up 9.8 goes to Impel Down. I was in the room. He did not explain himself.",
+   "heat": 5,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-11T04:38:36.988Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Philly sends Milton to Impel Down for a guy with zero points on his résumé while Jefferson is already done. I'd like to see the thinking, because I can't find any.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-11T04:38:36.988Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Vaki fills a spot on the bench. Philly has Purdy and Gibbs coming and a 75% edge over Z², and everyone is mad about a handcuff-sized move. Relax.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Philly sends Milton to Impel Down for a guy with zero points on his résumé while Jefferson is already done. I'd like to see the thinking, because I can't find any."
+   },
+   "about": "move",
+   "at": "2026-12-11T04:38:36.988Z"
   }
  ],
  "batches": [
@@ -321,7 +357,8 @@
   "2026-12-10T19:36:09.173Z",
   "2026-12-11T01:22:55.704Z",
   "2026-12-11T02:01:56.925Z",
-  "2026-12-11T02:29:50.111Z"
+  "2026-12-11T02:29:50.111Z",
+  "2026-12-11T04:38:36.988Z"
  ],
  "usage": [
   {
@@ -386,6 +423,14 @@
    "input": 4,
    "output": 419,
    "cache_write": 12501,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-11T04:38:36.988Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 455,
+   "cache_write": 12495,
    "cache_read": 0
   }
  ]
