@@ -347,6 +347,58 @@
    },
    "about": "move",
    "at": "2026-12-11T04:38:36.988Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Ollie Gordon doubtful with an ankle and Sonny now has Etienne, Jeanty and Swift to sort out before Sunday. Fourth start of the year and he's already on the injury report. Fine, we move on.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-11T16:42:54.152Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Gordon doubtful against the Bears is the best news Randy has had all week. Caleb gets a Miami back who might not even suit up. Williams is smiling.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The fumblers",
+   "re": {
+    "author": "Horse Sense",
+    "handle": "@HorseSenseBFL",
+    "kind": "fan",
+    "text": "Ollie Gordon doubtful with an ankle and Sonny now has Etienne, Jeanty and Swift to sort out before Sunday. Fourth start of the year and he's already on the injury report. Fine, we move on."
+   },
+   "about": "game",
+   "at": "2026-12-11T16:45:54.152Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Gordon is the seventh best scorer on a team with 100% playoff odds. We'll be fine. Maybe worry about your own backfield, Windy City.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Gordon doubtful against the Bears is the best news Randy has had all week. Caleb gets a Miami back who might not even suit up. Williams is smiling."
+   },
+   "about": "game",
+   "at": "2026-12-11T16:48:54.152Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A doubtful tag on Gordon is a light drizzle for The Horse is Hea. A 60% edge over The fumblers holds, since Jaxon Smith-Njigba and Jeanty are still to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-11T16:51:54.152Z"
   }
  ],
  "batches": [
@@ -358,7 +410,8 @@
   "2026-12-11T01:22:55.704Z",
   "2026-12-11T02:01:56.925Z",
   "2026-12-11T02:29:50.111Z",
-  "2026-12-11T04:38:36.988Z"
+  "2026-12-11T04:38:36.988Z",
+  "2026-12-11T16:53:54.152Z"
  ],
  "usage": [
   {
@@ -431,6 +484,14 @@
    "input": 4,
    "output": 455,
    "cache_write": 12495,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-11T16:53:54.152Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 589,
+   "cache_write": 12645,
    "cache_read": 0
   }
  ]
