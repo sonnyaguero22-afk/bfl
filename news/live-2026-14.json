@@ -269,6 +269,48 @@
    },
    "about": "game",
    "at": "2026-12-11T01:58:56.925Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Told you the lead was a loaner. Rhamondre and Hockenson take it back, 6.2 to 5.1, and Brucie hasn't even turned on the real lineup yet.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Report",
+    "handle": "@HulkSmashReport",
+    "kind": "fan",
+    "text": "Jordan leads by seven tenths with Rhamondre and Hockenson already on the board and Brucie's real lineup hasn't started. Enjoy the lead, JMoney. It's a loaner."
+   },
+   "about": "game",
+   "at": "2026-12-11T02:26:50.111Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@HabibStillBelieves",
+   "text": "Held the lead for about four minutes. Jones was a fine hold on the lead, which is more than I can say for anything else on this roster.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Dawg Pound Dan",
+    "handle": "@HabibStillBelieves",
+    "kind": "fan",
+    "text": "Aaron Jones puts Jordan in front 4.7 to 4 and Luffy still has him at 12%. Brucie has Christian McCaffrey, Kenneth Walker and Josh Allen sitting there and he's behind by a Jones carry. Don't relax."
+   },
+   "about": "game",
+   "at": "2026-12-11T02:27:50.111Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The lead has changed hands, but Counting or not Counting GV is still at 11%. A single gust from Stevenson moves the clouds only a little. McCaffrey, Walker and Allen are the real storm still to come.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-11T02:28:50.111Z"
   }
  ],
  "batches": [
@@ -278,7 +320,8 @@
   "2026-12-10T09:23:06.206Z",
   "2026-12-10T19:36:09.173Z",
   "2026-12-11T01:22:55.704Z",
-  "2026-12-11T02:01:56.925Z"
+  "2026-12-11T02:01:56.925Z",
+  "2026-12-11T02:29:50.111Z"
  ],
  "usage": [
   {
@@ -335,6 +378,14 @@
    "input": 4,
    "output": 481,
    "cache_write": 12408,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-11T02:29:50.111Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 419,
+   "cache_write": 12501,
    "cache_read": 0
   }
  ]
