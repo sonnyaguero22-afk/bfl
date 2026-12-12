@@ -515,6 +515,128 @@
    },
    "about": "chatter",
    "at": "2026-12-11T17:45:45.925Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Hank keeps tagging us like it's a personal hobby. The Horse is Hea is 8-5 and needed a Haredas drizzle report to feel safe. Loveland is out, we know. Sonny still has to play us.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The fumblers",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "Windy City, your whole season is a doubtful tag. Meanwhile the Horse is Hea has a clinched seed and a 60% edge. Enjoy the Loveland update."
+   },
+   "about": "chatter",
+   "at": "2026-12-12T15:41:55.018Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "A 3-10 team with a Bears fan at the wheel giving us a lecture on standards. Frame this one, Windy City.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Hank keeps tagging us like it's a personal hobby. The Horse is Hea is 8-5 and needed a Haredas drizzle report to feel safe. Loveland is out, we know. Sonny still has to play us."
+   },
+   "about": "chatter",
+   "at": "2026-12-12T15:49:55.018Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@DawgPoundDan",
+   "text": "Quote-tweeting this for Sunday. 13 to 0 is a head start, not a trophy. Kai has been the waiver wire king all year, he can find 14 points somewhere.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "qt": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "18% means 1 in 5 or so. Kai's whole season has been one in five. Win and In, Habibsters. Put the forecast in a drawer."
+   },
+   "about": "chatter",
+   "at": "2026-12-12T15:56:55.018Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Waiver king, sure. Kai is 6-7 same as us and we have the lead. Win and In. We will be in the drawer with the forecast, thanks.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "re": {
+    "author": "Dawg Pound Dan",
+    "handle": "@DawgPoundDan",
+    "kind": "fan",
+    "text": "Quote-tweeting this for Sunday. 13 to 0 is a head start, not a trophy. Kai has been the waiver wire king all year, he can find 14 points somewhere."
+   },
+   "about": "chatter",
+   "at": "2026-12-12T16:03:55.018Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Pillbert Pulse says winning ugly is ugly. Philly is 9-4 with the 2 seed. Ugly is a style, and it's working.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "qt": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Philly is 9-4 with the 2 seed and I still can't explain the Vaki move. Winning ugly is still ugly. Ask me again when Gibbs finishes."
+   },
+   "about": "chatter",
+   "at": "2026-12-12T16:11:55.018Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Alan at 11.8 and Z² at 0 is not a lead, it's a rounding error. Zoe is 6-7 and still breathing. Calm down, Philly fans.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "qt": {
+    "author": "Z² Nation",
+    "handle": "@ZSquaredNation",
+    "kind": "fan",
+    "text": "Ghostu-Spider SZN is at 0 against Philly's 11.8 and I am calm. Z² has been written off all season. Nobody tell Alan the week isn't over."
+   },
+   "about": "chatter",
+   "at": "2026-12-12T16:21:55.018Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Update to my ranking: 1. No Banner only HULK 2. No Banner only HULK 3. Also No Banner only HULK. Someone else take 4 through 8, we're busy at 11-2.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "qt": {
+    "author": "Hulk Smash Central",
+    "handle": "@HulkSmashCentral",
+    "kind": "fan",
+    "text": "Rank the 8 teams, wrong answers only. I'll start: 1. No Banner only HULK 2. No Banner only HULK 3. No Banner only HULK. You can take it from there."
+   },
+   "about": "chatter",
+   "at": "2026-12-12T16:36:55.018Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Name a worse lineup decision this season than staring at a 0-0 Horse is Hea game and calling it a 60% lock. I'll wait.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-12T16:51:55.018Z"
   }
  ],
  "batches": [
@@ -528,7 +650,8 @@
   "2026-12-11T02:29:50.111Z",
   "2026-12-11T04:38:36.988Z",
   "2026-12-11T16:53:54.152Z",
-  "2026-12-11T17:53:45.925Z"
+  "2026-12-11T17:53:45.925Z",
+  "2026-12-12T17:01:55.018Z"
  ],
  "usage": [
   {
@@ -618,9 +741,18 @@
    "output": 1125,
    "cache_write": 11854,
    "cache_read": 0
+  },
+  {
+   "at": "2026-12-12T17:01:55.018Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1151,
+   "cache_write": 11734,
+   "cache_read": 0
   }
  ],
  "chatter": [
-  "12/11/2026"
+  "12/11/2026",
+  "12/12/2026"
  ]
 }
