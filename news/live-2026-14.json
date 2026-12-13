@@ -1235,6 +1235,46 @@
    "team": "The Terrorists",
    "about": "game",
    "at": "2026-12-13T23:16:01.341Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "JSN catches it, Sonny takes the lead 93 to 88, and I have been awake for every second of this. Randy has Mike Evans and a prayer. Watson still to come for us.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-13T23:39:30.977Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Sonny gets the lead back and Randy is down to Mike Evans at 2.3. I said I hated this an hour ago and I stand by it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-13T23:40:30.977Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Smith-Njigba cleared his 23-point line, which was only a 71 percent proposition on the Bounty Board. A Gear 5 like that is why the forecast for The Horse is Hea now reads clear skies.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T23:41:30.977Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@DawgPoundDan",
+   "text": "Everyone's watching Sonny and Randy while Habib sits at 131 and we're at 110 with Bowers, Cook and Bass left. Loser goes home. I can't look.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T23:42:30.977Z"
   }
  ],
  "batches": [
@@ -1264,7 +1304,8 @@
   "2026-12-13T21:01:11.308Z",
   "2026-12-13T21:40:11.589Z",
   "2026-12-13T22:15:11.420Z",
-  "2026-12-13T23:16:01.341Z"
+  "2026-12-13T23:16:01.341Z",
+  "2026-12-13T23:42:30.977Z"
  ],
  "usage": [
   {
@@ -1481,6 +1522,14 @@
    "input": 4,
    "output": 451,
    "cache_write": 13281,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T23:42:30.977Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 576,
+   "cache_write": 13385,
    "cache_read": 0
   }
  ],
