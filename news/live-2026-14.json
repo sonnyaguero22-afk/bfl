@@ -919,6 +919,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T18:15:05.463Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Lead change in the win-or-go-home game and it's ours by six hundredths. Eight percent, huh? Come say that to the Vikings defense. Kai, enjoy the winter.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-13T18:35:29.170Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@DawgPoundDan",
+   "text": "Six hundredths. We are down six hundredths with Bowers still to come and a loser-goes-home game. I'm not eating lunch until this is settled.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-13T18:35:29.170Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Correction to my earlier forecast: the front has moved. Habibsters now lead by 0.06 and Dawgs still have Brock Bowers to play, so 7 percent may be generous, or not generous enough. Weather is like that.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T18:36:29.170Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Quoting this because Habib has now spent exactly one minute in front. Bowers is still coming and I've seen this movie.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "Dawgs",
+   "qt": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "Lead change in the win-or-go-home game and it's ours by six hundredths. Eight percent, huh? Come say that to the Vikings defense. Kai, enjoy the winter."
+   },
+   "about": "game",
+   "at": "2026-12-13T18:36:29.170Z"
   }
  ],
  "batches": [
@@ -940,7 +986,8 @@
   "2026-12-13T15:30:09.328Z",
   "2026-12-13T16:47:58.779Z",
   "2026-12-13T17:31:34.828Z",
-  "2026-12-13T18:15:05.463Z"
+  "2026-12-13T18:15:05.463Z",
+  "2026-12-13T18:36:29.170Z"
  ],
  "usage": [
   {
@@ -1093,6 +1140,14 @@
    "input": 4,
    "output": 579,
    "cache_write": 13670,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T18:36:29.170Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 558,
+   "cache_write": 12881,
    "cache_read": 0
   }
  ],
