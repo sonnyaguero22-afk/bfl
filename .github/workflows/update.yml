@@ -107,13 +107,19 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       # GitHub sometimes can't find the artifact it was just handed ("No artifacts named github-pages"); try once more
+      # Give up after 4 minutes (the default is 10): a deploy that hangs (21 minutes on December 13, 2026, with the
+      # retry) holds up every newer build waiting behind it, and the next build deploys a few minutes later anyway
       - id: deploy
         uses: actions/deploy-pages@v4
         continue-on-error: true
+        with:
+          timeout: 240000
       - if: steps.deploy.outcome == 'failure'
         run: sleep 30
       - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 240000
 
   # On game days, start the next run (see check-games.js); updates never overlap (concurrency on update).
   # It waits for the build, not the deploy
