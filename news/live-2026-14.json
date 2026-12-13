@@ -1133,6 +1133,42 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T21:01:11.308Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Charbonnet catches a touchdown and Philly is at 95 percent with Seahawks D still working. Seventeen up on Zoey. I didn't think I'd get to relax in this one.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T21:37:11.589Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Charbonnet gets Philly his touchdown and I'm still not touching the panic button. Zoey has Kraft, Steelers D and Cam Little left. 🕷️",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Jonathan Taylor catches a touchdown and Bryce Young throws one right behind it. Dawgs are down seven with Bowers and Cook still to play. Habib's five percent is now very much a bluff."
+   },
+   "about": "game",
+   "at": "2026-12-13T21:38:11.589Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Charbonnet's touchdown lifts Team Pillbert to a 95 percent chance. Zoe has a few players yet to play, but the forecast now calls for a dry Sunday for Alan.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T21:39:11.589Z"
   }
  ],
  "batches": [
@@ -1159,7 +1195,8 @@
   "2026-12-13T19:22:08.368Z",
   "2026-12-13T19:58:50.645Z",
   "2026-12-13T20:27:12.408Z",
-  "2026-12-13T21:01:11.308Z"
+  "2026-12-13T21:01:11.308Z",
+  "2026-12-13T21:40:11.589Z"
  ],
  "usage": [
   {
@@ -1352,6 +1389,14 @@
    "input": 4,
    "output": 639,
    "cache_write": 13590,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T21:40:11.589Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 430,
+   "cache_write": 13246,
    "cache_read": 0
   }
  ],
