@@ -965,6 +965,52 @@
    },
    "about": "game",
    "at": "2026-12-13T18:36:29.170Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Drake London catches one, then Carnell Tate catches one, then Cam Ward is the one throwing it to him. Ten points up in a win-or-go-home game. Eleven percent is still funny to me.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T19:20:08.368Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Bryce Young answered with a touchdown and it still wasn't enough to hold the lead. Ten down with Bowers questionable and Cook still to play. Kai, I need one more miracle and I'm not joking.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T19:18:08.368Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast update: Kaushal's win chance is only 11 percent, which seems odd with a ten point lead, but the Dawgs have Bowers and Cook still to play and Habibsters have only McConkey. A front has moved in, but the sky is not clear yet.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "re": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Correction to my earlier forecast: the front has moved. Habibsters now lead by 0.06 and Dawgs still have Brock Bowers to play, so 7 percent may be generous, or not generous enough. Weather is like that."
+   },
+   "about": "game",
+   "at": "2026-12-13T19:21:08.368Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Jordan's Denzel Boston goes down and Jordan was already at 10 percent against Brucie. Rough one. Somebody tell JMoney the bench still has Dobbins.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T19:22:08.368Z"
   }
  ],
  "batches": [
@@ -987,7 +1033,8 @@
   "2026-12-13T16:47:58.779Z",
   "2026-12-13T17:31:34.828Z",
   "2026-12-13T18:15:05.463Z",
-  "2026-12-13T18:36:29.170Z"
+  "2026-12-13T18:36:29.170Z",
+  "2026-12-13T19:22:08.368Z"
  ],
  "usage": [
   {
@@ -1148,6 +1195,14 @@
    "input": 4,
    "output": 558,
    "cache_write": 12881,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T19:22:08.368Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 605,
+   "cache_write": 13408,
    "cache_read": 0
   }
  ],
