@@ -673,6 +673,58 @@
    "team": "",
    "about": "move",
    "at": "2026-12-13T06:27:50.228Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Alan's win chance drops from 76 to 49 with not one point scored and Gibbs listed as questionable. Jefferson is done at 11.8 and everything else is still waiting on a status. I would like someone to explain this to me slowly.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-13T13:15:12.413Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "49 percent for Z² against a team that already has its Jefferson points banked. Gibbs is questionable and Bijan, Saquon and Nico are all still ahead of us. Alan can keep his 11.8, we have a whole Sunday.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Alan's win chance drops from 76 to 49 with not one point scored and Gibbs listed as questionable. Jefferson is done at 11.8 and everything else is still waiting on a status. I would like someone to explain this to me slowly."
+   },
+   "about": "game",
+   "at": "2026-12-13T13:18:12.413Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast update: Team Pillbert fell from 76 to 49 percent without a single play. The cause is Gibbs carrying a questionable tag, and he is the biggest piece of Alan's remaining lineup. Small cloud, big shadow.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T13:21:12.413Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Everyone is acting like Gibbs is out. Questionable. Philly still leads and still has DeVonta Smith and Purdy to go. Breathe.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Ghost Web Gabby",
+    "handle": "@GabbyWebSZN",
+    "kind": "fan",
+    "text": "49 percent for Z² against a team that already has its Jefferson points banked. Gibbs is questionable and Bijan, Saquon and Nico are all still ahead of us. Alan can keep his 11.8, we have a whole Sunday."
+   },
+   "about": "game",
+   "at": "2026-12-13T13:23:12.413Z"
   }
  ],
  "batches": [
@@ -688,7 +740,8 @@
   "2026-12-11T16:53:54.152Z",
   "2026-12-11T17:53:45.925Z",
   "2026-12-12T17:01:55.018Z",
-  "2026-12-13T06:27:50.228Z"
+  "2026-12-13T06:27:50.228Z",
+  "2026-12-13T13:24:12.413Z"
  ],
  "usage": [
   {
@@ -793,6 +846,14 @@
    "input": 4,
    "output": 475,
    "cache_write": 12481,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T13:24:12.413Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 641,
+   "cache_write": 12546,
    "cache_read": 0
   }
  ],
