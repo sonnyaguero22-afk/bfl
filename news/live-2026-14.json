@@ -843,6 +843,42 @@
    },
    "about": "game",
    "at": "2026-12-13T16:45:58.779Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Gordon's return pushed a full week to December 20 and Sonny already had Swift on the shelf too. Playoffs are locked, sure, but this backfield is getting thinner than the Boston clam chowder.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-13T17:22:34.828Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Gordon's setback is Sonny's problem and I am enjoying it from behind a Bears defense that hasn't even kicked off yet. Enjoy the wire, Boston.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "Gordon's return pushed a full week to December 20 and Sonny already had Swift on the shelf too. Playoffs are locked, sure, but this backfield is getting thinner than the Boston clam chowder."
+   },
+   "about": "game",
+   "at": "2026-12-13T17:25:34.828Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny had Gordon's new December 20 date circled before the update went out. I was in the room. The room did not mention it.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T17:28:34.828Z"
   }
  ],
  "batches": [
@@ -862,7 +898,8 @@
   "2026-12-13T13:24:12.413Z",
   "2026-12-13T15:27:46.049Z",
   "2026-12-13T15:30:09.328Z",
-  "2026-12-13T16:47:58.779Z"
+  "2026-12-13T16:47:58.779Z",
+  "2026-12-13T17:31:34.828Z"
  ],
  "usage": [
   {
@@ -999,6 +1036,14 @@
    "input": 4,
    "output": 485,
    "cache_write": 13039,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T17:31:34.828Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 422,
+   "cache_write": 12793,
    "cache_read": 0
   }
  ],
