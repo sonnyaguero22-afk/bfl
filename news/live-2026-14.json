@@ -1057,6 +1057,36 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T19:56:50.645Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Zay Flowers scores in Baltimore and Brucie is still twelve down to Jordan with McCaffrey and Josh Allen to come. One percent is a number Hulk has beaten before.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T20:25:12.408Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Flowers touchdown and Brucie still sits at 42.7 against Jordan's 54.6. Still twelve to make up. Jordan isn't breathing easy until Dobbins finishes.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T20:26:12.408Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Zay Flowers' touchdown has not changed my forecast much: Jordan still holds a 1 percent chance, but with McCaffrey and Allen yet to play for Ramon, the barometer is falling. Patience.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T20:27:12.408Z"
   }
  ],
  "batches": [
@@ -1081,7 +1111,8 @@
   "2026-12-13T18:15:05.463Z",
   "2026-12-13T18:36:29.170Z",
   "2026-12-13T19:22:08.368Z",
-  "2026-12-13T19:58:50.645Z"
+  "2026-12-13T19:58:50.645Z",
+  "2026-12-13T20:27:12.408Z"
  ],
  "usage": [
   {
@@ -1258,6 +1289,14 @@
    "input": 4,
    "output": 620,
    "cache_write": 13435,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T20:27:12.408Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 444,
+   "cache_write": 13100,
    "cache_read": 0
   }
  ],
