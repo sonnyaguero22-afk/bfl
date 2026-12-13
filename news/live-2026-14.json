@@ -1169,6 +1169,42 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T21:39:11.589Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Purdy throws a touchdown and Philly is up thirty-seven on Zoey. A week ago I'd have taken a one-point lead in this game and been thrilled. Now I'm just watching the clock.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T22:13:11.420Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Purdy gets his touchdown and Philly's win chance sits at 100 percent. I'm not conceding, but Zoey needs Kraft, Steelers D and Cam Little to produce about thirty-seven points. Spider sense says brace. 🕷️",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Purdy throws a touchdown and Philly is up thirty-seven on Zoey. A week ago I'd have taken a one-point lead in this game and been thrilled. Now I'm just watching the clock."
+   },
+   "about": "game",
+   "at": "2026-12-13T22:14:11.420Z"
+  },
+  {
+   "author": "Team Pillbert",
+   "handle": "@TeamPillbert",
+   "text": "Brock Purdy finds the end zone and Team Pillbert's lead grows to 117.74. Seahawks D/ST and Zach Charbonnet still in action.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-13T22:15:11.420Z"
   }
  ],
  "batches": [
@@ -1196,7 +1232,8 @@
   "2026-12-13T19:58:50.645Z",
   "2026-12-13T20:27:12.408Z",
   "2026-12-13T21:01:11.308Z",
-  "2026-12-13T21:40:11.589Z"
+  "2026-12-13T21:40:11.589Z",
+  "2026-12-13T22:15:11.420Z"
  ],
  "usage": [
   {
@@ -1397,6 +1434,14 @@
    "input": 4,
    "output": 430,
    "cache_write": 13246,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T22:15:11.420Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 461,
+   "cache_write": 13260,
    "cache_read": 0
   }
  ],
