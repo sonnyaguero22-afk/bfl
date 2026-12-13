@@ -879,6 +879,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T17:28:34.828Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Bryce Young finds the end zone and the Bengals defense piles on right behind him. Kai is up 21 to 17 in a game where the loser goes home. Nobody breathe.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-13T18:12:05.463Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Vikings defense already banked 13 and we're still behind a Bryce Young touchdown. Eight percent is a number for people who gave up. Habib has been here before.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-13T18:13:05.463Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Broncos defense answers the Lions defense with ten of its own and Brucie is within two. JMoney at 14 percent has no business leading anything.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-12-13T18:14:05.463Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast note: Kaushal sits at 8 percent with Dawgs holding the lead, and only Ladd McConkey is left to play. A clear sky for Mekhi, though Brock Bowers is still questionable and clouds travel quickly.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T18:15:05.463Z"
   }
  ],
  "batches": [
@@ -899,7 +939,8 @@
   "2026-12-13T15:27:46.049Z",
   "2026-12-13T15:30:09.328Z",
   "2026-12-13T16:47:58.779Z",
-  "2026-12-13T17:31:34.828Z"
+  "2026-12-13T17:31:34.828Z",
+  "2026-12-13T18:15:05.463Z"
  ],
  "usage": [
   {
@@ -1044,6 +1085,14 @@
    "input": 4,
    "output": 422,
    "cache_write": 12793,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T18:15:05.463Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 579,
+   "cache_write": 13670,
    "cache_read": 0
   }
  ],
