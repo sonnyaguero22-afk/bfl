@@ -1,0 +1,82 @@
+{
+ "id": "final-2026-14",
+ "type": "final",
+ "year": 2026,
+ "wk": 14,
+ "by": "Haredas",
+ "created": "2026-12-13T16:47:53.652Z",
+ "title": "Sunday Final Word: Zoe's Barkley Move Rattles Philly's Forecast, and Habib Gets a Break from Kai's Cloud",
+ "dek": "Ghostu-Spider SZN's win chance jumps from 23% to 51% on a Saquon Barkley swap, while Habibsters inch up to 21% in the win-and-in.",
+ "body": [
+  "The front that moved is Team Pillbert against Ghostu-Spider SZN. At Thursday's preview Luffy had Philly at 77%. Now he sits at 49%, because Jahmyr Gibbs has been ruled out, which takes away Alan's top scorer, a man with 325.4 points as a starter this season. Justin Jefferson has banked 11.8 so far, and Zoe has not scored yet, though she moved Saquon Barkley into her lineup in place of Omarion Hampton. Alan added Sione Vaki and sent Joe Milton III to Impel Down, which is tidy work and does not replace a Gibbs. Brannew, Shakky and Professor Clover took Philly at the preview, so a few of them have some rethinking to do. Shakky, I suspect, will not admit it.",
+  "The win-and-in game barely changed. Habibsters are at 21% against the Dawgs, up from 16%, helped by the Vikings D/ST's 13 points already in the bank. Kaushal picked up Dylan Sampson, dropped the 49ers D/ST and moved RJ Harvey out, all while CeeDee Lamb and Dak Prescott sit on the Dallas bye. Mekhi has nothing scored yet and is without Trey McBride on bye, but Ja'Marr Chase is still the board pick, and with a 94% chance if he reaches 25, the cloud over Kaushal is thinner than it was but still a cloud. Brannew's lock on the Dawgs stands in my book.",
+  "Elsewhere the air is mostly calm. The Horse is Hea slipped from 60% to 54% against The fumblers, even with Woody Marks in for D'Andre Swift, and Javonte Williams is still on bye. No Banner only HULK is ahead 12.8 to 8.2 over Counting or not Counting GV and Jordan has risen from 10% to 21%. One spot remains unfilled: Brucie still has kicker Brandon Aubrey, on bye, in his lineup an hour before kickoff. Filling it would not move Luffy's 21% for Jordan, so that is a small oversight rather than a storm."
+ ],
+ "social": [
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Final Word is up. One real front: Team Pillbert falls from 77% to 49% against Ghostu-Spider SZN with Gibbs out and Barkley in for Zoe. Elsewhere, light winds.",
+   "when": 2,
+   "heat": 3,
+   "kind": "reporter",
+   "team": ""
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "77% to 49% and Gibbs is OUT. Zoey went and got Barkley. Philly, check your forecast. 🕷️",
+   "when": 9,
+   "heat": 6,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Everyone's acting like Gibbs missing is the end. Jefferson's already at 11.8 and Zoe has zero. Settle down.",
+   "when": 15,
+   "heat": 5,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Ghost Web Gabby",
+    "handle": "@GabbyWebSZN",
+    "kind": "fan",
+    "text": "77% to 49% and Gibbs is OUT. Zoey went and got Barkley. Philly, check your forecast. 🕷️"
+   }
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Lock on Philly stands. A lock is a lock, and nothing about a Gibbs scratch changes how I feel about the lock.",
+   "when": 22,
+   "heat": 6,
+   "kind": "reporter",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Final Word is up. One real front: Team Pillbert falls from 77% to 49% against Ghostu-Spider SZN with Gibbs out and Barkley in for Zoe. Elsewhere, light winds."
+   }
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Habib at 21% and still needs Chase to disappear. Kai just needs one Chase game. We'll be fine.",
+   "when": 34,
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs"
+  }
+ ],
+ "teams": [],
+ "model": "claude-sonnet-5-5",
+ "usage": {
+  "input": 4,
+  "output": 1462,
+  "cache_write": 19482,
+  "cache_read": 0
+ }
+}

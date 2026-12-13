@@ -807,6 +807,42 @@
    },
    "about": "game",
    "at": "2026-12-13T15:30:09.328Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Gibbs is out and he's still sitting in Alan's lineup. Fine. Jefferson is done, Hubbard and Charbonnet have the whole afternoon, and Zoe still has to beat 11.8 with Bijan, Saquon and Nico to go. Nobody panic.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T16:38:58.779Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Gordon and Swift both inactive on the same Sunday, so Sonny is left with Etienne, Jeanty and Marks. That's a running back room held together by the waiver wire. Boston can keep the clam chowder, we need touchdowns.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T16:42:58.779Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Pillbert is going to roll out a Gibbs-less backfield and call it a plan. Z² has Bijan and Saquon, and that 49 percent looks like a bargain to me.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Gibbs is out and he's still sitting in Alan's lineup. Fine. Jefferson is done, Hubbard and Charbonnet have the whole afternoon, and Zoe still has to beat 11.8 with Bijan, Saquon and Nico to go. Nobody panic."
+   },
+   "about": "game",
+   "at": "2026-12-13T16:45:58.779Z"
   }
  ],
  "batches": [
@@ -825,7 +861,8 @@
   "2026-12-13T06:27:50.228Z",
   "2026-12-13T13:24:12.413Z",
   "2026-12-13T15:27:46.049Z",
-  "2026-12-13T15:30:09.328Z"
+  "2026-12-13T15:30:09.328Z",
+  "2026-12-13T16:47:58.779Z"
  ],
  "usage": [
   {
@@ -954,6 +991,14 @@
    "input": 4,
    "output": 466,
    "cache_write": 12604,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T16:47:58.779Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 485,
+   "cache_write": 13039,
    "cache_read": 0
   }
  ],
