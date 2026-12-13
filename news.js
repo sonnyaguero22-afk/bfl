@@ -416,7 +416,8 @@ function watchResults(s, m, W) {
   return pre.watch.map((x) => { const ps = spans(s, m.wk).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean);
     const pts = r1(ps.reduce((a, q) => a + (q.pts || 0), 0)), started = ps.some((q) => q.slot !== "BN" && q.slot !== "IR");
     return { player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), points: pts, top_line: x.boomAt, bottom_line: x.bustAt,
-      result: !started ? "benched" : pts >= x.boomAt ? "Gear 5" : pts < x.bustAt ? "Seastoned" : "in between" }; });
+      result: !started ? "benched" : pts >= x.boomAt ? "Gear 5" : pts < x.bustAt ? "Seastoned" : "in between",
+      replaced_on_the_board: x.was ? `${x.was}, scratched before his game (${((pre.scratched || []).find((y) => y.by === x.n) || {}).why || "out"})` : undefined }; });
 }
 // Stars a team is playing without: a top-three scorer or regular starter who's out, suspended or on IR right now (the
 // season in progress only; rosters are current), with how long he's been gone, when he's due back and ESPN's line on it,

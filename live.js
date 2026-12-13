@@ -63,6 +63,8 @@ const now = {
   // Each starter's injury designation, to catch a player getting hurt mid-game or ruled out before his game
   inj: Object.fromEntries(games.flatMap((m) => [m.h, m.a]).flatMap((id) => starters(id).filter((p) => p.inj).map((p) => [`${id}|${p.n}`, p.inj]))),
   // Starters whose NFL game is over, so a Bounty Board pick's Seastoned is told once, when his game ends
+  // Bounty Board picks scratched before their game (build.js), so each swap is told once
+  scratched: Object.fromEntries(games.flatMap((m) => (m.scratched || []).map((x) => [`${m.h}-${m.a}|${x.n}`, x.by]))),
   done: Object.fromEntries(games.flatMap((m) => [m.h, m.a]).flatMap((id) => starters(id).filter((p) => p.g === "done").map((p) => [`${id}|${p.n}`, 1]))),
   // Players a manager vowed to start in this week's final word (QUOTES) who are now on his bench
   benched: (QUOTES[`final-${cur.year}-${W}`] || []).filter((q) => { const t = quoteTeam(q, cur, W);
@@ -112,6 +114,10 @@ if (before && before.wk === W) {
       // A swing with no points scored comes from lineup changes or injury news, not from the games
       const quiet = a.hp === b.hp && a.ap === b.ap;
       if (a.p != null && b.p != null && Math.abs(b.p - a.p) >= BIG_SWING) events.push(`SWING: ${team(m.h)}'s win chance went ${pct(a.p)} to ${pct(b.p)} (${label}, now ${b.hp} to ${b.ap}${quiet ? "; no points were scored since the last update, so this came from a lineup change or injury news, not a play" : ""})`);
+    }
+    for (const x of m.scratched || []) if (!(before.scratched || {})[`${k}|${x.n}`]) {
+      const y = (m.watch || []).find((w) => w.n === x.by);
+      events.push(`SCRATCHED: Bounty Board pick ${x.n} (${x.pos}, ${x.pro}) was ${x.why} before his game, so the bounty moved to ${x.by}${y ? `, whose lines are ${y.boomAt}+ points (a ${y.boom}% win chance) and under ${y.bustAt} (${y.bust}%)` : ""}, for ${team(x.id)} (${label})`);
     }
     const list = [];
     for (const id of [m.h, m.a]) for (const p of starters(id)) {
@@ -240,7 +246,7 @@ if (before && before.rinj) {
   }
 }
 // Most important first, and at most 10 per update: finals, lead changes, touchdowns, injuries, swings, the Bounty Board's Gear 5s and Seastoneds, the biggest plays, turnovers, then moves
-const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "SHOWDOWN", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "BIG PLAY", "TURNOVER", "ODDS", "MOVE"];
+const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "SHOWDOWN", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "SCRATCHED", "BIG PLAY", "TURNOVER", "ODDS", "MOVE"];
 const gain = (e) => +((e.match(/\+([\d.]+)/) || [])[1] || 0);
 events.sort((a, b) => ORDER.findIndex((k) => a.startsWith(k)) - ORDER.findIndex((k) => b.startsWith(k)) || gain(b) - gain(a)).splice(10);
 // Between games the timeline doesn't go quiet: once a day on a day without NFL games, at an hour picked by the date

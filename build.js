@@ -323,7 +323,7 @@ for (const year of years) {
         .filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21).map((e) => {
           const p = e.playerPoolEntry.player, pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === m.wk);
           const left = leftFor(p, m.wk);
-          return { n: p.fullName, pos: POS[p.defaultPositionId] || "", pro: PRO[p.proTeamId] || `FA-${p.id}`, proj: pj ? pj.appliedTotal : 0, pts: e.playerPoolEntry.appliedStatTotal || 0, left };
+          return { n: p.fullName, pos: POS[p.defaultPositionId] || "", pro: PRO[p.proTeamId] || `FA-${p.id}`, proj: pj ? pj.appliedTotal : 0, pts: e.playerPoolEntry.appliedStatTotal || 0, left, inj: p.injuryStatus };
         }));
       // Starters on bye or ruled out whose spot can still be filled, and the lineup with each swapped for the best
       // bench player at his position whose game hasn't started, so stories can tell "as set" from "if he fixes it"
@@ -594,8 +594,8 @@ for (const s of seasons) for (const m of s.matchups) {
   // (not sooner: the team ahead can still lose points, to interceptions or a defense's bad day)
   if (m.hleft === 0 && m.aleft === 0) m.psim = m.hp > m.ap ? 1 : m.hp < m.ap ? 0 : 0.5;
   // The biggest swing on each side, and QB + own receiver both still to play on one side (they boom and bust together)
-  const watchOf = (g) => [0, 1].map((k) => g.watch.find((x) => x.side === k)).filter(Boolean).sort((a, b) => (b.boom - b.bust) - (a.boom - a.bust))
-    .map(({ side, n, pos, pro, proj, boom, bust, boomAt, bustAt }) => ({ id: side ? m.a : m.h, n, pos, pro: pro.startsWith("FA-") ? "FA" : pro, proj, boom, bust, boomAt, bustAt }));
+  const pickOf = ({ side, n, pos, pro, proj, boom, bust, boomAt, bustAt }) => ({ id: side ? m.a : m.h, n, pos, pro: pro.startsWith("FA-") ? "FA" : pro, proj, boom, bust, boomAt, bustAt });
+  const watchOf = (g) => [0, 1].map((k) => g.watch.find((x) => x.side === k)).filter(Boolean).sort((a, b) => (b.boom - b.bust) - (a.boom - a.bust)).map(pickOf);
   const stacksOf = (sides) => [0, 1].flatMap((k) => { const L = sides[k].filter((p) => p.left > 0); return L.filter((p) => p.pos === "QB").flatMap((q) => L.filter((r) => (r.pos === "WR" || r.pos === "TE") && r.pro === q.pro).map((r) => ({ id: k ? m.a : m.h, qb: q.n, rec: r.n }))); });
   m.watch = watchOf(g); m.stacks = stacksOf(m._sides);
   // With holes filled too, so the preview's Ones to Watch match its win chances
@@ -604,6 +604,10 @@ for (const s of seasons) for (const m of s.matchups) {
     m.psimFixed = Math.round(f.home * 1000) / 1000; m.watchFixed = watchOf(f); m.stacksFixed = stacksOf(m._fixed);
     delete m._fixed;
   }
+  // Each side's starters, and its biggest swings among those still to kick off, for scratching a Bounty Board pick
+  // ruled out before his game (below)
+  m._yet = [0, 1].map((k) => ({ id: k ? m.a : m.h, starters: Object.fromEntries(m._sides[k].map((p) => [p.n, p])),
+    next: g.watch.filter((x) => x.side === k && (m._sides[k].find((p) => p.n === x.n) || {}).left === 1).map(pickOf) }));
   delete m._sides;
   const nm = (id) => s.teams.find((t) => t.id === id).name;
   console.log(`::notice::Week ${m.wk}: ${nm(m.h)} ${Math.round(m.psim * 100)}%${m.espn != null ? ` (ESPN ${Math.round(m.espn * 100)}%)` : ""} vs ${nm(m.a)} | watch ${m.watch.map((x) => `${x.n} for ${nm(x.id)} (${x.boomAt}+: ${x.boom}%, under ${x.bustAt}: ${x.bust}%)`).join("; ")}${m.stacks.length ? ` | stacks ${m.stacks.map((k) => `${k.qb}+${k.rec}`).join(", ")}` : ""}${m.holes ? ` | holes ${m.holes.map((x) => `${x.n} (${nm(x.id)}, ${x.why})`).join(", ")} -> ${nm(m.h)} ${Math.round(m.psimFixed * 100)}% if fixed` : ""}`);
@@ -611,7 +615,7 @@ for (const s of seasons) for (const m of s.matchups) {
 // Pregame win chances and Ones to Watch, frozen at kickoff for the Report Card (history/pregame_<year>.json,
 // saved by GitHub): each game's last ones before any points were scored, as the lineups were set then
 for (const s of seasons) {
-  if (s.done) continue;
+  if (s.done) { for (const m of s.matchups) delete m._yet; continue; }
   const f = path.join(HISTORY, `pregame_${s.year}.json`), pre = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
   let changed = false;
   for (const m of s.matchups) if (m.live && m.psim != null && !m.hp && !m.ap && process.env.GITHUB_ACTIONS === "true") {
@@ -619,16 +623,35 @@ for (const s of seasons) {
     if (!pre[k] || pre[k].p !== m.psim || pre[k].fixed !== m.psimFixed || pre[k].espn !== m.espn || JSON.stringify(pre[k].watch || []) !== watch || JSON.stringify(pre[k].stacks || []) !== stacks) {
       pre[k] = { p: m.psim, fixed: m.psimFixed, odds: winOdds(s, m), espn: m.espn, watch: m.watch, stacks: m.stacks, at: new Date().toISOString() }; changed = true; }
   }
-  if (changed) { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(pre)); }
   // Once a game is under way its Ones to Watch stay the ones picked at kickoff, with their pregame lines:
   // recomputed live they drift to whoever is left to play, which makes no sense mid-game
+  const OUT = ["OUT", "INJURY_RESERVE", "SUSPENSION"];
   for (const m of s.matchups) {
-    const k = `${m.wk}-${m.h}-${m.a}`;
+    const k = `${m.wk}-${m.h}-${m.a}`, yet = m._yet; delete m._yet;
     if (!m.live || !(m.hp || m.ap) || !pre[k] || !pre[k].watch) continue;
+    // Except a pick scratched before his own game kicks off (ruled out, not projected to play, or benched): his team's
+    // biggest swing among the starters still to kick off takes his place, with lines from now. Sonny: Thursday's game
+    // locked 2026 week 14's board with Gibbs still Alan's pick, though by Sunday ESPN didn't expect him to play.
+    if (yet && process.env.GITHUB_ACTIONS === "true") pre[k].watch = pre[k].watch.map((x) => {
+      const side = yet.find((y) => y.id === x.id); if (!side) return x;
+      // A two-week matchup (the semifinals): a pick who started in its first week has played, whatever his second
+      const sps = [...((s.periods || {})[m.wk] || [m.wk])].sort((a, b) => a - b), cur = sps.filter((sp) => s.lineups[sp]).pop();
+      if (sps.some((sp) => sp < cur && ((s.lineups[sp] || {})[x.id] || []).some((q) => q.n === x.n && q.slot !== "BN" && q.slot !== "IR"))) return x;
+      const p = side.starters[x.n];
+      const why = !p ? "benched" : p.left !== 1 || p.pts ? null : OUT.includes(p.inj) ? "ruled out" : !(p.proj > 0) ? "not expected to play" : null;
+      const sub = why && side.next.find((y) => !pre[k].watch.some((w) => w.n === y.n));
+      if (!sub) return x;
+      (pre[k].scratched = pre[k].scratched || []).push({ id: x.id, n: x.n, pos: x.pos, pro: x.pro, why, by: sub.n, at: new Date().toISOString() });
+      console.log(`::notice::Bounty Board: ${x.n} scratched (${why}) in week ${m.wk}, ${sub.n} takes his place`);
+      changed = true;
+      return { ...sub, was: x.n };
+    });
+    m.scratched = pre[k].scratched;
     const L = Object.assign({}, ...((s.periods || {})[m.wk] || [m.wk]).map((sp) => s.lineups[sp] || {}));
     m.watch = pre[k].watch.map((x) => ({ ...x, proj: x.proj ?? ((L[x.id] || []).find((p) => p.n === x.n) || {}).proj ?? null }));
     m.stacks = pre[k].stacks || []; m.watchLocked = true;
   }
+  if (changed) { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(pre)); }
 }
 
 // A Showdown: everything else in a live matchup is final and what's left on both sides is in one NFL game, like
@@ -683,7 +706,7 @@ for (const s of seasons) {
 for (const s of seasons) {
   const f = path.join(HISTORY, `pregame_${s.year}.json`);
   if (!fs.existsSync(f)) continue;
-  s.pregame = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, "utf8"))).filter(([, v]) => v.watch && v.watch.length).map(([k, v]) => [k, { p: v.p, watch: v.watch, stacks: v.stacks || [] }]));
+  s.pregame = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, "utf8"))).filter(([, v]) => v.watch && v.watch.length).map(([k, v]) => [k, { p: v.p, watch: v.watch, stacks: v.stacks || [], scratched: v.scratched }]));
 }
 
 // In-game win chance history: GitHub saves one point per update while a week is under way

@@ -1652,7 +1652,7 @@ function gameWatch(s, m) {
   const watch = saved ? saved.watch : m.live ? m.watch : null;
   if (!watch || !watch.length) return null;
   // One pick per team, whatever the data holds
-  return { watch: watch.filter((x, i) => watch.findIndex((y) => y.id === x.id) === i), stacks: (saved ? saved.stacks : m.stacks) || [], locked: !!saved || !!m.watchLocked, final: !m.live };
+  return { watch: watch.filter((x, i) => watch.findIndex((y) => y.id === x.id) === i), stacks: (saved ? saved.stacks : m.stacks) || [], scratched: (saved ? saved.scratched : m.scratched) || [], locked: !!saved || !!m.watchLocked, final: !m.live };
 }
 // How a pick is doing: his points across the game's NFL weeks, whether he started, Gear 5 or Seastoned
 function watchNow(s, m, x, final) {
@@ -1724,7 +1724,7 @@ function watchLine(s, m, x, gw) {
 }
 function watchHtml(s, m) {
   const gw = gameWatch(s, m); if (!gw) return "";
-  return `<div class="watch"><div class="k" title="The players whose games swing this matchup most, one per team. The point lines are each player's top-20% and bottom-20% outcomes, from his projection, his position and his own history.">${owLink("bounty", "The Bounty Board")} <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· presented by ${owLink("baratie", "the Baratie")} ${OW.baratie[0]} · ${gw.final ? "picked at kickoff, graded · " : gw.locked ? "picked at kickoff · " : ""}${owLink("gear5")} = his top 20%, ${owLink("seastone")} = his bottom 20%</span></div>${gw.watch.map((x) => watchLine(s, m, x, gw)).join("")}</div>`;
+  return `<div class="watch"><div class="k" title="The players whose games swing this matchup most, one per team. The point lines are each player's top-20% and bottom-20% outcomes, from his projection, his position and his own history.">${owLink("bounty", "The Bounty Board")} <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· presented by ${owLink("baratie", "the Baratie")} ${OW.baratie[0]} · ${gw.final ? "picked at kickoff, graded · " : gw.locked ? "picked at kickoff · " : ""}${owLink("gear5")} = his top 20%, ${owLink("seastone")} = his bottom 20%</span></div>${gw.watch.map((x) => watchLine(s, m, x, gw)).join("")}${gw.scratched.map((x) => `<p class="note">${OW.bounty[0]} ${pn(x.n)} was scratched before his game (${esc(x.why)}), and ${pn(x.by)} took his place on the board.</p>`).join("")}</div>`;
 }
 // Chance the home team wins (0-1). Live games use ESPN's live projected finals, with less
 // uncertainty the less there is left to play; otherwise team strength going into the week.
