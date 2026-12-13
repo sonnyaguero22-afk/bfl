@@ -39,10 +39,10 @@
       "lat": 42.886,
       "lon": -78.878
     },
-    "arizona": {
-      "name": "Arizona",
-      "lat": 34.048,
-      "lon": -111.094
+    "fort-huachuca": {
+      "name": "Fort Huachuca, AZ",
+      "lat": 31.553,
+      "lon": -110.35
     },
     "washington": {
       "name": "Washington State",
@@ -104,7 +104,7 @@
     "2026": {
       "sonny": "boston",
       "randy": [
-        "arizona",
+        "fort-huachuca",
         "fort-hood"
       ],
       "mekhi": [
