@@ -1205,6 +1205,36 @@
    "team": "Team Pillbert",
    "about": "game",
    "at": "2026-12-13T22:15:11.420Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Smith-Njigba finally gets in the end zone and Sonny is at 81 against Randy's 88. Jeanty and Kittle still going, Watson still to come. Don't talk to me, I'm busy.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-13T23:14:01.341Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Smith-Njigba's touchdown trims the gap to seven points. Randy has only Mike Evans left, while Sonny still has Jeanty, Kittle and Watson. The forecast clears up for The Horse is Hea.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T23:15:01.341Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Seven points up with Mike Evans as the last man standing is not the comfortable spot Randy wants. Sonny has three guys still going. I hate this.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-13T23:16:01.341Z"
   }
  ],
  "batches": [
@@ -1233,7 +1263,8 @@
   "2026-12-13T20:27:12.408Z",
   "2026-12-13T21:01:11.308Z",
   "2026-12-13T21:40:11.589Z",
-  "2026-12-13T22:15:11.420Z"
+  "2026-12-13T22:15:11.420Z",
+  "2026-12-13T23:16:01.341Z"
  ],
  "usage": [
   {
@@ -1442,6 +1473,14 @@
    "input": 4,
    "output": 461,
    "cache_write": 13260,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T23:16:01.341Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 451,
+   "cache_write": 13281,
    "cache_read": 0
   }
  ],
