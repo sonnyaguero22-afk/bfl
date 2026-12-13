@@ -106,20 +106,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      # GitHub sometimes can't find the artifact it was just handed ("No artifacts named github-pages"); try once more
-      # Give up after 4 minutes (the default is 10): a deploy that hangs (21 minutes on December 13, 2026, with the
-      # retry) holds up every newer build waiting behind it, and the next build deploys a few minutes later anyway
+      # GitHub sometimes can't find the artifact it was just handed ("No artifacts named github-pages"); that fails
+      # within seconds, so only a quick failure is retried. A slow deploy is left to finish (they took 6 to 9 minutes
+      # on December 13, 2026): aborting one leaves it in progress on GitHub's side, which refuses every newer deploy
+      - id: start
+        run: echo "t=$(date +%s)" >> "$GITHUB_OUTPUT"
       - id: deploy
         uses: actions/deploy-pages@v4
         continue-on-error: true
-        with:
-          timeout: 240000
-      - if: steps.deploy.outcome == 'failure'
+      - id: quick
+        if: steps.deploy.outcome == 'failure'
+        run: echo "retry=$(( $(date +%s) - ${{ steps.start.outputs.t }} < 120 ))" >> "$GITHUB_OUTPUT"
+      - if: steps.quick.outputs.retry == '1'
         run: sleep 30
-      - if: steps.deploy.outcome == 'failure'
+      - if: steps.quick.outputs.retry == '1'
         uses: actions/deploy-pages@v4
-        with:
-          timeout: 240000
+      - if: steps.deploy.outcome == 'failure' && steps.quick.outputs.retry != '1'
+        run: echo "::warning::Pages deploy failed after a long wait; the next build will deploy" && exit 1
 
   # On game days, start the next run (see check-games.js); updates never overlap (concurrency on update).
   # It waits for the build, not the deploy
