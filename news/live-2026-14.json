@@ -725,6 +725,52 @@
    },
    "about": "game",
    "at": "2026-12-13T13:23:12.413Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Sonny grabbing Woody Marks off the wire at the last minute to fill the last flex slot. Zero points last time out and I'm calling it depth anyway. Fine by me.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-13T15:27:46.049Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Sonny adds a running back nobody asked about while Randy's whole team sits at 0 and Caleb has the Bears defense behind him. Sleep well, Boston.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The fumblers",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "Sonny grabbing Woody Marks off the wire at the last minute to fill the last flex slot. Zero points last time out and I'm calling it depth anyway. Fine by me."
+   },
+   "about": "move",
+   "at": "2026-12-13T15:27:46.049Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Marks comes off Impel Down and straight into the lineup. Sonny is out here breaking prisoners out of the wire like it's a Sunday hobby.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-13T15:27:46.049Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Woody Marks was in Sonny's lineup before anyone in the league noticed he'd been claimed. I was in the room. Nobody saw me.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-13T15:27:46.049Z"
   }
  ],
  "batches": [
@@ -741,7 +787,8 @@
   "2026-12-11T17:53:45.925Z",
   "2026-12-12T17:01:55.018Z",
   "2026-12-13T06:27:50.228Z",
-  "2026-12-13T13:24:12.413Z"
+  "2026-12-13T13:24:12.413Z",
+  "2026-12-13T15:27:46.049Z"
  ],
  "usage": [
   {
@@ -854,6 +901,14 @@
    "input": 4,
    "output": 641,
    "cache_write": 12546,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T15:27:46.049Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 560,
+   "cache_write": 12554,
    "cache_read": 0
   }
  ],
