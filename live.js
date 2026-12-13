@@ -186,8 +186,11 @@ if (before && before.emperors && now.emperors) {
 }
 // A team renamed itself on ESPN (Randy's fumblers, December 2026): the timeline reacts to the new name, and the recap gets it
 const NAMES = path.join(__dirname, "history", `names_${cur.year}.json`);
-if (before && before.names) for (const t of cur.teams) {
-  const [was, wasAb] = (before.names[t.id] || "").split("|"), [is, ab] = now.names[t.id].split("|");
+// The first run with names has nothing to compare, so it falls back to the names saved by hand when this went in
+const BASE = path.join(__dirname, "history", `names_base_${cur.year}.json`);
+const wasNames = (before && before.names) || (fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, "utf8")) : null);
+if (wasNames) for (const t of cur.teams) {
+  const [was, wasAb] = (wasNames[t.id] || "").split("|"), [is, ab] = now.names[t.id].split("|");
   if (!was || was === is) continue;
   events.push(`NAME CHANGE: ${D.managers[mgrAt(t, W)].first} renamed his team from "${was}" to "${is}"${wasAb && ab && wasAb !== ab ? ` (abbreviation ${wasAb} to ${ab})` : ""}; it's ${t.w}-${t.l}${t.t ? `-${t.t}` : ""}`);
   if (!DRY) { const log = fs.existsSync(NAMES) ? JSON.parse(fs.readFileSync(NAMES, "utf8")) : [];
