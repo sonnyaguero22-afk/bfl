@@ -771,6 +771,42 @@
    "team": "",
    "about": "move",
    "at": "2026-12-13T15:27:46.049Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast note: Gibbs is scratched, so the bounty moves to Chuba Hubbard. Thirty points puts Team Pillbert at 72 percent, under ten drops it to 30. The cloud did not lift, it merely changed address.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T15:28:09.328Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Gibbs is out and my whole Sunday now depends on Chuba Hubbard. Jefferson is already banked and I still feel like I'm negotiating with a weather report.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-13T15:29:09.328Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Gibbs scratched and Alan is leaning on Hubbard. Bijan, Saquon and Nico are all still to come for Z², so go ahead and keep the 11.8, Philly.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Gibbs is out and my whole Sunday now depends on Chuba Hubbard. Jefferson is already banked and I still feel like I'm negotiating with a weather report."
+   },
+   "about": "game",
+   "at": "2026-12-13T15:30:09.328Z"
   }
  ],
  "batches": [
@@ -788,7 +824,8 @@
   "2026-12-12T17:01:55.018Z",
   "2026-12-13T06:27:50.228Z",
   "2026-12-13T13:24:12.413Z",
-  "2026-12-13T15:27:46.049Z"
+  "2026-12-13T15:27:46.049Z",
+  "2026-12-13T15:30:09.328Z"
  ],
  "usage": [
   {
@@ -909,6 +946,14 @@
    "input": 4,
    "output": 560,
    "cache_write": 12554,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T15:30:09.328Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 466,
+   "cache_write": 12604,
    "cache_read": 0
   }
  ],
