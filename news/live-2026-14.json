@@ -1087,6 +1087,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T20:27:12.408Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Chuba Hubbard runs one in and Philly takes the lead, 73 to 71.74, with Gibbs sitting in street clothes. I was told this backfield was cooked. Purdy and Seahawks D still to come, so I'm breathing a little.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T20:58:11.308Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Hubbard scores and Zoey is behind by one and a quarter with Goff humming. Calm down, everyone. Philly gets one lead and acts like he's won a Buckaroo Bowl. 🕷️",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Chuba Hubbard runs one in and Philly takes the lead, 73 to 71.74, with Gibbs sitting in street clothes. I was told this backfield was cooked. Purdy and Seahawks D still to come, so I'm breathing a little."
+   },
+   "about": "game",
+   "at": "2026-12-13T20:59:11.308Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Tony Pollard's touchdown for The Terrorists pushes The Horse is Hea to a 68 percent chance of losing the day. Randy sits at 79.8 with only Mike Evans left to play. Sonny needs a clear sky from Jeanty and Smith-Njigba.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T21:00:11.308Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Cam Ward finds the end zone for Habibsters and Win and In is a real fight again. Dawgs, you do not get to sleep on that pass. Habib at 116 is not going down quietly.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T21:01:11.308Z"
   }
  ],
  "batches": [
@@ -1112,7 +1158,8 @@
   "2026-12-13T18:36:29.170Z",
   "2026-12-13T19:22:08.368Z",
   "2026-12-13T19:58:50.645Z",
-  "2026-12-13T20:27:12.408Z"
+  "2026-12-13T20:27:12.408Z",
+  "2026-12-13T21:01:11.308Z"
  ],
  "usage": [
   {
@@ -1297,6 +1344,14 @@
    "input": 4,
    "output": 444,
    "cache_write": 13100,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T21:01:11.308Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 639,
+   "cache_write": 13590,
    "cache_read": 0
   }
  ],
