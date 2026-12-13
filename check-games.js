@@ -27,7 +27,12 @@ const next = (why, min) => out("wait", min * 60, min ? `Next run in about ${min 
     const sb = await res.json();
     const now = Date.now();
     const games = sb.events || [];
-    const live = games.filter((e) => e.status && e.status.type && e.status.type.state === "in");
+    // In progress, or past kickoff and not yet final: ESPN still says "pre" for a few minutes after the scheduled
+    // kickoff, which once made the 1pm run wait 15 minutes instead of 5 (December 2026)
+    const state = (e) => e.status && e.status.type && e.status.type.state;
+    const live = games.filter((e) => state(e) === "in" || (state(e) === "pre" && Date.parse(e.date) <= now && now - Date.parse(e.date) <= 3600e3));
+    // Kicking off within 15 minutes: start the 5-minute cadence on time
+    const imminent = games.filter((e) => { const k = Date.parse(e.date); return k > now && k - now <= 15 * 60e3; });
     // Kicked off within the last 5 hours: catches games that just went final and stat corrections
     const recent = games.filter((e) => { const k = Date.parse(e.date); return now >= k && now - k <= 5 * 3600e3; });
     // Kicking off within 4 hours: lineups and injury news change fastest right before games
@@ -37,6 +42,7 @@ const next = (why, min) => out("wait", min * 60, min ? `Next run in about ${min 
       // Every ~5 minutes while games are being played (the wait plus a 1 to 2 minute update), so the live win
       // chance graph gets a point every few minutes; every ~15 around games
       if (live.length) return next(`${live.length} game(s) on`, 3);
+      if (imminent.length) return next(`${imminent.length} game(s) kick off within 15 minutes`, 3);
       if (recent.length || soon.length) return next(`${recent.length} recent, ${soon.length} within 4 hours`, 13);
       if (later.length) return next(`${later.length} game(s) kick off within a day`, 58);
       // The power rankings come out Tuesday at 9am ET; GitHub's schedule might not fire until hours later, so the chain
