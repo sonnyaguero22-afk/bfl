@@ -637,6 +637,42 @@
    "team": "",
    "about": "chatter",
    "at": "2026-12-12T16:51:55.018Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Kaushal drops the 49ers defense for Dylan Sampson at 1:27 AM with a playoff spot on the line. Either he knows something or he's been up since Thursday. Either way we're 13 up.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "move",
+   "at": "2026-12-13T06:27:50.228Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Sampson has zero points in one week and he's the big move in a win-or-go-home game? Kai finds 14 points in his sleep. Habib found a backup running back.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "Kaushal drops the 49ers defense for Dylan Sampson at 1:27 AM with a playoff spot on the line. Either he knows something or he's been up since Thursday. Either way we're 13 up."
+   },
+   "about": "move",
+   "at": "2026-12-13T06:27:50.228Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast note: Habibsters lead 13 to 0 and still sit at only 21 percent against Dawgs, because Ja'Marr Chase, Jonathan Taylor and Amon-Ra St. Brown have not played yet. A Sampson pickup is a small cloud in a large sky.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-13T06:27:50.228Z"
   }
  ],
  "batches": [
@@ -651,7 +687,8 @@
   "2026-12-11T04:38:36.988Z",
   "2026-12-11T16:53:54.152Z",
   "2026-12-11T17:53:45.925Z",
-  "2026-12-12T17:01:55.018Z"
+  "2026-12-12T17:01:55.018Z",
+  "2026-12-13T06:27:50.228Z"
  ],
  "usage": [
   {
@@ -748,6 +785,14 @@
    "input": 4,
    "output": 1151,
    "cache_write": 11734,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T06:27:50.228Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 475,
+   "cache_write": 12481,
    "cache_read": 0
   }
  ],
