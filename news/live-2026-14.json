@@ -1011,6 +1011,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T19:22:08.368Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Tetairoa McMillan walks into the end zone for Carolina and Goff throws one in Detroit. Zoey is down under three with Philly still holding Seahawks D, Purdy and Charbonnet to come. Tell me this isn't a real game now. 🕷️",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T19:47:50.645Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Jonathan Taylor catches a touchdown and Bryce Young throws one right behind it. Dawgs are down seven with Bowers and Cook still to play. Habib's five percent is now very much a bluff.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T19:52:50.645Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Two Dawgs touchdowns in a row and you're suddenly loud. Habibsters are still up seven, and Kai needs a miracle from Bowers to flip it. Enjoy it while it lasts.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Jonathan Taylor catches a touchdown and Bryce Young throws one right behind it. Dawgs are down seven with Bowers and Cook still to play. Habib's five percent is now very much a bluff."
+   },
+   "about": "game",
+   "at": "2026-12-13T19:54:50.645Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Caleb Williams finds the end zone and Randy is up 14 on Sonny with Mike Evans still to play. Somebody check on the Horse is Hea fans. They've got Stroud and a prayer.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-13T19:56:50.645Z"
   }
  ],
  "batches": [
@@ -1034,7 +1080,8 @@
   "2026-12-13T17:31:34.828Z",
   "2026-12-13T18:15:05.463Z",
   "2026-12-13T18:36:29.170Z",
-  "2026-12-13T19:22:08.368Z"
+  "2026-12-13T19:22:08.368Z",
+  "2026-12-13T19:58:50.645Z"
  ],
  "usage": [
   {
@@ -1203,6 +1250,14 @@
    "input": 4,
    "output": 605,
    "cache_write": 13408,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-13T19:58:50.645Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 620,
+   "cache_write": 13435,
    "cache_read": 0
   }
  ],
