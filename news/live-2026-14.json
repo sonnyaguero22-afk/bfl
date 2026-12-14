@@ -1589,6 +1589,58 @@
    },
    "about": "game",
    "at": "2026-12-14T14:25:50.487Z"
+  },
+  {
+   "author": "The Terrorists",
+   "handle": "@TheTerrorists",
+   "text": "New name, same crew. Say hello to The Terrorists. The era starts now. 🔥",
+   "heat": 2,
+   "kind": "team",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-14T14:59:21.124Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "3-11 and the first thing Randy upgrades is the name. Not a single player on the roster, just the name. Classic Randy, he won't trade anyone.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "The Terrorists",
+    "handle": "@TheTerrorists",
+    "kind": "team",
+    "text": "New name, same crew. Say hello to The Terrorists. The era starts now. 🔥"
+   },
+   "about": "game",
+   "at": "2026-12-14T15:02:21.124Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Fine, the old name was too accurate. We lost to Sonny by thirty-five and I'll still be here next week. Welcome to the new era.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "re": {
+    "author": "The Terrorists",
+    "handle": "@TheTerrorists",
+    "kind": "team",
+    "text": "New name, same crew. Say hello to The Terrorists. The era starts now. 🔥"
+   },
+   "about": "game",
+   "at": "2026-12-14T15:04:21.124Z"
+  },
+  {
+   "author": "Dr. Chopper",
+   "handle": "@DrChopper",
+   "text": "Reading the comeback race: Chuba Hubbard went from 13.2 to 24.5 per start for Team Pillbert, and he just hit 38.5 with Gibbs out. If Gibbs's ankle takes until December 20, Alan's backfield is in good hands. I worry about the ankle, though!",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T15:07:21.124Z"
   }
  ],
  "batches": [
@@ -1626,7 +1678,8 @@
   "2026-12-14T03:23:09.090Z",
   "2026-12-14T04:45:30.320Z",
   "2026-12-14T06:18:08.018Z",
-  "2026-12-14T14:27:50.487Z"
+  "2026-12-14T14:27:50.487Z",
+  "2026-12-14T15:12:21.124Z"
  ],
  "usage": [
   {
@@ -1907,6 +1960,14 @@
    "input": 4,
    "output": 437,
    "cache_write": 13177,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T15:12:21.124Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 556,
+   "cache_write": 13629,
    "cache_read": 0
   }
  ],
