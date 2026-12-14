@@ -612,12 +612,14 @@ const rafters = (ys) => (ys.length ? `<div class="rafters"><div class="beam"></d
 // ---------- The Hall of Shame: one Bum Bowl loser's mark of shame per season, bum-themed with a few One Piece punishments ----------
 // Each Bum Bowl has its own, never repeated (Sonny: new ones every year, some built off the league's lore): SHAME picks each
 // season's form and an optional line of lore printed on it; a season without an entry takes the next form no season has used.
-// Forms so far: a toilet paper strip, a plain cardboard WILL DRAFT FOR FOOD sign, an Impel Down cell plate, a WALK THE PLANK
-// sign, a tag on a hobo's bindle. All carry BUM BOWL and its numeral, LAST PLACE, the year, the team as named that season,
+// Designed through 2035 (SHAME): a toilet paper strip, a plain cardboard WILL DRAFT FOR FOOD sign, an Impel Down cell plate,
+// a WALK THE PLANK sign, a tag on a hobo's bindle, a paper bag, a note out of a bottle (marooned), a garbage can, a Marines
+// notice of fine, The Bum Daily's front page (Bum Bowl X), seastone shackles' tag, a pawn ticket, a sandwich board. All carry BUM BOWL and its numeral, LAST PLACE, the year, the team as named that season,
 // the manager and record, and the Marines' ฿25M fine stamped crooked; a repeat loser's says which time it is (the toilet
 // paper runs a sheet longer for each). Add an entry, and new art once these run out, when a season ends (ask Sonny).
-const SHAME_FORMS = ["tp", "sign", "cell", "plank", "bindle"];
-const SHAME = { 2023: { form: "tp" }, 2024: { form: "sign" }, 2025: { form: "cell" } };
+const SHAME = { 2023: { form: "tp" }, 2024: { form: "sign" }, 2025: { form: "cell" }, 2026: { form: "plank" }, 2027: { form: "bindle" }, 2028: { form: "bag" },
+  2029: { form: "bottle" }, 2030: { form: "trash" }, 2031: { form: "notice" }, 2032: { form: "paper" }, 2033: { form: "shackles" }, 2034: { form: "pawn" }, 2035: { form: "sandwich" } };
+const SHAME_FORMS = [...new Set(Object.values(SHAME).map((v) => v.form))];
 const bumLoser = (s) => { const g = bumGame(s); if (!g || !g.win) return null; const id = g.win === g.h ? g.a : g.h; return { t: s.byId[id], k: mgrAt(s.byId[id], g.wk) }; };
 let shameN = 0;
 const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "";
@@ -669,7 +671,7 @@ const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "
       ${[0, 1, 2, 3].map((j) => `<rect x="10" y="${26 + j * 44}" width="100" height="43" rx="2" fill="${["#b07a46", "#a8713e", "#b5804c", "#a46c3a"][j]}" stroke="#6e4522" stroke-width="1"/><path d="M14 ${36 + j * 44}q30 -3 50 0t42 1M14 ${54 + j * 44}q36 3 60 0t32 -1" stroke="#8a5a30" stroke-width=".6" fill="none" opacity=".7"/>`).join("")}
       ${[0, 1, 2, 3].flatMap((j) => [16, 104].map((x) => `<circle cx="${x}" cy="${47 + j * 44}" r="1.6" fill="#3d2a1a"/>`)).join("")}
       ${tx(40, 7, "#4a1a0a", "WALK THE PLANK", 1.2)}${words(54, ink, "#5a1608", SERIF, 80)}${stamp(180)}${again(H - 4, "#ccc")}`;
-  } else {
+  } else if (form === "bindle") {
     // A hobo's bindle on its stick, with a manila tag hanging from it
     const ink = "#3b2f1e"; H = 224;
     art = `<path d="M2 30L118 8" stroke="#7a5530" stroke-width="4" stroke-linecap="round"/>
@@ -677,6 +679,61 @@ const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "
       <path d="M94 12l-4-6 6 2 4-6 0 8" fill="#9a2620"/><path d="M60 21L60 34" stroke="#8a7a60" stroke-width="1"/>
       <path d="M22 44L38 34H82L98 44V${H - 8}H22Z" fill="#e2c891" stroke="#b89a5c" stroke-width="1.2"/><circle cx="60" cy="40" r="3" fill="none" stroke="#b89a5c" stroke-width="1.5"/>
       ${words(60, ink, "#8a2a1a", SERIF, 70)}${stamp(186)}${again(H - 14, ink)}`;
+  } else if (form === "bag") {
+    // A crumpled brown paper bag, the kind a bum keeps his bottle in
+    const ink = "#3a2a18"; H = 214;
+    art = `<path d="M12 30L18 20L26 28L34 16L44 26L54 14L62 26L72 15L80 27L90 17L98 28L104 19L108 30V${H - 4}H12Z" fill="#b98a55"/>
+      <path d="M12 30H108" stroke="#9c6f3e" stroke-width="1"/><path d="M20 34V${H - 8}M100 34V${H - 8}" stroke="#a37744" stroke-width=".8" stroke-dasharray="1 0" opacity=".6"/>
+      <path d="M12 ${H - 4}L22 ${H - 14}H98L108 ${H - 4}" fill="none" stroke="#9c6f3e" stroke-width=".8"/>
+      ${words(50, ink, "#7a2412", SERIF, 76)}${stamp(174)}${again(196, ink)}`;
+  } else if (form === "bottle") {
+    // Marooned: a note unrolled out of a bottle washed up with it
+    const ink = "#3b2a14"; H = 234;
+    art = `<g transform="rotate(-8 64 14)"><path d="M30 8H82Q92 8 96 12H104V18H96Q92 22 82 22H30Q24 22 24 15Q24 8 30 8Z" fill="#3f7a5c" opacity=".9"/><path d="M34 11H78" stroke="#9fd0b0" stroke-width="1.4" opacity=".7"/><rect x="104" y="10" width="7" height="10" rx="1.5" fill="#a07848"/></g>
+      <rect x="14" y="34" width="92" height="${H - 58}" fill="#ecdcb0"/><rect x="10" y="28" width="100" height="10" rx="5" fill="#d9c391" stroke="#b39a62" stroke-width=".8"/><rect x="10" y="${H - 26}" width="100" height="10" rx="5" fill="#d9c391" stroke="#b39a62" stroke-width=".8"/>
+      ${tx(50, 6.6, "#6a4a1c", "MAROONED", 2)}${words(62, ink, "#7a2412", SERIF, 80)}${stamp(186)}${again(H - 34, ink)}`;
+  } else if (form === "trash") {
+    // A dented garbage can with the verdict on a paper label taped to it
+    const ink = "#2f2f33"; H = 222;
+    art = `<path d="M48 6h24v6H48z" fill="none" stroke="#7d8088" stroke-width="2.4"/><path d="M8 14H112L108 24H12Z" fill="#9aa0a8"/>
+      <path d="M12 24H108L102 ${H - 4}H18Z" fill="#b4b9c0"/>${[30, 46, 62, 78, 94].map((x) => `<path d="M${x} 28V${H - 8}" stroke="#9ca1a9" stroke-width="2"/>`).join("")}
+      <path d="M14 70H106M16 160H104" stroke="#8f949c" stroke-width="2.4"/><path d="M84 40l8 6-4 8" fill="none" stroke="#8f949c" stroke-width="1"/>
+      <rect x="20" y="36" width="80" height="${H - 54}" fill="#f4f1e8"/><rect x="50" y="32" width="20" height="8" fill="#e9e1c2" opacity=".85"/><rect x="50" y="${H - 22}" width="20" height="8" fill="#e9e1c2" opacity=".85"/>
+      ${words(54, ink, "#8a2a1a", SERIF, 72)}${stamp(178)}${again(H - 24, ink)}`;
+  } else if (form === "notice") {
+    // A Marines notice of the fine, nailed up, sealed in red wax under the gull
+    const ink = "#2a2a30"; H = 234;
+    art = `<circle cx="60" cy="8" r="2.4" fill="#8a8a92"/><path d="M12 10H108V${H - 6}H12Z" fill="#efe8d6" stroke="#c9bfa4" stroke-width="1"/>
+      <path d="M48 24q6-6 12 0q6-6 12 0" fill="none" stroke="#2c5a9a" stroke-width="2"/>${tx(36, 5.2, "#2c5a9a", "MARINE HEADQUARTERS", 0.6)}${tx(46, 7, ink, "NOTICE OF FINE", 1.6)}
+      <path d="M22 52H98" stroke="#2c5a9a" stroke-width=".8"/>${words(64, ink, "#8a2a1a", SERIF, 80)}${stamp(186)}
+      <circle cx="88" cy="${H - 22}" r="8" fill="#a8261c"/><circle cx="88" cy="${H - 22}" r="5" fill="none" stroke="#7a1a12" stroke-width="1"/>${again(H - 18, ink)}`;
+  } else if (form === "paper") {
+    // The front page of the bum's blanket, The Bum Daily, the Bum Bowl the only story
+    const ink = "#1e1e20"; H = 230;
+    art = `<path d="M10 6H110V${H - 4}H10Z" fill="#ece8dc" stroke="#c8c2b0" stroke-width=".8"/>
+      ${tx(22, 12, ink, "The Bum Daily", 0.2).replace('font-weight="700"', 'font-weight="700" font-style="italic"')}<path d="M16 27H104M16 29.5H104" stroke="${ink}" stroke-width=".7"/>
+      ${tx(36, 4.4, "#555", `EXTRA · ${y} · LATE EDITION · ฿2`, 0.6)}<path d="M16 39H104" stroke="${ink}" stroke-width=".5"/>
+      ${words(52, ink, "#8a2a1a", SERIF, 84)}${stamp(176)}${[0, 1, 2].map((c) => [0, 1, 2, 3, 4].map((r) => `<path d="M${18 + c * 29} ${200 + r * 4}h24" stroke="#9a968a" stroke-width="1"/>`).join("")).join("")}${again(H - 6, ink)}`;
+  } else if (form === "shackles") {
+    // Seastone shackles on a chain, an iron tag hanging off them
+    const ink = "#e8e6e0"; H = 236;
+    art = `<path d="M30 4L44 14M90 4L76 14" stroke="#6a6e76" stroke-width="2"/>${[[38, 18], [82, 18]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="10" fill="none" stroke="#4f5a52" stroke-width="5"/><circle cx="${x}" cy="${yy}" r="10" fill="none" stroke="#7d8a80" stroke-width="1" opacity=".7"/>`).join("")}
+      <path d="M48 18h24" stroke="#6a6e76" stroke-width="2.4" stroke-dasharray="4 2"/><path d="M60 18V32" stroke="#6a6e76" stroke-width="2"/>
+      <path d="M16 36H104L110 44V${H - 6}H10V44Z" fill="#4c5058" stroke="#2f3238" stroke-width="1.5"/><circle cx="60" cy="42" r="2.6" fill="#2f3238"/>
+      ${tx(56, 6.6, "#a8c4b0", "SEASTONE", 2)}${words(68, ink, "#e0b070", SERIF, 84)}${stamp(190, "#e05a48")}${again(H - 18, ink)}`;
+  } else if (form === "pawn") {
+    // A pawn ticket: hard times, the dignity pawned along with everything else
+    const ink = "#2a2620"; H = 238;
+    art = `<path d="M12 6H108V${H - 34}H12Z" fill="#f2d98c"/><path d="M12 ${H - 34}H108V${H - 6}H12Z" fill="#e8cc7a"/><path d="M12 ${H - 34}H108" stroke="#8a7a50" stroke-width="1" stroke-dasharray="3 2"/>
+      <circle cx="60" cy="14" r="3" fill="none" stroke="#a08a50" stroke-width="1.5"/>${tx(28, 8, ink, "PAWN TICKET", 1.6)}${tx(37, 5, "#6a5a30", `No. ${y}-${String(bn).padStart(3, "0")} · NOT REDEEMED`, 0.5)}
+      <path d="M20 41H100" stroke="${ink}" stroke-width=".6"/>${words(56, ink, "#8a2a1a", SERIF, 80)}${stamp(178)}${tx(H - 16, 6.2, ink, `${D.managers[k].name.toUpperCase()} · ${y}`, 0.6, { op: 0.7 })}${again(H - 37, ink)}`;
+  } else {
+    // A sandwich board, worn on the street: THE END IS NEAR
+    const ink = "#222"; H = 226;
+    art = `<path d="M34 34L46 4M86 34L74 4" stroke="#6b5a45" stroke-width="2.4"/><path d="M46 4H74" stroke="#6b5a45" stroke-width="2.4"/>
+      <path d="M10 32H110V${H - 4}H10Z" fill="#f4f1ea" stroke="#3a3a3a" stroke-width="3"/>
+      ${tx(48, 8.4, "#a2241a", "THE END IS NEAR", 1.2, { f: HAND })}<path d="M24 54H96" stroke="#a2241a" stroke-width="1" opacity=".6"/>
+      ${words(70, ink, "#a2241a", HAND, 80)}${stamp(192)}${again(H - 12, ink, HAND)}`;
   }
   return `<svg class="shame" viewBox="0 0 120 ${H}" role="img" aria-label="Bum Bowl ${roman(bn)} last place, ${esc(nameAt(t, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">${art}</svg>`; };
 // The Hall of Shame row: each loser's mark, linking to its Bum Bowl
