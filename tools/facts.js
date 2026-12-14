@@ -38,4 +38,5 @@ for (const s of D.seasons) {
 for (const k of Object.keys(D.managers)) put(`career ${k}`, () => X.careerFacts(k));
 put("background", () => X.leagueBackground());
 put("exports", () => Object.fromEntries(Object.entries(N).filter(([k, v]) => k !== "__x" && k !== "D" && k !== "S" && typeof v !== "function")));
-fs.writeFileSync(process.argv[2], out.join("\n") + "\n");
+// Paths relative to the checkout, so two checkouts compare
+fs.writeFileSync(process.argv[2], out.join("\n").split(path.join(__dirname, "..")).join(".") + "\n");
