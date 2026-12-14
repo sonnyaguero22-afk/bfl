@@ -231,8 +231,17 @@ function seasonOdds(s) {
     }
     // A game's scores: next week's from the set lineups, later weeks' from the wider blend minus bye losses
     const score = (id, mp, len = 1) => mp === N + 1 ? next[id] * len + gauss() * sd * Math.sqrt(len) : (far[id] - byeLoss(id, N + 1, mp)) * len + gauss() * sd * FAR_SPREAD * Math.sqrt(len);
-    // Remaining regular-season games (anything after week N, finished or not)
-    const rest = [...reg.filter((m) => m.wk > N).map((m) => [m.h, m.a, m.wk]), ...(s.future || []).filter((m) => m.wk > N).map((m) => [m.h, m.a, m.wk])];
+    // The week in progress: games already over (settled before ESPN, build.js) count as played in the newest odds, so a
+    // team that's in shows as in on Sunday, not after Monday night (Sonny: Kai was in once his game ended in 2026 week 14,
+    // the standings only showed his record). Earlier weeks' odds never see later results.
+    const over = !s.done && N === lastCheck && N < s.regWeeks ? reg.filter((m) => m.wk > N && done(m)) : [];
+    for (const m of over) {
+      base[m.h].pf += m.hp; base[m.a].pf += m.ap;
+      if (m.win === m.h) { base[m.h].w++; beat(h2h, m.h, m.a, 1); } else if (m.win === m.a) { base[m.a].w++; beat(h2h, m.a, m.h, 1); }
+      else { base[m.h].w += 0.5; base[m.a].w += 0.5; beat(h2h, m.h, m.a, 0.5); beat(h2h, m.a, m.h, 0.5); }
+    }
+    // Remaining regular-season games (anything after week N, finished or not, less the ones just counted)
+    const rest = [...reg.filter((m) => m.wk > N && !over.includes(m)).map((m) => [m.h, m.a, m.wk]), ...(s.future || []).filter((m) => m.wk > N).map((m) => [m.h, m.a, m.wk])];
     const regOver = N >= s.regWeeks;
     const gauss = rng(s.year * 1000 + N);
     const cnt = Object.fromEntries(ids.map((id) => [id, { c: 0, p: 0, l: 0 }]));
