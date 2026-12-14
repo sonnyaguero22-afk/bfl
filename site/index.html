@@ -1011,6 +1011,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data.js"></script>
+<script src="cast.js"></script>
 <script>
 // Dark, light or Grand Line (a parchment skin over light): dark unless this browser chose another (remembered on this device only)
 const THEMES = ["dark", "light", "grandline"], THEME_BTN = { dark: "☾ Dark mode", light: "☀ Light mode", grandline: "🏴‍☠️ Grand Line" };
@@ -4566,67 +4567,33 @@ function fanOf(u) {
   const top = Object.entries(n).sort((a, b) => b[1] - a[1]), tot = sum(top, (e) => e[1]);
   return top.length && top[0][1] >= 2 && top[0][1] >= 0.6 * tot ? s.byId[top[0][0]] : null;
 }
-// Guest stars on the preview panel (parody One Piece characters; picks in news.js GUESTS)
-const GUEST_BIO = { "Roronoa Zoro": "Guest picker. Swordsman. Not lost.", "Nami": "Guest picker. Navigator. I know what every pick pays.", "Usopp": "Guest picker. I called every upset. Ask anyone.",
-  "Sanji": "Guest picker. A lineup is a recipe.", "Tony Tony Chopper": "Guest picker. Doctor. I read every injury report.", "Brook": "Guest picker. Musician. I can finally see the games clearly.",
-  "Franky": "Guest picker. Shipwright. This roster is SUPER.", "Bartolomeo": "Guest picker. President of every fan club.", "Koby": "Guest picker. Marine. I studied every matchup.",
-  "Smoker": "Guest picker. Marine captain. Do your job.", "Perona": "Guest picker. Every team is doomed.", "Trafalgar Law": "Guest picker. Every game is an operation.",
-  "Boa Hancock": "Guest picker. The Pirate Empress. You may look at my picks.", "Buggy": "Guest picker. Captain. Every right pick was mine.",
-  "Shanks": "Special guest. Here for the playoffs.", "Whitebeard": "Special guest. Every manager is my son.", "Monkey D. Garp": "Special guest. Hero of the Marines. Snacks welcome.",
-  "Dracule Mihawk": "Special guest. Rarely interested.", "Kizaru": "Special guest. Admiral. Sooo scary.", "Big Mom": "Special guest. Tribute in sweets only." };
-// The awards' namesakes, who post now and then about the race for their award (same list as NAMESAKES in news.js; the Straw Hats
-// among them use their guest-star accounts)
-const NAMESAKE_BIO = { "Jinbe": "Fishman karate master. Defense is a duty.", "Nico Robin": "Scholar. I read the waiver wire like history.", "Portgas D. Ace": "A zero in a loss? I take that personally.",
-  "Foxy": "Captain. You dropped him? Your loss.", "Karoo": "Quack. 🦆💨", "Vegapunk": "Genius. A draft is an experiment.", "Wapol": "Deposed king. The waiver wire is a buffet.",
-  "Doflamingo": "Dealmaker. Every trade has strings.", "Blackbeard": "Luck is just fate with good timing.", "Bon Clay": "Friend to every unlucky manager.", "Bellamy": "I'll laugh at your bench. I've earned it.", "Marco": "Phoenix. Everyone rises eventually.", "Silvers Rayleigh": "Coating ships at Sabaody. The week's best-run crew gets my nod." };
-const NAMESAKE_OF = { "Nami": "nami", "Sanji": "sanji", "Roronoa Zoro": "zoro", "Franky": "franky", "Usopp": "usopp", "Tony Tony Chopper": "chopper", "Brook": "brook", "Buggy": "buggy", "Jinbe": "jinbe", "Nico Robin": "robin",
-  "Portgas D. Ace": "ace", "Foxy": "foxy", "Karoo": "karoo", "Vegapunk": "vegapunk", "Wapol": "wapol", "Doflamingo": "doflamingo", "Blackbeard": "blackbeard", "Bon Clay": "bonclay", "Bellamy": "bellamy", "Marco": "marco", "Silvers Rayleigh": "rayleigh" };
-const LEGENDS = new Set(["Shanks", "Whitebeard", "Monkey D. Garp", "Dracule Mihawk", "Kizaru", "Big Mom"]);
-// GLSN, the Grand Line Sports Network: the league's made-up network and its staff (parody One Piece characters; same list in news.js)
-const GLSN_STAFF = [
-  { name: "GLSN", handle: "@GLSN", kind: "network", e: "📡", bio: "Grand Line Sports Network. Every island, every score. Home of the Buckaroo Football League." },
-  { name: "Absalom", handle: "@AbsalomScoops", kind: "reporter", e: "👀", role: "Insider", beat: "Trades, vetoes and scoops", bio: "GLSN insider. You didn't see me. I saw everything." },
-  { name: "Morgans", handle: "@BigNewsMorgans", kind: "reporter", e: "🗞️", role: "Editor-in-chief", beat: "Season reviews, report cards and league history", bio: "Founder and editor-in-chief, GLSN. BIG NEWS only." },
-  { name: "Haredas", handle: "@HaredasForecast", kind: "reporter", e: "⛅", role: "Forecaster", beat: "Previews, forecasts and the Sunday final word", bio: "GLSN forecaster. 70% chance I'm right. Luffy says 68." },
-  { name: "Pandaman", handle: "@PandamanSeesAll", kind: "reporter", e: "🐼", role: "Correspondent", beat: "Weekly recaps", bio: "GLSN correspondent. I was at every game. Look closer." },
-  { name: "Duval", handle: "@DuvalRanks", kind: "reporter", e: "🌹", role: "Power rankings", beat: "The power rankings", bio: "GLSN power rankings. Every Tuesday, I decide who's beautiful." },
-  { name: "Gaimon", handle: "@GaimonDigs", kind: "reporter", e: "📦", role: "Draft analyst", beat: "Draft night", bio: "GLSN draft analyst. Twenty years guarding treasure. I know an empty chest." },
-  // The preview panel: pundits who pick every game (not writers)
-  { name: "Brannew", handle: "@BrannewBriefing", kind: "reporter", e: "📋", role: "Panel · Insider", beat: "Preview panel picks", bio: "GLSN insider on the preview panel. Briefing begins now." },
-  { name: "Crocus", handle: "@CrocusLighthouse", kind: "reporter", e: "🗼", role: "Panel · Columnist", beat: "Preview panel picks", bio: "GLSN columnist. Kept the lighthouse fifty years. I've seen your team's story before." },
-  { name: "Shakky", handle: "@ShakkysBar", kind: "reporter", e: "🍸", role: "Panel · The Gambler", beat: "Preview panel picks", bio: "I set the lines. Information costs extra." },
-  { name: "Professor Clover", handle: "@ProfClover", kind: "reporter", e: "📚", role: "Panel · Analytics", beat: "Preview panel picks", bio: "GLSN analytics. The evidence says otherwise." },
-];
+// The cast (GLSN, the panel, guest stars, namesakes, Straw Hats) comes from site/cast.js, shared with news.js
+const GUEST_BIO = Object.fromEntries(CAST.GUESTS.map((g) => [g.name, g.bio]));
+// The awards' namesakes: the Straw Hats among them use their guest-star accounts, the rest have bios of their own
+const NAMESAKE_BIO = Object.fromEntries(Object.values(CAST.NAMESAKES).filter((n) => !CAST.GUESTS.includes(n)).map((n) => [n.name, n.bio]));
+const NAMESAKE_OF = Object.fromEntries(Object.entries(CAST.NAMESAKES).map(([k, n]) => [n.name, k]));
+const LEGENDS = new Set(CAST.GUESTS.filter((g) => g.tier === "legend").map((g) => g.name));
+// GLSN's accounts: the network, its writers, then the preview panel (pundits who pick every game, not writers)
+const GLSN_STAFF = [{ name: CAST.GLSN.name, handle: CAST.GLSN.handle, kind: "network", e: CAST.GLSN.e, bio: CAST.GLSN.bio },
+  ...CAST.STAFF.map((p) => ({ name: p.name, handle: p.handle, kind: "reporter", e: p.e, role: p.role, beat: p.beat[0].toUpperCase() + p.beat.slice(1), bio: p.bio })),
+  ...CAST.PANEL.map((p) => ({ name: p.name, handle: p.handle, kind: "reporter", e: p.e, role: `Panel · ${p.role}`, beat: "Preview panel picks", bio: p.bio }))];
 const STAFF_BY = Object.fromEntries(GLSN_STAFF.map((p) => [p.name, p])), STAFF_KEY = Object.fromEntries(GLSN_STAFF.map((p) => [hkey(p.handle), p]));
-// The Straw Hat crew: legends of the seas, each with a verified account (the same handles as GUESTS and NAMESAKES in news.js;
-// the crew list is STRAWHATS there). They show up now and then with an ad read or some analysis (live.js), like real legends
-const STRAWHATS = [
-  { name: "Monkey D. Luffy", handle: "@StrawHatLuffy", e: "🍖", role: "Captain", bio: "Captain of the Straw Hats. The win chances are named after me. I don't get the math. Is there meat?" },
-  { name: "Roronoa Zoro", handle: "@ZoroGotLost", e: "⚔️", role: "Swordsman", bio: "Swordsman. Not lost. Namesake of the best receiver award." },
-  { name: "Nami", handle: "@NamiCharts", e: "🍊", role: "Navigator", bio: "Navigator. I know what every pick pays, and what you owe me." },
-  { name: "Usopp", handle: "@CaptainUsopp", e: "🎯", role: "Sniper", bio: "Brave warrior of the sea. 8,000 followers. I called every upset." },
-  { name: "Sanji", handle: "@SanjiKicks", e: "🍳", role: "Cook", bio: "Head chef. A lineup is a recipe and yours is missing salt." },
-  { name: "Tony Tony Chopper", handle: "@DrChopper", e: "🩺", role: "Doctor", bio: "Doctor. I read every injury report. Compliments don't make me happy, you jerk!" },
-  { name: "Nico Robin", handle: "@RobinArchives", e: "📜", role: "Archaeologist", bio: "Archaeologist. I read the waiver wire like history." },
-  { name: "Franky", handle: "@FrankySuper", e: "🔧", role: "Shipwright", bio: "Shipwright. If it's built right, it's SUPER." },
-  { name: "Brook", handle: "@SoulKingBrook", e: "🎻", role: "Musician", bio: "Musician. On tour. I can finally see the games clearly. Though I have no eyes." },
-  { name: "Jinbe", handle: "@JinbeTheWall", e: "🌊", role: "Helmsman", bio: "Helmsman and fishman karate master. Defense is a duty." },
-];
+// The Straw Hat crew: legends of the seas, each with a verified account. They show up now and then with an ad read or
+// some analysis (live.js), like real legends
+const STRAWHATS = CAST.STRAWHATS.map((p) => ({ name: p.name, handle: p.handle, e: p.e, role: p.role, bio: p.bio }));
 const STRAW_KEY = Object.fromEntries(STRAWHATS.map((p) => [hkey(p.handle), p]));
-// Whose byline each story type runs under (the same as news.js)
-const BYLINE = { recap: "Pandaman", rankings: "Duval", preview: "Haredas", final: "Haredas", trade: "Absalom", veto: "Absalom", draft: "Gaimon",
-  grades: "Morgans", card: "Morgans", review: "Morgans", history: "Morgans", profile: "Morgans", bowl: "Morgans", class: "Morgans" };
+const BYLINE = CAST.BYLINE;
 const bylineOf = (a) => STAFF_BY[a.by || BYLINE[a.type]];
 const byHtml = (a) => { const w = bylineOf(a); return w ? `By <button class="mlink" data-go="u-${hkey(w.handle)}">${esc(w.name)}</button> · GLSN` : ""; };
 // The panel's seats before GLSN took over (2026, week 12): a seat's record and berries carry over to whoever holds it now
-const SEAT = { "Dana Whitfield": "Brannew", "Marcus Pell": "Crocus", "Sal Benedetto": "Shakky", "Dr. Nina Kessler": "Professor Clover" };
+const SEAT = Object.fromEntries(CAST.FORMER.map((f) => [f.name, f.seat]));
 // Staff get their emoji; everyone else a letter on a color
 function letterAva(author, handle) { const st = STAFF_KEY[hkey(handle)], sh = STRAW_KEY[hkey(handle)];
   if (sh) return `<span class="avatar staff straw" aria-hidden="true">${sh.e}</span>`;
   // The league's own account wears the league flag's emblem
   if (hkey(handle) === "buckaroofl") return `<span class="avatar lgava" aria-hidden="true"><svg viewBox="-64 -64 128 128" xmlns="http://www.w3.org/2000/svg">${lgEmblem(0, 0, 1)}</svg></span>`;
   return st ? `<span class="avatar staff" aria-hidden="true">${st.e}</span>` : `<span class="avatar" style="--h:${avatarHue(handle)}" aria-hidden="true">${esc((String(author).match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}</span>`; }
-const PANEL_BIO = { "Brannew": "GLSN insider on the preview panel. Briefing begins now.", "Crocus": "GLSN columnist. Kept the lighthouse fifty years. I've seen your team's story before.", "Shakky": "I set the lines. Information costs extra.", "Professor Clover": "GLSN analytics. The evidence says otherwise.", "Dana Whitfield": "League insider. If it's happening in the BFL, I heard it first.", "Marcus Pell": "Columnist. Long takes on short benches.", "Sal Benedetto": "I bet on everything. Ask me about my locks.", "Dr. Nina Kessler": "Analytics. In Luffy we trust (mostly)." };
+const PANEL_BIO = Object.fromEntries([...CAST.PANEL, ...CAST.FORMER].map((p) => [p.name, p.bio]));
 // A team account's bio from the numbers: its manager, his titles, this season's record, how long he's been in the league
 function teamBio(t, y) {
   const s = S[y], k = mgrAt(t, s.curWeek || s.regWeeks), m = D.managers[k], r = asOf(s, null).rows.find((x) => x.t.id === t.id);

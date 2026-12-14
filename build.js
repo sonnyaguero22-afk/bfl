@@ -775,7 +775,9 @@ fs.writeFileSync(path.join(__dirname, "site", "data.js"), dataJs);
 const PUB = path.join(__dirname, "public");
 fs.mkdirSync(PUB, { recursive: true });
 // data.js gets a version stamp so a fresh page never pairs with a cached copy of old data
-const page = fs.readFileSync(path.join(__dirname, "site", "index.html"), "utf8").replace('<script src="data.js">', `<script src="data.js?v=${Date.now()}">`);
+// The cast (site/cast.js, shared with news.js) goes into the page itself
+const page = fs.readFileSync(path.join(__dirname, "site", "index.html"), "utf8").replace('<script src="data.js">', `<script src="data.js?v=${Date.now()}">`)
+  .replace('<script src="cast.js"></script>', () => `<script>\n${fs.readFileSync(path.join(__dirname, "site", "cast.js"), "utf8")}</script>`);
 fs.writeFileSync(path.join(PUB, "index.html"), `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex">\n<meta http-equiv="Cache-Control" content="no-cache">\n<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n</head>\n<body>\n${page}\n</body>\n</html>\n`);
 fs.writeFileSync(path.join(PUB, "data.js"), dataJs);
 fs.writeFileSync(path.join(PUB, ".nojekyll"), "");

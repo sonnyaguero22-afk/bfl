@@ -58,31 +58,12 @@ function pregameWin(s, m) {
   const near = m.wk === s.odds.weeks[i] + 1 || !s.odds.t[m.h].far, k = near ? "str" : "far", spread = near ? s.odds.sd || 20 : s.odds.farSd || s.odds.sd || 20;
   return Phi(((s.odds.t[m.h][k][i] - s.odds.t[m.a][k][i]) * len) / (spread * Math.sqrt(2 * len)));
 }
-// Guest stars: parody versions of One Piece characters who join the panel now and then, written in their style and never
-// quoting the series. "crew" guests take regular-season slots; "legend" guests come only in the playoffs and the Bowl.
-// Their picks are graded and shown, but they stay out of Panel Standings and the berry bets.
-const GUESTS = [
-  { name: "Roronoa Zoro", handle: "@ZoroGotLost", tier: "crew", role: "Guest", epithet: "the Straw Hats' swordsman", style: "deadpan, supremely confident and hopelessly lost: shows up to the wrong game, mixes up which team is which, insists he meant to, and still makes picks; respects whoever plays tough" },
-  { name: "Nami", handle: "@NamiCharts", tier: "crew", role: "Guest", epithet: "the Straw Hats' navigator", style: "sharp and money-minded: reads the forecast and the berry odds, knows what every pick pays, loves an underdog at a good price and scolds the others' sloppy bets" },
-  { name: "Usopp", handle: "@CaptainUsopp", tier: "crew", role: "Guest", epithet: "the Straw Hats' sniper", style: "a proud teller of tall tales: swears he predicted every upset, invents ridiculous backstories for his picks, panics when one goes wrong, but has a real eye for the long shot" },
-  { name: "Sanji", handle: "@SanjiKicks", tier: "crew", role: "Guest", epithet: "the Straw Hats' cook", style: "a dramatic chef who judges lineups like dishes: talks recipes and what a roster is missing, trusts running backs and big legs" },
-  { name: "Tony Tony Chopper", handle: "@DrChopper", tier: "crew", role: "Guest", epithet: "the Straw Hats' doctor", style: "sweet and earnest: reads every injury report, worries about every questionable tag, gets flustered when complimented on a good pick" },
-  { name: "Brook", handle: "@SoulKingBrook", tier: "crew", role: "Guest", epithet: "the Straw Hats' musician", style: "a polite, ancient gentleman: picks by the rhythm of a team's season and makes bone and skeleton jokes about himself" },
-  { name: "Franky", handle: "@FrankySuper", tier: "crew", role: "Guest", epithet: "the Straw Hats' shipwright", style: "a loud, flamboyant builder: judges rosters like ships, loves a well-built tight end, calls everything he likes super" },
-  { name: "Bartolomeo", handle: "@BartoFanClub", tier: "crew", role: "Guest", epithet: "the most devoted superfan on the seas", style: "an overwhelming superfan who weeps with joy over teams he admires, picks with his whole heart and trash-talks anyone who doubts his favorites" },
-  { name: "Koby", handle: "@KobyMarines", tier: "crew", role: "Guest", epithet: "the earnest young marine", style: "polite, hardworking and nervous: studies every matchup like an exam, believes in the underdog who keeps grinding" },
-  { name: "Smoker", handle: "@WhiteHunter", tier: "crew", role: "Guest", epithet: "the grumpy marine captain", style: "gruff, terse and suspicious: distrusts flashy teams and lucky streaks, picks the side that does its job, few words" },
-  { name: "Perona", handle: "@NegativePerona", tier: "crew", role: "Guest", epithet: "the ghost princess", style: "theatrically negative: tells every team why it's doomed, picks whoever she finds cutest, and is delighted when a favorite collapses" },
-  { name: "Trafalgar Law", handle: "@SurgeonOfDeath", tier: "crew", role: "Guest", epithet: "the cold strategist", style: "cool, clipped and calculating: treats every game as an operation, picks the team with the better plan, never shows excitement" },
-  { name: "Boa Hancock", handle: "@PirateEmpress", tier: "crew", role: "Guest", epithet: "the Pirate Empress", style: "haughty and dismissive of everyone, sure she's above the whole league, yet weirdly fixated on one team she's decided is worthy" },
-  { name: "Buggy", handle: "@CaptainBuggy", tier: "crew", role: "Guest", epithet: "the flashy clown captain", style: "a loud, vain clown who takes credit for every right pick and blames everyone else for every wrong one; picks the flashy favorite, indignant if anyone mentions his nose" },
-  { name: "Shanks", handle: "@RedHairShanks", tier: "legend", role: "Special Guest", epithet: "the red-haired emperor", style: "relaxed, warm and unshakably calm; sees the whole board, raises a drink to both teams, and his rare serious line lands hard" },
-  { name: "Whitebeard", handle: "@Edward_Newgate", tier: "legend", role: "Special Guest", epithet: "the strongest man in the world", style: "booming and fatherly: calls every manager his son, respects loyalty above all, picks the team that protects its own" },
-  { name: "Monkey D. Garp", handle: "@FistOfGarp", tier: "legend", role: "Special Guest", epithet: "the hero of the Marines", style: "a loud, laughing old hero who wanders off mid-take, eats snacks on air, and settles every pick with a fist of love" },
-  { name: "Dracule Mihawk", handle: "@HawkEyes", tier: "legend", role: "Special Guest", epithet: "the world's greatest swordsman", style: "bored, aloof and precise: barely interested, cuts each game down to one cold sentence, has never been wrong and says so" },
-  { name: "Kizaru", handle: "@Kizaru_Borsalino", tier: "legend", role: "Special Guest", epithet: "the lazy admiral", style: "slow, drawling and unbothered: marvels at how scary everything is while picking with unsettling speed" },
-  { name: "Big Mom", handle: "@BigMomTea", tier: "legend", role: "Special Guest", epithet: "the emperor of sweets", style: "imperious and food-obsessed: demands tribute, rates teams like desserts, and threatens anyone whose pick disappoints her" },
-];
+// The cast (GLSN's staff and panel, guest stars, namesakes, Straw Hats) lives in site/cast.js, shared with the site;
+// each list here keeps only the fields the stories use
+const CAST = require("./site/cast");
+const pick = (o, ...ks) => Object.fromEntries(ks.filter((k) => k in o).map((k) => [k, o[k]]));
+// Guest stars join the panel now and then: "crew" guests in regular-season slots, "legend" guests only in the playoffs and the Bowl
+const GUESTS = CAST.GUESTS.map((g) => pick(g, "name", "handle", "tier", "role", "epithet", "style"));
 // This week's guest: a crew guest every third regular-season week (2, 5, 8, 11, 14), a legend every playoff week.
 // Each season shuffles both lists (seeded by the year), so the order changes and nobody repeats within a season.
 const guestWeek = (W, reg) => W > reg || W % 3 === 2;
@@ -92,29 +73,13 @@ const guestFor = (s, W) => { if (!guestWeek(W, s.regWeeks)) return null;
   if (W > s.regWeeks) { const L = guestOrder("legend", s.year); return L[(W - s.regWeeks - 1) % L.length]; }
   const C = guestOrder("crew", s.year); let n = 0; for (let w = 1; w < W; w++) if (guestWeek(w, s.regWeeks)) n++;
   return C[n % C.length]; };
-// GLSN, the Grand Line Sports Network: the league's (made-up) sports network. Its staff are parody versions of minor
-// One Piece characters, written in their style, never quoting the series. Keep names and handles fixed.
-const STAFF = [
-  { name: "Absalom", handle: "@AbsalomScoops", role: "Insider", beat: "trades, vetoes and scoops", voice: "smooth, slightly creepy insider who can turn invisible, so he's always in the room; terse 'sources' scoops with a hint of smugness about how he knows" },
-  { name: "Morgans", handle: "@BigNewsMorgans", role: "Editor-in-chief", beat: "season reviews, report cards and league history", voice: "flamboyant newspaper-mogul albatross who lives for BIG NEWS; grand pronouncements, historical framing, a weakness for a dramatic headline" },
-  { name: "Haredas", handle: "@HaredasForecast", role: "Forecaster", beat: "previews, forecasts and the Sunday final word", voice: "elderly weather scientist from Weatheria who forecasts games like weather (a 70% chance of Habibsters); patient, precise, explains the numbers" },
-  { name: "Pandaman", handle: "@PandamanSeesAll", role: "Correspondent", beat: "weekly recaps", voice: "somehow in every crowd shot and at every game; earnest eyewitness color, the details only someone in the stands would notice" },
-  { name: "Duval", handle: "@DuvalRanks", role: "Power rankings", beat: "the power rankings", voice: "vain, theatrical ex-bandit who treats the rankings like a beauty pageant; dramatic about every rise and fall" },
-  { name: "Gaimon", handle: "@GaimonDigs", role: "Draft analyst", beat: "draft night", voice: "spent twenty years guarding treasure chests on a tiny island; the draft is a treasure hunt to him, and he's suspicious of empty chests" },
-];
-const GLSN = { name: "GLSN", handle: "@GLSN" };
-// Whose byline each story type runs under
-const BYLINE = { recap: "Pandaman", rankings: "Duval", preview: "Haredas", final: "Haredas", trade: "Absalom", veto: "Absalom", draft: "Gaimon",
-  grades: "Morgans", card: "Morgans", review: "Morgans", regseason: "Morgans", team: "Morgans", playoffs: "Haredas", ladder: "Haredas", history: "Morgans", profile: "Morgans", bowl: "Morgans", class: "Morgans" };
-// The preview panel: four GLSN pundits who pick games (the writers above don't sit on it). The seats were held by Dana Whitfield, Marcus Pell, Sal Benedetto and Dr. Nina
-// Kessler before GLSN took over (2026, week 12); a seat's season record and berries carry over to whoever holds it now.
-const PANEL = [
-  { name: "Brannew", handle: "@BrannewBriefing", role: "Insider", style: "the intel officer who briefs everyone; leans on lineup moves, injuries, byes and what his sources are telling him; measured and procedural, rarely raises his voice. Locks a game now and then when his intel makes it look settled, even against the numbers" },
-  { name: "Crocus", handle: "@CrocusLighthouse", role: "Columnist", style: "grumpy old lighthouse keeper who has watched every crew pass; narratives, rivalries and history, and he's seen it all before; loves a contrarian pick and a big sentence. Every so often slams a lock on a gut call or an old grudge, sometimes on the underdog, and makes a show of it" },
-  { name: "Shakky", handle: "@ShakkysBar", role: "The Gambler", style: "sets the lines at her rip-off bar; cool and unbothered, all-in on her locks, locks more games than anyone, holds grudges against teams that burned her, never admits a bad call. Even Shakky drops to 'confident' on a game that scares her, and admits it in her own way" },
-  { name: "Professor Clover", handle: "@ProfClover", role: "Analytics", style: "the Ohara scholar who trusts evidence; cites the win chances, the Bounty Board and point lines like sources; usually sides with Luffy and explains exactly why when he doesn't. Locks when the numbers are lopsided, and once in a while locks a hunch the model misses, which he owns" },
-];
-const SEAT = { "Dana Whitfield": "Brannew", "Marcus Pell": "Crocus", "Sal Benedetto": "Shakky", "Dr. Nina Kessler": "Professor Clover" };
+// GLSN, the Grand Line Sports Network: the league's made-up network, its writers and whose byline each story type runs under
+const STAFF = CAST.STAFF.map((p) => pick(p, "name", "handle", "role", "beat", "voice"));
+const GLSN = pick(CAST.GLSN, "name", "handle");
+const BYLINE = CAST.BYLINE;
+// The preview panel, and who held each seat before GLSN took over (2026, week 12): a seat's record and berries carry over
+const PANEL = CAST.PANEL.map((p) => pick(p, "name", "handle", "role", "style"));
+const SEAT = Object.fromEntries(CAST.FORMER.map((f) => [f.name, f.seat]));
 // Saved stories of a type for a season, oldest first
 const saved = (type, year) => (fs.existsSync(NEWS) ? fs.readdirSync(NEWS).filter((f) => f.startsWith(`${type}-${year}-`)).map((f) => JSON.parse(fs.readFileSync(path.join(NEWS, f), "utf8"))).sort((a, b) => a.wk - b.wk) : []);
 // Each panelist's season record on picks so far, how last week's picks went, and their berry bankroll: ฿100M a
@@ -518,45 +483,11 @@ function seasonArc(s, id, upTo) {
   const pts = [[hi, "high"], [lo, "low"]].filter(([x], i, arr) => i === 0 || x !== arr[0][0]).sort((x, y) => x[0][0] - y[0][0]);
   return `playoff odds ${pts.map(([x, l]) => `${l} ${at(x)}`).join(", ")}${end !== hi && end !== lo ? `, ended ${at(end)}` : ""}`;
 }
-// The awards' namesakes (parody One Piece characters, never quoting the series) pop up on the feed now and then, the way
-// real legends weigh in on the award named for them: the Straw Hats reuse their guest-star accounts, the rest have their own
-// (same list as NAMESAKE_BIO in site/index.html). The Pirate King, The One Piece and Thousand Sunny have no one to speak for them.
-const guest = (n) => { const g = GUESTS.find((x) => x.name === n); return { name: g.name, handle: g.handle, style: g.style }; };
-const NAMESAKES = {
-  nami: guest("Nami"), sanji: guest("Sanji"), zoro: guest("Roronoa Zoro"), franky: guest("Franky"), usopp: guest("Usopp"), chopper: guest("Tony Tony Chopper"), brook: guest("Brook"), buggy: guest("Buggy"),
-  jinbe: { name: "Jinbe", handle: "@JinbeTheWall", style: "calm, honorable fishman karate master; talks about defense like a sacred duty, with quiet gravity" },
-  robin: { name: "Nico Robin", handle: "@RobinArchives", style: "dry, darkly funny scholar; treats a waiver-wire find like an ancient text she dug up" },
-  ace: { name: "Portgas D. Ace", handle: "@FireFistAce", style: "warm, fiery big brother; polite, takes a starter's zero personally" },
-  foxy: { name: "Foxy", handle: "@SilverFoxFoxy", style: "sore-loser captain of rigged games; gloats over a team that dropped the wrong guy, sulks fast" },
-  karoo: { name: "Karoo", handle: "@KarooQuacks", style: "Princess Vivi's racing duck: posts mostly in quacks and running emojis, with a few urgent words" },
-  vegapunk: { name: "Vegapunk", handle: "@DrVegapunk", style: "excitable genius scientist; treats a draft as research and loves a good data point" },
-  wapol: { name: "Wapol", handle: "@WapolMunch", style: "greedy deposed king who'd eat anything; treats the waiver wire as an all-you-can-eat buffet" },
-  doflamingo: { name: "Doflamingo", handle: "@DoflamingoDeals", style: "smug puppet-master dealmaker; savors a lopsided trade and laughs at whoever got fleeced" },
-  blackbeard: { name: "Blackbeard", handle: "@MarshallDTeach", style: "loud, greedy believer in fate and luck; cheers a win that came out of nowhere" },
-  bonclay: { name: "Bon Clay", handle: "@MrTwoBonClay", style: "flamboyant, loyal ballet-dancing okama; weeps theatrically for an unlucky friend" },
-  bellamy: { name: "Bellamy", handle: "@BellamyHyena", style: "brash hyena who laughs at other people's mistakes and learned humility the hard way" },
-  marco: { name: "Marco", handle: "@MarcoPhoenix", style: "laid-back phoenix and doctor; calmly admires a rise from the ashes" },
-  rayleigh: { name: "Silvers Rayleigh", handle: "@DarkKingRayleigh", style: "the Dark King, an easygoing old legend who coats ships at Sabaody: unhurried, knowing, amused by youngsters, quietly impressed by a well-run crew, fond of a drink and a gamble" },
-};
-// The Straw Hat crew as legends of the timeline (Sonny wanted them all with accounts, turning up now and then with an ad
-// read or some analysis, the way retired legends do): live.js gives one of them a post or two about once every few days.
-// Handles match GUESTS and NAMESAKES (STRAWHATS in site/index.html shows them as verified accounts). Sponsors are parody,
-// from their world, never a real company; award is the award named for them, if any, so analysis can lean on its race.
-const STRAWHATS = [
-  { name: "Monkey D. Luffy", handle: "@StrawHatLuffy", style: "the cheerful, simple-minded captain the win-chance model is named after: proud of it, has no idea how it works, reads its numbers out like a kid reading a menu, hungry, all heart", sponsor: "the Baratie's meat on the bone", beat: "Luffy's win chances (the model named after him) and whoever looks like the most fun team" },
-  { ...guest("Roronoa Zoro"), sponsor: "Shimotsuki Village sake", beat: "wide receivers and the Zoro award race", award: "zoro" },
-  { ...guest("Nami"), sponsor: "Cocoyasi tangerines and her own navigation charts (paid subscription)", beat: "quarterbacks, the Nami award race, odds and berry bounties", award: "nami" },
-  { ...guest("Usopp"), sponsor: "the Usopp Factory's Pop Greens (results not guaranteed)", beat: "kickers, the Usopp award race and upsets he swears he called", award: "usopp" },
-  { ...guest("Sanji"), sponsor: "the Baratie, the floating restaurant", beat: "running backs, the Sanji award race and lineups as recipes", award: "sanji" },
-  { ...guest("Tony Tony Chopper"), sponsor: "Dr. Chopper's cotton candy and free injury checkups", beat: "the injury report and the Chopper comeback race", award: "chopper" },
-  { name: "Nico Robin", handle: "@RobinArchives", style: "dry, darkly funny scholar who treats the waiver wire like ancient texts", sponsor: "the Ohara Library reading room", beat: "waiver-wire finds and the Robin award race", award: "robin" },
-  { ...guest("Franky"), sponsor: "Franky House shipbuilding (now in cola-powered models)", beat: "tight ends, roster construction and the Franky award race", award: "franky" },
-  { ...guest("Brook"), sponsor: "the Soul King's world tour (tickets still available)", beat: "points left on the bench and the Brook award race", award: "brook" },
-  { name: "Jinbe", handle: "@JinbeTheWall", style: "calm, honorable fishman karate master; talks about defense like a sacred duty, with quiet gravity", sponsor: "the Fishman Island karate dojo", beat: "defenses and the Jinbe award race", award: "jinbe" },
-];
-const NAMESAKE_AWARD = { nami: "Nami (best QB)", sanji: "Sanji (best RB)", zoro: "Zoro (best WR)", franky: "Franky (best TE)", usopp: "Usopp (best K)", jinbe: "Jinbe (best D/ST)", robin: "Robin (best pickup)",
-  chopper: "Chopper (comeback player)", brook: "Brook (most bench points)", buggy: "Buggy (biggest bust)", ace: "Ace (most costly donut)", foxy: "Foxy (worst drop)", karoo: "Karoo (most weeks as player of the week)",
-  vegapunk: "Vegapunk (best draft)", wapol: "Wapol (waiver king)", doflamingo: "Doflamingo (trade shark)", blackbeard: "Blackbeard (luckiest manager)", bonclay: "Bon Clay (unluckiest manager)", bellamy: "Bellamy (lineup blunders)", marco: "Marco (biggest Laboon climber)", rayleigh: "Rayleigh (most weeks as Manager of the Week)" };
+// The awards' namesakes pop up on the feed now and then, the way real legends weigh in on the award named for them, and the
+// Straw Hats turn up as legends of the timeline (live.js) with an ad read or some analysis on their beat
+const NAMESAKES = Object.fromEntries(Object.entries(CAST.NAMESAKES).map(([k, n]) => [k, pick(n, "name", "handle", "style")]));
+const STRAWHATS = CAST.STRAWHATS.map((p) => pick(p, "name", "handle", "style", "sponsor", "beat", "award"));
+const NAMESAKE_AWARD = CAST.NAMESAKE_AWARD;
 // Each award's race so far, from the site's own award code (players by name and team, managers by first name)
 function awardRaces(y) {
   try { const { run } = require("./sitecode");
