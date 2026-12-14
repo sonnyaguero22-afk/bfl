@@ -10,7 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
-const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, D, playoffWeekFacts, postseasonHistory, mgrAt } = require("./news");
+const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, D, playoffWeekFacts, postseasonHistory, mgrAt, trackNote } = require("./news");
 
 const MODEL = "claude-sonnet-5-5"; // short posts, many times a game day; the articles stay on Opus
 const MAX_BATCHES_PER_DAY = 20;    // keeps a wild Sunday's cost predictable
@@ -164,11 +164,13 @@ if (before && before.wk === W && fs.existsSync(path.join(NEWS, `final-${cur.year
 // playoff spots or into first, and a big swing in playoff odds (they move once a week is final)
 if (before && before.status) {
   const rec = (id) => { const t = cur.byId[id]; return `${t.w}-${t.l}${t.t ? `-${t.t}` : ""}`; }, n = cur.playoffTeams || 4;
+  // The manager's playoff track record (a debut, a first-ever miss, a drought ended), the angle fans jump on
+  const track = (id, inNow) => { const x = trackNote(mgrAt(cur.byId[id], W), cur.year, inNow); return x ? ` (${x})` : ""; };
   for (const t of cur.teams) { const id = t.id;
     if (now.top[id] && now.top[id] !== before.top[id] && !(before.top[id] || "").startsWith("clinched")) events.push(`CLINCHED: ${team(id)} ${now.top[id].startsWith("all but") ? "all but clinched the No. 1 seed (only a huge points-for swing in a tiebreak could stop it)" : `${(before.top[id] || "").startsWith("all but") ? "officially " : ""}clinched the No. 1 seed`} at ${rec(id)}`);
-    else if (now.status[id] === "clinched" && before.status[id] !== "clinched") events.push(`CLINCHED: ${team(id)} ${before.status[id] === "all but clinched" ? "officially " : ""}clinched a playoff spot at ${rec(id)}`);
+    else if (now.status[id] === "clinched" && before.status[id] !== "clinched") events.push(`CLINCHED: ${team(id)} ${before.status[id] === "all but clinched" ? "officially " : ""}clinched a playoff spot at ${rec(id)}${track(id, true)}`);
     else if (now.status[id] === "all but clinched" && !before.status[id]) events.push(`CLINCHED: ${team(id)} all but clinched a playoff spot at ${rec(id)}: in on every result left unless a points-for tiebreak swings far past anyone's pace`);
-    if (now.status[id] === "eliminated" && before.status[id] !== "eliminated") events.push(`ELIMINATED: ${team(id)} was ${before.status[id] === "all but eliminated" ? "officially " : ""}eliminated from the playoff race at ${rec(id)}`);
+    if (now.status[id] === "eliminated" && before.status[id] !== "eliminated") events.push(`ELIMINATED: ${team(id)} was ${before.status[id] === "all but eliminated" ? "officially " : ""}eliminated from the playoff race at ${rec(id)}${track(id, false)}`);
     else if (now.status[id] === "all but eliminated" && !before.status[id]) events.push(`ELIMINATED: ${team(id)} is all but eliminated at ${rec(id)}: still alive on paper, but only through a points-for tiebreak that needs a huge points swing`);
     const was = before.seed[id], is = now.seed[id];
     if (was && is && was !== is && !now.status[id]) {
