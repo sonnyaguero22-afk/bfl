@@ -538,6 +538,22 @@ const NAMESAKES = {
   marco: { name: "Marco", handle: "@MarcoPhoenix", style: "laid-back phoenix and doctor; calmly admires a rise from the ashes" },
   rayleigh: { name: "Silvers Rayleigh", handle: "@DarkKingRayleigh", style: "the Dark King, an easygoing old legend who coats ships at Sabaody: unhurried, knowing, amused by youngsters, quietly impressed by a well-run crew, fond of a drink and a gamble" },
 };
+// The Straw Hat crew as legends of the timeline (Sonny wanted them all with accounts, turning up now and then with an ad
+// read or some analysis, the way retired legends do): live.js gives one of them a post or two about once every few days.
+// Handles match GUESTS and NAMESAKES (STRAWHATS in site/index.html shows them as verified accounts). Sponsors are parody,
+// from their world, never a real company; award is the award named for them, if any, so analysis can lean on its race.
+const STRAWHATS = [
+  { name: "Monkey D. Luffy", handle: "@StrawHatLuffy", style: "the cheerful, simple-minded captain the win-chance model is named after: proud of it, has no idea how it works, reads its numbers out like a kid reading a menu, hungry, all heart", sponsor: "the Baratie's meat on the bone", beat: "Luffy's win chances (the model named after him) and whoever looks like the most fun team" },
+  { ...guest("Roronoa Zoro"), sponsor: "Shimotsuki Village sake", beat: "wide receivers and the Zoro award race", award: "zoro" },
+  { ...guest("Nami"), sponsor: "Cocoyasi tangerines and her own navigation charts (paid subscription)", beat: "quarterbacks, the Nami award race, odds and berry bounties", award: "nami" },
+  { ...guest("Usopp"), sponsor: "the Usopp Factory's Pop Greens (results not guaranteed)", beat: "kickers, the Usopp award race and upsets he swears he called", award: "usopp" },
+  { ...guest("Sanji"), sponsor: "the Baratie, the floating restaurant", beat: "running backs, the Sanji award race and lineups as recipes", award: "sanji" },
+  { ...guest("Tony Tony Chopper"), sponsor: "Dr. Chopper's cotton candy and free injury checkups", beat: "the injury report and the Chopper comeback race", award: "chopper" },
+  { name: "Nico Robin", handle: "@RobinArchives", style: "dry, darkly funny scholar who treats the waiver wire like ancient texts", sponsor: "the Ohara Library reading room", beat: "waiver-wire finds and the Robin award race", award: "robin" },
+  { ...guest("Franky"), sponsor: "Franky House shipbuilding (now in cola-powered models)", beat: "tight ends, roster construction and the Franky award race", award: "franky" },
+  { ...guest("Brook"), sponsor: "the Soul King's world tour (tickets still available)", beat: "points left on the bench and the Brook award race", award: "brook" },
+  { name: "Jinbe", handle: "@JinbeTheWall", style: "calm, honorable fishman karate master; talks about defense like a sacred duty, with quiet gravity", sponsor: "the Fishman Island karate dojo", beat: "defenses and the Jinbe award race", award: "jinbe" },
+];
 const NAMESAKE_AWARD = { nami: "Nami (best QB)", sanji: "Sanji (best RB)", zoro: "Zoro (best WR)", franky: "Franky (best TE)", usopp: "Usopp (best K)", jinbe: "Jinbe (best D/ST)", robin: "Robin (best pickup)",
   chopper: "Chopper (comeback player)", brook: "Brook (most bench points)", buggy: "Buggy (biggest bust)", ace: "Ace (most costly donut)", foxy: "Foxy (worst drop)", karoo: "Karoo (most weeks as player of the week)",
   vegapunk: "Vegapunk (best draft)", wapol: "Wapol (waiver king)", doflamingo: "Doflamingo (trade shark)", blackbeard: "Blackbeard (luckiest manager)", bonclay: "Bon Clay (unluckiest manager)", bellamy: "Bellamy (lineup blunders)", marco: "Marco (biggest Laboon climber)", rayleigh: "Rayleigh (most weeks as Manager of the Week)" };
@@ -1448,4 +1464,4 @@ if (require.main === module) (async () => {
   try { await writeBios(client); } catch (err) { console.log(`::warning::Bios: ${err.message}`); }
 })();
 
-module.exports = { trackNote, fieldStorylines, gameStorylines, threadPosts, stageOf, playoffGameFacts, playoffWeekFacts, bowlTitle, postseasonHistory, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, D, S, SYSTEM, SOCIAL, PANEL, STAFF, GLSN, GUESTS, guestFor, LORE, NEWS, who, mgrAt, nameAt };
+module.exports = { STRAWHATS, trackNote, fieldStorylines, gameStorylines, threadPosts, stageOf, playoffGameFacts, playoffWeekFacts, bowlTitle, postseasonHistory, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, D, S, SYSTEM, SOCIAL, PANEL, STAFF, GLSN, GUESTS, guestFor, LORE, NEWS, who, mgrAt, nameAt };
