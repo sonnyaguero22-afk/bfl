@@ -532,6 +532,44 @@ const lgEmblem = (x, y, sc) => `<g transform="translate(${x} ${y}) scale(${sc})"
   ${trHat(0, -14, -6, 0.6)}</g>`;
 const lgCloth = (x, y, w, h, a = 7) => `<path d="M${x} ${y}C${x + w * 0.35} ${y - a} ${x + w * 0.65} ${y + a} ${x + w} ${y}V${y + h}C${x + w * 0.65} ${y + h + a} ${x + w * 0.35} ${y + h - a} ${x} ${y + h}z" fill="#141418" stroke="#2a2a30" stroke-width="1.5"/>`;
 const leagueLogo = (cls = "lglogo") => `<svg class="${cls}" viewBox="0 0 200 140" role="img" aria-label="Buckaroo Football League flag" xmlns="http://www.w3.org/2000/svg">${lgCloth(8, 10, 184, 120)}${lgEmblem(100, 74, 1.12)}</svg>`;
+// ---------- Crew flags: each franchise's own Jolly Roger, its logo on the site (aside from ESPN's team image) ----------
+// The league flag's base (black cloth, a skull over two mirrored crossed footballs) without the straw hat, which is the
+// league's, plus the crew's own mark, the same marks as the rings (the Habibsters' clone army, Sonny's ivy crown), the
+// trim in the team's color and a gold star sewn on for each title. One per manager, so it stays through every rename.
+// Never a real team logo or anything personal: only the crew's mark (CREW; ask Sonny for a new manager's).
+const CREW = { kaushal: "clones", sonny: "ivy", randy: "fumble", mekhi: "dog", ramon: "fists", zoe: "spider", jordan: "tally", alan: null };
+let crewN = 0;
+const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
+  const mark = CREW[k], h = hue[k] ?? 210, titles = D.seasons.filter((s) => s.done && s.teams.some((t) => t.final === 1 && t.mgr === k)).length, i = `cf${crewN++}`;
+  const bone = "#f2efe6", ink = "#141418", gold = "#e9c46a";
+  const ball = `<path d="M-54 0q54-30 108 0-54 30-108 0z" fill="#8b4a22" stroke="${bone}" stroke-width="2.5"/><path d="M28 -4h16M31 -8v8M36 -8v8M41 -8v8" stroke="${bone}" stroke-width="2"/><path d="M-42 -3q-1 3 0 6M42 -3q1 3 0 6" stroke="${bone}" stroke-width="2" fill="none"/>`;
+  const crossed = `<g transform="rotate(-32)">${ball}</g><g transform="scale(-1 1) rotate(-32)">${ball}</g>`;
+  const skull = (dx = 0, dy = 0, sc = 1) => `<g transform="translate(${dx} ${dy}) scale(${sc})"><circle cx="0" cy="2" r="22" fill="${bone}" stroke="${ink}" stroke-width="2"/><rect x="-13" y="16" width="26" height="13" rx="4" fill="${bone}" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="2" r="20.5" fill="${bone}"/>
+    <ellipse cx="-8" cy="4" rx="6" ry="7" fill="${ink}"/><ellipse cx="8" cy="4" rx="6" ry="7" fill="${ink}"/><path d="M0 11l-3 6h6z" fill="${ink}"/><path d="M-6 22v6M0 22v6M6 22v6" stroke="${ink}" stroke-width="1.6"/></g>`;
+  let behind = "", front = "";
+  if (mark === "clones") { // the clone army: more skulls with each title, outermost first
+    const n = Math.min(7, 1 + 2 * Math.max(1, titles));
+    behind = [...Array(n - 1)].map((_, j) => ({ side: j % 2 ? 1 : -1, rank: Math.floor(j / 2) + 1 })).sort((a, b) => b.rank - a.rank).map(({ side, rank }) => skull(side * (22 + 16 * (rank - 1)), -6 * rank, 1 - 0.2 * rank)).join("");
+  } else if (mark === "ivy") { // an ivy crown over the brow
+    const leaf = (x, yy, r) => `<g transform="translate(${x} ${yy}) rotate(${r})"><path d="M0 -3C-3 -3 -8 -2 -9 -6C-7 -7 -5 -7 -4 -8C-6 -11 -4 -15 0 -18C4 -15 6 -11 4 -8C5 -7 7 -7 9 -6C8 -2 3 -3 0 -3Z" fill="#3c9a4e" stroke="#123d1d" stroke-width=".9"/><path d="M0 -4V-15" stroke="#9fd6a6" stroke-width=".6"/></g>`;
+    front = `<path d="M-26 12Q-29 -25 0 -26Q29 -25 26 12" fill="none" stroke="#2b6b36" stroke-width="2.4" stroke-linecap="round"/>${[[-27, 6, -100], [-23, -14, -60], [-9, -26, -20], [9, -26, 20], [23, -14, 60], [27, 6, 100]].map(([x, yy, r]) => leaf(x, yy, r)).join("")}`;
+  } else if (mark === "fumble") { // a third football squirting loose overhead
+    front = `<g transform="translate(38 -30) rotate(28) scale(.42)">${ball}</g><path d="M14 -38q6-8 12-10M10 -30q6-6 12-7M18 -46q5-6 10-7" stroke="${bone}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  } else if (mark === "dog") { // floppy dog ears
+    front = [-1, 1].map((sd) => `<path d="M${sd * 14} -16Q${sd * 34} -22 ${sd * 32} 4Q${sd * 30} 16 ${sd * 22} 8Q${sd * 24} -4 ${sd * 14} -12Z" fill="#8a5a34" stroke="${bone}" stroke-width="1.2"/>`).join("");
+  } else if (mark === "fists") { // two green fists raised either side
+    const fist = (sd) => `<g transform="translate(${sd * 40} -26) rotate(${sd * 12})"><rect x="-9" y="-10" width="18" height="16" rx="4" fill="#4caf50" stroke="${bone}" stroke-width="1.2"/><path d="M-4.5 -10v6M0 -10v6M4.5 -10v6" stroke="#2e7d32" stroke-width="1.2"/><rect x="-6" y="6" width="12" height="12" rx="2" fill="#4caf50" stroke="${bone}" stroke-width="1.2"/></g>`;
+    front = fist(-1) + fist(1);
+  } else if (mark === "spider") { // a spider on the brow, hanging by a thread
+    front = `<path d="M0 -60V-15" stroke="${bone}" stroke-width=".9"/>${[-1, 1].map((sd) => [-8, -3, 2, 7].map((dy, j) => `<path d="M${sd * 3} ${-12 + dy * 0.4}q${sd * (8 + j)} ${-6 + j * 3} ${sd * (13 + j)} ${dy}" stroke="${ink}" stroke-width="1.6" fill="none"/>`).join("")).join("")}<ellipse cx="0" cy="-12" rx="4.5" ry="6" fill="${ink}"/><circle cx="0" cy="-19" r="3" fill="${ink}"/>`;
+  } else if (mark === "tally") { // a tally scratched in gold beneath: still counting
+    front = `<path d="M-12 34v12M-6 34v12M0 34v12M6 34v12M-16 44L10 36" stroke="${gold}" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
+  const star = (x, yy) => `<path d="M${x} ${yy - 6}l1.8 3.9 4.2.5-3.1 2.9.8 4.2-3.7-2.1-3.7 2.1.8-4.2-3.1-2.9 4.2-.5z" fill="${gold}"/>`;
+  return `<svg class="${cls}" viewBox="0 0 200 140" role="img" aria-label="${esc(D.managers[k].name)}'s crew flag" xmlns="http://www.w3.org/2000/svg">
+    ${lgCloth(8, 10, 184, 120)}<path d="M8 10C72.4 3 136.8 17 192 10V130C136.8 137 72.4 123 8 130Z" fill="none" stroke="hsl(${h} 60% 45%)" stroke-width="5" transform="translate(0 0)" opacity=".95"/>
+    ${[...Array(Math.min(titles, 5))].map((_, j) => star(26 + j * 15, 28)).join("")}
+    <g transform="translate(100 74) scale(1.12)">${crossed}${behind}${skull()}${front}</g></svg>`; };
 TROPHY.bowl = { art: (i) => { const r = -36 * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), tx = 121 + 46 * c, ty = 112 + 46 * sn;
   return `<g transform="translate(120 238) scale(1.2) translate(-120 -238)"><path d="M113 134h14l15 84H98z" fill="url(#g${i})"/>${trShine("M114 138h4l-8 76h-5z")}
   <path d="M107 138q13-12 26 0l-4 4h-18z" fill="url(#g${i})" stroke="#6e4a12" stroke-width=".8"/><path d="M86 216h68l6 22H80z" fill="url(#g${i})"/>
