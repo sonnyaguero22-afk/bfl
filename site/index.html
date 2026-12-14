@@ -583,6 +583,7 @@ td.ru { font-size: 12.5px; white-space: nowrap; }
 .wikimain h4 { margin: 16px 0 4px; font-size: 15px; }
 h3.wikisub { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 22px 0 10px; }
 .wikirefs { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 13.5px; }
+.wikirefs.reflist { display: block; columns: 2 320px; column-gap: 32px; font-size: 12.5px; } .reflist li { break-inside: avoid; margin-bottom: 5px; } .reflist .mlink { color: var(--brass); }
 /* Wikitables: the dense, gridded tables of a real wiki article (season standings, coaching records, game logs), plus navboxes at the foot of a page */
 .wtw { overflow-x: auto; margin: 6px 0 18px; max-width: 100%; }
 .wtw + .note { margin-top: -12px; margin-bottom: 18px; }
@@ -784,6 +785,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .acstrip::-webkit-scrollbar { display: none; }
 @media (hover: hover) and (pointer: fine) { .acstrip { flex-wrap: wrap; row-gap: 10px; overflow: visible; -webkit-mask-image: none; mask-image: none; } .acstrip .acsep { flex-basis: 100%; height: 0; margin: 0; border: 0; background: none; } }
 .acstrip button { all: unset; cursor: pointer; flex: 0 0 62px; display: grid; justify-items: center; gap: 4px; }
+.avatar.straw { box-shadow: 0 0 0 2px var(--gold); }
 .acstrip button .avatar, .acstrip button .tava.sm, .acstrip button .tava.sm .badge, .acstrip button > .badge { width: 44px; height: 44px; } .acstrip .avatar.staff { font-size: 22px; }
 .acstrip small { font-size: 11px; color: var(--muted); max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acstrip button:hover small { color: var(--ink); }
 .acl { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); align-self: center; padding: 0 2px; flex: none; }
@@ -3244,7 +3246,7 @@ function awardView() {
   if (now) { const wk = Math.max(0, ...now.s.played.filter((m) => m.wk <= now.s.regWeeks).map((m) => m.wk)); hist.push(`Through week ${wk} of ${now.s.year}, the leader is ${who(now)} (${why(now)}).`); }
   const history = hist.length ? `<h3 class="wikisub">History</h3><p>${hist.join(" ")}${multi.length ? ` ${andList(multi.map((x) => `${a.mgr ? mgrName(whoKey(x.r)) : esc(x.r.w.p.n)} has won it ${x.n === 2 ? "twice" : `${x.n} times`}`))}, the most of anyone.` : ""}</p>` : "";
   const criteria = `<h3 class="wikisub">Criteria</h3><p>${esc(a.why)}.${a.mgr ? " There is always exactly one winner." : " Points count only in weeks a lineup played a game, playoffs and consolation games included."}</p>`;
-  const table = `<div class="wtw"><table class="wt"><thead><tr><th>Season</th><th>Winner</th>${a.mgr ? "" : "<th>Team</th>"}<th>Why</th><th>Runners-up</th></tr></thead><tbody>${rows.map((r) => `<tr><td><button class="mlink" data-go="${r.s.year}"><b>${r.s.year}</b></button>${r.s.done ? "" : ` <span class="pill live">So far</span>`}</td><td>${link(r)}</td>${a.mgr ? "" : `<td><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${badge(r.w.t, 1)} ${esc(r.w.t.name)} <span class="muted">· <button class="mlink" data-go="mgr-${r.w.t.mgr}">${mgrName(r.w.t.mgr)}</button></span></span></td>`}<td>${r.w.stat}</td><td class="ru">${(r.w.top5 || []).slice(1, 4).map((x, i) => `<div><span class="muted">${i + 2}.</span> ${a.mgr ? `<button class="mlink" data-go="mgr-${x.k}">${mgrName(x.k)}</button>` : pn(x.p.n)}${x.sc != null ? ` <span class="muted">(${x.sc})</span>` : ""}</div>`).join("") || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+  const table = `<div class="wtw"><table class="wt"><thead><tr><th>Season</th><th>Winner</th>${a.mgr ? "" : "<th>Team</th>"}<th>Why</th><th>Runners-up</th></tr></thead><tbody>${rows.map((r) => `<tr><td><button class="mlink" data-go="${r.s.year}"><b>${r.s.year}</b></button>${r.s.done ? "" : ` <span class="pill live">So far</span>`}</td><td>${link(r)}</td>${a.mgr ? "" : `<td><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${badge(r.w.t, 1)} ${esc(r.w.t.name)} <span class="muted">· <button class="mlink" data-go="mgr-${r.w.t.mgr}">${mgrName(r.w.t.mgr)}</button></span></span></td>`}<td>${r.w.stat}</td><td class="ru">${(r.w.top5 || []).slice(1, 5).map((x, i) => `<div><span class="muted">${i + 2}.</span> ${a.mgr ? `<button class="mlink" data-go="mgr-${x.k}">${mgrName(x.k)}</button>` : pn(x.p.n)}${x.sc != null ? ` <span class="muted">(${x.sc})</span>` : ""}</div>`).join("") || "—"}</td></tr>`).join("")}</tbody></table></div>`;
   const others = (a.mgr ? MGR_AWARDS : AWARDS).filter((x) => x[0] !== a.k).map((x) => `${x[1]} ${awLink(x[0])}`).join(" · ");
   const info = `<aside class="infobox box ibd-only"><div class="ibhead">${a.e} ${esc(a.nm)}</div><div class="ibimg">%TROPHY%</div><div class="ibsub">${a.mgr ? "Manager" : "Player"} award</div><table>
     <tr><th>Awarded for</th><td>${esc(a.cat)}</td></tr>
@@ -3924,9 +3926,6 @@ function wikiHtml(p, best) {
   // BFL career, one section per season, told as prose
   const pageRef = refMaker();
   const career = [...p.years].map((y) => `<h4><button class="mlink" data-go="${y}">${y}</button>${S[y] && !S[y].done ? ` <span class="muted" style="font-weight:500">(in progress)</span>` : ""}</h4><p>${seasonStory(p, y, pageRef)}</p>`).join("");
-  // In the news: stories that mention him, newest first, like references
-  const refs = ALL_NEWS.filter((a) => a.type !== "live" && a.type !== "profile" && (p.names || [p.n]).some((n) => JSON.stringify([a.title, a.dek, a.body]).includes(n))).sort((a, b) => b.year - a.year || (b.wk || 0) - (a.wk || 0));
-  const news = refs.length ? `<h3 class="wikisub">In the News</h3><ol class="wikirefs">${refs.slice(0, 15).map((a) => `<li><button class="mlink" data-go="news-${a.id}">“${esc(a.title)}”</button> <span class="muted">· ${newsWhen(a)}</span></li>`).join("")}</ol>${refs.length > 15 ? `<p class="note">And ${refs.length - 15} more.</p>` : ""}` : "";
   // Infobox
   // Fantasy shorthand: 6.09 is round 6, 9th pick of the round; the full pick shows on hover
   const drafted = p.ev.filter((e) => e.type === "draft").map((e) => `${e.y}: <span title="Round ${e.rd}, pick ${e.rp} (${ordinal(e.o)} overall)">${e.rd}.${String(e.rp).padStart(2, "0")}</span> · ${esc(nameAt(e.t, 1))}`);
@@ -3948,7 +3947,7 @@ function wikiHtml(p, best) {
     ${row("Moves", `${p.drafts} drafted · ${p.adds} pickup${p.adds === 1 ? "" : "s"} · ${p.drops} drop${p.drops === 1 ? "" : "s"} · ${p.trades} trade${p.trades === 1 ? "" : "s"}`)}
     ${ltBlock(`p-${p.k}`)}
   </table></aside>`;
-  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"').replace(/(id="|url\(#)(pc[a-z0-9]+)/g, "$1$2m")}<h3 class="wikisub">BFL Career</h3>${career}${grouped.length || rings.length ? `<h3 class="wikisub">Trophy Case</h3>${trophyCase([...rings.map((r) => ({ ring: r.y })), ...grouped])}` : ""}${news}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
+  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"').replace(/(id="|url\(#)(pc[a-z0-9]+)/g, "$1$2m")}<h3 class="wikisub">BFL Career</h3>${career}${grouped.length || rings.length ? `<h3 class="wikisub">Trophy Case</h3>${trophyCase([...rings.map((r) => ({ ring: r.y })), ...grouped])}` : ""}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
 }
 
 // ---------- Player article tables ----------
@@ -3998,6 +3997,13 @@ function wtPlayerHighs(p) {
     top >= 2 && R("Straight 20-point starts", top, `${tf[0].y} wk ${tf[0].wk} to ${tf[1].y} wk ${tf[1].wk}`), R("Fewest points in a start", f1(worst.pts), at(worst)),
     ...ms.map((m) => R(`${fmtN(m.n, 0)} career points`, "✓", `${go_(`${m.y}`, m.y)} wk ${m.wk}`))].filter(Boolean).join(""), { note: "As a starter, in finished games, postseason included." });
 }
+// GLSN's stories that mention him, as a wiki article's References at the foot of the page (Sonny found them too front and center mid-article)
+function playerRefs(p) {
+  const refs = ALL_NEWS.filter((a) => a.type !== "live" && a.type !== "profile" && (p.names || [p.n]).some((n) => JSON.stringify([a.title, a.dek, a.body]).includes(n))).sort((a, b) => b.year - a.year || (b.wk || 0) - (a.wk || 0));
+  if (!refs.length) return "";
+  const by = (a) => { const w = bylineOf(a); return w ? `${esc(w.name)}. ` : ""; };
+  return `<h3 class="wikisub">References</h3><ol class="wikirefs reflist">${refs.slice(0, 30).map((a) => `<li>${by(a)}<a class="mlink" href="#news-${a.id}" data-go="news-${a.id}">“${esc(a.title)}”</a>. <i>GLSN</i>. ${newsWhen(a)}.</li>`).join("")}</ol>${refs.length > 30 ? `<p class="note">And ${refs.length - 30} more GLSN stories.</p>` : ""}`;
+}
 function playerView() {
   const p = P[state.pk];
   const icon = { draft: "Draft", add: "Pickup", drop: "Drop", trade: "Trade" };
@@ -4018,6 +4024,7 @@ function playerView() {
   <section><h3>Week by Week</h3><div class="wtw"><table class="wt"><thead><tr><th>Year</th><th class="n">NFL Wk</th><th>Team</th><th>Slot</th><th class="n">Pts</th></tr></thead><tbody>
     ${weeks.map((w) => `<tr class="${w.start ? "" : "muted"}"><td class="num">${w.y}</td><td class="n">${w.wk}</td><td>${tmCell(w.t, S[w.y].sp2mp[w.wk] ?? w.wk)}</td><td class="num">${esc(w.slot)}</td><td class="n">${f1(w.pts)}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">Never in a lineup during a game week.</td></tr>`}
   </tbody></table></div><p class="note">Bench and IR weeks are dimmed. Only weeks that counted in a matchup are listed.</p></section>
+  ${playerRefs(p)}
   ${leagueNav()}`;
 }
 
@@ -4462,13 +4469,13 @@ const HISTORY = ALL_NEWS.find((a) => a.type === "history");
 const PROFILE = {};
 for (const a of ALL_NEWS) if (a.type === "profile" && a.mgr && !PROFILE[a.mgr]) PROFILE[a.mgr] = a;
 const NEWS_TYPE = { regseason: "Regular Season Review", playoffs: "Playoff Preview", ladder: "Bum Bowl Preview", team: "Season in Review", card: "Report Card", veto: "Buster Call", grades: "Report Card", recap: "Weekly Recap", trade: "Trade", review: "Season in Review", draft: "Draft", preview: "Week Preview", final: "Final Word" };
-const newsWhen = (a) => (a.type === "regseason" ? `${a.year} · After Week ${(S[a.year] || {}).regWeeks || a.wk}` : a.type === "playoffs" || a.type === "ladder" ? `${a.year} · Postseason` : a.type === "team" ? `${a.year} · ${esc(((S[a.year] || {}).byId || {})[a.tid] ? S[a.year].byId[a.tid].name : "Team")}` : a.type === "card" ? `${a.year} · ${a.year >= 2026 ? "Report Cards" : "Postseason Report Card"}` : a.type === "grades" ? `${a.year} · ${a.stage === "final" ? "Final Grades" : "Regular Season Grades"}` : a.type === "review" ? `${a.year} Season` : a.type === "draft" ? `${a.year} Draft · The Reverie` : a.type === "preview" ? `${a.year} · Week ${a.wk} Preview` : a.type === "final" ? `${a.year} · Week ${a.wk} Final Word` : a.type === "trade" ? `${a.year} · Before Week ${a.wk}` : a.type === "veto" ? `${a.year} · Week ${a.wk} · Breaking` : `${a.year} · Week ${a.wk}`);
+const newsWhen = (a) => (a.type === "regseason" ? `${a.year} · After Week ${(S[a.year] || {}).regWeeks || a.wk}` : a.type === "playoffs" || a.type === "ladder" ? `${a.year} · Postseason` : a.type === "team" ? `${a.year} · ${esc(((S[a.year] || {}).byId || {})[a.tid] ? S[a.year].byId[a.tid].name : "Team")}` : a.type === "card" ? `${a.year} · ${a.year >= 2026 ? "Report Cards" : "Postseason Report Card"}` : a.type === "grades" ? `${a.year} · ${a.stage === "final" ? "Final Grades" : "Regular Season Grades"}` : a.type === "review" ? `${a.year} Season` : a.type === "draft" ? `${a.year} Draft · The Reverie` : a.type === "preview" ? `${a.year} · Week ${a.wk} Preview` : a.type === "final" ? `${a.year} · Week ${a.wk} Final Word` : a.type === "trade" ? `${a.year} · Before Week ${a.wk}` : a.type === "veto" ? `${a.year} · Week ${a.wk} · Breaking` : a.wk == null ? `${a.year}` : `${a.year} · Week ${a.wk}`);
 const newsCard = (a, big, paper) => `<button class="box newscard${big ? " big" : ""}${paper ? " paper" : ""}" data-go="news-${a.id}">${paper ? `<span class="masthead" aria-hidden="true"><span>World Economy News</span><small>Morgans, publisher · ${esc(stamp(a.created || D.built).split(",").slice(0, 2).join(","))}</small></span>` : ""}<span class="pill${a.type === "trade" ? " gold" : a.type === "veto" ? " l" : ""}">${NEWS_TYPE[a.type]}</span><b>${esc(a.title)}</b><span class="dek">${esc(a.dek)}</span><small class="muted">${bylineOf(a) ? `${esc(bylineOf(a).name)} · ` : ""}${newsWhen(a)}</small></button>`;
 const hasLogo = (t) => t && t.logo && !/\/images\/default|\/default[^/]*$/.test(t.logo);
 const teamAva = (t, cls = "") => (hasLogo(t) ? `<span class="tava ${cls}"><img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nologo')">${badge(t)}</span>` : badge(t));
 const avatarHue = (handle) => [...handle].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 360, 7);
 // Verified accounts (league, team, reporter) get a tick and a label; team accounts use the team's badge
-const OFFICIAL = { network: "Network", league: "League", team: "Official", reporter: "GLSN" };
+const OFFICIAL = { network: "Network", league: "League", team: "Official", reporter: "GLSN", legend: "Straw Hat Pirates" };
 const postTeam = (p, a) => p.kind === "team" && a && S[a.year] ? S[a.year].teams.find((t) => [t, ...(t.eras || [])].some((e) => e.name === p.team || (p.team || "").startsWith(e.name + " ("))) : null;
 // Story and post times, in the viewer's own time zone; posts timed in the future haven't been posted yet
 const stamp = (iso) => new Date(iso).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
@@ -4508,24 +4515,25 @@ const aiNote = `<p class="note">Written by Claude, an AI, from the league's data
 // ---------- Social profiles: tap a name or @ in the feed. Everything comes from the posts already written ----------
 const hkey = (h) => String(h).replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_]/g, "");
 // Followers start from the kind of account (a seeded size, so each one differs) and grow with every like it's earned
-const BASE_FOLLOW = { network: 240000, league: 48000, team: 16000, reporter: 26000, pundit: 2500, fan: 120 };
+const BASE_FOLLOW = { legend: 160000, network: 240000, league: 48000, team: 16000, reporter: 26000, pundit: 2500, fan: 120 };
 // Likes turn into followers with diminishing returns (one viral post isn't a following), weighted by kind
-const LIKE_FOLLOW = { network: 140, league: 90, team: 70, reporter: 60, pundit: 30, fan: 16 };
+const LIKE_FOLLOW = { legend: 120, network: 140, league: 90, team: 70, reporter: 60, pundit: 30, fan: 16 };
 let ACCTS = null;
 const ACCT_ALIAS = {};
 function accounts() {
   if (ACCTS) return ACCTS;
   const A = {};
   for (const st of GLSN_STAFF) A[hkey(st.handle)] = { k: hkey(st.handle), author: st.name, handle: st.handle, posts: [], likes: 0, week: 0, kinds: { [st.kind]: 0.5 } };
+  for (const sh of STRAWHATS) A[hkey(sh.handle)] = { k: hkey(sh.handle), author: sh.name, handle: sh.handle, posts: [], likes: 0, week: 0, kinds: { legend: 0.5 } };
   const teamKey = {};
   for (const x of [...allPosts()].reverse()) { let k = hkey(x.p.handle); if (!k) continue;
     const tm0 = x.p.kind === "team" ? postTeam(x.p, x.a) : null;
     if (tm0) { const tk = `${tm0.id}`; if (!teamKey[tk]) teamKey[tk] = k; else if (teamKey[tk] !== k) { ACCT_ALIAS[k] = teamKey[tk]; k = teamKey[tk]; } }
-    const u = (A[k] = A[k] || { k, posts: [], likes: 0, week: 0, kinds: {} }); u.author = tm0 ? nameAt(tm0, x.a.wk || tm0.wk || 1) : STAFF_KEY[k] ? STAFF_KEY[k].name : x.p.author; if (hkey(x.p.handle) === k) u.handle = x.p.handle.startsWith("@") ? x.p.handle : "@" + x.p.handle;
+    const u = (A[k] = A[k] || { k, posts: [], likes: 0, week: 0, kinds: {} }); u.author = tm0 ? nameAt(tm0, x.a.wk || tm0.wk || 1) : STAFF_KEY[k] ? STAFF_KEY[k].name : STRAW_KEY[k] ? STRAW_KEY[k].name : x.p.author; if (hkey(x.p.handle) === k) u.handle = x.p.handle.startsWith("@") ? x.p.handle : "@" + x.p.handle;
     u.kinds[x.p.kind] = (u.kinds[x.p.kind] || 0) + 1; u.posts.push(x); const l = buzz(x.p).likes; u.likes += l;
     if (x.p.at && Date.now() - new Date(x.p.at).getTime() < 7 * 86400e3) u.week += l;
     const tm = postTeam(x.p, x.a); if (tm) u.team = { t: tm, y: x.a.year }; }
-  for (const u of Object.values(A)) { u.kind = STAFF_KEY[u.k] ? STAFF_KEY[u.k].kind : Object.entries(u.kinds).sort((a, b) => b[1] - a[1])[0][0]; u.posts.reverse();
+  for (const u of Object.values(A)) { u.kind = STAFF_KEY[u.k] ? STAFF_KEY[u.k].kind : STRAW_KEY[u.k] ? "legend" : Object.entries(u.kinds).sort((a, b) => b[1] - a[1])[0][0]; u.posts.reverse();
     const r = seed(u.k + "followers"), lf = LIKE_FOLLOW[u.kind] || 16; u.followers = Math.round((BASE_FOLLOW[u.kind] || 120) * (0.6 + 0.8 * r) + lf * Math.sqrt(u.likes));
     u.gained = Math.round(lf * (Math.sqrt(u.likes) - Math.sqrt(Math.max(0, u.likes - u.week))));
     u.following = Math.round((OFFICIAL[u.kind] ? 40 : 150) + (OFFICIAL[u.kind] ? 260 : 900) * seed(u.k + "following")); }
@@ -4572,6 +4580,21 @@ const GLSN_STAFF = [
   { name: "Professor Clover", handle: "@ProfClover", kind: "reporter", e: "📚", role: "Panel · Analytics", beat: "Preview panel picks", bio: "GLSN analytics. The evidence says otherwise." },
 ];
 const STAFF_BY = Object.fromEntries(GLSN_STAFF.map((p) => [p.name, p])), STAFF_KEY = Object.fromEntries(GLSN_STAFF.map((p) => [hkey(p.handle), p]));
+// The Straw Hat crew: legends of the seas, each with a verified account (the same handles as GUESTS and NAMESAKES in news.js;
+// the crew list is STRAWHATS there). They show up now and then with an ad read or some analysis (live.js), like real legends
+const STRAWHATS = [
+  { name: "Monkey D. Luffy", handle: "@StrawHatLuffy", e: "🍖", role: "Captain", bio: "Captain of the Straw Hats. The win chances are named after me. I don't get the math. Is there meat?" },
+  { name: "Roronoa Zoro", handle: "@ZoroGotLost", e: "⚔️", role: "Swordsman", bio: "Swordsman. Not lost. Namesake of the best receiver award." },
+  { name: "Nami", handle: "@NamiCharts", e: "🍊", role: "Navigator", bio: "Navigator. I know what every pick pays, and what you owe me." },
+  { name: "Usopp", handle: "@CaptainUsopp", e: "🎯", role: "Sniper", bio: "Brave warrior of the sea. 8,000 followers. I called every upset." },
+  { name: "Sanji", handle: "@SanjiKicks", e: "🍳", role: "Cook", bio: "Head chef. A lineup is a recipe and yours is missing salt." },
+  { name: "Tony Tony Chopper", handle: "@DrChopper", e: "🩺", role: "Doctor", bio: "Doctor. I read every injury report. Compliments don't make me happy, you jerk!" },
+  { name: "Nico Robin", handle: "@RobinArchives", e: "📜", role: "Archaeologist", bio: "Archaeologist. I read the waiver wire like history." },
+  { name: "Franky", handle: "@FrankySuper", e: "🔧", role: "Shipwright", bio: "Shipwright. If it's built right, it's SUPER." },
+  { name: "Brook", handle: "@SoulKingBrook", e: "🎻", role: "Musician", bio: "Musician. On tour. I can finally see the games clearly. Though I have no eyes." },
+  { name: "Jinbe", handle: "@JinbeTheWall", e: "🌊", role: "Helmsman", bio: "Helmsman and fishman karate master. Defense is a duty." },
+];
+const STRAW_KEY = Object.fromEntries(STRAWHATS.map((p) => [hkey(p.handle), p]));
 // Whose byline each story type runs under (the same as news.js)
 const BYLINE = { recap: "Pandaman", rankings: "Duval", preview: "Haredas", final: "Haredas", trade: "Absalom", veto: "Absalom", draft: "Gaimon",
   grades: "Morgans", card: "Morgans", review: "Morgans", history: "Morgans", profile: "Morgans", bowl: "Morgans", class: "Morgans" };
@@ -4580,7 +4603,8 @@ const byHtml = (a) => { const w = bylineOf(a); return w ? `By <button class="mli
 // The panel's seats before GLSN took over (2026, week 12): a seat's record and berries carry over to whoever holds it now
 const SEAT = { "Dana Whitfield": "Brannew", "Marcus Pell": "Crocus", "Sal Benedetto": "Shakky", "Dr. Nina Kessler": "Professor Clover" };
 // Staff get their emoji; everyone else a letter on a color
-function letterAva(author, handle) { const st = STAFF_KEY[hkey(handle)];
+function letterAva(author, handle) { const st = STAFF_KEY[hkey(handle)], sh = STRAW_KEY[hkey(handle)];
+  if (sh) return `<span class="avatar staff straw" aria-hidden="true">${sh.e}</span>`;
   // The league's own account wears the league flag's emblem
   if (hkey(handle) === "buckaroofl") return `<span class="avatar lgava" aria-hidden="true"><svg viewBox="-64 -64 128 128" xmlns="http://www.w3.org/2000/svg">${lgEmblem(0, 0, 1)}</svg></span>`;
   return st ? `<span class="avatar staff" aria-hidden="true">${st.e}</span>` : `<span class="avatar" style="--h:${avatarHue(handle)}" aria-hidden="true">${esc((String(author).match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}</span>`; }
@@ -4596,7 +4620,7 @@ function userView() {
   const u = accounts()[state.user] || accounts()[ACCT_ALIAS[state.user]];
   if (!u) return `<div class="vhead"><div><div class="eyebrow">Social</div><h2>Account not found</h2></div></div><p><button class="mlink" data-go="social">← Back to Social</button></p>`;
   const tm = u.team && u.team.t, fan = u.kind === "fan" || u.kind === "pundit" ? fanOf(u) : null, panel = PANEL_BIO[u.author] || GUEST_BIO[u.author] || NAMESAKE_BIO[u.author], st = STAFF_KEY[u.k];
-  const bio = (st && st.bio) || panel || ((u.kind === "fan" || u.kind === "pundit") && acctBio(u.k) ? esc(acctBio(u.k)) : null) || (u.kind === "league" ? "The official account of the Buckaroo Football League. Est. 2023." : tm ? teamBio(tm, u.team.y) : u.kind === "reporter" ? "Covering the Buckaroo Football League." : u.kind === "pundit" ? "Fantasy football opinions, free of charge and worth it." : fan ? `${esc(fan.name)} fan. Opinions are my own and correct.` : "Fantasy football fan. Here for the takes.");
+  const sh = STRAW_KEY[u.k], bio = (st && st.bio) || (sh && esc(sh.bio)) || panel || ((u.kind === "fan" || u.kind === "pundit") && acctBio(u.k) ? esc(acctBio(u.k)) : null) || (u.kind === "league" ? "The official account of the Buckaroo Football League. Est. 2023." : tm ? teamBio(tm, u.team.y) : u.kind === "reporter" ? "Covering the Buckaroo Football League." : u.kind === "pundit" ? "Fantasy football opinions, free of charge and worth it." : fan ? `${esc(fan.name)} fan. Opinions are my own and correct.` : "Fantasy football fan. Here for the takes.");
   const ava = tm ? teamAva(tm, "big") : `${letterAva(u.author, u.handle)}`;
   // Extras by kind: a team's season, a panelist's picks and berries
   const extra = [];
@@ -4610,6 +4634,7 @@ function userView() {
   // Fellow fans, the way Twitter shows "Followed by" people you know
   if (fan) { const mates = fanBase(fan.id).filter((x) => x.k !== u.k); if (mates.length) extra.push(`<i class="fby">Followed by ${mates.slice(0, 2).map((x) => `<button class="mlink" data-go="u-${x.k}">${esc(x.author)}</button>`).join(", ")}${mates.length > 2 ? ` and ${mates.length - 2} more ${esc(fan.name)} fan${mates.length - 2 === 1 ? "" : "s"}` : ""}</i>`); }
   if (st && st.role) extra.unshift(`GLSN ${esc(st.role)}`, `Covers: ${esc(st.beat)}`);
+  if (sh) extra.unshift(`👒 Straw Hat Pirates · ${esc(sh.role)}`);
   // A staffer's stories, newest first (bylines by story type)
   const mine = st && st.role ? ALL_NEWS.filter((a) => bylineOf(a) === st && a.type !== "live") : [];
   const stories = mine.length ? `<section><h3>Stories <span class="muted">· ${mine.length}</span></h3><div class="newslist">${mine.slice(0, 8).map((a) => newsCard(a)).join("")}</div></section>` : "";
@@ -4822,6 +4847,7 @@ function accountStrip() {
   const teams = [...s.teams].sort((a, b) => a.name.localeCompare(b.name)).map((t) => [t, A.find((u) => u.kind === "team" && u.team && u.team.t.id === t.id && u.team.y === y)]).filter(([, u]) => u);
   const btn = (go, ava, name, title) => `<button data-go="u-${go}" title="${esc(title)}">${ava}<small>${esc(name)}</small></button>`;
   return `<div class="acstrip" role="list"><span class="acl">GLSN</span>${GLSN_STAFF.map((st) => btn(hkey(st.handle), letterAva(st.name, st.handle), st.name.replace("Professor ", "Prof. "), `${st.name}${st.role ? ` · ${st.role}` : ""}`)).join("")}
+    <span class="acsep"></span><span class="acl">Straw Hats</span>${STRAWHATS.map((sh) => btn(hkey(sh.handle), letterAva(sh.name, sh.handle), sh.name.replace(/^(Monkey D\. |Roronoa |Nico |Tony Tony )/, ""), `${sh.name} · ${sh.role}`)).join("")}
     ${teams.length ? `<span class="acsep"></span><span class="acl">Teams</span>${teams.map(([t, u]) => btn(u.k, teamAva(t, "sm"), t.name, t.name)).join("")}` : ""}</div>`;
 }
 // GLSN and its staff, like a network's accounts on a real timeline

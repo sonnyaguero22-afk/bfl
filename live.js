@@ -10,7 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
-const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, D, playoffWeekFacts, postseasonHistory, mgrAt, trackNote } = require("./news");
+const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, D, playoffWeekFacts, postseasonHistory, mgrAt, trackNote, STRAWHATS } = require("./news");
 
 const MODEL = "claude-sonnet-5-5"; // short posts, many times a game day; the articles stay on Opus
 const MAX_BATCHES_PER_DAY = 20;    // keeps a wild Sunday's cost predictable
@@ -295,6 +295,19 @@ const today = new Date().toLocaleDateString("en-US", { timeZone: "America/New_Yo
 const skip = (why) => { console.log(why); now.showdowns = now.showdowns.filter((k) => !sdNew.includes(k)); save(); process.exit(0); };
 if (cameo) { const hs = new Set(Object.values(NAMESAKES).map((x) => x.handle));
   if (feed.social.filter((p) => hs.has(p.handle) && new Date(p.at).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= 2) cameo = null; }
+// The Straw Hats drop in now and then, like legends with verified accounts: an ad read for a parody sponsor from their
+// world or some analysis on their beat, one of them at most once a day (half of the quiet chatter days, now and then on
+// a game day), rotating through the crew (Sonny wanted them around every once in a while, not every batch)
+let straw = null;
+{ const hs = new Set(STRAWHATS.map((x) => x.handle)), mine = feed.social.filter((p) => hs.has(p.handle)), last = mine[mine.length - 1];
+  const day = [...todayET].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 11);
+  if (!cameo && !mine.some((p) => etDay(p.at) === todayET) && Math.random() < (CHAT ? 0.5 : 0.08) && !events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL)/.test(e))) {
+    let i = day % STRAWHATS.length; if (last && STRAWHATS[i].handle === last.handle) i = (i + 1) % STRAWHATS.length;
+    const sh = STRAWHATS[i], race = sh.award ? (awardRaces(cur.year)[sh.award] || []) : [];
+    straw = { ...sh, ad: (day >> 3) % 2 === 0, race }; console.log(`Straw Hat drop-in: ${sh.name} (${straw.ad ? "ad read" : "analysis"})`); } }
+const strawAsk = !straw ? "" : `\nA Straw Hat legend drops in: ${straw.name} (${straw.handle}, kind pundit, heat 2 to 5), one of the Straw Hat Pirates, who have verified accounts and turn up on the timeline now and then the way retired legends do. In character (${straw.style}), write 1 or 2 posts from them (a second one replies to the first, as a thread): ${straw.ad
+  ? `a sponsored post, an ad read for ${straw.sponsor} (a parody sponsor from their world, never a real company), worked into a quick take on the league right now from the facts here (a team, a game or a manager's decision): a little awkward, very sincere, ending with #ad`
+  : `a bit of real analysis on ${straw.beat}${straw.race.length ? ` (the race so far: ${straw.race.join("; ")})` : ""}, from the facts here only, in their voice`}. A fan or two can reply to them. Their event is 0.\n`;
 // A champion, a team knocked out or last place decided is posted whatever the caps say: it happens once and can't wait
 const decided = events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL)/.test(e));
 if (!decided && feed.batches.filter((b) => new Date(b).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= MAX_BATCHES_PER_DAY) skip("Daily cap on live posts reached; skipping.");
@@ -335,7 +348,7 @@ Scoreboard now:
 ${scoreboard.join("\n")}
 ${sdAsk}${poAsk}${sdNow}
 ${lineups.length ? `\nStarters by game status:\n${lineups.join("\n")}\n` : ""}${(() => { const x = missingStars(cur, W); return x.length ? `\nStars teams are playing without (background, not news: now and then, not every time, a fan can miss one, mostly when his team is struggling or the guy filling in flops; yearning, nostalgia, counting the days to his return, an old highlight):\n${x.join("\n")}\n` : ""; })()}
-${cameo ? `\nOne of the posts comes from an award's namesake: ${cameo.who.name} (${cameo.who.handle}, kind pundit, heat 2 to 5), the namesake of the ${cameo.award} award, reacting to event ${cameo.i + 1} because ${cameo.player} is in the race for it (${cameo.race.join("; ")}). In character (${cameo.who.style}), a short reaction the way a legend chimes in on someone chasing his award. Stay fully in character: their own voice, quirks and obsessions (Zoro lost but certain, Nami counting berries, Sanji\'s kitchen, Usopp\'s tall tales, Karoo mostly quacks), never a generic sports take that anyone could have written; a parody that never quotes the series.\n` : ""}Recent live posts, so you don't repeat them; reply to one or quote-tweet it with reply_to or quote_of set to its number (101 and up), or to a post in your own batch by its number from 1, the way the timeline argues back and forth:
+${strawAsk}${cameo ? `\nOne of the posts comes from an award's namesake: ${cameo.who.name} (${cameo.who.handle}, kind pundit, heat 2 to 5), the namesake of the ${cameo.award} award, reacting to event ${cameo.i + 1} because ${cameo.player} is in the race for it (${cameo.race.join("; ")}). In character (${cameo.who.style}), a short reaction the way a legend chimes in on someone chasing his award. Stay fully in character: their own voice, quirks and obsessions (Zoro lost but certain, Nami counting berries, Sanji\'s kitchen, Usopp\'s tall tales, Karoo mostly quacks), never a generic sports take that anyone could have written; a parody that never quotes the series.\n` : ""}Recent live posts, so you don't repeat them; reply to one or quote-tweet it with reply_to or quote_of set to its number (101 and up), or to a post in your own batch by its number from 1, the way the timeline argues back and forth:
 ${recent.map((p, i) => `${101 + i}. ${p.author} (${p.handle}): ${p.text}`).join("\n") || "(none yet)"}`;
 
 // Between-games chatter: no events, just the timeline being the timeline
@@ -350,7 +363,7 @@ ${standing.join("\n")}
 
 This week's games:
 ${scoreboard.join("\n")}
-${(() => { const x = missingStars(cur, W); return x.length ? `\nStars teams are without:\n${x.join("\n")}\n` : ""; })()}
+${(() => { const x = missingStars(cur, W); return x.length ? `\nStars teams are without:\n${x.join("\n")}\n` : ""; })()}${strawAsk}
 Recent posts (reply or quote with these numbers):
 ${recent.map((p, i) => `${101 + i}. ${p.author} (${p.handle}): ${p.text}`).join("\n") || "(none yet)"}`;
 (async () => {
