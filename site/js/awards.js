@@ -542,38 +542,64 @@ const trPlinth = () => `${lgCloth(103, 243, 34, 18, 1.5)}${lgEmblem(120, 252, 0.
 const trInfo = (k) => (k === "bowl" ? { nm: "Buckaroo Bowl", cat: "Champion", go: "trophies" } : { ...awInfo(k), go: `aw-${k}` });
 // ---------- Championship banners: one per Buckaroo Bowl, hung in the rafters like an NBA title banner ----------
 // The cloth is the champion's team color with gold trim; the league flag, the Bowl's numeral, the year, the team as it was
-// named that season, the manager and record, and a star per title he had won by then in the header band. Each Bowl has
-// its own cut (point, swallowtail, fringe, three points, stepped; all angular, Sonny found rounded ones odd), never repeated (Sonny: new ones every year): BANNER_FORM picks each season's, and a season without one takes
-// the next cut no season has used yet. Add an entry (and a new cut once these run out) when a season ends.
-const BANNER_FORMS = ["point", "swallow", "fringe", "tripoint", "stepped"];
-const BANNER_FORM = { 2023: "point", 2024: "swallow", 2025: "fringe" };
+// named that season, the manager and record, and a star per title he had won by then in the header band. Every Bowl has
+// its own design, never repeated, prestigious rather than storytelling (Sonny wanted them majestic, with no lore on them):
+// an angular cut (he found rounded ones odd) and its finery. Designed through 2035 (BANNER_FORM); a season past that takes
+// an unused design if any is left, and the build warns until one is drawn.
+const BANNER_FORM = { 2023: "point", 2024: "swallow", 2025: "fringe", 2026: "tripoint", 2027: "stepped", 2028: "twin", 2029: "gonfalon",
+  2030: "chamfer", 2031: "crown", 2032: "pendant", 2033: "twintail", 2034: "battlement", 2035: "arrow" };
+const BANNER_FORMS = [...new Set(Object.values(BANNER_FORM))];
 // The design for a season from a keyed list: its own if set, else the next unused one (null once they run out)
 const uniqueForm = (y, set, pool, fin) => { if (set[y]) return set[y]; const used = new Set(Object.values(set).map((v) => v.form || v));
   const left = pool.filter((f) => !used.has(f)), open = fin.filter((x) => !set[x]).sort((a, b) => a - b); return left[open.indexOf(y)] || null; };
-const BANNER_CUT = {
-  point: "M6 10H114V178L60 208L6 178Z", swallow: "M6 10H114V208L60 182L6 208Z", fringe: "M6 10H114V194H6Z",
-  tripoint: "M6 10H114V186L96 210L78 186L60 210L42 186L24 210L6 186Z", stepped: "M6 10H114V180H96V194H78V208H42V194H24V180H6Z" };
-// Deep cuts get their trim drawn by hand: scaled down, it would cross the text
-const BANNER_TRIM_PATH = { tripoint: "M11 26H109V184L96 202L78 178L60 202L42 178L24 202L11 184Z", stepped: "M11 26H109V176H91V189H73V202H47V189H29V176H11Z" };
-// Trim: the cut drawn again smaller, as a double line, a rope or a single band
-const BANNER_TRIM = { point: [1.6, 0.6], swallow: [2.2], fringe: [1.4, "rope"], tripoint: [1.8], stepped: [2] };
+// Each design: its cut, its trim (scaled from the cut as a double line, a rope or a band, or drawn by hand for deep cuts so
+// it never crosses the text) and its finery: tassels, a laurel wreath or a gold medallion around the flag, bullion fringe,
+// gold balls on crown tips, tabs with their own trim, a double gold rule under the header (crest)
+const BANNER = {
+  point: { cut: "M6 10H114V178L60 208L6 178Z", trim: [1.6, 0.6] },
+  swallow: { cut: "M6 10H114V208L60 182L6 208Z", trim: [2.2] },
+  fringe: { cut: "M6 10H114V194H6Z", trim: [1.4, "rope"], fringe: true },
+  tripoint: { cut: "M6 10H114V186L96 210L78 186L60 210L42 186L24 210L6 186Z", path: "M11 26H109V184L96 202L78 178L60 202L42 178L24 202L11 184Z", trim: [1.8], tassels: [[24, 210], [60, 210], [96, 210]] },
+  stepped: { cut: "M6 10H114V180H96V194H78V208H42V194H24V180H6Z", path: "M11 26H109V176H91V189H73V202H47V189H29V176H11Z", trim: [2], wreath: true },
+  twin: { cut: "M6 10H114V184L87 210L60 184L33 210L6 184Z", path: "M11 26H109V182L87 203L60 178L33 203L11 182Z", trim: [1.6], tassels: [[33, 210], [87, 210]], crest: true },
+  gonfalon: { cut: "M6 10H114V176H112V206H82V176H75V206H45V176H38V206H8V176H6Z", path: "M11 26H109V172H11Z", trim: [1.8], tabs: [[8, 38], [45, 75], [82, 112]], tabY: [176, 206], tassels: [[23, 206], [60, 206], [97, 206]] },
+  chamfer: { cut: "M6 10H114V188L100 202H20L6 188Z", path: "M11 26H109V185L97 197H23L11 185Z", trim: [1.6], bullion: [22, 98, 202], medallion: true },
+  crown: { cut: "M6 10H114V186L103.2 204L92.4 186L81.6 204L70.8 186L60 204L49.2 186L38.4 204L27.6 186L16.8 204L6 186Z", path: "M11 26H109V182H11Z", trim: [1.8], balls: [16.8, 38.4, 60, 81.6, 103.2].map((x) => [x, 204]), crest: true },
+  pendant: { cut: "M6 10H114V172L68 194V214H52V194L6 172Z", path: "M11 26H109V169L64 190V208H56V190L11 169Z", trim: [2], tassels: [[60, 214]], wreath: true, medallion: true, crest: true },
+  twintail: { cut: "M6 10H114V178H112V210H76V178H44V210H8V178H6Z", path: "M11 26H109V174H11Z", trim: [1.6], tabs: [[8, 44], [76, 112]], tabY: [178, 210], tassels: [[26, 210], [94, 210]], wreath: true },
+  battlement: { cut: "M6 10H114V206H98V190H82V206H66V190H54V206H38V190H22V206H6Z", path: "M11 26H109V184H11Z", trim: [1.8], medallion: true, crest: true },
+  arrow: { cut: "M6 10H114V178H96L60 210L24 178H6Z", path: "M11 26H109V174H93L60 202L27 174H11Z", trim: [1.8], tassels: [[6, 178], [114, 178]], wreath: true },
+};
 const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) => t.final === 1); if (!c) return "";
-  const h = hue[c.mgr] ?? 210, nm = nameAt(c, s.regWeeks).toUpperCase(), gold = "#e9c46a", cream = "#f4ecd6", bn = y - D.firstYear + 1;
-  const form = uniqueForm(y, BANNER_FORM, BANNER_FORMS, D.seasons.filter((x) => x.done && x.teams.some((t) => t.final === 1)).map((x) => x.year)) || "point", cut = BANNER_CUT[form], [w1, w2] = BANNER_TRIM[form];
+  const h = hue[c.mgr] ?? 210, nm = nameAt(c, s.regWeeks).toUpperCase(), gold = "#e9c46a", deep = "#b8913a", cream = "#f4ecd6", bn = y - D.firstYear + 1;
+  const form = uniqueForm(y, BANNER_FORM, BANNER_FORMS, D.seasons.filter((x) => x.done && x.teams.some((t) => t.final === 1)).map((x) => x.year)) || "point";
+  const B = BANNER[form], [w1, w2] = B.trim, cloth = `hsl(${h} 48% 22%)`, dark = `hsl(${h} 48% 15%)`;
   const titles = D.seasons.filter((x) => x.done && x.year <= y && x.teams.some((t) => t.final === 1 && t.mgr === c.mgr)).length;
   const fit = (t, w, max) => Math.min(max, w / (t.length * 0.66));
   const tx = (yy, size, fill, t, ls = 0.8) => `<text x="60" y="${yy}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}">${esc(t)}</text>`;
   const inset = (sx, sy) => `transform="translate(60 112) scale(${sx} ${sy}) translate(-60 -112)"`;
-  const tp = BANNER_TRIM_PATH[form], trim = tp ? `<path d="${tp}" fill="none" stroke="${gold}" stroke-width="${w1}"/>` : `<path d="${cut}" ${inset(0.86, 0.87)} fill="none" stroke="${gold}" stroke-width="${w1}" vector-effect="non-scaling-stroke"${w2 === "rope" ? ' stroke-dasharray="3 1.5"' : ""}/>`
-    + (typeof w2 === "number" ? `<path d="${cut}" ${inset(0.8, 0.83)} fill="none" stroke="${gold}" stroke-width="${w2}" opacity=".7" vector-effect="non-scaling-stroke"/>` : "");
-  const fringe = form === "fringe" ? `<path d="${[...Array(27)].map((_, j) => `M${8 + j * 4} 194v13`).join("")}" stroke="${gold}" stroke-width="1.6"/><path d="M6 194H114" stroke="${gold}" stroke-width="2"/>` : "";
-  const star = (x) => `<path d="M${x} 11.5l1.6 3.3 3.6.4-2.7 2.5.7 3.6-3.2-1.8-3.2 1.8.7-3.6-2.7-2.5 3.6-.4z" fill="${gold}"/>`;
+  const trim = B.path ? `<path d="${B.path}" fill="none" stroke="${gold}" stroke-width="${w1}"/>` : `<path d="${B.cut}" ${inset(0.86, 0.87)} fill="none" stroke="${gold}" stroke-width="${w1}" vector-effect="non-scaling-stroke"${w2 === "rope" ? ' stroke-dasharray="3 1.5"' : ""}/>`
+    + (typeof w2 === "number" ? `<path d="${B.cut}" ${inset(0.8, 0.83)} fill="none" stroke="${gold}" stroke-width="${w2}" opacity=".7" vector-effect="non-scaling-stroke"/>` : "");
+  const fringe = B.fringe ? `<path d="${[...Array(27)].map((_, j) => `M${8 + j * 4} 194v13`).join("")}" stroke="${gold}" stroke-width="1.6"/><path d="M6 194H114" stroke="${gold}" stroke-width="2"/>` : "";
+  // Bullion fringe: heavy twisted gold cords along the bottom edge
+  const bullion = B.bullion ? (([x1, x2, yy]) => `<path d="${[...Array(Math.floor((x2 - x1) / 4) + 1)].map((_, j) => `M${x1 + j * 4} ${yy}v12`).join("")}" stroke="${gold}" stroke-width="2.4"/><path d="${[...Array(Math.floor((x2 - x1) / 4) + 1)].map((_, j) => `M${x1 + j * 4 - 1} ${yy + 3}l2 2M${x1 + j * 4 - 1} ${yy + 7}l2 2`).join("")}" stroke="${deep}" stroke-width=".6"/><path d="M${x1 - 2} ${yy}H${x2 + 2}" stroke="${gold}" stroke-width="2.4"/>`)(B.bullion) : "";
+  const star = (x, yy = 11.5) => `<path d="M${x} ${yy}l1.6 3.3 3.6.4-2.7 2.5.7 3.6-3.2-1.8-3.2 1.8.7-3.6-2.7-2.5 3.6-.4z" fill="${gold}"/>`;
+  const tabs = B.tabs ? B.tabs.map(([a, b]) => `<rect x="${a + 3}" y="${B.tabY[0] + 3}" width="${b - a - 6}" height="${B.tabY[1] - B.tabY[0] - 6}" fill="none" stroke="${gold}" stroke-width=".9"/>${star((a + b) / 2, (B.tabY[0] + B.tabY[1]) / 2 - 4.5)}`).join("") : "";
+  const tassel = ([x, yy]) => `<path d="M${x} ${yy}v5" stroke="${gold}" stroke-width="1.2"/><circle cx="${x}" cy="${yy + 7.5}" r="2.7" fill="${gold}"/><path d="M${x - 2.6} ${yy + 9.8}h5.2l2.6 13.5h-10.4z" fill="${gold}"/><path d="M${x - 1.6} ${yy + 11}v11.6M${x} ${yy + 11}v12M${x + 1.6} ${yy + 11}v11.6" stroke="${deep}" stroke-width=".5"/><path d="M${x - 3} ${yy + 10.6}h6" stroke="${deep}" stroke-width=".8"/>`;
+  const balls = (B.balls || []).map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="2.3" fill="${gold}"/>`).join("");
+  // Around the flag: a gold medallion with rays, a laurel wreath, or both
+  const medal = B.medallion && B.wreath ? `<circle cx="60" cy="46" r="12.5" fill="${dark}" stroke="${gold}" stroke-width="1.1"/>` : B.medallion ? `${[...Array(20)].map((_, j) => { const a = (j * 18 * Math.PI) / 180; return `<path d="M${(60 + 15.5 * Math.cos(a)).toFixed(1)} ${(46 + 15.5 * Math.sin(a)).toFixed(1)}L${(60 + 18 * Math.cos(a)).toFixed(1)} ${(46 + 18 * Math.sin(a)).toFixed(1)}" stroke="${gold}" stroke-width=".9"/>`; }).join("")}<circle cx="60" cy="46" r="14.5" fill="${dark}" stroke="${gold}" stroke-width="1.2"/>` : "";
+  const leaf = (r, deg, side) => { const a = (deg * Math.PI) / 180, x = 60 + r * Math.cos(a), yy = 46 + r * Math.sin(a); return `<ellipse cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" rx="3.4" ry="1.4" transform="rotate(${(deg + 90 + side * 28).toFixed(0)} ${x.toFixed(1)} ${yy.toFixed(1)})" fill="${gold}"/>`; };
+  const wreath = B.wreath ? (([r]) => [...Array(7)].map((_, j) => leaf(r, 112 + j * 19, 1) + leaf(r, 68 - j * 19, -1)).join("") + `<path d="M56 ${46 + r + 1}l4 2 4-2" stroke="${gold}" stroke-width="1" fill="none"/>`)([18]) : "";
+  const crest = B.crest ? `<path d="M6 23.6H114M6 25.6H114" stroke="${gold}" stroke-width=".7"/>` : "";
   const n = Math.min(titles, 6), rec = `${c.w}–${c.l}${c.t ? `–${c.t}` : ""}`;
-  return `<svg class="banner" viewBox="0 0 120 212" role="img" aria-label="Buckaroo Bowl ${roman(bn)} champions banner, ${esc(nameAt(c, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">
+  // Tall enough for whatever hangs below the cloth
+  const H = Math.max(212, ...(B.tassels || []).map(([, yy]) => yy + 25), B.bullion ? B.bullion[2] + 14 : 0);
+  return `<svg class="banner" viewBox="0 0 120 ${H}" role="img" aria-label="Buckaroo Bowl ${roman(bn)} champions banner, ${esc(nameAt(c, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">
   <path d="M30 0v12M90 0v12" stroke="#8a8a92" stroke-width="1.5"/>
-  <path d="${cut}" fill="hsl(${h} 48% 22%)"/><path d="M6 10h108v13H6z" fill="hsl(${h} 48% 15%)"/>${fringe}${trim}
+  <path d="${B.cut}" fill="${cloth}"/><path d="M6 10h108v13H6z" fill="${dark}"/>${crest}${fringe}${bullion}${trim}${tabs}${(B.tassels || []).map(tassel).join("")}${balls}
   ${[...Array(n)].map((_, k) => star(60 + (k - (n - 1) / 2) * 10)).join("")}
-  ${lgEmblem(60, 46, 0.25)}
+  ${medal}${wreath}${lgEmblem(60, 46, 0.25)}
   ${tx(74, 6.8, cream, "BUCKAROO BOWL", 1.2)}
   ${tx(108, fit(roman(bn), 76, 32), gold, roman(bn), 1)}
   ${tx(122, 8.6, cream, "CHAMPIONS", 1.8)}

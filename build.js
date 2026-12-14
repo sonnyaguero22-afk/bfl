@@ -790,12 +790,12 @@ fs.writeFileSync(path.join(PUB, ".nojekyll"), "");
 // Saved team logos (archive/logos/, see fetch.js) go out with the site, archived seasons included
 { const dir = path.join(__dirname, "archive", "logos"); if (fs.existsSync(dir)) { fs.mkdirSync(path.join(PUB, "logos"), { recursive: true }); for (const f of fs.readdirSync(dir)) fs.copyFileSync(path.join(dir, f), path.join(PUB, "logos", f)); } }
 console.log("wrote public/ and site/data.js", (Buffer.byteLength(dataJs) / 1024).toFixed(0) + " KB");
-// A finished season's championship banner and Hall of Shame mark are meant to be one of a kind, often built off the lore
+// A finished season's championship banner (designed ahead, through 2035) and Hall of Shame mark (often built off the lore) are one of a kind
 // (BANNER_FORM and SHAME in site/js/awards.js): flag any season still borrowing an unused design, or out of designs
 try {
   const { run } = require("./sitecode");
   for (const w of run(`D.seasons.filter((s) => s.done).flatMap((s) => { const y = s.year, out = [], fin = D.seasons.filter((x) => x.done).map((x) => x.year);
-    if (!BANNER_FORM[y]) out.push(\`\${y} has no banner of its own (BANNER_FORM); using \${uniqueForm(y, BANNER_FORM, BANNER_FORMS, fin) || "a repeat of the point, out of cuts"}\`);
-    if (bumLoser(s) && !SHAME[y]) out.push(\`\${y} has no Hall of Shame mark of its own (SHAME); using \${uniqueForm(y, Object.fromEntries(Object.entries(SHAME).map(([k, v]) => [k, v.form])), SHAME_FORMS, D.seasons.filter((x) => bumLoser(x)).map((x) => x.year)) || "a repeat of the toilet paper, out of designs"}\`);
-    return out; })`)) console.log(`::warning::${w}: design one with Sonny, from the season's lore`);
+    if (!BANNER_FORM[y]) out.push(\`\${y} has no banner of its own (BANNER_FORM); using \${uniqueForm(y, BANNER_FORM, BANNER_FORMS, fin) || "a repeat of the point, out of designs"}: draw a new one, majestic, never a repeat\`);
+    if (bumLoser(s) && !SHAME[y]) out.push(\`\${y} has no Hall of Shame mark of its own (SHAME); using \${uniqueForm(y, Object.fromEntries(Object.entries(SHAME).map(([k, v]) => [k, v.form])), SHAME_FORMS, D.seasons.filter((x) => bumLoser(x)).map((x) => x.year)) || "a repeat of the toilet paper, out of designs"}: design one with Sonny, from the season's lore\`);
+    return out; })`)) console.log(`::warning::${w}`);
 } catch (e) { console.log(`::warning::Banner and shame check failed: ${e.message}`); }
