@@ -539,7 +539,7 @@ const leagueLogo = (cls = "lglogo") => `<svg class="${cls}" viewBox="0 0 200 140
 // Never a real team logo or anything personal: only the crew's mark (CREW; ask Sonny for a new manager's).
 // Each crew crosses its own pair (only Randy's fumblers keep the footballs; Sonny found all footballs too alike)
 const CREW = { kaushal: ["clones", "cutlass"], sonny: ["ivy", "scepter"], randy: ["fumble", "football"], mekhi: ["dog", "bone"], ramon: [null, "hammer"],
-  zoe: ["spider", "dagger"], jordan: ["coins", "key"], alan: [null, "bone"] };
+  zoe: ["spider", "dagger"], jordan: ["coins", "key"], alan: [null, "pill"] };
 let crewN = 0;
 const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
   const [mark, cross] = CREW[k] || [null, "bone"], h = hue[k] ?? 210, titles = D.seasons.filter((s) => s.done && s.teams.some((t) => t.final === 1 && t.mgr === k)).length, i = `cf${crewN++}`;
@@ -552,6 +552,7 @@ const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
     bone: `<rect x="-40" y="-4" width="80" height="8" fill="${bone}"/>${[-1, 1].map((sd) => `<circle cx="${sd * 42}" cy="-5" r="6" fill="${bone}"/><circle cx="${sd * 42}" cy="5" r="6" fill="${bone}"/>`).join("")}`,
     hammer: `<rect x="-54" y="-2.5" width="86" height="5" rx="2" fill="#7a5530"/><rect x="30" y="-13" width="20" height="26" rx="2" fill="#4caf50" stroke="${bone}" stroke-width="1.2"/><path d="M34 -13v26M46 -13v26" stroke="#2e7d32" stroke-width="1"/>`,
     dagger: `<path d="M-22 -5L54 0L-22 5Z" fill="#cfd3d8" stroke="${bone}" stroke-width="1"/><path d="M-20 0H48" stroke="#8a9098" stroke-width=".8"/><rect x="-27" y="-11" width="5" height="22" rx="1.5" fill="#5a5f68"/><rect x="-46" y="-3" width="19" height="6" rx="2" fill="#3a2a20"/><circle cx="-48" cy="0" r="3.6" fill="#5a5f68"/>`,
+    pill: `<path d="M0 -8H-42A8 8 0 0 0 -42 8H0Z" fill="#d23a3a" stroke="${bone}" stroke-width="1.6"/><path d="M0 -8H42A8 8 0 0 1 42 8H0Z" fill="${bone}" stroke="${bone}" stroke-width="1.6"/><path d="M0 -8V8" stroke="#141418" stroke-width="1.2"/><path d="M-40 -4H-12" stroke="#f2a0a0" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
     key: `<circle cx="-42" cy="0" r="10" fill="none" stroke="${gold}" stroke-width="4"/><rect x="-32" y="-2.5" width="78" height="5" fill="${gold}"/><path d="M36 2v8h4v-8M42 2v6h4v-6" fill="${gold}" stroke="${gold}" stroke-width="2"/>` };
   const item = ITEM[cross] || ITEM.bone;
   const crossed = `<g transform="rotate(-32)">${item}</g><g transform="scale(-1 1) rotate(-32)">${item}</g>`;
