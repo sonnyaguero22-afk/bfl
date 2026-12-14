@@ -1,0 +1,884 @@
+// ---------- Awards: One Piece-named player awards for every season (finished seasons final, the current one "so far") ----------
+const AWARDS = [
+  ["king", "👑", "Pirate King", "Season MVP", "Most points as a starter, any position, playoffs included"],
+  ["onepiece", "💎", "The One Piece", "Buckaroo Bowl MVP", "Top scorer for the champion in the Buckaroo Bowl"],
+  ["nami", "🧭", "Nami", "Best QB", "Most points as a starter at quarterback; she steers the ship"],
+  ["sanji", "🦵", "Sanji", "Best RB", "Most points as a starter at running back; he fights with his legs"],
+  ["zoro", "⚔️", "Zoro", "Best WR", "Most points as a starter at receiver (whether or not he found the end zone on the first try)"],
+  ["franky", "🔧", "Franky", "Best TE", "Most points as a starter at tight end; built like a tank"],
+  ["usopp", "🎯", "Usopp", "Best K", "Most points as a starter at kicker; the sniper"],
+  ["jinbe", "🌊", "Jinbe", "Best D/ST", "Most points as a starter at D/ST; the wall"],
+  ["robin", "📜", "Robin", "Best Pickup", "Most points as a starter for the team that picked him up, before he left it; buried treasure"],
+  ["sunny", "☀️", "Thousand Sunny", "Best Trade Acquisition", "Most points as a starter for the team that traded for him"],
+  ["merry", "🐑", "Going Merry", "Best Late-Round Pick", "Most points from a pick in round 8 or later (no kickers or defenses) for the team that drafted him: his own as a starter while he stayed, plus what his trade return scored for that team"],
+  ["chopper", "🩺", "Chopper", "Comeback Player", "Biggest jump in points per start from the first half of the season to the second (3+ starts in each)"],
+  ["brook", "🎻", "Brook", "Bench King", "Most points left on the bench"],
+  ["buggy", "🤡", "Buggy", "Biggest Bust", "A top-three-round pick who finished furthest below where he was drafted (all points while rostered)"],
+  ["ace", "🍩", "Ace", "Most Costly Donut", "The biggest zero (or worse) from a starter in a loss, ranked by how much he was projected for; D/ST doesn't count"],
+  ["foxy", "🦊", "Foxy", "Worst Drop", "Most points as a starter for other teams after a team dropped him; it's charged to the team that let him go"],
+  ["karoo", "🦆", "Karoo", "Player of the Week", "Most weeks as the league's top-scoring starter (Karoo's Player of the Week); a tie on weeks goes to more points in them"],
+];
+// Karoo's Player of the Week: each NFL week's top-scoring starter, from games that counted (two-week playoff rounds go week by week; ties share it)
+const KAROO = {};
+function karooWeeks(s) {
+  if (KAROO[s.year]) return KAROO[s.year];
+  const by = {};
+  for (const p of PL) for (const w of p.weeks) if (w.y === s.year && w.fin && w.start) { const mp = w.wk, k = `${mp}|${p.k}`; (by[k] = by[k] || { mp, p, t: w.t, pts: 0 }).pts += w.pts; }
+  const all = Object.values(by), out = [];
+  for (const mp of [...new Set(all.map((x) => x.mp))].sort((a, b) => a - b)) { const ws = all.filter((x) => x.mp === mp), hi = Math.max(...ws.map((x) => x.pts)); out.push(...ws.filter((x) => x.pts === hi)); }
+  return (KAROO[s.year] = out);
+}
+const AW = {};
+function seasonAwards(s) {
+  if (AW[s.year]) return AW[s.year];
+  const out = {}, y = s.year, n = s.teams.length;
+  const rows = PL.map((p) => ({ p, ws: p.weeks.filter((w) => w.y === y && w.fin) })).filter((x) => x.ws.length);
+  const stPts = (ws) => sum(ws.filter((w) => w.start), (w) => w.pts);
+  // A player's points count wherever he scored them; the credit goes to the team that has him now (or had him last that season)
+  const holder = (p) => { const ws = p.weeks.filter((w) => w.y === y); return ws.length ? ws.reduce((a, b) => (b.wk > a.wk ? b : a)).t : null; };
+  // The winner plus the top five (one entry per player), like MVP voting; sc is the number each was ranked by
+  const SC = { chopper: (v) => `+${f1(v)} per start`, buggy: (v) => `${v} spots`, karoo: (v) => `${Math.floor(v)}×` };
+  const best = (key, list, val, stat) => { const seen = new Set(), ranked = list.filter((x) => val(x) != null && val(x) > 0).sort((a, b) => val(b) - val(a)).filter((x) => !seen.has(x.p) && seen.add(x.p)), top = ranked[0];
+    if (top) out[key] = { p: top.p, t: top.t || holder(top.p), stat: stat(top), x: top, v: val(top), top5: ranked.slice(0, 5).map((x) => ({ p: x.p, t: x.t || holder(x.p), stat: stat(x), sc: (SC[key] || f1)(val(x)) })) }; };
+  best("king", rows, (x) => stPts(x.ws), (x) => `${f1(stPts(x.ws))} pts in ${x.ws.filter((w) => w.start).length} starts`);
+  for (const [key, pos] of [["nami", "QB"], ["sanji", "RB"], ["zoro", "WR"], ["franky", "TE"], ["usopp", "K"], ["jinbe", "D/ST"]])
+    best(key, rows.filter((x) => x.p.pos === pos), (x) => stPts(x.ws), (x) => `${f1(stPts(x.ws))} pts in ${x.ws.filter((w) => w.start).length} starts`);
+  best("brook", rows, (x) => sum(x.ws.filter((w) => w.slot === "BN"), (w) => w.pts), (x) => `${f1(sum(x.ws.filter((w) => w.slot === "BN"), (w) => w.pts))} pts on the bench`);
+  // The One Piece: the champion's top starter in the Bowl
+  const champ = s.done && s.teams.find((t) => t.final === 1);
+  if (champ) { const sps = s.spans(bowlWeek(s)); best("onepiece", rows.map((x) => ({ ...x, t: champ, bw: x.ws.filter((w) => w.start && w.t.id === champ.id && sps.includes(w.wk)) })).filter((x) => x.bw.length), (x) => sum(x.bw, (w) => w.pts), (x) => `${f1(sum(x.bw, (w) => w.pts))} pts in the Bowl`); }
+  // Robin and Thousand Sunny: points as a starter for the team that got him, until his next move
+  const stint = (type) => rows.flatMap((x) => { const ev = x.p.ev.filter((e) => e.y === y); return ev.map((e, i) => { if (e.type !== type) return null;
+    if (type === "add" && ev.slice(0, i).some((f) => f.type === "draft" && f.t.id === e.t.id)) return null; // his own draft pick back, not a pickup
+    const end = ev.slice(i + 1).find((f) => f.type !== "add" || f.t.id !== e.t.id), from = Math.ceil(e.wk), to = end ? end.wk : 99;
+    const ws = x.ws.filter((w) => w.start && w.t.id === e.t.id && (s.sp2mp?.[w.wk] ?? w.wk) >= from && (s.sp2mp?.[w.wk] ?? w.wk) < to);
+    return { p: x.p, t: e.t, pts: sum(ws, (w) => w.pts), n: ws.length, wk: from }; }).filter(Boolean); });
+  best("robin", stint("add"), (x) => x.pts, (x) => `${f1(x.pts)} pts in ${x.n} starts after a week ${x.wk} pickup`);
+  best("sunny", stint("trade"), (x) => x.pts, (x) => `${f1(x.pts)} pts in ${x.n} starts after the week ${x.wk} trade`);
+  // Going Merry: a pick from round 8 on, for the team that drafted him: his starts while he stayed, plus what he turned into
+  // if that team traded him (the return's points for it until they left, split among the players it sent)
+  const stayPts = (n, t, from) => { const q = PL.find((z) => sameName(z.n, n)); if (!q) return 0; const ev = q.ev.filter((e) => e.y === y);
+    const k = ev.findIndex((e) => e.t === t && Math.ceil(e.wk) >= from - 0.5); if (k < 0) return 0;
+    const end = ev.slice(k + 1).find((f) => f.type !== "add" || f.t !== t), to = end ? end.wk : 99;
+    return sum(q.weeks.filter((w) => w.y === y && w.fin && w.start && w.t === t && (s.sp2mp?.[w.wk] ?? w.wk) >= from && (s.sp2mp?.[w.wk] ?? w.wk) < to), (w) => w.pts); };
+  best("merry", rows.filter((x) => x.p.pos !== "K" && x.p.pos !== "D/ST").flatMap((x) => { const ev = x.p.ev.filter((e) => e.y === y); return ev.map((e, i) => {
+    if (e.type !== "draft" || !(e.rd >= 8)) return null;
+    const end = ev.slice(i + 1).find((f) => f.type !== "add" || f.t.id !== e.t.id), to = end ? end.wk : 99;
+    const ws = x.ws.filter((w) => w.start && w.t.id === e.t.id && (s.sp2mp?.[w.wk] ?? w.wk) < to), own = sum(ws, (w) => w.pts);
+    let ret = 0, got = [];
+    if (end && end.type === "trade") { const wk = Math.ceil(end.wk), tr = s.trades.find((t) => t.wk === wk && (t.got[end.t.id] || []).some((g) => sameName(g.split("|")[0], x.p.n)));
+      // The Thousand Sunny winner's points already won an award, so they don't count again here
+      if (tr) { got = (tr.got[e.t.id] || []).map((g) => g.split("|")[0]).filter((g) => !(out.sunny && sameName(out.sunny.p.n, g) && out.sunny.t === e.t)); ret = sum(got, (g) => stayPts(g, e.t, wk)) / ((tr.got[end.t.id] || []).length || 1); } }
+    return { p: x.p, t: e.t, rd: e.rd, own, ret, got, n: ws.length }; }).filter(Boolean); }),
+    (x) => x.own + x.ret, (x) => `${f1(x.own + x.ret)} pts from a round ${x.rd} pick${x.ret ? ` (${f1(x.own)} his own, ${f1(x.ret)} from ${andList(x.got)}, whom he was traded for)` : ` in ${x.n} starts`}`);
+  // Foxy: what a dropped player scored as a starter for other teams from the week of the drop on, charged to the team that dropped him
+  best("foxy", rows.flatMap((x) => x.p.ev.filter((e) => e.y === y && e.type === "drop").map((e) => { const ws = x.ws.filter((w) => w.start && w.t.id !== e.t.id && w.wk >= e.wk);
+    return ws.length ? { p: x.p, t: e.t, pts: sum(ws, (w) => w.pts), n: ws.length, wk: e.wk } : null; }).filter(Boolean)),
+    (x) => x.pts, (x) => `${f1(x.pts)} pts in ${x.n} starts elsewhere after a week ${x.wk} drop`);
+  // Karoo: the most weeks as Karoo's Player of the Week (points in those weeks break a tie)
+  const kc = new Map(); for (const x of karooWeeks(s)) (kc.get(x.p) || kc.set(x.p, []).get(x.p)).push(x);
+  best("karoo", [...kc].map(([p, kw]) => ({ p, ws: [], kw })), (x) => x.kw.length + sum(x.kw, (w) => w.pts) / 1e4,
+    (x) => `${x.kw.length} ${x.kw.length === 1 ? "week" : "weeks"}: ${x.kw.map((w) => `${f1(w.pts)} in wk ${w.mp}`).join(", ")}`);
+  // Chopper: first half vs second half points per start
+  const mid = s.regWeeks / 2;
+  best("chopper", rows.map((x) => { const st = x.ws.filter((w) => w.start), a = st.filter((w) => (s.sp2mp?.[w.wk] ?? w.wk) <= mid), b = st.filter((w) => (s.sp2mp?.[w.wk] ?? w.wk) > mid);
+    return a.length >= 3 && b.length >= 3 ? { ...x, a: sum(a, (w) => w.pts) / a.length, b: sum(b, (w) => w.pts) / b.length } : null; }).filter(Boolean),
+    (x) => x.b - x.a, (x) => `${f1(x.a)} → ${f1(x.b)} pts per start`);
+  // Buggy: top-three-round picks, drafted spot vs where his points ranked among everyone rostered
+  const tot = rows.map((x) => ({ ...x, tot: sum(x.ws, (w) => w.pts) })).sort((a, b) => b.tot - a.tot);
+  const rk = new Map(tot.map((x, i) => [x.p, i + 1]));
+  best("buggy", PL.map((p) => { const d = p.ev.find((e) => e.y === y && e.type === "draft"); if (!d || d.o > n * 3) return null; const r = rk.get(p) || tot.length + 1; return { p, t: d.t, ws: [], pk: d.o, r }; }).filter(Boolean),
+    (x) => x.r - x.pk, (x) => `Pick ${x.pk}, finished ${ordinal(x.r)} in points`);
+  // Ace: zeros in a starting lineup, worst first: lost games his projection would have won, then by projection
+  const donuts = rows.filter((x) => x.p.pos !== "D/ST").flatMap((x) => x.ws.filter((w) => w.start && w.pts <= 0).map((w) => { const mp = s.sp2mp?.[w.wk] ?? w.wk, m = s.matchups.find((g) => g.wk === mp && (g.h === w.t.id || g.a === w.t.id));
+    const lost = m && m.win !== null && m.win !== w.t.id && m.win !== 0, margin = m ? Math.abs(m.hp - m.ap) : 0;
+    return { p: x.p, t: w.t, w, lost, margin, flip: lost && (w.proj || 0) > margin, cost: (lost ? 1000 : 0) + (w.proj || 0) }; }));
+  const seenD = new Set(), aceList = donuts.sort((a, b) => b.cost - a.cost).filter((x) => !seenD.has(x.p) && seenD.add(x.p)), ace = aceList[0];
+  const aceStat = (x) => `Week ${x.w.wk}: ${f1(x.w.pts)} on a ${f1(x.w.proj || 0)} projection, ${x.lost ? `in ${aNum(f1(x.margin))} ${f1(x.margin)}-point loss${x.flip ? " (his projection would have won it)" : ""}` : "in a win"}`;
+  if (ace) out.ace = { p: ace.p, t: ace.t, x: ace, stat: `${aceStat(ace)} · ${donuts.length} donuts started league-wide`, top5: aceList.slice(0, 5).map((x) => ({ p: x.p, t: x.t, stat: aceStat(x), sc: `${f1(x.w.proj || 0)} proj` })) };
+  return (AW[y] = out);
+}
+const ordinal = (k) => k + (["th", "st", "nd", "rd"][(k % 100 - 20) % 10] || ["th", "st", "nd", "rd"][k % 100] || "th");
+// A player's awards from finished seasons
+const awardsOf = (p) => D.seasons.filter((s) => s.done).flatMap((s) => { const a = seasonAwards(s); return AWARDS.filter(([k]) => a[k] && a[k].p === p).map(([k, e, nm]) => ({ k, e, nm, y: s.year })); });
+// ---------- Manager awards: things a title doesn't measure, one per season ----------
+const MGR_AWARDS = [
+  ["vegapunk", "🧪", "Vegapunk", "Best Draft", "Most points as a starter from the players he drafted, while they were still his"],
+  ["wapol", "🍽️", "Wapol", "Waiver King", "Most points as a starter from players he picked up, after the pickup; he'll eat anything"],
+  ["doflamingo", "🦩", "Doflamingo", "Trade Shark", "Biggest points edge from trades: what he got scored for him minus what he gave up scored for them, from the trade on"],
+  ["blackbeard", "🏴‍☠️", "Blackbeard", "Luckiest", "Most regular-season wins while scoring below that week's median (a tie goes to whoever was further below)"],
+  ["bonclay", "🦢", "Bon Clay", "Unluckiest", "Most regular-season losses while scoring above that week's median (a tie goes to whoever was further above)"],
+  ["bellamy", "🙃", "Bellamy", "Lineup Blunders", "Most losses where one of his benched players outscored the margin (a tie goes to whoever left more on the bench)"],
+  ["marco", "🔥", "Marco", "Biggest Laboon Climber", "The biggest rise in Laboon rating over the season"],
+  ["rayleigh", "🫧", "Rayleigh", "Manager of the Week", "Most weeks as Rayleigh's Manager of the Week, the week's top score (regular season); a tie on weeks goes to more points in them"],
+];
+const MAW = {};
+// Rayleigh's Manager of the Week: each regular-season week's top score (single-week games; a tie shares it), the weeks that
+// also pay ฿5M of bounty, for the managers what Karoo's Player of the Week is for the players
+const MOW = {};
+function mowWeeks(s) {
+  if (MOW[s.year]) return MOW[s.year];
+  const by = {};
+  for (const m of s.played) { if (!m.a || (m.tier && m.tier !== "NONE") || s.spans(m.wk).length !== 1) continue;
+    for (const [id, p] of [[m.h, m.hp], [m.a, m.ap]]) (by[m.wk] = by[m.wk] || []).push({ wk: m.wk, k: mgrAt(s.byId[id], m.wk), t: s.byId[id], p }); }
+  const out = []; for (const wk of Object.keys(by).map(Number).sort((a, b) => a - b)) { const hi = Math.max(...by[wk].map((x) => x.p)); out.push(...by[wk].filter((x) => x.p === hi)); }
+  return (MOW[s.year] = out);
+}
+function seasonMgrAwards(s) {
+  if (MAW[s.year]) return MAW[s.year];
+  const y = s.year, out = {}, add = (o, k, v) => { if (k && k !== "nomanager") o[k] = (o[k] || 0) + v; };
+  // One winner each: ties on a count go to the bigger tiebreak total (tb)
+  const top = (key, o, stat, tb = {}) => { const r = Object.keys(o).filter((x) => o[x] > 0).sort((a, b) => o[b] - o[a] || (tb[b] || 0) - (tb[a] || 0)), k = r[0]; if (k) out[key] = { ks: [k], stat: stat(o[k], k), top5: r.slice(0, 5).map((m) => ({ k: m, stat: stat(o[m], m), sc: `${key === "doflamingo" || key === "marco" ? "+" : ""}${Number.isInteger(o[m]) ? o[m] : f1(o[m])}` })) }; };
+  const mpOf = (w) => s.sp2mp?.[w.wk] ?? w.wk;
+  // Drafted, picked up and traded-for players: points as a starter for that team while they stayed
+  const draft = {}, waiver = {}, trade = {};
+  for (const p of PL) {
+    const ev = p.ev.filter((e) => e.y === y), ws = p.weeks.filter((w) => w.y === y && w.fin && w.start);
+    ev.forEach((e, i) => {
+      const end = ev.slice(i + 1).find((f) => f.type !== "add" || f.t.id !== e.t.id), from = Math.ceil(e.wk), to = end ? end.wk : 99;
+      const pts = sum(ws.filter((w) => w.t.id === e.t.id && mpOf(w) >= from && mpOf(w) < to), (w) => w.pts);
+      // A manager who drops his own draft pick and picks him back up still has his draft pick, not a waiver find
+      const ownPick = e.type === "add" && ev.slice(0, i).some((f) => f.type === "draft" && f.t.id === e.t.id);
+      if (e.type === "draft" || ownPick) add(draft, e.mgr, pts); else if (e.type === "add") add(waiver, e.mgr, pts);
+      else if (e.type === "trade") { add(trade, e.mgr, pts); if (e.from) add(trade, mgrAt(e.from, from), -pts); } // each side gains what its new players scored and loses what the other side's did
+    });
+  }
+  top("vegapunk", draft, (v) => `${f1(v)} pts from his picks`);
+  top("wapol", waiver, (v) => `${f1(v)} pts from pickups`);
+  if (s.trades.length) top("doflamingo", trade, (v) => `+${f1(v)} pts on his trades`);
+  // Luck: wins below the week's median, losses above it (regular season)
+  const lucky = {}, unlucky = {}, blunder = {}, luckBy = {}, unluckBy = {}, blunderBy = {};
+  for (let wk = 1; wk <= s.regWeeks; wk++) {
+    const ms = s.played.filter((m) => m.wk === wk && m.a); if (!ms.length) continue;
+    const sc = ms.flatMap((m) => [m.hp, m.ap]).sort((a, b) => a - b), med = (sc[(sc.length - 1) >> 1] + sc[sc.length >> 1]) / 2;
+    for (const m of ms) for (const [id, me, them] of [[m.h, m.hp, m.ap], [m.a, m.ap, m.hp]]) {
+      const k = mgrAt(s.byId[id], wk);
+      if (m.win === id && me < med) { add(lucky, k, 1); add(luckBy, k, med - me); }
+      if (m.win !== id && m.win !== 0 && me > med) { add(unlucky, k, 1); add(unluckBy, k, me - med); }
+    }
+  }
+  // Blunders: losses (any week) where a benched player alone outscored the margin
+  for (const m of s.played.filter((m) => m.a)) for (const [id, lost] of [[m.h, m.win === m.a], [m.a, m.win === m.h]]) {
+    if (!lost) continue;
+    const bench = s.spans(m.wk).flatMap((sp) => ((s.lineups[sp] || {})[id] || []).filter((q) => q.slot === "BN"));
+    const margin = Math.abs(m.hp - m.ap), best = Math.max(0, ...bench.map((q) => q.pts));
+    if (best > margin) { add(blunder, mgrAt(s.byId[id], m.wk), 1); add(blunderBy, mgrAt(s.byId[id], m.wk), best - margin); }
+  }
+  top("blackbeard", lucky, (v, k) => `${v} win${v === 1 ? "" : "s"} with a below-median score, ${f1(luckBy[k])} pts under in all`, luckBy);
+  top("bonclay", unlucky, (v, k) => `${v} loss${v === 1 ? "" : "es"} with an above-median score, ${f1(unluckBy[k])} pts over in all`, unluckBy);
+  top("bellamy", blunder, (v, k) => `${v} loss${v === 1 ? "" : "es"} a benched player could have flipped, by ${f1(blunderBy[k])} pts in all`, blunderBy);
+  // Marco: Laboon change over the season
+  const climb = {};
+  for (const [k, hs] of Object.entries(ELO.hist)) { const h = hs.filter((x) => x.y === y); if (h.length) climb[k] = h[h.length - 1].r - h[0].pre; }
+  top("marco", climb, (v) => `+${Math.round(v)} Laboon`);
+  const mow = {}, mowPts = {}; for (const x of mowWeeks(s)) if (x.k !== "nomanager") { mow[x.k] = (mow[x.k] || 0) + 1; mowPts[x.k] = (mowPts[x.k] || 0) + x.p; }
+  top("rayleigh", mow, (v, k) => `${v} week${v === 1 ? "" : "s"} as Manager of the Week, ${f1(mowPts[k])} pts in them`, mowPts);
+  return (MAW[y] = out);
+}
+const mgrAwardsOf = (k) => D.seasons.filter((s) => s.done).flatMap((s) => { const a = seasonMgrAwards(s); return MGR_AWARDS.filter(([key]) => a[key] && a[key].ks.includes(k)).map(([key, e, nm, cat]) => ({ key, e, nm, cat, y: s.year, stat: a[key].stat })); });
+
+// The top five behind an award, folded away under its card
+const topFive = (list, who, sub = () => "") => (list && list.length > 1 ? `<details class="top5"><summary>Top ${list.length}</summary><ol>${list.map((r, i) => `<li${i ? "" : ' class="win"'}><span>${who(r)}${r.sc != null ? ` <span class="muted sc">(${r.sc})</span>` : ""}</span><small class="muted">${sub(r)}${r.stat.replace(/ · .*$/, "")}</small></li>`).join("")}</ol></details>` : "");
+function awardsView(kind) {
+  const ys = D.seasons.filter((s) => s.done || s.played.length).map((s) => s.year).reverse();
+  const y = ys.includes(+state.awYear) ? +state.awYear : ys[0];
+  const s = S[y], mgr = kind === "m";
+  const bar = `<div class="weekbar" style="margin:0">${ys.map((yy) => `<button data-awyear="${yy}" aria-current="${yy === y}">${yy}</button>`).join("")}</div>`;
+  let cards;
+  if (mgr) { const ma = seasonMgrAwards(s);
+    cards = MGR_AWARDS.filter(([k]) => ma[k]).map(([k, e, nm, cat, why]) => `<div class="box award${k === "bellamy" ? " shame" : ""}" title="${esc(why)}"><span class="awtro">${trophy(k, 1)}</span><div class="k">${e} ${awLink(k)} <span class="muted">· ${cat}</span></div><div class="who">${ma[k].ks.map((m) => `${mbadge(m, 1)} <button class="mlink" data-go="mgr-${m}">${mgrName(m)}</button>`).join(" ")}</div><small>${ma[k].stat}</small>${topFive(ma[k].top5, (r) => `${mbadge(r.k, 1)} <button class="mlink" data-go="mgr-${r.k}">${mgrName(r.k)}</button>`)}</div>`).join(""); }
+  else { const a = seasonAwards(s);
+    cards = AWARDS.filter(([k]) => a[k]).map(([k, e, nm, cat, why]) => { const x = a[k];
+      return `<div class="box award${k === "ace" || k === "buggy" || k === "foxy" ? " shame" : k === "king" || k === "onepiece" ? " top" : ""}" title="${esc(why)}"><span class="awtro">${trophy(k, 1)}</span><div class="k">${e} ${awLink(k)} <span class="muted">· ${cat}</span></div><div class="who">${posTag(x.p.pos)}${pn(x.p.n)}</div><small class="muted">${k === "foxy" ? "Dropped by " : ""}${badge(x.t, 1)} ${esc(x.t.name)} · ${mgrName(x.t.mgr)}</small><small>${x.stat}</small>${topFive(x.top5, (r) => `${posTag(r.p.pos)}${pn(r.p.n)}`, (r) => `${esc(r.t.name)} · `)}</div>`; }).join(""); }
+  const list = mgr ? MGR_AWARDS : AWARDS;
+  return `<div class="vhead"><div><div class="eyebrow">${s.done ? `Buckaroo Bowl ${roman(y - D.firstYear + 1)} · ${y}` : `${y} · so far`}</div><h2>${mgr ? "Manager" : "Player"} Awards</h2><p>${mgr ? "The things a title doesn't measure, named for the Strawhats' friends and foes." : "The season's best (and worst) players, named for the Strawhats and friends."} ${s.done ? "" : "The season isn't over, so these are the leaders so far."}</p></div>${bar}</div>
+  <div class="awgrid">${cards || `<p class="muted">Nothing to award yet.</p>`}</div>
+  <section><h3>How They're Decided</h3><div class="box rec"><ol class="swing">${list.map(([k, e, nm, cat, why]) => `<li><span>${e} <b>${awLink(k)}</b> <span class="muted">· ${cat}</span><small class="ctx sub">${esc(why)}</small></span></li>`).join("")}</ol></div>
+  <p class="note">${mgr ? "Luck and blunders count regular-season weeks (blunders count playoffs too). Every award has one winner; a tie on a count goes to the bigger margin." : "Points count only in weeks a lineup played a game, playoffs and consolation games included. The team shown is the one that has him now (or had him last that season); for Foxy, it's the team that dropped him."}</p>${mgr ? "" : `<p class="note">Every game's ${OW.bounty[0]} ${owLink("bounty", "Bounty Board")}, presented by ${owLink("baratie", "the Baratie")} ${OW.baratie[0]}, is graded too: ${OW.gear5[0]} ${owLink("gear5")} and ${OW.seastone[0]} ${owLink("seastone")}.</p>`}</section>`;
+}
+
+// ---------- Award pages: one wiki-style article per award, with every winner ----------
+const AW_NAMED = {
+  king: "Named for the title Luffy has chased since the first chapter: King of the Pirates, last held by Gol D. Roger.",
+  onepiece: "Named for Gol D. Roger's treasure, the prize waiting at the end of the Grand Line.",
+  nami: "Named for the Strawhats' navigator. She steers the ship; a quarterback steers the offense.",
+  sanji: "Named for the Strawhats' cook, who fights only with his legs.",
+  zoro: "Named for the Strawhats' swordsman, whose famously bad sense of direction makes him an interesting choice for a route runner.",
+  franky: "Named for the Strawhats' cyborg shipwright, built like a tank.",
+  usopp: "Named for the Strawhats' sniper, deadly accurate from long range.",
+  jinbe: "Named for the Strawhats' helmsman, a Fish-Man Karate master and the crew's wall.",
+  robin: "Named for the Strawhats' archaeologist, who digs up what history buried.",
+  sunny: "Named for the Thousand Sunny, the ship Franky built to replace the Going Merry: the upgrade you trade for.",
+  merry: "Named for the Going Merry, the Strawhats' first ship: small, humble, never built for the Grand Line, and it carried its crew further than anyone thought it could. The late-round pick that does the same.",
+  chopper: "Named for the Strawhats' doctor, who gets people back on their feet.",
+  brook: "Named for the Strawhats' musician, a skeleton who waited decades on his own, like points left on a bench.",
+  buggy: "Named for Buggy the Clown, who keeps rising in rank without ever quite earning it.",
+  ace: "Named for Portgas D. Ace. Around the league, a zero is a donut, and a donut is an Ace.",
+  foxy: "Named for Foxy the Silver Fox, whose Davy Back Fights let him walk off with another crew's members: the player you sent to Impel Down (the waiver wire) whom someone else broke out.",
+  karoo: "Named for Karoo, Princess Vivi's loyal super spot-billed duck, the fastest runner in the Alabasta desert, who shows up when it counts.",
+  vegapunk: "Named for Dr. Vegapunk, the world's greatest scientist, who plans everything years ahead.",
+  wapol: "Named for Wapol, the king of Drum Island whose Devil Fruit lets him eat anything, including what everyone else threw away.",
+  doflamingo: "Named for Donquixote Doflamingo, the underworld broker who deals in everything.",
+  blackbeard: "Named for Marshall D. Teach, who keeps stumbling into power other people earned.",
+  bonclay: "Named for Mr. 2 Bon Clay, who gives everything for his friends and gets nothing back.",
+  bellamy: "Named for Bellamy the Hyena, who picks the wrong fight every time.",
+  marco: "Named for Marco the Phoenix, who rises from the flames.",
+  rayleigh: "Named for Silvers Rayleigh, the Dark King: the Pirate King's right hand, who coats ships for the deep at Sabaody and taught a captain how to win. The week's best-run team is his.",
+};
+const AW_DEF = {
+  king: "the player who scores the most fantasy points as a starter over the whole season, playoffs included",
+  onepiece: "the player who scores the most for the champion in the Buckaroo Bowl",
+  nami: "the quarterback who scores the most points as a starter", sanji: "the running back who scores the most points as a starter",
+  zoro: "the wide receiver who scores the most points as a starter", franky: "the tight end who scores the most points as a starter",
+  usopp: "the kicker who scores the most points as a starter", jinbe: "the defense that scores the most points as a starter",
+  robin: "the player who scores the most for the team that picked him up off the wire",
+  sunny: "the player who scores the most for the team that traded for him",
+  merry: "the late-round pick (round 8 or later, not a kicker or defense) worth the most to the team that drafted him: his own points as a starter while he stayed, plus what his trade return scored for that team if it traded him",
+  chopper: "the player with the biggest jump in points per start from the first half of the season to the second",
+  brook: "the player who scores the most points while sitting on a bench",
+  buggy: "the early-round pick who finishes furthest below where he was drafted",
+  ace: "the starter whose zero hurt the most: the highest-projected player to score nothing (or less) in a loss",
+  foxy: "the player who scores the most for other teams after being dropped; the award is charged to the team that dropped him",
+  karoo: "the player named Karoo's Player of the Week, the league's top-scoring starter in a week, the most times",
+  vegapunk: "the manager whose draft picks score the most for him", wapol: "the manager who gets the most out of the waiver wire",
+  doflamingo: "the manager who comes out furthest ahead on trades",
+  blackbeard: "the manager who wins the most games he had no business winning, with a score below that week's median",
+  bonclay: "the manager who loses the most games he should have won, with a score above that week's median",
+  bellamy: "the manager who loses the most games with the answer sitting on his bench",
+  marco: "the manager whose Laboon rating climbs the most over the season",
+  rayleigh: "the manager named Rayleigh's Manager of the Week, the week's top score in the regular season, the most times",
+};
+const awInfo = (k) => { const a = AWARDS.find((x) => x[0] === k); if (a) return { k, e: a[1], nm: a[2], cat: a[3], why: a[4], mgr: false }; const m = MGR_AWARDS.find((x) => x[0] === k); return m && { k, e: m[1], nm: m[2], cat: m[3], why: m[4], mgr: true }; };
+// "the Pirate King" but "The One Piece" (its name already has the article)
+const theAw = (k) => (/^The /.test(awInfo(k).nm) ? awLink(k) : `the ${awLink(k)}`);
+const awLink = (k, label) => `<button class="mlink awl" data-go="aw-${k}">${label ?? awInfo(k).nm}</button>`;
+// ---------- Trophies: a statue per award (SVG), on award pages, award cards and trophy cases ----------
+// Symbols only, never the characters; only the Buckaroo Bowl is gold, the awards are silver and the busts and blunders bronze
+const trDefs = (id, metal) => {
+  const M = metal === "bronze" ? ["#ffd9b0", "#c98a4b", "#7a4a1f", "#4a2a10"] : metal === "silver" ? ["#ffffff", "#d4d9e0", "#8c95a1", "#4b525c"] : ["#fff6c8", "#f2c94c", "#b8862b", "#6e4a12"];
+  return `<defs>
+  <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset=".35" stop-color="${M[1]}"/><stop offset=".7" stop-color="${M[2]}"/><stop offset="1" stop-color="${M[3]}"/></linearGradient>
+  <linearGradient id="v${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset=".5" stop-color="${M[1]}"/><stop offset="1" stop-color="${M[2]}"/></linearGradient>
+  <linearGradient id="m${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset="1" stop-color="#141418"/></linearGradient>
+  <radialGradient id="glow${id}" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="${metal === "bronze" ? "#ff9a4a" : "#ffd75a"}" stop-opacity=".35"/><stop offset="1" stop-color="#ffd75a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="p${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M[1]}"/><stop offset="1" stop-color="${M[2]}"/></linearGradient>
+</defs>`;
+};
+// Pedestal: two marble steps and a nameplate (left blank on small trophies)
+const TR_FIT = ' textLength="98" lengthAdjust="spacingAndGlyphs"';
+const trPed = (id, name, sub) => `
+  <ellipse cx="120" cy="${312}" rx="92" ry="7" fill="#000" opacity=".35"/>
+  <path d="M44 262h152l10 46H34z" fill="url(#m${id})"/>
+  <path d="M58 238h124l8 26H50z" fill="url(#m${id})"/><rect x="50" y="262" width="140" height="2" fill="#55555c"/>
+  <rect x="34" y="306" width="172" height="3" fill="#0b0b0d"/>
+  <rect x="66" y="270" width="108" height="30" rx="3" fill="url(#p${id})" stroke="#00000055"/>
+  ${name ? `<text x="120" y="284" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" fill="#3b2608" letter-spacing=".5"${name.length > 13 ? TR_FIT : ""}>${name}</text>
+  <text x="120" y="295" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#3b2608" letter-spacing="1.2"${sub.length > 16 ? TR_FIT : ""}>${sub.toUpperCase()}</text>` : ""}`;
+const trShine = (d) => `<path d="${d}" fill="#fff" opacity=".35"/>`;
+const trCup = (id) => `
+  <path d="M86 150c-26 0-30-40-6-42h10M154 150c26 0 30-40 6-42h-10" fill="none" stroke="url(#g${id})" stroke-width="7"/>
+  <path d="M80 100h80c0 54-16 78-40 82-24-4-40-28-40-82z" fill="url(#g${id})"/>
+  ${trShine("M90 106h8c0 30 6 50 16 64-14-6-23-30-24-64z")}
+  <rect x="112" y="182" width="16" height="26" fill="url(#v${id})"/><path d="M92 208h56l6 30H86z" fill="url(#g${id})"/>`;
+
+const TROPHY = {
+  king: { art: (i) => `${trCup(i)}
+    <path d="M86 98l6-40 16 22 12-30 12 30 16-22 6 40z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1"/>
+    <circle cx="92" cy="56" r="4" fill="url(#g${i})"/><circle cx="120" cy="46" r="5" fill="url(#g${i})"/><circle cx="148" cy="56" r="4" fill="url(#g${i})"/>
+    <circle cx="120" cy="88" r="6" fill="#d7263d" stroke="#fff6" /><circle cx="101" cy="90" r="4" fill="#2e86de"/><circle cx="139" cy="90" r="4" fill="#2e86de"/>
+    <text x="120" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#6e4a12" opacity=".6">★</text>` },
+  onepiece: { art: (i) => `
+    ${[...Array(9)].map((_, k) => `<path d="M120 150L${120 + 110 * Math.cos(-Math.PI * (k + 1) / 10)} ${150 + 110 * Math.sin(-Math.PI * (k + 1) / 10)}" stroke="#ffd75a" stroke-width="3" opacity=".25"/>`).join("")}
+    <path d="M70 150L84 104Q120 84 156 104L170 150z" fill="url(#g${i})"/><path d="M80 146L90 112Q120 96 150 112L160 146z" fill="#3b2608"/>
+    <rect x="70" y="150" width="100" height="70" rx="4" fill="url(#g${i})"/>
+    <rect x="70" y="160" width="100" height="6" fill="#6e4a12" opacity=".45"/><rect x="70" y="200" width="100" height="6" fill="#6e4a12" opacity=".45"/>
+    <rect x="113" y="168" width="14" height="18" rx="2" fill="#6e4a12"/><circle cx="120" cy="175" r="3" fill="#fff6c8"/>
+    
+    <path d="M100 142l8-12 8 12-8 10z" fill="#5ad1ff"/><path d="M122 140l10-14 10 14-10 12z" fill="#ff5a7a"/><circle cx="90" cy="146" r="6" fill="#fff6c8"/><circle cx="150" cy="146" r="6" fill="url(#g${i})"/><path d="M134 148l6-8 6 8-6 6z" fill="#7dff9a"/>
+    <path d="M88 220h64l8 18H80z" fill="url(#g${i})"/>
+    ${trShine("M76 172h8v40h-8z")}` },
+  nami: { art: (i) => `
+    <circle cx="120" cy="96" r="46" fill="none" stroke="url(#g${i})" stroke-width="8"/>
+    <circle cx="120" cy="96" r="36" fill="#1c2a3a" opacity=".85"/>
+    <path d="M120 62l7 27 27 7-27 7-7 27-7-27-27-7 27-7z" fill="url(#g${i})"/><path d="M120 62l7 27-7 7z" fill="#d7263d"/>
+    <path d="M100 76l14 14-6 6zM140 116l-14-14 6-6z" fill="url(#g${i})" opacity=".8"/>
+    <circle cx="120" cy="96" r="4" fill="#fff6c8"/>
+    <path d="M114 142h12l4 70h-20z" fill="url(#v${i})"/>
+    <path d="M90 236q30-28 60 0z" fill="url(#g${i})"/><path d="M84 212h72l6 26H78z" fill="url(#g${i})"/>
+    <circle cx="84" cy="200" r="12" fill="#ff8a1f"/><path d="M84 188q6-8 14-6-6 8-14 6z" fill="#3fae4a"/>
+    <circle cx="160" cy="203" r="9" fill="#ff8a1f"/><path d="M160 194q5-6 11-4-5 6-11 4z" fill="#3fae4a"/>
+    ${trShine("M84 76a40 40 0 0 1 22-20l2 6a34 34 0 0 0-18 18z")}` },
+  zoro: { art: (i) => `
+    ${[-24, 0, 24].map((a) => `<g transform="rotate(${a} 120 196)">
+      <path d="M116 92h8v100l-4 10-4-10z" fill="#e8ecf2" stroke="#9aa3ad" stroke-width="1"/><path d="M120 92v104" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+      <rect x="104" y="85" width="32" height="7" rx="3" fill="url(#g${i})"/>
+      <rect x="115" y="48" width="10" height="37" fill="${a === 0 ? "#f4f4f4" : a < 0 ? "#2b2b33" : "#b3203a"}"/>
+      ${[0, 1, 2, 3].map((k) => `<path d="M115 ${52 + 8 * k}l10 4-10 4" stroke="url(#g${i})" stroke-width="1.5" fill="none"/>`).join("")}
+      <rect x="114" y="42" width="12" height="7" rx="2" fill="url(#g${i})"/></g>`).join("")}
+    <path d="M70 204q50-52 100 0-50 52-100 0z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
+    <path d="M84 186q36-26 72 0" stroke="#6e4a12" stroke-width="2" fill="none" opacity=".5"/>
+    <path d="M100 204h40M106 199v10M113 199v10M120 199v10M127 199v10M134 199v10" stroke="#6e4a12" stroke-width="2.2"/>
+    ${trShine("M80 200q16-24 44-30-24 10-36 32z")}
+    <path d="M112 226h16v6h-16z" fill="url(#v${i})"/><path d="M90 230h60l4 8H86z" fill="url(#g${i})"/>` },
+  usopp: { art: (i) => `
+    <circle cx="120" cy="92" r="50" fill="url(#g${i})"/><circle cx="120" cy="92" r="38" fill="#b3203a"/><circle cx="120" cy="92" r="26" fill="url(#g${i})"/><circle cx="120" cy="92" r="14" fill="#b3203a"/><circle cx="120" cy="92" r="5" fill="url(#g${i})"/>
+    <circle cx="120" cy="92" r="2.6" fill="#2a160a"/><path d="M60 148L120 92" stroke="#6e4a12" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M60 148l-11 1 5-9zM66 142l-11 1 5-9zM60 148l-1 11 9-5zM66 142l-1 11 9-5z" fill="#d7263d"/>
+    <path d="M120 236v-50M120 186l-24-40M120 186l24-40" stroke="url(#v${i})" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M96 146q24 30 48 0" stroke="#5b3b1a" stroke-width="3" fill="none"/>
+    <path d="M92 220h56l6 18H86z" fill="url(#g${i})"/>
+    ${trShine("M86 70a40 40 0 0 1 20-18l3 5a34 34 0 0 0-17 15z")}` },
+  sanji: { art: (i) => `
+    <path d="M150 58q-46 4-66 40-14 26 2 54" fill="none" stroke="#ff7a1a" stroke-width="22" stroke-linecap="round" opacity=".45"/>
+    <path d="M144 66q-36 6-52 34-10 20 0 40" fill="none" stroke="#ffd04a" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+    <path d="M108 206l-4-52 30-84 18 8-26 80 2 48z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1"/>
+    <path d="M132 72l6-18q6-12 18-10l26 8q10 4 6 12t-14 6l-22-4-4 12z" fill="#2a2a30" stroke="url(#g${i})" stroke-width="2.5"/>
+    <path d="M138 56l42 12" stroke="url(#g${i})" stroke-width="1.5" opacity=".8"/>
+    ${trShine("M110 150l26-74 4 2-26 74z")}
+    <path d="M92 206h56l6 32H86z" fill="url(#g${i})"/>` },
+  franky: { art: (i) => `
+    <circle cx="120" cy="100" r="48" fill="url(#g${i})"/>
+    ${[...Array(12)].map((_, k) => `<rect x="112" y="44" width="16" height="16" rx="2" fill="url(#g${i})" transform="rotate(${k * 30} 120 100)"/>`).join("")}
+    <circle cx="120" cy="100" r="30" fill="#2a2a30"/><circle cx="120" cy="100" r="22" fill="url(#g${i})"/>
+    <g transform="rotate(-40 120 100)"><rect x="114" y="62" width="12" height="76" rx="3" fill="#e8ecf2" stroke="#8c95a1"/><path d="M106 54h28v14h-8v-6h-12v6h-8z" fill="#e8ecf2" stroke="#8c95a1"/><circle cx="120" cy="132" r="3" fill="#8c95a1"/></g>
+    <g transform="rotate(40 120 100)"><rect x="116" y="70" width="8" height="68" rx="2" fill="#7a3a12"/><rect x="102" y="58" width="36" height="16" rx="3" fill="#cfd5dc" stroke="#8c95a1"/></g>
+    <path d="M112 148h16v62h-16z" fill="url(#v${i})"/><path d="M90 210h60l6 28H84z" fill="url(#g${i})"/>` },
+  jinbe: { art: (i) => `
+    <path d="M76 64h88v62q0 52-44 74-44-22-44-74z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
+    <path d="M84 72h72v54q0 44-36 64-36-20-36-64z" fill="#123a5c"/>
+    <path d="M86 150q14-40 44-40 24 0 24 22-10-12-22-8 10 6 8 18-10-12-24-8-14 6-30 16z" fill="#4fb3ff"/>
+    <path d="M86 150q14-40 44-40" stroke="#e8f6ff" stroke-width="3" fill="none"/>
+    <path d="M90 170q30-14 60 0" stroke="#4fb3ff" stroke-width="5" fill="none" opacity=".7"/>
+    <path d="M112 200h16v12h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>
+    ${trShine("M82 70h6v54q0 30 12 48-18-14-18-48z")}` },
+  robin: { art: (i) => `
+    <path d="M70 92q26-12 50 4 24-16 50-4v74q-26-10-50 4-24-14-50-4z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
+    <path d="M78 96q20-8 38 4v62q-18-10-38-4zM162 96q-20-8-38 4v62q18-10 38-4z" fill="#fbf1d6"/>
+    ${[0, 1, 2, 3, 4].map((k) => `<path d="M84 ${110 + 10 * k}q12-4 26 2M130 ${112 + 10 * k}q12-6 26-2" stroke="#b8a77a" stroke-width="1.5" fill="none"/>`).join("")}
+    <path d="M144 100l6 22-8-4-8 4 6-22" fill="#d7263d" opacity=".85"/>
+    <path d="M118 100v66" stroke="#6e4a12" stroke-width="2"/>
+    <path d="M98 166h44l-6 20h-32z" fill="url(#g${i})"/><path d="M112 186h16v26h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>
+    ${[[84, 70], [104, 58], [138, 60], [156, 74]].map(([x, y]) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-5" rx="3" ry="5" fill="#ff8fb8" transform="rotate(${a})"/>`).join("")}<circle r="2.2" fill="#ffd75a"/></g>`).join("")}` },
+  // Thousand Sunny: the Going Merry's bigger successor, in profile like her: two masts, a full main sail with a football,
+  // a raised stern and the lion-sun figurehead at the bow, riding a wave
+  sunny: { art: (i) => `<g transform="translate(-12 0)">
+    <path d="M118 30v10" stroke="#4b525c" stroke-width="2"/><path d="M118 30l20 5-20 5z" fill="#d6452f"/>
+    <path d="M118 40v112" stroke="#4b525c" stroke-width="4"/><path d="M160 74v78" stroke="#4b525c" stroke-width="3"/>
+    <path d="M110 50h16v8h-16z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/>
+    <path d="M82 64q36-12 72 0l5 62q-41 9-82 0z" fill="#fbf1d6" stroke="#b8a77a" stroke-width="1.5"/>
+    <path d="M88 74q30-8 60 0M86 116q32 6 66 0" stroke="#e3d6b0" stroke-width="1" fill="none"/>
+    <g transform="rotate(-18 118 96)"><path d="M98 96q20-14 40 0-20 14-40 0z" fill="#8b4a22" stroke="#4a2a10" stroke-width="1"/><path d="M111 96h14" stroke="#fbf1d6" stroke-width="1.6"/>${[113, 118, 123].map((x) => `<path d="M${x} 92v8" stroke="#fbf1d6" stroke-width="1.3"/>`).join("")}</g>
+    <path d="M150 86q16-4 30 4l2 32q-16 4-32 0z" fill="#fbf1d6" stroke="#b8a77a" stroke-width="1.3"/>
+    <path d="M40 152v-34h34v34z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/><path d="M36 118h42" stroke="#4b525c" stroke-width="2"/>
+    ${[46, 57].map((x) => `<rect x="${x}" y="126" width="8" height="8" rx="1" fill="#2a2a30" opacity=".55"/>`).join("")}
+    <path d="M34 152h160q8 0 8 7-12 28-46 30H82q-38-2-48-30 0-7 0-7z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.5"/>
+    <path d="M40 165h156" stroke="#4b525c" stroke-width="1" opacity=".45"/>${[62, 86, 110, 134, 158].map((x) => `<circle cx="${x}" cy="172" r="2.4" fill="#4b525c" opacity=".5"/>`).join("")}
+    <path d="M196 152q8-10 10-20" stroke="#4b525c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${[...Array(16)].map((_, k) => { const a = (k * Math.PI) / 8; return `<path d="M${212 + 12 * Math.cos(a)} ${120 + 12 * Math.sin(a)}L${212 + (k % 2 ? 19 : 23) * Math.cos(a)} ${120 + (k % 2 ? 19 : 23) * Math.sin(a)}" stroke="url(#g${i})" stroke-width="${k % 2 ? 2.5 : 4}" stroke-linecap="round"/>`; }).join("")}
+    <circle cx="212" cy="120" r="13" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/>
+    <path d="M206 117a2 2 0 0 0 4 0M214 117a2 2 0 0 0 4 0M206 125q6 5 12 0" stroke="#4b525c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M30 196q21-10 42 0t42 0 42 0 42 0" stroke="#4fb3ff" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    <path d="M112 200h16v12h-16z" fill="url(#v${i})"/><path d="M88 212h64l6 26H82z" fill="url(#g${i})"/>` },
+
+  // Going Merry: the little caravel herself, in profile: her ram figurehead at the bow, the stern cabin, a full sail with a
+  // football on it, the crow's nest and a pennant, riding a wave
+  merry: { art: (i) => `<g transform="translate(-9 0)">
+    <path d="M124 40v12" stroke="#4b525c" stroke-width="2"/><path d="M124 40l18 5-18 5z" fill="#d6452f"/>
+    <path d="M124 52v100" stroke="#4b525c" stroke-width="3.5"/>
+    <path d="M116 62h16v8h-16z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/>
+    <path d="M94 76q30-10 60 0l4 52q-34 8-68 0z" fill="#fbf1d6" stroke="#b8a77a" stroke-width="1.5"/>
+    <path d="M100 84q24-7 48 0M98 118q28 6 56 0" stroke="#e3d6b0" stroke-width="1" fill="none"/>
+    <g transform="rotate(-18 124 102)"><path d="M108 102q16-12 32 0-16 12-32 0z" fill="#8b4a22" stroke="#4a2a10" stroke-width="1"/><path d="M118 102h12" stroke="#fbf1d6" stroke-width="1.5"/>${[120, 124, 128].map((x) => `<path d="M${x} 99v6" stroke="#fbf1d6" stroke-width="1.2"/>`).join("")}</g>
+    <path d="M58 150h-2v-24h26v24z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/><rect x="62" y="132" width="7" height="7" rx="1" fill="#2a2a30" opacity=".55"/><rect x="72" y="132" width="7" height="7" rx="1" fill="#2a2a30" opacity=".55"/>
+    <path d="M52 150h132q6 0 6 6-10 26-40 28H92q-30-2-40-28 0-6 0-6z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.5"/>
+    <path d="M58 162h124" stroke="#4b525c" stroke-width="1" opacity=".45"/>${[78, 98, 118, 138, 158].map((x) => `<circle cx="${x}" cy="168" r="2.2" fill="#4b525c" opacity=".5"/>`).join("")}
+    <path d="M184 150q8-10 10-22" stroke="#4b525c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="196" cy="123" r="11" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/>
+    <path d="M188 116c-8-8-16 0-11 7 4 4 8 0 5-3M204 116c8-8 16 0 11 7-4 4-8 0-5-3" fill="none" stroke="url(#v${i})" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="192.5" cy="123" r="1.5" fill="#2a2a30"/><circle cx="199.5" cy="123" r="1.5" fill="#2a2a30"/><path d="M193 129q3 2 6 0" stroke="#2a2a30" stroke-width="1.2" fill="none"/>
+    <path d="M44 190q19-10 38 0t38 0 38 0 38 0" stroke="#4fb3ff" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    <path d="M112 196h16v16h-16z" fill="url(#v${i})"/><path d="M88 212h64l6 26H82z" fill="url(#g${i})"/>` },
+  chopper: { art: (i) => `
+    <path d="M120 54v-18M120 46l-12-12M120 40l12-10" stroke="url(#v${i})" stroke-width="5" stroke-linecap="round" fill="none" transform="translate(-26 18) rotate(-20 120 54)"/>
+    <path d="M120 54v-18M120 46l12-12M120 40l-12-10" stroke="url(#v${i})" stroke-width="5" stroke-linecap="round" fill="none" transform="translate(26 18) rotate(20 120 54)"/>
+    <path d="M120 186c-60-36-64-82-40-100 18-12 34-2 40 12 6-14 22-24 40-12 24 18 20 64-40 100z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
+    <path d="M110 104h20v18h18v20h-18v18h-20v-18H92v-20h18z" fill="#fff" stroke="#d7263d" stroke-width="2"/>
+    <path d="M70 150l18-14 10 10 18-20" stroke="#4cd964" stroke-width="4" fill="none" stroke-linecap="round" opacity=".0"/>
+    <path d="M112 184h16v28h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>
+    ${trShine("M86 96c8-10 20-10 26 0-10-4-18-2-26 8z")}` },
+  brook: { art: (i) => `
+    <g transform="rotate(-14 120 140)">
+      <rect x="116" y="30" width="8" height="70" fill="#2a160a"/><path d="M114 22q6-8 12 0v10h-12z" fill="url(#g${i})"/>
+      <path d="M120 96c-24 0-30 16-22 30-12 6-16 22-10 36 8 20 56 20 64 0 6-14 2-30-10-36 8-14 2-30-22-30z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
+      <path d="M108 124q-6 4 0 8M132 124q6 4 0 8" stroke="#2a160a" stroke-width="3" fill="none"/>
+      <path d="M116 100v76M120 100v76M124 100v76" stroke="#fff6c8" stroke-width=".8" opacity=".8"/><rect x="110" y="152" width="20" height="5" fill="#2a160a"/>
+    </g>
+    <path d="M64 64l120 110" stroke="#2a160a" stroke-width="3"/><path d="M64 64l120 110" stroke="#fff6c8" stroke-width="1" opacity=".6" transform="translate(2 -2)"/>
+    <text x="160" y="72" font-size="22" fill="url(#g${i})">♪</text><text x="62" y="120" font-size="18" fill="url(#g${i})">♫</text>
+    <path d="M92 212h56l6 26H86z" fill="url(#g${i})"/><path d="M112 192h16v20h-16z" fill="url(#v${i})"/>` },
+  ace: { metal: "bronze", art: (i) => `
+    <path d="M88 120q-10-40 18-70 0 26 14 34 4-22 22-34-6 30 10 44 10 14 0 30z" fill="#ff7a1a" opacity=".85"/>
+    <path d="M100 120q-4-26 14-44 2 18 12 24 6-12 16-18-2 22 6 32z" fill="#ffd04a"/>
+    <circle cx="120" cy="150" r="48" fill="url(#g${i})" stroke="#4a2a10" stroke-width="1.5"/>
+    <path d="M78 138q8-30 42-32 34 2 42 32-8 10-16 2-6 10-14 2-6 8-12 0-6 8-14 0-8 8-14-2-8 6-14-2z" fill="#ff8fb8"/>
+    <circle cx="120" cy="150" r="17" fill="#141418" stroke="#4a2a10" stroke-width="2"/>
+    ${[[98, 124, 20], [138, 120, -30], [110, 114, 70], [148, 134, 10], [92, 138, -50]].map(([x, y, a]) => `<rect x="${x}" y="${y}" width="8" height="3" rx="1.5" fill="${["#4fb3ff", "#ffd04a", "#fff", "#4cd964", "#b58cff"][x % 5]}" transform="rotate(${a} ${x} ${y})"/>`).join("")}
+    <path d="M112 198h16v14h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  vegapunk: { art: (i) => `
+    <path d="M106 40h28v8h-4v44l38 84q6 16-10 18H82q-16-2-10-18l38-84V48h-4z" fill="#cfe9ff" opacity=".35" stroke="url(#g${i})" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M94 132h52l22 46q4 10-8 12H80q-12-2-8-12z" fill="#4cd964" opacity=".85"/>
+    <circle cx="104" cy="164" r="6" fill="#d9ffe0" opacity=".8"/><circle cx="128" cy="150" r="4" fill="#d9ffe0" opacity=".8"/><circle cx="140" cy="172" r="5" fill="#d9ffe0" opacity=".8"/>
+    <circle cx="124" cy="112" r="4" fill="#4cd964" opacity=".7"/><circle cx="116" cy="92" r="3" fill="#4cd964" opacity=".6"/><circle cx="128" cy="70" r="5" fill="#4cd964" opacity=".5"/>
+    <path d="M114 50v38" stroke="#fff" stroke-width="2" opacity=".6"/>
+    <path d="M90 212h60l6 26H84z" fill="url(#g${i})"/><path d="M80 192h80v20H80z" fill="url(#v${i})"/>` },
+  wapol: { art: (i) => `
+    <ellipse cx="120" cy="170" rx="70" ry="12" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1"/>
+    <path d="M60 166q0-76 60-78 60 2 60 78z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
+    <circle cx="120" cy="82" r="8" fill="url(#g${i})" stroke="#6e4a12"/>
+    ${trShine("M76 150q2-44 34-54-20 18-26 54z")}
+    <path d="M40 90v80M34 90v24q6 8 12 0V90M40 114v0" stroke="url(#v${i})" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M200 90q12 20 0 40v40" stroke="url(#v${i})" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M112 182h16v30h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  doflamingo: { art: (i) => `
+    <path d="M118 212V150M118 150l-10-22" stroke="url(#v${i})" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M118 176l16-14" stroke="url(#v${i})" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M96 112q-10 40 30 40 40-4 48-30-20 6-34-4-14-12-44-6z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1"/>
+    <path d="M110 120q30-4 50 6" stroke="#ff7ab0" stroke-width="5" fill="none" opacity=".75"/><path d="M110 132q26 0 46 6" stroke="#ff7ab0" stroke-width="4" fill="none" opacity=".6"/>
+    <path d="M100 114q-16-20 0-44 12-16 2-30" stroke="url(#v${i})" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="102" cy="40" r="10" fill="url(#g${i})"/><path d="M110 38q12 2 12 14l-6 4q-2-10-8-12z" fill="#2a160a"/>
+    <rect x="94" y="34" width="14" height="6" rx="3" fill="#ff7ab0"/>
+    <path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  blackbeard: { art: (i) => `
+    <path d="M150 40v120" stroke="#6e4a12" stroke-width="4"/><path d="M150 44q-30 10-60 0v48q30 10 60 0z" fill="#141418" stroke="url(#g${i})" stroke-width="2"/>
+    <circle cx="120" cy="64" r="9" fill="url(#g${i})"/><circle cx="116" cy="62" r="2" fill="#141418"/><circle cx="124" cy="62" r="2" fill="#141418"/><path d="M106 80l28-6M106 74l28 6" stroke="url(#g${i})" stroke-width="3"/>
+    <g transform="rotate(-12 96 160)"><rect x="70" y="134" width="50" height="50" rx="8" fill="url(#g${i})" stroke="#6e4a12"/>${[[84, 148], [106, 148], [95, 159], [84, 170], [106, 170]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#141418"/>`).join("")}</g>
+    <g transform="rotate(14 150 168)"><rect x="126" y="146" width="46" height="46" rx="8" fill="url(#g${i})" stroke="#6e4a12"/>${[[138, 158], [160, 158], [138, 180], [160, 180], [138, 169], [160, 169]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#141418"/>`).join("")}</g>
+    <path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  bonclay: { art: (i) => `
+    <path d="M70 186q50 18 100 0" stroke="#4fb3ff" stroke-width="4" fill="none" opacity=".7"/><path d="M80 196q40 12 80 0" stroke="#4fb3ff" stroke-width="3" fill="none" opacity=".5"/>
+    <path d="M78 150q8 32 50 32 36 0 46-28-18 8-34-4-10-8-12-24-4 24-50 24z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1"/>
+    <path d="M150 156q-20-30-6-20" fill="none"/><path d="M130 120q-2-30 -16-48-10-14 0-26 12-10 24 0" stroke="url(#v${i})" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M140 46l14 6-14 4z" fill="#ff8a1f"/><circle cx="134" cy="48" r="2" fill="#141418"/>
+    <path d="M100 152q20 0 30-14" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+    <text x="74" y="80" font-family="Georgia, serif" font-size="13" fill="#8c95a1" opacity=".9">✦</text>
+    <path d="M112 196h16v16h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  bellamy: { metal: "bronze", art: (i) => `
+    <path d="M120 142${[...Array(6)].map((_, k) => `l${k % 2 ? -26 : 26} 12`).join("")}" stroke="url(#v${i})" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(-13 0)"/>
+    <g transform="rotate(184 120 104)"><path d="M84 70h72c0 44-14 64-36 68-22-4-36-24-36-68z" fill="url(#g${i})"/><path d="M90 108c-20 0-24-28-4-30h8M150 108c20 0 24-28 4-30h-8" fill="none" stroke="url(#g${i})" stroke-width="6"/><path d="M98 138h44l4 8H94z" fill="url(#g${i})"/></g>
+    <text x="150" y="58" font-family="Georgia, serif" font-size="13" fill="#c98a4b" opacity=".85" transform="rotate(10 150 58)">boing</text>
+    <path d="M92 214h56l6 24H86z" fill="url(#g${i})"/>` },
+  marco: { art: (i) => `
+    ${[-1, 1].map((d) => `<g transform="translate(120 0) scale(${d} 1)">${[0, 1, 2, 3, 4].map((k) => `<path d="M6 ${118 - k * 6}q${30 + k * 8} ${-40 + k * 4} ${70 - k * 6} ${-60 + k * 14}q-${20 - k * 2} ${30} -${70 - k * 6} ${60 + k * 2}" fill="${k % 2 ? "#4fb3ff" : "#7ad7ff"}" opacity="${0.9 - k * 0.12}"/>`).join("")}</g>`).join("")}
+    <path d="M120 200V70M120 70l-16 20M120 70l16 20" stroke="url(#v${i})" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M110 120q10-36 10-60 4 24 14 40-6-6-12 0 6 12 0 22z" fill="#cfe9ff" opacity=".8"/>
+    <path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  // Foxy: a football carried off by a big silver-fox tail, with the Davy Back Fight's victory ribbon
+  foxy: { metal: "bronze", art: (i) => `
+    <path d="M128 200c34-6 58-30 60-66 2-30-14-58-40-74-16-10-34-12-48-6 20 2 36 12 44 28-14-8-30-8-40-2 22 4 38 18 42 38-12-8-28-8-38-2 20 6 34 22 34 42 0 18-6 32-14 42z" fill="url(#g${i})" stroke="#4a2a10" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M100 54c14-6 32-4 48 6 12 8 22 19 28 32-14-12-30-18-44-16 6-10-2-16-10-20-8-2-16-2-22-2z" fill="#f6efe6" stroke="#4a2a10" stroke-width="1"/>
+    <path d="M158 104q10 30-4 66M144 112q8 26-2 56" stroke="#4a2a10" stroke-width="1.2" fill="none" opacity=".45"/>
+    <g transform="rotate(-24 100 160)"><path d="M58 160q42-34 84 0-42 34-84 0z" fill="url(#g${i})" stroke="#4a2a10" stroke-width="1.5"/>
+      <path d="M86 160h28" stroke="#fff6e8" stroke-width="2.5"/>${[92, 98, 104, 110].map((x) => `<path d="M${x} 156v8" stroke="#fff6e8" stroke-width="2"/>`).join("")}
+      ${trShine("M70 154q20-14 40-14-22 4-36 18z")}</g>
+    <path d="M112 196h16v16h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  // Karoo: a racing duck's feather over the desert, a stopwatch for the week he was the fastest
+  karoo: { art: (i) => `
+    <path d="M70 196q24-18 50-10t50-6v16H70z" fill="#e9c98a" opacity=".55"/>
+    <g transform="rotate(24 120 120)"><path d="M120 34c26 22 30 74 4 128l-4 22-4-22c-26-54-22-106 4-128z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.5"/>
+      <path d="M120 40v150" stroke="#4b525c" stroke-width="2"/>${[0, 1, 2, 3, 4, 5].map((k) => `<path d="M120 ${66 + 16 * k}l-16 -10M120 ${66 + 16 * k}l16 -10" stroke="#4b525c" stroke-width="1" opacity=".6"/>`).join("")}
+      ${trShine("M114 54c-10 24-10 52-2 82-14-26-14-58 2-82z")}</g>
+    <circle cx="80" cy="84" r="20" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.5"/><circle cx="80" cy="84" r="14" fill="#f4f6fa"/>
+    <path d="M80 84v-10M80 84l7 4" stroke="#2a2a30" stroke-width="2" stroke-linecap="round"/><rect x="76" y="58" width="8" height="6" rx="1" fill="url(#v${i})"/>
+    <path d="M112 196h16v16h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  // Rayleigh: a ship sealed in a coating bubble, the way he readies a crew for the deep at Sabaody, with his round glasses on top
+  rayleigh: { art: (i) => `
+    <circle cx="120" cy="116" r="64" fill="#dfe7f2" fill-opacity=".18" stroke="url(#g${i})" stroke-width="3"/>
+    <circle cx="120" cy="116" r="57" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
+    <path d="M78 92q12-30 46-36" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M120 70v66" stroke="#4b525c" stroke-width="2.5"/>
+    <path d="M123 74q30 22 2 52z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/><path d="M117 82q-22 16-2 40z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/>
+    <path d="M120 70l12 4-12 4z" fill="#4b525c"/>
+    <path d="M84 136h72l-9 16H93z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.5"/><path d="M90 142h60" stroke="#4b525c" stroke-width="1" opacity=".5"/>
+    <path d="M70 160q25-8 50 0t50 0" stroke="#9fb2c8" stroke-width="2" fill="none" opacity=".6"/>
+    <circle cx="108" cy="50" r="9" fill="#e9eef5" fill-opacity=".35" stroke="#2a2a30" stroke-width="2.5"/><circle cx="132" cy="50" r="9" fill="#e9eef5" fill-opacity=".35" stroke="#2a2a30" stroke-width="2.5"/>
+    <path d="M117 49q3-3 6 0M99 48l-6-3M141 48l6-3" stroke="#2a2a30" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M112 180h16v32h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  buggy: { metal: "bronze", art: (i) => `<g transform="rotate(-9 120 220)">${trCup(i)}</g>
+    <path d="M128 112l-6 18 8 10-5 16 4 10" stroke="#2a160a" stroke-width="2.5" fill="none"/>
+    <circle cx="112" cy="138" r="14" fill="#e01b24"/><circle cx="107" cy="133" r="4" fill="#fff" opacity=".6"/>
+    <path d="M150 230l14-6 4 12z" fill="url(#g${i})" opacity=".9"/>
+    <text x="166" y="96" font-family="Georgia, serif" font-size="13" fill="#c98a4b" opacity=".8" transform="rotate(14 166 96)">honk</text>` },
+};
+// The Buckaroo Bowl: a gold Lombardi, the straw hat hooked over the ball's tip, the league flag on the plinth
+const trBall = (i, cx, cy, rot) => `<g transform="rotate(${rot} ${cx} ${cy})">
+  <path d="M${cx - 46} ${cy}q46-38 92 0-46 38-92 0z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
+  <path d="M${cx - 30} ${cy - 12}q30-12 60 0" stroke="#6e4a12" stroke-width="1.4" fill="none" opacity=".4"/>
+  <path d="M${cx - 16} ${cy - 4}h32${[-12, -6, 0, 6, 12].map((d) => `M${cx + d} ${cy - 8}v8`).join("")}" stroke="#fff6c8" stroke-width="2.2"/>
+  <path d="M${cx - 34} ${cy - 3}q12-11 30-14-14 5-24 16z" fill="#fff" opacity=".35"/></g>`;
+const trHat = (x, y, rot, sc = 1) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})">
+  <ellipse cx="0" cy="0" rx="46" ry="10" fill="#e8c46a" stroke="#a87b2a" stroke-width="1.5"/>
+  <path d="M-24 -1q0-30 24-30t24 30z" fill="#efcf7a" stroke="#a87b2a" stroke-width="1.5"/>
+  <path d="M-24 -2q24 7 48 0v-9q-24 7-48 0z" fill="#d7263d"/>
+  ${[-36, -24, -12, 0, 12, 24, 36].map((x) => `<path d="M${x} -5q2 5 0 10" stroke="#c49a45" stroke-width="1" fill="none" opacity=".7"/>`).join("")}
+  ${[-14, -5, 4, 13].map((x) => `<path d="M${x} -26q3 6 2 13" stroke="#c49a45" stroke-width="1" fill="none" opacity=".7"/>`).join("")}
+  <path d="M-16 -24q10-8 20-6" stroke="#fff8dc" stroke-width="2" fill="none" opacity=".7"/></g>`;
+// The league's flag: a skull in the straw hat over crossed footballs
+// The crossed footballs mirror each other (laced ends both up), like crossbones
+const lgEmblem = (x, y, sc) => `<g transform="translate(${x} ${y}) scale(${sc})">
+  ${["rotate(-32)", "scale(-1 1) rotate(-32)"].map((tf) => `<g transform="${tf}"><path d="M-54 0q54-30 108 0-54 30-108 0z" fill="#8b4a22" stroke="#f2efe6" stroke-width="2.5"/><path d="M28 -4h16M31 -8v8M36 -8v8M41 -8v8" stroke="#f2efe6" stroke-width="2"/><path d="M-42 -3q-1 3 0 6M42 -3q1 3 0 6" stroke="#f2efe6" stroke-width="2" fill="none"/></g>`).join("")}
+  <circle cx="0" cy="2" r="22" fill="#f2efe6"/><rect x="-13" y="16" width="26" height="13" rx="4" fill="#f2efe6"/>
+  <ellipse cx="-8" cy="4" rx="6" ry="7" fill="#141418"/><ellipse cx="8" cy="4" rx="6" ry="7" fill="#141418"/><path d="M0 11l-3 6h6z" fill="#141418"/>
+  <path d="M-6 22v6M0 22v6M6 22v6" stroke="#141418" stroke-width="1.6"/>
+  ${trHat(0, -14, -6, 0.6)}</g>`;
+const lgCloth = (x, y, w, h, a = 7) => `<path d="M${x} ${y}C${x + w * 0.35} ${y - a} ${x + w * 0.65} ${y + a} ${x + w} ${y}V${y + h}C${x + w * 0.65} ${y + h + a} ${x + w * 0.35} ${y + h - a} ${x} ${y + h}z" fill="#141418" stroke="#2a2a30" stroke-width="1.5"/>`;
+const leagueLogo = (cls = "lglogo") => `<svg class="${cls}" viewBox="0 0 200 140" role="img" aria-label="Buckaroo Football League flag" xmlns="http://www.w3.org/2000/svg">${lgCloth(8, 10, 184, 120)}${lgEmblem(100, 74, 1.12)}</svg>`;
+TROPHY.bowl = { art: (i) => { const r = -36 * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), tx = 121 + 46 * c, ty = 112 + 46 * sn;
+  return `<g transform="translate(120 238) scale(1.2) translate(-120 -238)"><path d="M113 134h14l15 84H98z" fill="url(#g${i})"/>${trShine("M114 138h4l-8 76h-5z")}
+  <path d="M107 138q13-12 26 0l-4 4h-18z" fill="url(#g${i})" stroke="#6e4a12" stroke-width=".8"/><path d="M86 216h68l6 22H80z" fill="url(#g${i})"/>
+  ${trBall(i, 121, 112, -36)}${trHat(tx - 9 * c, ty - 9 * sn - 2, 26, 0.5)}</g>`; } };
+// Every trophy carries the league flag on its plinth
+const trPlinth = () => `${lgCloth(103, 243, 34, 18, 1.5)}${lgEmblem(120, 252, 0.13)}`;
+// Names and links for a trophy: the awards, plus the Buckaroo Bowl
+const trInfo = (k) => (k === "bowl" ? { nm: "Buckaroo Bowl", cat: "Champion", go: "trophies" } : { ...awInfo(k), go: `aw-${k}` });
+// ---------- Championship rings: one per Buckaroo Bowl, in the champion's color, at the front of a ringed player's trophy case ----------
+// Each Buckaroo Bowl ring has its own build: a shape by Bowl number (ship's wheel, cushion, crown, Log Pose compass, shield,
+// then around again; RING_STORY can pick one), its own halo and stone cut, the gem nearest the champion's team color, and in the
+// stone the champion crew's own Jolly Roger (RING_SIGIL: crossed footballs plus the crew's mark). The team and a phrase sit on
+// either side of an ornament at six o'clock, the year, team and a line on the band. Seasons without a story get a star per
+// title the manager has won and his regular-season record.
+const RING_STORY = {
+  2023: { right: "CHAMPIONS", band: "THE FIRST", mid: "star" },
+  2024: { right: "BACK TO BACK", band: "2023 · 2024", mid: "stars" },
+  2025: { right: "CHAMPIONS", band: "WORST TO FIRST", mid: "crown" },
+};
+// The crew's mark in the stone: a clone army that grows with each title (the Habibsters' logo), ivy for Sonny
+const RING_SIGIL = { 2023: { clones: 3 }, 2024: { clones: 5 }, 2025: { head: "ivy" } };
+const RING_FORMS = ["wheel", "cushion", "crown", "compass", "shield"];
+let ringN = 0;
+// The stone is the gem nearest the champion's team color, each at its own depth (a raw green reads as lime)
+const RING_GEMS = [[20, 32, 80, 48], [50, 146, 68, 38], [110, 160, 55, 34], [150, 185, 62, 42], [195, 216, 67, 54], [245, 272, 55, 50], [290, 325, 62, 42], [330, 352, 70, 45]];
+const ringGem = (h) => { const g = [...RING_GEMS].reverse().find(([from]) => h >= from) || RING_GEMS[RING_GEMS.length - 1], [, hh, sat, l] = g;
+  return [`hsl(${hh} ${sat}% ${Math.min(l + 36, 86)}%)`, `hsl(${hh} ${sat}% ${l}%)`, `hsl(${hh} ${Math.min(sat + 8, 90)}% ${Math.round(l * 0.42)}%)`]; };
+const ringArt = (y, small) => { const s = S[y], c = s && s.teams.find((t) => t.final === 1); if (!c) return "";
+  const i = `q${ringN++}`, h = hue[c.mgr] ?? 210, R2 = Math.PI / 180, nm = nameAt(c, s.regWeeks).toUpperCase(), bn = y - D.firstYear + 1;
+  const titles = D.seasons.filter((x) => x.done && x.year <= y && x.teams.some((t) => t.final === 1 && t.mgr === c.mgr)).length;
+  const st = RING_STORY[y] || { right: "CHAMPIONS", band: `${c.w}–${c.l}${c.t ? `–${c.t}` : ""}`, mid: titles > 1 ? "stars" : "star" };
+  const form = st.form || RING_FORMS[(bn - 1) % RING_FORMS.length];
+  const BX = 140, BY = 176, RX = 74, RY = 96, gem = `url(#d${i})`, ink = "#4a3008", CX = 140, CY = 120;
+  const P = (r, a) => [CX + r * Math.cos(a * R2), CY + r * Math.sin(a * R2)], f = (n) => n.toFixed(1);
+  const star = (x, yy) => `<path transform="translate(${x} ${yy}) scale(.72) translate(${-x} ${-yy})" d="M${x} ${yy - 9}l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7-5.5-4.5 7-.5z" fill="${gem}" stroke="#b8862b" stroke-width=".6"/>`;
+  const n = st.mid === "stars" ? Math.min(Math.max(titles, 2), 3) : 1, mid = st.mid === "crown"
+    ? `<path d="M132 197l-1.5-10 5 4.5 4.5-7 4.5 7 5-4.5-1.5 10z" fill="${gem}" stroke="#b8862b" stroke-width=".7" stroke-linejoin="round"/><path d="M132 197h16" stroke="#b8862b" stroke-width="1.2"/>`
+    : [...Array(n)].map((_, k) => star(140 + (k - (n - 1) / 2) * 18, 191)).join("");
+  const gap = st.mid === "crown" ? 18 : 10 + 7 * n, L = 74.5 * (220 * Math.PI / 180), g = (gap / L) * 100;
+  const left = nm.length <= 12 ? nm : (c.abbrev || "").toUpperCase();
+  const eng = (path, off, txt, size) => `<text font-family="Georgia, serif" font-weight="700" font-size="${size}" fill="${ink}" letter-spacing="1.2" dominant-baseline="central"><textPath href="#${path}${i}" startOffset="${off}%" text-anchor="middle">${esc(txt)}</textPath></text>`;
+  const pave = (r, k, rr, fill) => [...Array(k)].map((_, j) => { const [x, yy] = P(r, (j / k) * 360); return `<circle cx="${f(x)}" cy="${f(yy)}" r="${rr}" fill="${typeof fill === "function" ? fill(j) : fill}" stroke="#b8862b" stroke-width=".6"/>`; }).join("");
+  const sq = (x, yy, r, fill, rot = 45) => `<rect x="${f(x - r)}" y="${f(yy - r)}" width="${2 * r}" height="${2 * r}" transform="rotate(${rot} ${f(x)} ${f(yy)})" fill="${fill}" stroke="#6e4a12" stroke-width=".8"/>`;
+  const rrect = (hw, rx) => `M${CX - hw + rx} ${CY - hw}H${CX + hw - rx}Q${CX + hw} ${CY - hw} ${CX + hw} ${CY - hw + rx}V${CY + hw - rx}Q${CX + hw} ${CY + hw} ${CX + hw - rx} ${CY + hw}H${CX - hw + rx}Q${CX - hw} ${CY + hw} ${CX - hw} ${CY + hw - rx}V${CY - hw + rx}Q${CX - hw} ${CY - hw} ${CX - hw + rx} ${CY - hw}Z`;
+  const poly = (r, k, rot) => [...Array(k)].map((_, j) => P(r, rot + (j * 360) / k).map(f).join(" ")).join("L");
+  const G = `url(#g${i})`, V = `url(#v${i})`, S_ = `url(#s${i})`, D_ = `url(#p${i})`;
+  // The champion crew's own Jolly Roger
+  const sg = { cross: "football", ...(RING_SIGIL[y] || {}) };
+  // Crossbones: two footballs crossing at the skull, the second a true mirror of the first (laced ends both up)
+  const ball = `<path d="M-54 0q54-30 108 0-54 30-108 0z" fill="url(#g${i})" stroke="#4a3008" stroke-width="2.2"/><path d="M-46 -4q46-17 92 0" fill="none" stroke="#fff6c8" stroke-width="1.6" opacity=".5"/><path d="M28 -4h16M31 -8v8M36 -8v8M41 -8v8" stroke="#4a3008" stroke-width="2"/><path d="M-42 -3q-1 3 0 6M42 -3q1 3 0 6" stroke="#4a3008" stroke-width="2" fill="none"/>`;
+  const crossed = () => `<g transform="rotate(-34)">${ball}</g><g transform="scale(-1 1) rotate(-34)">${ball}</g>`;
+  // An ivy wreath crowning the skull: a vine over the brow with leaves running down both sides
+  const ivy = () => { // classic three-point ivy leaves on a vine over the brow
+    const leaf = (x, yy, r) => `<g transform="translate(${x} ${yy}) rotate(${r})"><path d="M0 0L0 -3" stroke="#1f5a2b" stroke-width="1.4"/><path d="M0 -3C-3 -3 -8 -2 -9 -6C-7 -7 -5 -7 -4 -8C-6 -11 -4 -15 0 -18C4 -15 6 -11 4 -8C5 -7 7 -7 9 -6C8 -2 3 -3 0 -3Z" fill="#3c9a4e" stroke="#123d1d" stroke-width=".9" stroke-linejoin="round"/><path d="M0 -4V-15M0 -6L-6 -6M0 -6L6 -6" stroke="#9fd6a6" stroke-width=".6" opacity=".8"/></g>`;
+    return `<path d="M-26 12Q-29 -25 0 -26Q29 -25 26 12" fill="none" stroke="#2b6b36" stroke-width="2.4" stroke-linecap="round"/>${[[-27, 6, -100], [-23, -14, -60], [-9, -26, -20], [9, -26, 20], [23, -14, 60], [27, 6, 100]].map(([x, yy, r]) => leaf(x, yy, r)).join("")}`; };
+  const skull = (dx, dy, sc) => `<g transform="translate(${dx} ${dy}) scale(${sc})"><circle cx="0" cy="2" r="22" fill="#f2efe6" stroke="#4a3008" stroke-width="1.5"/><rect x="-13" y="16" width="26" height="13" rx="4" fill="#f2efe6" stroke="#4a3008" stroke-width="1.5"/>
+    <ellipse cx="-8" cy="4" rx="6" ry="7" fill="#141418"/><ellipse cx="8" cy="4" rx="6" ry="7" fill="#141418"/><path d="M0 11l-3 6h6z" fill="#141418"/><path d="M-6 22v6M0 22v6M6 22v6" stroke="#141418" stroke-width="1.6"/></g>`;
+  // A clone army: identical skulls fanned out behind the captain, outermost first so the front ones overlap them
+  const army = (n) => [...Array(n - 1)].map((_, k) => { const side = k % 2 ? 1 : -1, rank = Math.floor(k / 2) + 1; return { side, rank }; })
+    .sort((a, b) => b.rank - a.rank).map(({ side, rank }) => skull(side * (20 + 17 * (rank - 1)), -5 * rank, 1 - 0.2 * rank)).join("");
+  const sigil = (x, yy, sc) => `<g transform="translate(${x} ${yy}) scale(${sc})">${crossed()}${sg.clones ? army(sg.clones) : ""}${skull(0, 0, 1)}
+    ${sg.head === "ivy" ? ivy() : ""}</g>`;
+  // Silhouette behind the top, the bezel, the halo and the center stone, by form
+  let back = "", bezel = "", halo = "", stone = "";
+  if (form === "wheel") { // Bowl I: the ship's wheel, a round brilliant
+    back = [...Array(8)].map((_, k) => { const a = k * 45 + 22.5, [x1, y1] = P(86, a), [x2, y2] = P(100, a), [x3, y3] = P(102, a);
+      return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}" stroke="${V}" stroke-width="6" stroke-linecap="round"/><circle cx="${f(x3)}" cy="${f(y3)}" r="5.5" fill="${G}" stroke="#6e4a12" stroke-width=".8"/>`; }).join("");
+    bezel = `<circle cx="${CX}" cy="${CY}" r="88" fill="${G}" stroke="#6e4a12" stroke-width="1.5"/><circle cx="${CX}" cy="${CY}" r="83.5" fill="none" stroke="#fff6c8" stroke-width="1" opacity=".5"/>`
+      + `<path d="M${P(70, 200).map(f).join(" ")}A70 70 0 0 1 ${P(70, 340).map(f).join(" ")}" fill="none" stroke="#6e4a12" stroke-width="1" opacity=".5" stroke-dasharray="2 3"/>`;
+    halo = `<circle cx="${CX}" cy="${CY}" r="58" fill="#3a2a0e"/>${pave(53, 40, 3.3, D_)}`;
+    stone = `<circle cx="${CX}" cy="${CY}" r="46" fill="${S_}" stroke="${G}" stroke-width="3"/>${[0, 60, 120, 180, 240, 300].map((a) => `<path d="M${CX} ${CY}L${P(44, a).map(f).join(" ")}" stroke="#fff" stroke-width=".8" opacity=".18"/>`).join("")}`;
+  } else if (form === "cushion") { // Bowl II: a cushion top with princess-cut corners, a double halo for back to back, an emerald-cut stone
+    back = [225, 315].map((a) => { const [x, yy] = P(112, a); return sq(x, yy, 9, D_); }).join("");
+    bezel = `<path d="${rrect(88, 30)}" fill="${G}" stroke="#6e4a12" stroke-width="1.5"/><path d="${rrect(83.5, 27)}" fill="none" stroke="#fff6c8" stroke-width="1" opacity=".5"/>`;
+    const side = (hw, k, step, r, fill) => [...Array(4)].map((_, sd) => [...Array(k)].map((_, j) => { const t = (j - (k - 1) / 2) * step, xy = [[t, -hw], [hw, t], [-t, hw], [-hw, -t]][sd];
+      return `<circle cx="${CX + xy[0]}" cy="${CY + xy[1]}" r="${r}" fill="${fill(j)}" stroke="#b8862b" stroke-width=".6"/>`; }).join("")).join("");
+    halo = `<path d="${rrect(54, 26)}" fill="#3a2a0e"/>${side(48, 7, 10, 3.2, (j) => (j % 2 ? S_ : D_))}<path d="${rrect(42, 14)}" fill="#3a2a0e" stroke="#b8862b" stroke-width=".6"/>${side(37, 6, 10, 2.9, () => D_)}`;
+    const o = (hw, hh, k) => `M${CX - hw + k} ${CY - hh}H${CX + hw - k}L${CX + hw} ${CY - hh + k}V${CY + hh - k}L${CX + hw - k} ${CY + hh}H${CX - hw + k}L${CX - hw} ${CY + hh - k}V${CY - hh + k}Z`;
+    stone = `<path d="${o(30, 30, 9)}" fill="${S_}" stroke="${G}" stroke-width="3"/><path d="${o(22, 22, 7)}" fill="none" stroke="#fff" stroke-width=".8" opacity=".22"/><path d="${o(14, 14, 4.5)}" fill="none" stroke="#fff" stroke-width=".8" opacity=".18"/>`;
+  } else if (form === "crown") { // Bowl III: worst to first, a crown rising off the top, a baguette halo, an oval stone
+    back = [-150, -120, -90, -60, -30].map((a) => { const [x1, y1] = P(80, a - 13), [x2, y2] = P(100 + (a === -90 ? 6 : 0), a), [x3, y3] = P(80, a + 13), [gx, gy] = P(104 + (a === -90 ? 6 : 0), a);
+      return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}Z" fill="${G}" stroke="#6e4a12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="${f(gx)}" cy="${f(gy)}" r="${a === -90 ? 6.5 : 5}" fill="${a === -90 ? S_ : D_}" stroke="#6e4a12" stroke-width=".8"/>`; }).join("");
+    bezel = `<circle cx="${CX}" cy="${CY}" r="88" fill="${G}" stroke="#6e4a12" stroke-width="1.5"/><circle cx="${CX}" cy="${CY}" r="83.5" fill="none" stroke="#fff6c8" stroke-width="1" opacity=".5"/>`;
+    halo = `<ellipse cx="${CX}" cy="${CY}" rx="52" ry="60" fill="#3a2a0e"/>` + [...Array(28)].map((_, j) => { const a = (j / 28) * 360, [x, yy] = [CX + 46 * Math.cos(a * R2), CY + 54 * Math.sin(a * R2)];
+      return `<rect x="${f(x - 2.2)}" y="${f(yy - 5.5)}" width="4.4" height="11" rx=".8" transform="rotate(${f(a + 90)} ${f(x)} ${f(yy)})" fill="${D_}" stroke="#b8862b" stroke-width=".5"/>`; }).join("");
+    stone = `<ellipse cx="${CX}" cy="${CY}" rx="36" ry="44" fill="${S_}" stroke="${G}" stroke-width="3"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M${CX} ${CY}L${f(CX + 34 * Math.cos(a * R2))} ${f(CY + 42 * Math.sin(a * R2))}" stroke="#fff" stroke-width=".8" opacity=".16"/>`).join("")}`;
+  } else if (form === "compass") { // a log pose: an octagon with compass points
+    back = [0, 90, 180, 270].map((a) => { const [x1, y1] = P(84, a - 9), [x2, y2] = P(110, a), [x3, y3] = P(84, a + 9); return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}Z" fill="${G}" stroke="#6e4a12" stroke-width="1.2"/>`; }).join("");
+    bezel = `<path d="M${poly(90, 8, 22.5)}Z" fill="${G}" stroke="#6e4a12" stroke-width="1.5"/><path d="M${poly(85, 8, 22.5)}Z" fill="none" stroke="#fff6c8" stroke-width="1" opacity=".5"/>`;
+    halo = `<path d="M${poly(60, 8, 22.5)}Z" fill="#3a2a0e"/>${pave(52, 32, 3.4, (j) => (j % 4 ? D_ : S_))}`;
+    stone = `<circle cx="${CX}" cy="${CY}" r="44" fill="${S_}" stroke="${G}" stroke-width="3"/>`;
+  } else { // shield
+    const sh = `M${CX} ${CY - 92}L${CX + 84} ${CY - 66}V${CY + 6}Q${CX + 80} ${CY + 66} ${CX} ${CY + 92}Q${CX - 80} ${CY + 66} ${CX - 84} ${CY + 6}V${CY - 66}Z`;
+    bezel = `<path d="${sh}" fill="${G}" stroke="#6e4a12" stroke-width="1.5"/>`;
+    halo = `<circle cx="${CX}" cy="${CY}" r="58" fill="#3a2a0e"/>${pave(53, 36, 3.3, D_)}`;
+    stone = `<circle cx="${CX}" cy="${CY}" r="46" fill="${S_}" stroke="${G}" stroke-width="3"/>`;
+  }
+  return `<svg class="ring" data-zoom="r:${y}" viewBox="0 0 280 300" role="img" aria-label="Buckaroo Bowl ${roman(bn)} ring" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".3" stop-color="#f2c94c"/><stop offset=".65" stop-color="#b8862b"/><stop offset="1" stop-color="#6e4a12"/></linearGradient>
+  <linearGradient id="v${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#e0b445"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
+  <radialGradient id="s${i}" cx=".38" cy=".32" r=".75">${ringGem(h).map((c, k) => `<stop offset="${[0, 0.55, 1][k]}" stop-color="${c}"/>`).join("")}</radialGradient>
+  <radialGradient id="d${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe9f5"/><stop offset="1" stop-color="#9fb2c8"/></radialGradient>
+  <radialGradient id="p${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".6" stop-color="#c7d2de"/><stop offset="1" stop-color="#8e9aa8"/></radialGradient>
+  <radialGradient id="w${i}" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#ffd75a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd75a" stop-opacity="0"/></radialGradient>
+  <path id="b${i}" d="M70 94.5A74.5 74.5 0 1 0 210 94.5"/>
+  <path id="l${i}" d="M${BX} ${BY + RY}A${RX} ${RY} 0 0 1 ${BX} ${BY - RY}"/><path id="k${i}" d="M${BX} ${BY - RY}A${RX} ${RY} 0 0 1 ${BX} ${BY + RY}"/><path id="u${i}" d="M${BX - RX} ${BY}A${RX} ${RY} 0 0 0 ${BX + RX} ${BY}"/></defs>
+  <ellipse cx="140" cy="140" rx="135" ry="135" fill="url(#w${i})"/>
+  <ellipse cx="${BX}" cy="${BY}" rx="${RX}" ry="${RY}" fill="none" stroke="${V}" stroke-width="26"/>
+  ${[-13, 13].map((d) => `<ellipse cx="${BX}" cy="${BY}" rx="${RX + d}" ry="${RY + d}" fill="none" stroke="#6e4a12" stroke-width="1.2" opacity=".45"/>`).join("")}
+  ${small ? "" : `${eng("l", form === "cushion" ? 29 : 33, String(y), 13)}${eng("k", form === "cushion" ? 71 : 67, (c.abbrev || "").toUpperCase(), 13)}${eng("u", 50, st.band, 10)}`}
+  ${back}${bezel}
+  ${small ? "" : [[left, 50 - g, "end"], [st.right, 50 + g, "start"]].map(([t, o, an]) => `<text font-family="Georgia, serif" font-weight="700" font-size="10" fill="${ink}" textLength="88" lengthAdjust="spacing"><textPath href="#b${i}" startOffset="${o.toFixed(2)}%" text-anchor="${an}" textLength="88" lengthAdjust="spacing">${esc(t)}</textPath></text>`).join("")}
+  ${mid}${halo}${stone}
+  ${sigil(140, 122, form === "crown" ? 0.6 : form === "cushion" ? 0.52 : 0.66)}<path d="M100 86q18-22 46-27" stroke="#fff" stroke-width="3" fill="none" opacity=".3" stroke-linecap="round"/></svg>`; }
+// One line on how a ring is built, for the trophy viewer
+const RING_FORM_TXT = { wheel: "a ship's-wheel top around a round stone", cushion: "a cushion top with a double halo around a step-cut stone", crown: "a crown rising off the top, baguettes around an oval stone",
+  compass: "a Log Pose top with compass points", shield: "a shield top" };
+const ringDesign = (y) => { const bn = y - D.firstYear + 1, form = (RING_STORY[y] || {}).form || RING_FORMS[(bn - 1) % RING_FORMS.length], g = RING_SIGIL[y] || {};
+  const mark = g.clones ? `a clone army of ${count(g.clones)} skulls` : g.head === "ivy" ? "a skull crowned in ivy" : "the crew's skull";
+  return `Built with ${RING_FORM_TXT[form]}; the stone carries the champions' own flag, ${mark} over crossed footballs.`; };
+// Each drawing gets its own gradient ids, so several trophies can share a page
+let trophyN = 0;
+const trophy = (k, small) => { const t = TROPHY[k], a = trInfo(k); if (!t || !a.nm) return ""; const i = `t${trophyN++}`;
+  return `<svg class="trophy" data-zoom="t:${k}" viewBox="0 0 240 320" role="img" aria-label="${esc(a.nm)} trophy" xmlns="http://www.w3.org/2000/svg">${trDefs(i, k === "bowl" ? "gold" : t.metal || "silver")}<ellipse cx="120" cy="130" rx="110" ry="120" fill="url(#glow${i})"/>${t.art(i)}${trPed(i, small ? "" : esc(a.nm), small ? "" : esc(a.cat))}${trPlinth()}</svg>`; };
+// A shelf of the trophies someone has won, with the seasons under each ({ k, ys })
+const trophyCase = (list) => `<div class="box tcase">${list.map((a) => a.ring ? `<button class="tc ringc" data-go="bowl-${a.ring}">${ringArt(a.ring, 1)}<b>Bowl ${roman(a.ring - D.firstYear + 1)}</b><small>${a.ring}</small></button>` : `<button class="tc${a.k === "bowl" ? " big" : ""}" data-go="${trInfo(a.k).go}">${trophy(a.k, 1)}<b>${esc(trInfo(a.k).nm)}</b><small>${a.ys.join(", ")}</small></button>`).join("")}</div>`;
+// Every Karoo's Player of the Week winner, newest first
+const rayleighTable = () => `<h3 class="wikisub">Every Rayleigh's Manager of the Week</h3><div class="box scroll"><table class="compact"><thead><tr><th>Season</th><th class="n">Week</th><th>Manager</th><th>Team</th><th class="n">Pts</th></tr></thead><tbody>${D.seasons.slice().reverse().flatMap((z) => mowWeeks(z).slice().reverse().map((x) => `<tr><td class="num"><button class="mlink" data-go="${z.year}">${z.year}</button></td><td class="num">${x.wk}</td><td><button class="mlink" data-go="mgr-${x.k}">${mbadge(x.k, 1)} ${mgrName(x.k)}</button></td><td>${badge(x.t, 1)} ${esc(nameAt(x.t, x.wk))}</td><td class="num">${f1(x.p)}</td></tr>`)).join("")}</tbody></table></div>`;
+const karooTable = () => `<h3 class="wikisub">Every Karoo's Player of the Week Winner</h3><div class="box scroll"><table class="compact"><thead><tr><th>Season</th><th class="n">Week</th><th>Player</th><th>Team</th><th class="n">Pts</th></tr></thead><tbody>${D.seasons.slice().reverse().flatMap((z) => karooWeeks(z).slice().reverse().map((x) => `<tr><td class="num"><button class="mlink" data-go="${z.year}">${z.year}</button></td><td class="num">${x.mp}</td><td>${posTag(x.p.pos)}${pn(x.p.n)}</td><td>${badge(x.t, 1)} ${esc(x.t.name)}</td><td class="num">${f1(x.pts)}</td></tr>`)).join("")}</tbody></table></div>`;
+function awardView() {
+  const a = awInfo(state.aw); if (!a) return "";
+  const seasons = D.seasons.filter((s) => s.done || s.played.length);
+  const rows = seasons.map((s) => { const w = a.mgr ? seasonMgrAwards(s)[a.k] : seasonAwards(s)[a.k]; return w && { s, w }; }).filter(Boolean).reverse();
+  const final = rows.filter((r) => r.s.done);
+  const whoKey = (r) => (a.mgr ? r.w.ks[0] : r.w.p.k), whoName = (r) => (a.mgr ? mgrName(r.w.ks[0]) : esc(r.w.p.n));
+  const tally = {}; for (const r of final) (tally[whoKey(r)] = tally[whoKey(r)] || { r, n: 0 }).n++;
+  const multi = Object.values(tally).filter((x) => x.n > 1).sort((x, y) => y.n - x.n);
+  const link = (r) => (a.mgr ? `${mbadge(r.w.ks[0], 1)} <button class="mlink" data-go="mgr-${r.w.ks[0]}">${mgrName(r.w.ks[0])}</button>` : `${posTag(r.w.p.pos)}${pn(r.w.p.n)}`);
+  const latest = final[0];
+  const the = /^The /.test(a.nm) ? "" : "The ";
+  const lead = `<p>${the}<b>${a.e} ${esc(a.nm)}</b> is awarded each Buckaroo Football League season to ${AW_DEF[a.k]}. ${esc(AW_NAMED[a.k] || "")}</p>`;
+  // History: the winners in order, as sentences
+  const ref = refMaker();
+  const who = (r) => (a.mgr ? `<button class="mlink" data-go="mgr-${r.w.ks[0]}">${mgrName(r.w.ks[0])}</button>` : a.k === "foxy" ? `${pn(r.w.p.n)}, dropped by ${ownTeamFull(r.w.t, r.s.regWeeks, ref)}` : `${pn(r.w.p.n)} of ${ownTeamFull(r.w.t, r.s.regWeeks, ref)}`);
+  const why = (r) => { if (a.k === "ace" && r.w.x) { const x = r.w.x; return `${f1(x.w.pts)} on a ${f1(x.w.proj || 0)} projection in week ${x.w.wk}${x.lost ? `, ${aNum(f1(x.margin))} ${f1(x.margin)}-point loss` : ""}${x.flip ? " his projection alone would have won" : ""}`; } return r.w.stat.replace(/\bpts\b/g, "points").replace(/ · .*$/, ""); };
+  const short = (r) => (a.mgr ? mgrName(r.w.ks[0]) : esc(r.w.p.n.split(" ").slice(1).join(" ") || r.w.p.n));
+  const seen = {}, hist = [...final].reverse().map((r, i) => { const k = whoKey(r), n = (seen[k] = (seen[k] || 0) + 1);
+    const yl = `<button class="mlink" data-go="${r.s.year}">${r.s.year}</button>`;
+    if (i === 0) return `It was first awarded in ${yl}, to ${who(r)} (${why(r)}).`;
+    if (n > 1) return `In ${yl}, ${short(r)} won it ${n === 2 ? "again" : `for the ${nth(n)} time`}${a.mgr ? "" : `, this time for ${ownTeamFull(r.w.t, r.s.regWeeks, ref)}`} (${why(r)}).`;
+    return `In ${yl}, it went to ${who(r)} (${why(r)}).`; });
+  const now = rows.find((r) => !r.s.done);
+  if (now) { const wk = Math.max(0, ...now.s.played.filter((m) => m.wk <= now.s.regWeeks).map((m) => m.wk)); hist.push(`Through week ${wk} of ${now.s.year}, the leader is ${who(now)} (${why(now)}).`); }
+  const history = hist.length ? `<h3 class="wikisub">History</h3><p>${hist.join(" ")}${multi.length ? ` ${andList(multi.map((x) => `${a.mgr ? mgrName(whoKey(x.r)) : esc(x.r.w.p.n)} has won it ${x.n === 2 ? "twice" : `${x.n} times`}`))}, the most of anyone.` : ""}</p>` : "";
+  const criteria = `<h3 class="wikisub">Criteria</h3><p>${esc(a.why)}.${a.mgr ? " There is always exactly one winner." : " Points count only in weeks a lineup played a game, playoffs and consolation games included."}</p>`;
+  const teamTd = (r) => `<td><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${badge(r.w.t, 1)} ${esc(r.w.t.name)} `
+    + `<span class="muted">· <button class="mlink" data-go="mgr-${r.w.t.mgr}">${mgrName(r.w.t.mgr)}</button></span></span></td>`;
+  const runnersUp = (r) => (r.w.top5 || []).slice(1, 5).map((x, i) => `<div><span class="muted">${i + 2}.</span> `
+    + `${a.mgr ? `<button class="mlink" data-go="mgr-${x.k}">${mgrName(x.k)}</button>` : pn(x.p.n)}${x.sc != null ? ` <span class="muted">(${x.sc})</span>` : ""}</div>`).join("") || "—";
+  const winnerRow = (r) => `<tr><td><button class="mlink" data-go="${r.s.year}"><b>${r.s.year}</b></button>${r.s.done ? "" : ` <span class="pill live">So far</span>`}</td>`
+    + `<td>${link(r)}</td>${a.mgr ? "" : teamTd(r)}<td>${r.w.stat}</td><td class="ru">${runnersUp(r)}</td></tr>`;
+  const table = `<div class="wtw"><table class="wt"><thead><tr><th>Season</th><th>Winner</th>${a.mgr ? "" : "<th>Team</th>"}<th>Why</th><th>Runners-up</th></tr></thead>`
+    + `<tbody>${rows.map((r) => winnerRow(r)).join("")}</tbody></table></div>`;
+  const others = (a.mgr ? MGR_AWARDS : AWARDS).filter((x) => x[0] !== a.k).map((x) => `${x[1]} ${awLink(x[0])}`).join(" · ");
+  const info = `<aside class="infobox box ibd-only"><div class="ibhead">${a.e} ${esc(a.nm)}</div><div class="ibimg">%TROPHY%</div><div class="ibsub">${a.mgr ? "Manager" : "Player"} award</div><table>
+    <tr><th>Awarded for</th><td>${esc(a.cat)}</td></tr>
+    <tr><th>First awarded</th><td>${final.length ? final[final.length - 1].s.year : "Not yet"}</td></tr>
+    <tr><th>Times awarded</th><td>${final.length}</td></tr>
+    ${latest ? `<tr><th>Latest winner</th><td>${whoName(latest)} <span class="muted">(${latest.s.year})</span></td></tr>` : ""}
+    ${multi.length ? `<tr><th>Most wins</th><td>${whoName(multi[0].r)} <span class="muted">(${multi[0].n})</span></td></tr>` : ""}
+  </table></aside>`;
+  return `<div class="vhead"><div><div class="eyebrow">${a.mgr ? "Manager" : "Player"} Award</div><h2>${a.e} ${esc(a.nm)}</h2></div><button class="pill" data-go="${a.mgr ? "mgrawards" : "awards"}" style="border:0;cursor:pointer">← All ${a.mgr ? "manager" : "player"} awards</button></div>
+  <div class="wiki"><article class="wikimain">${lead}${info.replace("ibd-only", "ibm-only").replace("%TROPHY%", trophy(a.k))}${history}<h3 class="wikisub">Winners</h3>${table}${a.k === "karoo" ? karooTable() : a.k === "rayleigh" ? rayleighTable() : ""}${wtAwardTallies(a, final)}${criteria}<h3 class="wikisub">See Also</h3><p>${others}</p>${leagueNav()}</article>${info.replace("%TROPHY%", trophy(a.k))}</div>`;
+}
+
+// Wiki pages for the Bounty Board (Ones to Watch in the code), its joke sponsor the Baratie, Gear 5 and Seastoned
+function owView() {
+  const k = state.ow, [e, nm] = OW[k], all = watchLog(), log = all.filter((r) => r.started);
+  // Season picker: All-time or one season (the lists and leaderboard follow it; the record and infobox are all-time)
+  const ys = [...new Set(all.map((r) => r.s.year))], Y = ys.includes(+state.owYear) ? +state.owYear : null, inY = (r) => !Y || r.s.year === Y;
+  const picker = ys.length ? `<div class="weekbar" style="margin:4px 0 12px">${[null, ...ys].map((y) => `<button data-owyear="${y || "all"}" aria-current="${y === Y}">${y || "All-time"}</button>`).join("")}</div>` : "";
+  const g5 = log.filter((r) => r.gear5), sst = log.filter((r) => r.seastone), mine = k === "gear5" ? g5 : k === "seastone" ? sst : [];
+  const pc = (a) => (log.length ? `${Math.round((100 * a.length) / log.length)}%` : "—");
+  const first = log.length ? log[log.length - 1] : null;
+  const gm = (r) => `<button class="mlink" data-go="${r.s.year}-weekly">${r.s.year} wk ${r.m.wk}</button>`;
+  const opp = (r) => esc(r.s.byId[r.x.id === r.m.h ? r.m.a : r.m.h].name);
+  const won = (r) => r.m.win === r.x.id;
+  const board = owLink("bounty", "the Bounty Board");
+  const lede = {
+    bounty: `<p><b>The Bounty Board</b> ${e}, presented by ${owLink("baratie", "the Baratie")}, names the player on each team whose game swings the matchup the most: one per team, two per game. It is named for One Piece's wanted posters, where the dangerous pirates are the ones with a bounty on their heads. Luffy, the league's win-chance model, picks them before kickoff and sets two lines for each: reach his top line and he goes ${owLink("gear5")}; finish under his bottom line and he gets ${owLink("seastone")}. In the code and the earliest stories they were called the Ones to Watch.</p>`,
+    baratie: `<p><b>The Baratie</b> ${e} is the floating restaurant in the East Blue run by Red-Leg Zeff, where Sanji cooked before he joined the Straw Hats. On this site it "presents" ${board}, the players whose games swing a matchup the most. The sponsorship is a joke: the Baratie is fictional, and the league has no sponsors. It was picked because Luffy, the model's nickname, never turns down a meal. The Baratie's mark is a plate 🍽️; the meat bone 🍖 stays Luffy's own, marking the model's picks.</p>`,
+    gear5: `<p>A <b>Gear 5</b> ${e} is a player on ${board} who scores at or above his top-20% line: the kind of game he has about one week in five. It is named for Luffy's Gear 5, the awakened form in which he fights at his most ridiculous and most powerful, and the model that fills the board is nicknamed Luffy. A Gear 5 counts once he passes the line, even mid-game. Its opposite is ${owLink("seastone", "getting Seastoned")}.</p>`,
+    seastone: `<p>A player on ${board} gets <b>Seastoned</b> ${e} when his game ends under his bottom-20% line. It is named for seastone, the sea-born rock that cancels a Devil Fruit user's powers and leaves him weak and helpless: a player whose powers switched off for a week. It is the opposite of a ${owLink("gear5")}, Luffy at full power. It only counts once his game is over, so a slow first half is not one yet. For a whole season of falling short, see ${awLink("buggy")}.</p>`,
+  }[k];
+  const how = `<h3 class="wikisub">How the Board Is Picked</h3><p>Before each game, the player simulation runs the matchup thousands of times. For each starter it compares his team's win chance in the runs where he has a big game (his top 20%) with the runs where he has a bad one (his bottom 20%), and on each team the starter with the biggest gap makes the board. His lines come from his projection, his position and his own history. The board is frozen at kickoff, shown at the top of the game's Lineups with both lines and his team's win chance on either side of them (his name is gold in the lineup), and graded once the game is over. Benched picks are not graded.</p>`;
+  const result = (r) => `${k === "bounty" && (r.gear5 || r.seastone) ? `${r.gear5 ? `${OW.gear5[0]} Gear 5` : `${OW.seastone[0]} Seastoned`} · ` : ""}`
+    + `${won(r) ? `<span class="w">Won</span>` : `<span class="l">Lost</span>`} vs ${opp(r)}`;
+  const pickRow = (r) => `<tr><td>${gm(r)}</td><td>${posTag(r.x.pos)}${pn(r.x.n)}</td>`
+    + `<td><span style="display:inline-flex;align-items:center;gap:6px">${badge(r.s.byId[r.x.id], 1)} ${esc(D.managers[mgrAt(r.s.byId[r.x.id], r.m.wk)].first)}</span></td>`
+    + `<td class="n"><b>${f1(r.pts)}</b></td><td class="n muted">${k === "seastone" || (k === "bounty" && r.seastone) ? `&lt; ${r.x.bustAt}` : `${r.x.boomAt}+`}</td><td>${result(r)}</td></tr>`;
+  const tbl = (rows) => rows.length ? `<div class="box scroll"><table class="compact"><thead><tr><th>Game</th><th>Player</th><th>Team</th><th class="n">Pts</th><th class="n">Line</th>`
+    + `<th>Result</th></tr></thead><tbody>${rows.map((r) => pickRow(r)).join("")}</tbody></table></div>`
+    : `<p class="muted">None yet. The board has been saved at kickoff since the 2026 season; the first graded games will show up here.</p>`;
+  // How much a pick's game decides the matchup: teams with a Gear 5 win, teams that get Seastoned lose
+  const rate = (a) => (a.length ? `${a.filter(won).length} of ${a.length} (${Math.round((100 * a.filter(won).length) / a.length)}%)` : "none yet");
+  // Picks benched before their game stay on the board but aren't graded, so say why the count is short (Tuten, 2026 week 12)
+  const benched = all.length - log.length, graded = benched ? `${all.length} picks have gone on the board and ${log.length} have been graded (${benched} benched before ${benched === 1 ? "his" : "their"} game, so not graded)` : `${log.length} picks on the board have been graded`;
+  const record = `<h3 class="wikisub">Record</h3><p>${log.length ? `Since ${first.s.year}, ${graded}: ${g5.length} Gear 5${g5.length === 1 ? "" : "s"} (${pc(g5)}) and ${sst.length} Seastoned (${pc(sst)}). Teams whose pick hit Gear 5 won ${rate(g5)}; teams whose pick got Seastoned won ${rate(sst)}.` : "No graded games yet."}</p>`;
+  const best = k === "gear5" ? [...g5].sort((p, q) => q.pts - q.x.boomAt - (p.pts - p.x.boomAt))[0] : k === "seastone" ? [...sst].sort((p, q) => p.pts - p.x.bustAt - (q.pts - q.x.bustAt))[0] : null;
+  const top = { bounty: `<tr><th>Presented by</th><td>The Baratie</td></tr><tr><th>Picked by</th><td>Luffy</td></tr><tr><th>Picks</th><td>One per team</td></tr>`,
+    baratie: `<tr><th>Owner</th><td>Red-Leg Zeff</td></tr><tr><th>Famous cook</th><td>Sanji</td></tr><tr><th>Presents</th><td>The Bounty Board</td></tr>`,
+    gear5: `<tr><th>Line</th><td>His top 20%</td></tr><tr><th>Counts</th><td>As soon as he passes it</td></tr>`,
+    seastone: `<tr><th>Line</th><td>His bottom 20%</td></tr><tr><th>Counts</th><td>Once his game is over</td></tr>` }[k];
+  const info = `<aside class="infobox box ibd-only"><div class="ibhead">${e} ${esc(nm)}</div><div class="ibsub">${{ bounty: "Luffy's picks", baratie: "Presenting sponsor (fictional)" }[k] || "Bounty Board result"}</div><table>${top}
+    <tr><th>Since</th><td>${first ? first.s.year : "2026"}</td></tr>
+    <tr><th>Total picks</th><td>${all.length}</td></tr>
+    <tr><th>Picks graded</th><td>${log.length}${benched ? ` <span class="muted">(${benched} benched)</span>` : ""}</td></tr>
+    <tr><th>${OW.gear5[0]} Gear 5s</th><td>${g5.length}</td></tr>
+    <tr><th>${OW.seastone[0]} Seastoned</th><td>${sst.length}</td></tr>
+    ${best ? `<tr><th>${k === "gear5" ? "Biggest" : "Worst"}</th><td>${esc(best.x.n)} <span class="muted">(${f1(best.pts)}, ${best.s.year} wk ${best.m.wk})</span></td></tr>` : ""}
+  </table></aside>`;
+  const wanted = () => { const by = {};
+    for (const r of all.filter(inY)) { const w = (by[r.x.n] = by[r.x.n] || { x: r.x, n: 0, g5: 0, sst: 0, b: 0, mgrs: [] }); w.n++; w.b += bountyGain(r); if (r.gear5) w.g5++; if (r.seastone) w.sst++;
+      const k = mgrAt(r.s.byId[r.x.id], r.m.wk); if (!w.mgrs.includes(k)) w.mgrs.push(k); } // by manager: a team is a new object each season
+    const rows = Object.values(by).sort((p, q) => q.b - p.b || q.n - p.n).slice(0, 15);
+    const row = (w, i) => `<tr><td class="n muted">${i + 1}</td><td><span style="white-space:nowrap">${posTag(w.x.pos)}${pn(w.x.n)}</span><br>`
+      + `<small class="muted" style="display:inline-flex;gap:4px;align-items:center;margin-top:3px">for ${w.mgrs.map((k) => mbadge(k, 1)).join("")}</small></td>`
+      + `<td class="n" style="white-space:nowrap"><b>${berry(Math.round(w.b / 1e6) * 1e6, 1)}</b></td><td class="n">${w.n}</td><td class="n">${w.g5 || "—"}</td><td class="n">${w.sst || "—"}</td></tr>`;
+    const table = `<div class="box scroll"><table class="compact mwtab"><thead><tr><th class="n">#</th><th>Player</th><th class="n">Bounty</th><th class="n">Picks</th>`
+      + `<th class="n">${OW.gear5[0]}</th><th class="n">${OW.seastone[0]}</th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>`;
+    return `<h3 class="wikisub">Most Wanted</h3><p>Every player on the board carries a bounty in berries, and like a real wanted poster it only goes up: ${berry(BOUNTY.posted, 1)} each time he's posted, `
+      + `and for every Gear 5 another ${berry(BOUNTY.gear5, 1)} plus ${berry(BOUNTY.perPt, 1)} for each point past his line, scaled by how much his game swung the matchup. `
+      + `Getting Seastoned costs nothing; it just doesn't help.</p>${rows.length ? table : `<p class="muted">Nobody yet.</p>`}`; };
+  // Gear 5 and Seastoned: one season in full, or all-time's ten biggest
+  const pickList = () => { if (Y) return `<h3 class="wikisub">Every ${esc(nm)} in ${Y}</h3>${tbl(mine.filter(inY))}`;
+    const far = (r) => (k === "gear5" ? r.pts - r.x.boomAt : r.x.bustAt - r.pts);
+    return `<h3 class="wikisub">${k === "gear5" ? "Biggest" : "Worst"} ${esc(nm)}s Ever</h3>${tbl([...mine].sort((p, q) => far(q) - far(p)).slice(0, 10))}`; };
+  const body = k === "bounty" ? `${record}${how}${picker}${wanted()}<h3 class="wikisub">Latest on the Board${Y ? ` in ${Y}` : ""}</h3>${tbl(log.filter(inY).slice(0, 20))}` : k === "baratie" ? record : `${record}${picker}${pickList()}${how}`;
+  const also = Object.keys(OW).filter((x) => x !== k).map((x) => `${OW[x][0]} ${owLink(x)}`).concat(["buggy", "sanji"].map((x) => `${awInfo(x).e} ${awLink(x)}`)).join(" · ");
+  return `<div class="vhead"><div><div class="eyebrow">${{ bounty: "Luffy's Picks", baratie: "Sponsor" }[k] || "The Bounty Board"}</div><h2>${e} ${esc(nm)}</h2></div><button class="pill" data-go="awards" style="border:0;cursor:pointer">← Awards</button></div>
+  <div class="wiki"><article class="wikimain">${lede}${info.replace("ibd-only", "ibm-only")}${body}<h3 class="wikisub">See Also</h3><p>${also}</p></article>${info}</div>`;
+}
+
+// ---------- League records at a glance, like Wikipedia's "List of NFL records": one row per record, holder and date ----------
+function wtLeagueRecords(Y) {
+  const inY = (y) => !Y || y === Y, gs = games.filter((x) => x.span === 1 && inY(x.year)), wins = gs.filter((x) => x.won).map((x) => ({ ...x, d: x.pts - x.oppPts }));
+  const who = (x) => `${badge(x.tm, 1)}${esc(x.nm)} <span class="muted">(${mgrL(x.mgr)})</span>`, at = (x) => `${go_(`${x.year}`, x.year)} wk ${x.wk}`;
+  const R = (lab, v, h, d) => `<tr><th class="rh">${lab}</th><td class="n">${v}</td><td>${h}</td><td>${d}</td></tr>`;
+  const g1 = (lab, xs, f, v) => { const x = [...xs].sort(f)[0]; return x ? R(lab, v(x), who(x), at(x)) : ""; };
+  const ss = D.seasons.filter((s) => inY(s.year)).flatMap((s) => s.teams.map((t) => { const reg = games.filter((g) => g.year === s.year && g.tm.id === t.id && !g.po); return { s, t, w: reg.filter((g) => g.won).length, n: reg.length, pf: sum(reg, (g) => g.pts), done: s.done }; })).filter((x) => x.n);
+  const S1 = (lab, x, v) => (x ? R(lab, v, `${tmCell(x.t, x.s.regWeeks)} <span class="muted">(${tmMgrs(x.t).filter((k) => k !== "nomanager").map((k) => esc(D.managers[k].first)).join(", ")})</span>`, `${go_(`${x.s.year}`, x.s.year)}${x.done ? "" : " (so far)"}`) : "");
+  const st = streaks(Y), lw = st.filter((x) => x.r === "W").sort((a, b) => b.len - a.len)[0], ll = st.filter((x) => x.r === "L").sort((a, b) => b.len - a.len)[0];
+  const spn = (r) => `${r.from.year} wk ${r.from.wk} – ${r.to.year} wk ${r.to.wk}${r.active ? " (active)" : ""}`;
+  const po = gs.filter((x) => x.tier === "WINNERS_BRACKET");
+  const team = [g1("Most points, game", gs, (a, b) => b.pts - a.pts, (x) => f2(x.pts)), g1("Fewest points, game", gs, (a, b) => a.pts - b.pts, (x) => f2(x.pts)),
+    g1("Largest margin of victory", wins, (a, b) => b.d - a.d, (x) => f2(x.d)), g1("Smallest margin of victory", wins.filter((x) => x.d > 0), (a, b) => a.d - b.d, (x) => f2(x.d)),
+    g1("Most points in a loss", gs.filter((x) => !x.won && !x.tie), (a, b) => b.pts - a.pts, (x) => f2(x.pts)), g1("Fewest points in a win", wins, (a, b) => a.pts - b.pts, (x) => f2(x.pts)),
+    g1("Most combined points", gs.filter((x) => x.won), (a, b) => b.pts + b.oppPts - a.pts - a.oppPts, (x) => f2(x.pts + x.oppPts)), g1("Most points, playoff game", po, (a, b) => b.pts - a.pts, (x) => f2(x.pts)),
+    S1("Most points, regular season", [...ss].sort((a, b) => b.pf - a.pf)[0], f2([...ss].sort((a, b) => b.pf - a.pf)[0]?.pf || 0)), S1("Most wins, regular season", [...ss].sort((a, b) => b.w - a.w || b.pf - a.pf)[0], `${[...ss].sort((a, b) => b.w - a.w || b.pf - a.pf)[0]?.w}`),
+    S1("Fewest wins, regular season", [...ss].filter((x) => x.done).sort((a, b) => a.w - b.w || a.pf - b.pf)[0], `${[...ss].filter((x) => x.done).sort((a, b) => a.w - b.w || a.pf - b.pf)[0]?.w ?? ""}`),
+    lw ? R("Longest winning streak", lw.len, mgrL(lw.mgr), spn(lw)) : "", ll ? R("Longest losing streak", ll.len, mgrL(ll.mgr), spn(ll)) : ""].join("");
+  // Individual: single game and season highs by position, and career leaders, as a starter
+  const POS = [["QB", "quarterback"], ["RB", "running back"], ["WR", "wide receiver"], ["TE", "tight end"], ["K", "kicker"], ["D/ST", "defense"]];
+  const ind = POS.map(([pos, nm]) => { const ps = PL.filter((p) => p.pos === pos);
+    const g = ps.flatMap((p) => p.weeks.filter((w) => w.start && w.fin && inY(w.y)).map((w) => ({ p, w }))).sort((a, b) => b.w.pts - a.w.pts)[0];
+    const se = ps.flatMap((p) => [...new Set(p.weeks.map((w) => w.y))].filter(inY).map((y) => ({ p, y, v: sum(p.weeks.filter((w) => w.y === y && w.start && w.fin), (w) => w.pts) }))).sort((a, b) => b.v - a.v)[0];
+    const c = Y ? null : ps.map((p) => ({ p, v: p.ptsS })).sort((a, b) => b.v - a.v)[0];
+    return `<tr class="sep"><th class="rh" rowspan="${c ? 3 : 2}">${posTag(pos)} ${cap1(nm)}</th><td>Game</td><td class="n">${g ? f1(g.w.pts) : "–"}</td><td>${g ? pn(g.p.n) : ""}</td><td>${g ? `${esc(g.w.t.name)}, ${go_(`${g.w.y}`, g.w.y)} wk ${g.w.wk}` : ""}</td></tr>
+      <tr><td>Season</td><td class="n">${se ? f1(se.v) : "–"}</td><td>${se ? pn(se.p.n) : ""}</td><td>${se ? go_(`${se.y}`, se.y) : ""}</td></tr>${c ? `<tr><td>Career</td><td class="n">${f1(c.v)}</td><td>${pn(c.p.n)}</td><td>${c.p.starts} starts, ${yrs(c.p.years)}</td></tr>` : ""}`; }).join("");
+  return `<h3 class="wikisub">Team Records</h3>${wt(`<tr><th>Record</th><th>Mark</th><th>Holder</th><th>When</th></tr>`, team, { note: "Single-week games, postseason included; season records are the regular season." })}
+    <h3 class="wikisub">Individual Records by Position</h3>${wt(`<tr><th>Position</th><th>Span</th><th>Points</th><th>Player</th><th>When</th></tr>`, ind, { note: "Points as a starter, in finished games, postseason included." })}
+    <h3 class="wikisub">Leaderboards</h3>`;
+}
+function records() {
+  // Year filter: all-time by default, or one season
+  const Y = state.recYear && S[state.recYear] ? +state.recYear : null, inY = (y) => !Y || y === Y;
+  const SS = D.seasons.filter((s) => inY(s.year));
+  const all = games.filter((x) => x.span === 1 && inY(x.year)); // two-week playoff rounds would swamp single-week records
+  const top = (arr, f, n = 25) => [...arr].sort(f).slice(0, n);
+  const ctx = (x) => `${x.year} wk ${x.wk} vs ${esc(x.oppNm)}`;
+  const tn = (x) => `${esc(x.nm)} <span class="muted">(${esc(D.managers[x.mgr].first)}${x.kick ? "*" : ""})</span>`;
+  const tmn = (t) => `${esc(t.name)} <span class="muted">(${t.eras ? t.eras.map((e) => esc(D.managers[e.mgr].first)).join(" / ") : esc(D.managers[t.mgr].first)})</span>`;
+  const wins = all.filter((x) => x.won);
+  const seasonsT = SS.flatMap((s) => s.teams.map((t) => ({ s, t })));
+  const gp = (t) => t.w + t.l + t.t;
+  const soFar = (x) => (x.s.done ? "" : " so far");
+  // Bench and single-player weeks, only weeks that counted in a finished game
+  const inGame = (s, wk, id) => { const mp = s.sp2mp[wk] ?? wk; return s.played.some((m) => m.wk === mp && (m.h === +id || m.a === +id)); };
+  const bench = [], perf = [];
+  for (const s of SS) for (const wk in s.lineups) for (const id in s.lineups[wk]) {
+    if (!inGame(s, +wk, id)) continue;
+    bench.push({ s, wk: +wk, t: s.byId[id], p: sum(s.lineups[wk][id].filter((p) => p.slot === "BN"), (p) => p.pts) });
+    for (const p of s.lineups[wk][id]) if (p.slot !== "BN" && p.slot !== "IR") perf.push({ s, wk: +wk, t: s.byId[id], p });
+  }
+  const st = streaks(Y);
+  // Every finished game the underdog won, with the winner's pre-game win chance
+  const upsets = [];
+  for (const s of SS) for (const m of s.played) {
+    if (!m.a || !m.win) continue;
+    const p = teamWin(s, m, m.win);
+    if (p == null || p >= 0.5) continue;
+    const l = m.win === m.h ? m.a : m.h;
+    upsets.push({ s, m, p, w: s.byId[m.win], l: s.byId[l], ws: m.win === m.h ? m.hp : m.ap, ls: m.win === m.h ? m.ap : m.hp });
+  }
+  // Comebacks: the lowest live win chance a winner had once scoring began, and the most it trailed by
+  // (from the in-game history, kept since week 7 of 2026)
+  const comebacks = [];
+  for (const s of SS) for (const m of s.played) {
+    const pts = ((s.wp || {})[`${m.wk}-${m.h}-${m.a}`] || []).filter((q) => q[2] || q[3]);
+    if (!m.a || !m.win || !pts.length) continue;
+    const home = m.win === m.h, p = Math.min(...pts.map((q) => (home ? q[1] : 1 - q[1])));
+    if (p >= 0.5) continue;
+    comebacks.push({ s, m, p, down: Math.max(0, ...pts.map((q) => (home ? q[3] - q[2] : q[2] - q[3]))), w: s.byId[m.win], l: s.byId[home ? m.a : m.h], ws: home ? m.hp : m.ap, ls: home ? m.ap : m.hp });
+  }
+  const when = (x) => `${x.from.year} wk ${x.from.wk} → ${x.to.year} wk ${x.to.wk}${x.active ? " · still going" : ""}`;
+  const stWho = (x) => `${mgrName(x.mgr)}${x.kick ? "*" : ""} <span class="muted">(${[...x.teams].map(esc).join(" / ")})</span>`;
+  const byLen = (a, b) => b.len - a.len || b.to.year - a.to.year || b.to.wk - a.to.wk;
+  const group = (title, cards) => `<section><h3>${title}</h3><div class="recs">${cards.join("")}</div></section>`;
+  const pills = `<div class="weekbar" style="margin:0 0 18px"><button data-recyear="all" aria-current="${!Y}">All-Time</button>${[...years].filter((y) => S[y]).map((y) => `<button data-recyear="${y}" aria-current="${Y === y}">${y}${S[y].done ? "" : " (so far)"}</button>`).join("")}</div>`;
+  return `<div class="vhead"><div><div class="eyebrow">${Y ? `${Y} Season` : "All-Time"}</div><h2>Record Book</h2><p>${Y ? `Every completed game of the ${Y} season` : `Every completed game since ${D.firstYear}`}, playoffs included. Each list shows the top 25; the two-week playoff rounds from 2023 and 2024 are left out of the single-game records. An asterisk (*) marks games after a manager was kicked for inactivity.</p></div></div>${pills}
+  <div class="wikimain" style="max-width:none">${wtLeagueRecords(Y)}</div>
+  ${group("Streaks", [
+    board("Longest Winning Streak", top(st.filter((x) => x.r === "W"), byLen), (x) => `${x.len} W`, stWho, when, Y ? "Within this season. Only streaks of 3+ are listed." : "Streaks carry over between seasons. Only streaks of 3+ are listed."),
+    board("Longest Losing Streak", top(st.filter((x) => x.r === "L"), byLen), (x) => `${x.len} L`, stWho, when, Y ? "Within this season. Only streaks of 3+ are listed." : "Streaks carry over between seasons. Only streaks of 3+ are listed."),
+  ])}
+  ${group("Single Games", [
+    board("Biggest Upset", top(upsets, (a, b) => a.p - b.p), (x) => winPct(x.p), (x) => `${esc(nameAt(x.w, x.m.wk))} <span class="muted">(${esc(D.managers[mgrAt(x.w, x.m.wk)].first)}${kickedAt(x.w, x.m.wk) ? "*" : ""})</span> over ${esc(nameAt(x.l, x.m.wk))}`, (x) => `${f2(x.ws)}–${f2(x.ls)} · ${x.s.year} ${x.m.wk > x.s.regWeeks ? "playoffs" : "wk " + x.m.wk}`, "Ranked by the winner's chance to win going into the game."),
+    board("Biggest Comeback", top(comebacks, (a, b) => a.p - b.p), (x) => winPct(x.p), (x) => `${esc(nameAt(x.w, x.m.wk))} <span class="muted">(${esc(D.managers[mgrAt(x.w, x.m.wk)].first)}${kickedAt(x.w, x.m.wk) ? "*" : ""})</span> over ${esc(nameAt(x.l, x.m.wk))}`, (x) => `${x.down >= 0.05 ? `Down ${f1(x.down)} at one point · ` : ""}won ${f2(x.ws)}–${f2(x.ls)} · ${x.s.year} ${x.m.wk > x.s.regWeeks ? "playoffs" : "wk " + x.m.wk}`, "Ranked by the winner's lowest live win chance once scoring began. Tracked since week 7 of 2026."),
+    board("Most Points in a Week", top(all, (a, b) => b.pts - a.pts), (x) => f2(x.pts), tn, ctx),
+    board("Fewest Points in a Week", top(all, (a, b) => a.pts - b.pts), (x) => f2(x.pts), tn, ctx),
+    board("Biggest Blowout", top(wins, (a, b) => (b.pts - b.oppPts) - (a.pts - a.oppPts)), (x) => "+" + f2(x.pts - x.oppPts), tn, (x) => `${f2(x.pts)}–${f2(x.oppPts)} · ${ctx(x)}`),
+    board("Closest Game", top(wins, (a, b) => (a.pts - a.oppPts) - (b.pts - b.oppPts)), (x) => f2(x.pts - x.oppPts), tn, (x) => `${f2(x.pts)}–${f2(x.oppPts)} · ${ctx(x)}`),
+    board("Highest-Scoring Game", top(wins, (a, b) => (b.pts + b.oppPts) - (a.pts + a.oppPts)), (x) => f2(x.pts + x.oppPts), (x) => `${esc(x.tm.name)} vs ${esc(x.opp.name)}`, (x) => `${f2(x.pts)}–${f2(x.oppPts)} · ${x.year} wk ${x.wk}`),
+    board("Most Points in a Loss", top(all.filter((x) => !x.won && !x.tie), (a, b) => b.pts - a.pts), (x) => f2(x.pts), tn, (x) => `Lost to ${f2(x.oppPts)} · ${ctx(x)}`),
+    board("Fewest Points in a Win", top(wins, (a, b) => a.pts - b.pts), (x) => f2(x.pts), tn, (x) => `Opponent scored ${f2(x.oppPts)} · ${ctx(x)}`),
+  ])}
+  ${group("Players", [
+    board("Most Points by a Player in a Week", top(perf, (a, b) => b.p.pts - a.p.pts), (x) => f1(x.p.pts), (x) => `${posTag(x.p.pos)}${pn(x.p.n)}`, (x) => `Started by ${esc(x.t.name)} · ${x.s.year} wk ${x.wk}`),
+    board("Best Pickups", PICKUPS.filter((x) => inY(x.y)).sort((a, b) => b.pts - a.pts).slice(0, 25), (x) => f1(x.pts), pickupWho, pickupSub, `Undrafted players, counting only their starts for the team that picked them up (${PICKUP_MIN_STARTS}+ starts).`),
+    board("Best Pickups, Points per Start", PICKUPS.filter((x) => inY(x.y)).sort((a, b) => b.ppg - a.ppg).slice(0, 25), (x) => f1(x.ppg), pickupWho, pickupSub, `Same rules: undrafted, ${PICKUP_MIN_STARTS}+ starts after the pickup.`),
+    board("Most Points Left on the Bench", top(bench, (a, b) => b.p - a.p), (x) => f1(x.p), (x) => tmn(x.t), (x) => `${x.s.year} wk ${x.wk}`),
+  ])}
+  ${group("Seasons", [
+    board("Best Regular-Season Record", top(seasonsT.filter((x) => gp(x.t)), (a, b) => (b.t.w + b.t.t / 2) / gp(b.t) - (a.t.w + a.t.t / 2) / gp(a.t) || b.t.pf - a.t.pf), (x) => `${x.t.w}-${x.t.l}${x.t.t ? "-" + x.t.t : ""}`, (x) => tmn(x.t), (x) => `${x.s.year}${soFar(x)}`),
+    board("Most Points per Game, Season", top(seasonsT.filter((x) => gp(x.t)), (a, b) => b.t.pf / gp(b.t) - a.t.pf / gp(a.t)), (x) => f1(x.t.pf / gp(x.t)), (x) => tmn(x.t), (x) => `${x.s.year} · ${x.t.w}-${x.t.l}${soFar(x)}`),
+    board("Most Adds, Season", top(seasonsT, (a, b) => b.t.adds - a.t.adds), (x) => x.t.adds, (x) => tmn(x.t), (x) => `${x.s.year}${soFar(x)}`),
+  ])}
+  ${leagueNav()}`;
+}
+
