@@ -1363,6 +1363,42 @@
    },
    "about": "game",
    "at": "2026-12-14T02:10:16.821Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Josh Allen coughs it up and Brucie is at 66 against JMoney's 61 with Dobbins still to play. That's a five-point cushion and I'm not enjoying a second of it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T02:42:44.460Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Allen's turnover has the front moving, but Counting or not Counting GV sits at 0 percent for a reason: Dobbins is the only starter left and Jordan needs more than five points from him. A thin sky, not a closed one.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T02:40:44.460Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Allen turned it over and everyone suddenly wants to talk about Dobbins. Brucie has the better team all year and it shows. Nice try though.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Allen's turnover has the front moving, but Counting or not Counting GV sits at 0 percent for a reason: Dobbins is the only starter left and Jordan needs more than five points from him. A thin sky, not a closed one."
+   },
+   "about": "game",
+   "at": "2026-12-14T02:41:44.460Z"
   }
  ],
  "batches": [
@@ -1395,7 +1431,8 @@
   "2026-12-13T23:16:01.341Z",
   "2026-12-13T23:42:30.977Z",
   "2026-12-14T01:43:21.626Z",
-  "2026-12-14T02:13:16.821Z"
+  "2026-12-14T02:13:16.821Z",
+  "2026-12-14T02:43:44.460Z"
  ],
  "usage": [
   {
@@ -1636,6 +1673,14 @@
    "input": 4,
    "output": 467,
    "cache_write": 13177,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T02:43:44.460Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 431,
+   "cache_write": 13206,
    "cache_read": 0
   }
  ],
