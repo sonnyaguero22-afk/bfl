@@ -437,7 +437,7 @@ function playoffWeekFacts(s, W) {
     still_alive: final ? undefined : field.filter((t) => !out.has(t.id)).map((t) => `(${t.seed}) ${who(t, W)}${N != null && oddsAt(s, N, t.id) != null ? `, ${Math.round(oddsAt(s, N, t.id))}% to win it all` : ""}`),
     eliminated: field.filter((t) => out.has(t.id)).map((t) => `(${t.seed}) ${who(t, W)}`),
     defending_champion: champ ? `${who(champ, 99)}, ${prev.year}` : undefined,
-    what_the_champion_gets: `the ${bowlTitle(s)} title, ฿300M of bounty (each playoff win pays ฿50M), the gold trophy with the straw hat, a championship ring for his players, and for a first-time champion a place in Laugh Tale, the Hall of Fame`,
+    what_the_champion_gets: `the ${bowlTitle(s)} title, ฿300M of bounty (each playoff win pays ฿50M, and both Bowl teams already banked ฿25M for the berth and ฿50M for the trip), the gold trophy with the straw hat, a championship ring for his players, and for a first-time champion a place in Laugh Tale, the Hall of Fame`,
     what_last_place_gets: "the Bum Bowl loser finishes last and the Marines collect a ฿25M fine",
     special_guest: g && g.tier === "legend" ? { name: g.name, handle: g.handle, epithet: g.epithet, style: g.style } : undefined,
   };

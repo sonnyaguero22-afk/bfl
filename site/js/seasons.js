@@ -385,10 +385,11 @@ const bountyOf = (name, year) => Math.round(sum(wlog().filter((r) => sameName(r.
 const STAKE = { lean: 5e6, confident: 10e6, lock: 25e6 }, BANKROLL = 100e6;
 const betResult = (pr, ok, stake) => (ok ? (stake * (1 - pr)) / pr : -stake);
 // Manager treasuries, every season since 2023: ฿10M a regular-season win (฿5M a tie, a ฿2M hit for a loss), ฿5M for
-// Manager of the Week (the week's top score), ฿50M a playoff win, ฿300M for the Buckaroo Bowl (the One Piece itself),
+// Manager of the Week (the week's top score), ฿25M a playoff berth, ฿50M a playoff win, ฿50M for reaching the Buckaroo Bowl
+// and ฿300M for winning it (the One Piece itself),
 // ฿25M a manager award, ฿10M when his player wins a player award, ฿5M when his Bounty Board pick goes Gear 5, and a
 // ฿25M fine for losing the Bum Bowl
-const TREASURE = { win: 10e6, tie: 5e6, loss: -2e6, top: 5e6, playoff: 50e6, bowl: 300e6, mgrAward: 25e6, plyAward: 10e6, gear5: 5e6, bum: -25e6 };
+const TREASURE = { win: 10e6, tie: 5e6, loss: -2e6, top: 5e6, berth: 25e6, playoff: 50e6, bowlTrip: 50e6, bowl: 300e6, mgrAward: 25e6, plyAward: 10e6, gear5: 5e6, bum: -25e6 };
 let TREAS = null;
 function treasuries() {
   if (TREAS) return TREAS;
@@ -402,6 +403,12 @@ function treasuries() {
         else if (m.tier === "WINNERS_BRACKET" && m.win === id) add(k, s.year, isBowl(s, m) ? TREASURE.bowl : TREASURE.playoff, isBowl(s, m) ? "Buckaroo Bowl" : "Playoff wins");
         if (bum === m && m.win !== id) add(k, s.year, TREASURE.bum, "Bum Bowl fine (Marines)"); } }
     for (const wk in top) add(top[wk].k, s.year, TREASURE.top, "Manager of the Week");
+    // Playoff trips pay on their own (Sonny: making the playoffs matters, not only winning there): a berth once ESPN has made
+    // the regular season official (its seeds lag a week settled early), a Bowl trip once the Bowl's two teams are set
+    const regOver = s.done || (!(s.future || []).some((m) => m.wk <= s.regWeeks) && !s.matchups.some((m) => m.wk <= s.regWeeks && (m.win === null || m.live || m.early)));
+    if (regOver) for (const t of s.teams) if (t.seed && t.seed <= s.playoffTeams) add(mgrAt(t, s.regWeeks), s.year, TREASURE.berth, "Playoff berths");
+    const bg = s.matchups.find((m) => isBowl(s, m) && m.h && m.a);
+    if (bg) for (const id of [bg.h, bg.a]) add(mgrAt(s.byId[id], bg.wk), s.year, TREASURE.bowlTrip, "Bowl trips");
     // Awards pay once a season is over
     if (s.done) { for (const w of Object.values(seasonMgrAwards(s))) if (w && w.ks) add(w.ks[0], s.year, TREASURE.mgrAward, "Manager awards");
       for (const [k, w] of Object.entries(seasonAwards(s))) if (w && w.t && k !== "foxy") add(mgrAt(w.t, s.regWeeks), s.year, TREASURE.plyAward, "Player awards"); }
