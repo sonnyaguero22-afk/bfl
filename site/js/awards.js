@@ -543,18 +543,20 @@ const trInfo = (k) => (k === "bowl" ? { nm: "Buckaroo Bowl", cat: "Champion", go
 // ---------- Championship banners: one per Buckaroo Bowl, hung in the rafters like an NBA title banner ----------
 // The cloth is the champion's team color with gold trim; the league flag, the Bowl's numeral, the year, the team as it was
 // named that season, the manager and record, and a star per title he had won by then in the header band. Each Bowl has
-// its own cut, never repeated (Sonny: new ones every year): BANNER_FORM picks each season's, and a season without one takes
+// its own cut (point, swallowtail, fringe, three points, stepped; all angular, Sonny found rounded ones odd), never repeated (Sonny: new ones every year): BANNER_FORM picks each season's, and a season without one takes
 // the next cut no season has used yet. Add an entry (and a new cut once these run out) when a season ends.
-const BANNER_FORMS = ["point", "swallow", "fringe", "scallop", "shield"];
+const BANNER_FORMS = ["point", "swallow", "fringe", "tripoint", "stepped"];
 const BANNER_FORM = { 2023: "point", 2024: "swallow", 2025: "fringe" };
 // The design for a season from a keyed list: its own if set, else the next unused one (null once they run out)
 const uniqueForm = (y, set, pool, fin) => { if (set[y]) return set[y]; const used = new Set(Object.values(set).map((v) => v.form || v));
   const left = pool.filter((f) => !used.has(f)), open = fin.filter((x) => !set[x]).sort((a, b) => a - b); return left[open.indexOf(y)] || null; };
 const BANNER_CUT = {
   point: "M6 10H114V178L60 208L6 178Z", swallow: "M6 10H114V208L60 182L6 208Z", fringe: "M6 10H114V194H6Z",
-  scallop: "M6 10H114V186A18 18 0 0 1 78 186A18 18 0 0 1 42 186A18 18 0 0 1 6 186Z", shield: "M6 10H114V160Q114 192 60 208Q6 192 6 160Z" };
+  tripoint: "M6 10H114V186L96 210L78 186L60 210L42 186L24 210L6 186Z", stepped: "M6 10H114V180H96V194H78V208H42V194H24V180H6Z" };
+// Deep cuts get their trim drawn by hand: scaled down, it would cross the text
+const BANNER_TRIM_PATH = { tripoint: "M11 26H109V184L96 202L78 178L60 202L42 178L24 202L11 184Z", stepped: "M11 26H109V176H91V189H73V202H47V189H29V176H11Z" };
 // Trim: the cut drawn again smaller, as a double line, a rope or a single band
-const BANNER_TRIM = { point: [1.6, 0.6], swallow: [2.2], fringe: [1.4, "rope"], scallop: [1.6, 0.6], shield: [2.2] };
+const BANNER_TRIM = { point: [1.6, 0.6], swallow: [2.2], fringe: [1.4, "rope"], tripoint: [1.8], stepped: [2] };
 const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) => t.final === 1); if (!c) return "";
   const h = hue[c.mgr] ?? 210, nm = nameAt(c, s.regWeeks).toUpperCase(), gold = "#e9c46a", cream = "#f4ecd6", bn = y - D.firstYear + 1;
   const form = uniqueForm(y, BANNER_FORM, BANNER_FORMS, D.seasons.filter((x) => x.done && x.teams.some((t) => t.final === 1)).map((x) => x.year)) || "point", cut = BANNER_CUT[form], [w1, w2] = BANNER_TRIM[form];
@@ -562,7 +564,7 @@ const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) =
   const fit = (t, w, max) => Math.min(max, w / (t.length * 0.66));
   const tx = (yy, size, fill, t, ls = 0.8) => `<text x="60" y="${yy}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}">${esc(t)}</text>`;
   const inset = (sx, sy) => `transform="translate(60 112) scale(${sx} ${sy}) translate(-60 -112)"`;
-  const trim = `<path d="${cut}" ${inset(0.86, 0.87)} fill="none" stroke="${gold}" stroke-width="${w1}" vector-effect="non-scaling-stroke"${w2 === "rope" ? ' stroke-dasharray="3 1.5"' : ""}/>`
+  const tp = BANNER_TRIM_PATH[form], trim = tp ? `<path d="${tp}" fill="none" stroke="${gold}" stroke-width="${w1}"/>` : `<path d="${cut}" ${inset(0.86, 0.87)} fill="none" stroke="${gold}" stroke-width="${w1}" vector-effect="non-scaling-stroke"${w2 === "rope" ? ' stroke-dasharray="3 1.5"' : ""}/>`
     + (typeof w2 === "number" ? `<path d="${cut}" ${inset(0.8, 0.83)} fill="none" stroke="${gold}" stroke-width="${w2}" opacity=".7" vector-effect="non-scaling-stroke"/>` : "");
   const fringe = form === "fringe" ? `<path d="${[...Array(27)].map((_, j) => `M${8 + j * 4} 194v13`).join("")}" stroke="${gold}" stroke-width="1.6"/><path d="M6 194H114" stroke="${gold}" stroke-width="2"/>` : "";
   const star = (x) => `<path d="M${x} 11.5l1.6 3.3 3.6.4-2.7 2.5.7 3.6-3.2-1.8-3.2 1.8.7-3.6-2.7-2.5 3.6-.4z" fill="${gold}"/>`;
