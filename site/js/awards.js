@@ -543,8 +543,13 @@ const trInfo = (k) => (k === "bowl" ? { nm: "Buckaroo Bowl", cat: "Champion", go
 // ---------- Championship banners: one per Buckaroo Bowl, hung in the rafters like an NBA title banner ----------
 // The cloth is the champion's team color with gold trim; the league flag, the Bowl's numeral, the year, the team as it was
 // named that season, the manager and record, and a star per title he had won by then in the header band. Each Bowl has
-// its own cut (BANNER_FORMS by Bowl number, like the rings): a point, a swallowtail, a fringe, scallops, a shield.
+// its own cut, never repeated (Sonny: new ones every year): BANNER_FORM picks each season's, and a season without one takes
+// the next cut no season has used yet. Add an entry (and a new cut once these run out) when a season ends.
 const BANNER_FORMS = ["point", "swallow", "fringe", "scallop", "shield"];
+const BANNER_FORM = { 2023: "point", 2024: "swallow", 2025: "fringe" };
+// The design for a season from a keyed list: its own if set, else the next unused one (null once they run out)
+const uniqueForm = (y, set, pool, fin) => { if (set[y]) return set[y]; const used = new Set(Object.values(set).map((v) => v.form || v));
+  const left = pool.filter((f) => !used.has(f)), open = fin.filter((x) => !set[x]).sort((a, b) => a - b); return left[open.indexOf(y)] || null; };
 const BANNER_CUT = {
   point: "M6 10H114V178L60 208L6 178Z", swallow: "M6 10H114V208L60 182L6 208Z", fringe: "M6 10H114V194H6Z",
   scallop: "M6 10H114V186A18 18 0 0 1 78 186A18 18 0 0 1 42 186A18 18 0 0 1 6 186Z", shield: "M6 10H114V160Q114 192 60 208Q6 192 6 160Z" };
@@ -552,7 +557,7 @@ const BANNER_CUT = {
 const BANNER_TRIM = { point: [1.6, 0.6], swallow: [2.2], fringe: [1.4, "rope"], scallop: [1.6, 0.6], shield: [2.2] };
 const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) => t.final === 1); if (!c) return "";
   const h = hue[c.mgr] ?? 210, nm = nameAt(c, s.regWeeks).toUpperCase(), gold = "#e9c46a", cream = "#f4ecd6", bn = y - D.firstYear + 1;
-  const form = BANNER_FORMS[(bn - 1) % BANNER_FORMS.length], cut = BANNER_CUT[form], [w1, w2] = BANNER_TRIM[form];
+  const form = uniqueForm(y, BANNER_FORM, BANNER_FORMS, D.seasons.filter((x) => x.done && x.teams.some((t) => t.final === 1)).map((x) => x.year)) || "point", cut = BANNER_CUT[form], [w1, w2] = BANNER_TRIM[form];
   const titles = D.seasons.filter((x) => x.done && x.year <= y && x.teams.some((t) => t.final === 1 && t.mgr === c.mgr)).length;
   const fit = (t, w, max) => Math.min(max, w / (t.length * 0.66));
   const tx = (yy, size, fill, t, ls = 0.8) => `<text x="60" y="${yy}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}">${esc(t)}</text>`;
@@ -577,15 +582,19 @@ const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) =
 // The rafters: every title banner in order, each linking to its Bowl
 const rafters = (ys) => (ys.length ? `<div class="rafters"><div class="beam"></div><div class="flags">${ys.map((y) => `<button class="rflag" data-go="bowl-${y}" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)}">${bannerArt(y)}</button>`).join("")}</div></div>` : "");
 // ---------- The Hall of Shame: one Bum Bowl loser's mark of shame per season, bum-themed with a few One Piece punishments ----------
-// Each Bum Bowl has its own (SHAME_FORMS by Bum Bowl number): a toilet paper strip, a cardboard sign by a tin can, an Impel
-// Down cell plate, a sign nailed to the plank, a tag on a hobo's bindle. All carry BUM BOWL and its numeral, LAST PLACE,
-// the year, the team as named that season, the manager and record, and the Marines' ฿25M fine stamped crooked; a repeat
-// loser's says which time it is (the toilet paper runs a sheet longer for each).
+// Each Bum Bowl has its own, never repeated (Sonny: new ones every year, some built off the league's lore): SHAME picks each
+// season's form and an optional line of lore printed on it; a season without an entry takes the next form no season has used.
+// Forms so far: a toilet paper strip, a plain cardboard WILL DRAFT FOR FOOD sign, an Impel Down cell plate, a WALK THE PLANK
+// sign, a tag on a hobo's bindle. All carry BUM BOWL and its numeral, LAST PLACE, the year, the team as named that season,
+// the manager and record, and the Marines' ฿25M fine stamped crooked; a repeat loser's says which time it is (the toilet
+// paper runs a sheet longer for each). Add an entry, and new art once these run out, when a season ends (ask Sonny).
 const SHAME_FORMS = ["tp", "sign", "cell", "plank", "bindle"];
+const SHAME = { 2023: { form: "tp" }, 2024: { form: "sign" }, 2025: { form: "cell" } };
 const bumLoser = (s) => { const g = bumGame(s); if (!g || !g.win) return null; const id = g.win === g.h ? g.a : g.h; return { t: s.byId[id], k: mgrAt(s.byId[id], g.wk) }; };
 let shameN = 0;
 const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "";
-  const { t, k } = L, i = `tp${shameN++}`, nm = nameAt(t, s.regWeeks).toUpperCase(), bn = y - D.firstYear + 1, form = SHAME_FORMS[(bn - 1) % SHAME_FORMS.length];
+  const { t, k } = L, i = `tp${shameN++}`, nm = nameAt(t, s.regWeeks).toUpperCase(), bn = y - D.firstYear + 1, sh = SHAME[y] || {};
+  const form = (sh.form || uniqueForm(y, Object.fromEntries(Object.entries(SHAME).map(([k, v]) => [k, v.form])), SHAME_FORMS, D.seasons.filter((x) => bumLoser(x)).map((x) => x.year))) || "tp";
   const times = D.seasons.filter((x) => x.year <= y && (bumLoser(x) || {}).k === k).length, rec = `${t.w}–${t.l}${t.t ? `–${t.t}` : ""}`;
   const fit = (txt, w, max) => Math.min(max, w / (txt.length * 0.66));
   const SERIF = "Georgia, 'Times New Roman', serif", HAND = "'Marker Felt', 'Comic Sans MS', 'Chalkboard SE', cursive";
@@ -595,7 +604,8 @@ const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "
     + tx(y0 + 54, 7.8, ink, "LAST PLACE", 1.5, { f }) + tx(y0 + 78, 14, ink, String(y), 1.5, { f }) + tx(y0 + 92, fit(nm, w, 8.2), ink, nm, 0.4, { f })
     + tx(y0 + 102, 6, ink, `${D.managers[k].name.toUpperCase()} · ${rec}`, 0.5, { f, op: 0.75 });
   const stamp = (cy, red = "#c0392b") => `<g transform="rotate(-11 60 ${cy})" opacity=".85"><rect x="22" y="${cy - 12}" width="76" height="25" rx="2" fill="none" stroke="${red}" stroke-width="1.6"/>${tx(cy - 0.5, 9, red, "FINED ฿25M", 1)}${tx(cy + 8.3, 4.1, red, "BY ORDER OF THE MARINES", 0.2)}</g>`;
-  const again = (yy, ink, f) => (times > 1 ? tx(yy, 6.6, ink, `${ord(times).toUpperCase()} TIME`, 1.2, { f, op: 0.7 }) : "");
+  // Under the stamp: a line of lore if the season has one, else which time this is for a repeat loser
+  const again = (yy, ink, f) => (sh.note ? tx(yy, fit(sh.note.toUpperCase(), 80, 6.6), ink, sh.note.toUpperCase(), 1, { f, op: 0.8 }) : times > 1 ? tx(yy, 6.6, ink, `${ord(times).toUpperCase()} TIME`, 1.2, { f, op: 0.7 }) : "");
   let H, art;
   if (form === "tp") {
     // A strip off a roll on a holder, a sheet longer for each time before, torn at the end
