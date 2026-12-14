@@ -793,6 +793,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .postsrc { font-size: 12px; color: var(--muted); }
 .postsrc:hover { color: var(--brass); }
 .socialfeed, .profile, .wtfbox { max-width: 640px; }
+.socfeedonly { max-width: 680px; }
 .socgrid { display: grid; grid-template-columns: minmax(0, 640px) 300px; gap: 20px; align-items: start; } .socside { position: sticky; top: 12px; } .socside .wtfbox { margin: 50px 0 0; }
 .wtfin { padding: 10px 0 4px; } .wtfin .wtfbox { margin: 0; box-shadow: none; } .mob-only { display: none; }
 @media (max-width: 980px) { .socgrid { grid-template-columns: minmax(0, 1fr); } .socside { display: none; } .mob-only { display: block; } }
@@ -1228,7 +1229,7 @@ function parseHash() {
   else if ((m = h.match(/^ow-([a-z0-9]+)$/)) && OW[m[1] === "buggyd" ? "seastone" : m[1]]) { state.view = "ow"; state.ow = m[1] === "buggyd" ? "seastone" : m[1]; } // Seastoned was briefly Buggy'd
   else if ((m = h.match(/^(bowl|bum)-(\d{4})$/)) && S[+m[2]] && S[+m[2]].done) { state.view = "game"; state.gameKind = m[1]; state.year = +m[2]; }
   else if ((m = h.match(/^news-([a-z0-9-]+)$/)) && NEWS.some((a) => a.id === m[1])) { state.view = "article"; state.newsId = m[1]; }
-  else if (["home", "news", "rankings", "social", "trophies", "managers", "map", "players", "leaders", "overrated", "transactions", "odds", "h2h", "ratings", "awards", "mgrawards", "records", "laughtale"].includes(h)) state.view = h;
+  else if (["home", "news", "rankings", "social", "trophies", "managers", "map", "players", "leaders", "overrated", "transactions", "odds", "h2h", "ratings", "awards", "mgrawards", "records", "laughtale", "accounts"].includes(h)) state.view = h;
   else state.view = "home"; // no or unknown hash: the home page
 }
 // Each page gets its own history entry so the browser's back button returns to it,
@@ -1248,7 +1249,7 @@ const SECTIONS = {
   awards: [["awards", "Players"], ["mgrawards", "Managers"]],
   trophies: [["trophies", "Buckaroo Bowls"], ["laughtale", "Laugh Tale"], ["records", "Record Book"]],
 };
-const groupOf = (v) => (v === "game" || v === "ltclass" ? "trophies" : v === "award" || v === "ow" ? "awards" : v === "mgr" || v === "rivalry" ? "managers" : v === "player" ? "players" : v === "article" || v === "user" || v === "thread" ? "news" : Object.keys(SECTIONS).find((g) => SECTIONS[g].some(([k]) => k === v)) || v);
+const groupOf = (v) => (v === "game" || v === "ltclass" ? "trophies" : v === "award" || v === "ow" ? "awards" : v === "mgr" || v === "rivalry" ? "managers" : v === "player" ? "players" : v === "article" || v === "user" || v === "thread" || v === "accounts" ? "news" : Object.keys(SECTIONS).find((g) => SECTIONS[g].some(([k]) => k === v)) || v);
 // The section tabs for the page's group, shown above its content
 const sectionTabs = (v) => { const g = groupOf(v), list = SECTIONS[g]; if (!list || !list.some(([k]) => k === v)) return "";
   return `<div class="tabs sectiontabs" role="tablist">${list.map(([k, l]) => `<button data-go="${k}" aria-current="${v === k}">${l}</button>`).join("")}</div>`; };
@@ -4491,7 +4492,9 @@ const teamAva = (t, cls = "") => (hasLogo(t) ? `<span class="tava ${cls}"><img s
 const avatarHue = (handle) => [...handle].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 360, 7);
 // Verified accounts (league, team, reporter) get a tick and a label; team accounts use the team's badge
 const OFFICIAL = { network: "Network", league: "League", team: "Official", reporter: "GLSN", legend: "Straw Hat Pirates" };
-const postTeam = (p, a) => p.kind === "team" && a && S[a.year] ? S[a.year].teams.find((t) => [t, ...(t.eras || [])].some((e) => e.name === p.team || (p.team || "").startsWith(e.name + " ("))) : null;
+// A team's names this season: its current one, any manager eras, and names it had before a rename (aka, from build.js)
+const teamNames = (t) => [t.name, ...(t.eras || []).map((e) => e.name), ...(t.aka || [])];
+const postTeam = (p, a) => p.kind === "team" && a && S[a.year] ? S[a.year].teams.find((t) => teamNames(t).some((n) => n === p.team || (p.team || "").startsWith(n + " ("))) : null;
 // Story and post times, in the viewer's own time zone; posts timed in the future haven't been posted yet
 const stamp = (iso) => new Date(iso).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
 const posted = (p) => !p.at || new Date(p.at).getTime() <= Date.now();
@@ -4559,7 +4562,7 @@ function fanOf(u) {
   const y = Math.max(...u.posts.map((x) => x.a.year)), s = S[y]; if (!s) return null;
   const n = {}; for (const x of u.posts) { const tx = x.p.text.toLowerCase();
     for (const t of s.teams) { const k = mgrAt(t, s.curWeek || s.regWeeks), first = D.managers[k] ? D.managers[k].first.toLowerCase() : "";
-      if (tx.includes(t.name.toLowerCase()) || (first.length > 2 && new RegExp(`\\b${first}\\b`).test(tx))) n[t.id] = (n[t.id] || 0) + 1; } }
+      if (teamNames(t).some((nm) => tx.includes(nm.toLowerCase())) || (first.length > 2 && new RegExp(`\\b${first}\\b`).test(tx))) n[t.id] = (n[t.id] || 0) + 1; } }
   const top = Object.entries(n).sort((a, b) => b[1] - a[1]), tot = sum(top, (e) => e[1]);
   return top.length && top[0][1] >= 2 && top[0][1] >= 0.6 * tot ? s.byId[top[0][0]] : null;
 }
@@ -4848,12 +4851,17 @@ function socialView() {
   const hot = state.feedSort === "trending";
   // Trending: the most-liked posts from the last two days
   const posts = hot ? allPosts().filter((x) => !x.p.at || Date.now() - new Date(x.p.at).getTime() < 48 * 3600e3).sort((x, y) => buzz(y.p).likes - buzz(x.p).likes).slice(0, 40) : allPosts();
-  const sort = `<div class="weekbar" style="margin:0 0 14px"><button data-feedsort="latest" aria-current="${!hot}">Latest</button><button data-feedsort="trending" aria-current="${hot}">🔥 Trending</button></div>`;
+  const sort = `<div class="weekbar" style="margin:0 0 14px"><button data-feedsort="latest" aria-current="${!hot}">Latest</button><button data-feedsort="trending" aria-current="${hot}">🔥 Trending</button><button data-go="accounts">👥 Accounts</button></div>`;
   if (!posts.length) return `${newsHead("social")}${sort}${newsEmpty}`;
-  // One swipeable strip of accounts up top; Who to Follow in a side column on desktop, inside the feed on phones
+  // Just the feed (Sonny found the account rows and Who to Follow took away from it); the accounts have their own page
   // Latest shows conversations, each from its first post with its replies under it; Trending shows single posts
-  const wtf = whoToFollow(), feed = (hot ? posts : feedThreads(posts)).map((x, i) => (hot ? postHtml(x.p, x.a) : threadHtml(x)) + (i === 4 && wtf ? `<div class="mob-only wtfin">${wtf}</div>` : "")).join("");
-  return `${newsHead("social")}${accountStrip()}<div class="socgrid"><div>${sort}<div class="box rec socialfeed"><div class="feed">${feed}</div></div>${aiNote}</div><aside class="socside">${wtf}</aside></div>`;
+  const feed = (hot ? posts : feedThreads(posts)).map((x) => (hot ? postHtml(x.p, x.a) : threadHtml(x))).join("");
+  return `${newsHead("social")}<div class="socfeedonly">${sort}<div class="box rec socialfeed"><div class="feed">${feed}</div></div>${aiNote}</div>`;
+}
+// Social's accounts in one place: GLSN, the Straw Hats and the teams, then the most-followed
+function accountsView() {
+  return `<div class="vhead"><div><div class="eyebrow">Social</div><h2>Accounts</h2><p>GLSN's crew, the Straw Hats, every team's official account and the timeline's most-followed.</p></div><button class="pill" data-go="social" style="border:0;cursor:pointer">← Feed</button></div>
+  ${accountStrip()}<div style="max-width:640px">${whoToFollow()}</div>`;
 }
 
 // GLSN's crew, then every team's official account, in one swipeable row, so they're a tap away without crowding the feed
@@ -4981,7 +4989,7 @@ function render() {
   chrome(); $("#ticker").innerHTML = tickerHtml();
   if (mapObj) { mapObj.remove(); mapObj = null; }
   const v = state.view;
-  $("#app").innerHTML = sectionTabs(v) + (v === "thread" ? threadView() : v === "season" ? seasonView() : v === "mgr" ? mgrView() : v === "managers" ? managers() : v === "players" ? playersView() : v === "leaders" ? leadersView() : v === "player" ? playerView() : v === "home" ? home() : v === "news" ? newsView() : v === "rankings" ? rankingsView() : v === "article" ? articleView() : v === "social" ? socialView() : v === "odds" ? oddsView() : v === "map" ? mapView() : v === "overrated" ? overratedView() : v === "transactions" ? txView() : v === "h2h" ? h2h() : v === "rivalry" ? rivalryView() : v === "ratings" ? ratingsView() : v === "records" ? records() : v === "award" ? awardView() : v === "ow" ? owView() : v === "user" ? userView() : v === "laughtale" ? laughTaleView() : v === "ltclass" ? ltClassView() : v === "game" ? gameView() : v === "awards" ? awardsView("p") : v === "mgrawards" ? awardsView("m") : trophies());
+  $("#app").innerHTML = sectionTabs(v) + (v === "thread" ? threadView() : v === "season" ? seasonView() : v === "mgr" ? mgrView() : v === "managers" ? managers() : v === "players" ? playersView() : v === "leaders" ? leadersView() : v === "player" ? playerView() : v === "home" ? home() : v === "news" ? newsView() : v === "rankings" ? rankingsView() : v === "article" ? articleView() : v === "social" ? socialView() : v === "accounts" ? accountsView() : v === "odds" ? oddsView() : v === "map" ? mapView() : v === "overrated" ? overratedView() : v === "transactions" ? txView() : v === "h2h" ? h2h() : v === "rivalry" ? rivalryView() : v === "ratings" ? ratingsView() : v === "records" ? records() : v === "award" ? awardView() : v === "ow" ? owView() : v === "user" ? userView() : v === "laughtale" ? laughTaleView() : v === "ltclass" ? ltClassView() : v === "game" ? gameView() : v === "awards" ? awardsView("p") : v === "mgrawards" ? awardsView("m") : trophies());
   document.title = "Buckaroo League History";
   if (v === "map") initMap();
   if (v === "season") setTimeout(celebrate, 200);
@@ -5136,7 +5144,7 @@ function searchIndex() {
   const ppl = PEOPLE.filter((k) => games.some((g) => g.mgr === k));
   for (const [i, a] of ppl.entries()) for (const b of ppl.slice(i + 1)) if (games.some((g) => g.mgr === a && g.oppMgr === b))
     add("Rivalry", `${D.managers[a].first}–${D.managers[b].first} rivalry`, "Every meeting", rvKey(a, b), `${D.managers[a].first} ${D.managers[b].first} vs versus h2h head to head`, 30);
-  for (const [go, label, keys] of [["home", "Home", ""], ["news", "News", "stories articles"], ["rankings", "Power Rankings", "power"], ["social", "Social", "timeline posts tweets"], ["odds", "Title Odds", "playoff odds luffy chances"],
+  for (const [go, label, keys] of [["home", "Home", ""], ["news", "News", "stories articles"], ["rankings", "Power Rankings", "power"], ["social", "Social", "timeline posts tweets"], ["accounts", "Social Accounts", "who to follow glsn straw hats team accounts"], ["odds", "Title Odds", "playoff odds luffy chances"],
     ["managers", "Managers", ""], ["ratings", "Laboon ratings", "elo laboon"], ["h2h", "Head-to-Head", "h2h versus"], ["map", "Map", "where"], ["players", "Players", ""], ["leaders", "League Leaders", "stats"],
     ["overrated", "Overrated", "projections"], ["transactions", "Transactions", "trades adds drops waivers"], ["awards", "Player Awards", ""], ["mgrawards", "Manager Awards", ""], ["trophies", "Buckaroo Bowls", "champions history"],
     ["laughtale", "Laugh Tale", "hall of fame"], ["records", "Record Book", "records"], ["ow-bounty", "Bounty Board", "most wanted ones to watch"], ["ow-gear5", "Gear 5", ""], ["ow-seastone", "Seastoned", ""]])

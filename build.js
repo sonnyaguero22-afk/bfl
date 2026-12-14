@@ -60,6 +60,12 @@ for (const year of years) {
     const o = t.record.overall;
     return {
       id: t.id, mgr: key, name: (t.name || `${t.location} ${t.nickname}`).trim(), abbrev: t.abbrev,
+      // Names the team went by earlier this season (ESPN only gives the current one), so a renamed team keeps its posts,
+      // its account and its fans (Randy's fumblers became The Terrorists in December 2026)
+      aka: (() => { const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "history", f), "utf8")); } catch { return null; } };
+        const now = (t.name || `${t.location} ${t.nickname}`).trim(), base = (read(`names_base_${year}.json`) || {})[t.id], log = read(`names_${year}.json`) || [];
+        const xs = [...new Set([base && base.split("|")[0], ...log.filter((c) => c.id === t.id).flatMap((c) => [c.from, c.to])].filter((n) => n && n !== now))];
+        return xs.length ? xs : undefined; })(),
       // A logo fetch.js saved goes out with the site (logos/), so it loads wherever ESPN refuses to serve it to other pages
       logo: (() => { const dir = path.join(__dirname, "archive", "logos"), f = fs.existsSync(dir) && fs.readdirSync(dir).find((x) => x.startsWith(`${year}_${t.id}.`)); if (!f) return t.logo || "";
         fs.mkdirSync(path.join(__dirname, "public", "logos"), { recursive: true }); fs.copyFileSync(path.join(dir, f), path.join(__dirname, "public", "logos", f)); return `logos/${f}`; })(),
