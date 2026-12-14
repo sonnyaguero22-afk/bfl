@@ -1641,6 +1641,42 @@
    "team": "",
    "about": "game",
    "at": "2026-12-14T15:07:21.124Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Loveland's return slides from the 19th to Christmas Day. For a team that's 3-11 with zero percent odds, that's a tight end coming back to a season that's already been over for weeks. Merry Christmas to us, I guess.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T16:39:26.478Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Randy won't trade anyone and now his tight end won't even come back on time. The Terrorists are the only team where the injury report and the roster both refuse to move.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Loveland's return slides from the 19th to Christmas Day. For a team that's 3-11 with zero percent odds, that's a tight end coming back to a season that's already been over for weeks. Merry Christmas to us, I guess."
+   },
+   "about": "game",
+   "at": "2026-12-14T16:42:26.478Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Loveland was sixth on the team in scoring. Sixth. Everyone relax, the setback costs us roughly nothing, and December 25 is just a different day to lose.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T16:45:26.478Z"
   }
  ],
  "batches": [
@@ -1679,7 +1715,8 @@
   "2026-12-14T04:45:30.320Z",
   "2026-12-14T06:18:08.018Z",
   "2026-12-14T14:27:50.487Z",
-  "2026-12-14T15:12:21.124Z"
+  "2026-12-14T15:12:21.124Z",
+  "2026-12-14T16:48:26.478Z"
  ],
  "usage": [
   {
@@ -1968,6 +2005,14 @@
    "input": 4,
    "output": 556,
    "cache_write": 13629,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T16:48:26.478Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 426,
+   "cache_write": 13396,
    "cache_read": 0
   }
  ],
