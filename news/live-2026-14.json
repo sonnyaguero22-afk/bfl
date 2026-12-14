@@ -1729,6 +1729,42 @@
    },
    "about": "game",
    "at": "2026-12-14T20:50:19.695Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Kraft is now out until February 15. Zoe's season ends before he ever suits up again, and it was already ending anyway. Deleting the injury tab.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T21:15:07.869Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Tight end out until mid-February for a team with zero percent odds. That's less an injury report than a formality. Philly is up fifty with Gibbs out too, so I'll take the formality.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T21:18:07.869Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Cute. Kraft's 49.7 points in 8 starts were never the problem on this team, and we all know it. Philly can enjoy his lead while Chuba is the only one holding that backfield together.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pessimist",
+    "handle": "@SonnyHatesLosing",
+    "kind": "fan",
+    "text": "Tight end out until mid-February for a team with zero percent odds. That's less an injury report than a formality. Philly is up fifty with Gibbs out too, so I'll take the formality."
+   },
+   "about": "game",
+   "at": "2026-12-14T21:21:07.869Z"
   }
  ],
  "batches": [
@@ -1769,7 +1805,8 @@
   "2026-12-14T14:27:50.487Z",
   "2026-12-14T15:12:21.124Z",
   "2026-12-14T16:48:26.478Z",
-  "2026-12-14T20:50:19.695Z"
+  "2026-12-14T20:50:19.695Z",
+  "2026-12-14T21:24:07.869Z"
  ],
  "usage": [
   {
@@ -2074,6 +2111,14 @@
    "input": 4,
    "output": 567,
    "cache_write": 13401,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T21:24:07.869Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 434,
+   "cache_write": 13472,
    "cache_read": 0
   }
  ],
