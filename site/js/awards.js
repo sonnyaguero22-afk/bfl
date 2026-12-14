@@ -539,7 +539,7 @@ const leagueLogo = (cls = "lglogo") => `<svg class="${cls}" viewBox="0 0 200 140
 // Never a real team logo or anything personal: only the crew's mark (CREW; ask Sonny for a new manager's).
 // Each crew crosses its own pair (only Randy's fumblers keep the footballs; Sonny found all footballs too alike)
 const CREW = { kaushal: ["clones", "cutlass"], sonny: ["ivy", "scepter"], randy: ["fumble", "football"], mekhi: ["dog", "bone"], ramon: [null, "hammer"],
-  zoe: ["spider", "dagger"], jordan: ["coins", "key"], alan: [null, "pill"] };
+  zoe: ["spider", "dagger"], jordan: ["coins", "key"], alan: ["pills", "pill"] };
 let crewN = 0;
 const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
   const [mark, cross] = CREW[k] || [null, "bone"], h = hue[k] ?? 210, titles = D.seasons.filter((s) => s.done && s.teams.some((t) => t.final === 1 && t.mgr === k)).length, i = `cf${crewN++}`;
@@ -551,14 +551,14 @@ const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
     scepter: `<rect x="-50" y="-2.5" width="88" height="5" rx="2" fill="${gold}" stroke="#8a6a1e" stroke-width=".6"/><circle cx="44" cy="0" r="7.5" fill="${gold}" stroke="#8a6a1e" stroke-width=".8"/><circle cx="44" cy="0" r="3" fill="#b8322a"/><circle cx="-52" cy="0" r="3.2" fill="${gold}"/><rect x="-14" y="-4" width="6" height="8" fill="#8a6a1e"/>`,
     bone: `<rect x="-40" y="-4" width="80" height="8" fill="${bone}"/>${[-1, 1].map((sd) => `<circle cx="${sd * 42}" cy="-5" r="6" fill="${bone}"/><circle cx="${sd * 42}" cy="5" r="6" fill="${bone}"/>`).join("")}`,
     hammer: `<rect x="-54" y="-2.5" width="86" height="5" rx="2" fill="#7a5530"/><rect x="30" y="-13" width="20" height="26" rx="2" fill="#4caf50" stroke="${bone}" stroke-width="1.2"/><path d="M34 -13v26M46 -13v26" stroke="#2e7d32" stroke-width="1"/>`,
-    dagger: `<path d="M-22 -5L54 0L-22 5Z" fill="#cfd3d8" stroke="${bone}" stroke-width="1"/><path d="M-20 0H48" stroke="#8a9098" stroke-width=".8"/><rect x="-27" y="-11" width="5" height="22" rx="1.5" fill="#5a5f68"/><rect x="-46" y="-3" width="19" height="6" rx="2" fill="#3a2a20"/><circle cx="-48" cy="0" r="3.6" fill="#5a5f68"/>`,
+    dagger: `<path d="M-22 -5L54 0L-22 5Z" fill="#cfd3d8" stroke="${bone}" stroke-width="1"/><path d="M-20 0H48" stroke="#8a9098" stroke-width=".8"/><rect x="-27" y="-11" width="5" height="22" rx="1.5" fill="${bone}"/><rect x="-46" y="-3" width="19" height="6" rx="2" fill="#e8559a"/><circle cx="-48" cy="0" r="3.6" fill="${bone}"/>`,
     pill: `<path d="M0 -8H-42A8 8 0 0 0 -42 8H0Z" fill="#d23a3a" stroke="${bone}" stroke-width="1.6"/><path d="M0 -8H42A8 8 0 0 1 42 8H0Z" fill="${bone}" stroke="${bone}" stroke-width="1.6"/><path d="M0 -8V8" stroke="#141418" stroke-width="1.2"/><path d="M-40 -4H-12" stroke="#f2a0a0" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
     key: `<circle cx="-42" cy="0" r="10" fill="none" stroke="${gold}" stroke-width="4"/><rect x="-32" y="-2.5" width="78" height="5" fill="${gold}"/><path d="M36 2v8h4v-8M42 2v6h4v-6" fill="${gold}" stroke="${gold}" stroke-width="2"/>` };
   const item = ITEM[cross] || ITEM.bone;
   const crossed = `<g transform="rotate(-32)">${item}</g><g transform="scale(-1 1) rotate(-32)">${item}</g>`;
   const skull = (dx = 0, dy = 0, sc = 1) => `<g transform="translate(${dx} ${dy}) scale(${sc})"><circle cx="0" cy="2" r="22" fill="${bone}" stroke="${ink}" stroke-width="2"/><rect x="-13" y="16" width="26" height="13" rx="4" fill="${bone}" stroke="${ink}" stroke-width="2"/><circle cx="0" cy="2" r="20.5" fill="${bone}"/>
     <ellipse cx="-8" cy="4" rx="6" ry="7" fill="${ink}"/><ellipse cx="8" cy="4" rx="6" ry="7" fill="${ink}"/><path d="M0 11l-3 6h6z" fill="${ink}"/><path d="M-6 22v6M0 22v6M6 22v6" stroke="${ink}" stroke-width="1.6"/></g>`;
-  let behind = "", front = "";
+  let behind = "", front = "", corner = "";
   if (mark === "clones") { // the clone army: more skulls with each title, outermost first
     const n = Math.min(7, 1 + 2 * Math.max(1, titles));
     behind = [...Array(n - 1)].map((_, j) => ({ side: j % 2 ? 1 : -1, rank: Math.floor(j / 2) + 1 })).sort((a, b) => b.rank - a.rank).map(({ side, rank }) => skull(side * (22 + 16 * (rank - 1)), -6 * rank, 1 - 0.2 * rank)).join("");
@@ -575,8 +575,11 @@ const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
     front = `<g stroke="${gold}" stroke-width="2.6" fill="none" stroke-linecap="round"><circle cx="0" cy="31.5" r="2.6"/><path d="M0 34V45M-7 37.5H7M-10 41q10 8 20 0"/></g>`;
   } else if (mark === "bicorne") { // a captain's bicorne on the skull
     front = `<path d="M-38 -8Q0 -54 38 -8Q0 -22 -38 -8Z" fill="#1c2a44" stroke="${gold}" stroke-width="2"/><path d="M-32 -11Q0 -21 32 -11" stroke="${gold}" stroke-width="1.2" fill="none"/><circle cx="0" cy="-30" r="4.5" fill="${gold}"/><path d="M-3 -30h6" stroke="#8a6a1e" stroke-width="1"/>`;
-  } else if (mark === "spider") { // a spider on the brow, hanging by a thread
-    front = `<path d="M0 -60V-15" stroke="${bone}" stroke-width=".9"/>${[-1, 1].map((sd) => [-8, -3, 2, 7].map((dy, j) => `<path d="M${sd * 3} ${-12 + dy * 0.4}q${sd * (8 + j)} ${-6 + j * 3} ${sd * (13 + j)} ${dy}" stroke="${ink}" stroke-width="1.6" fill="none"/>`).join("")).join("")}<ellipse cx="0" cy="-12" rx="4.5" ry="6" fill="${ink}"/><circle cx="0" cy="-19" r="3" fill="${ink}"/>`;
+  } else if (mark === "pills") { // a few capsules spilled under the jaw
+    front = [[-14, 37, -20], [0, 40, 8], [14, 36, 30]].map(([x, yy, r]) => `<g transform="translate(${x} ${yy}) rotate(${r})"><path d="M0 -3H-5A3 3 0 0 0 -5 3H0Z" fill="#d23a3a"/><path d="M0 -3H5A3 3 0 0 1 5 3H0Z" fill="${bone}"/></g>`).join("");
+  } else if (mark === "spider") { // a spider on the brow, hanging by a thread, in a nod to Spider-Gwen's pink, white and black
+    corner = [[20, 18, 1, 1], [180, 122, -1, -1]].map(([x, yy, sx, sy]) => `<g transform="translate(${x} ${yy}) scale(${sx} ${sy})" stroke="${bone}" stroke-width=".9" fill="none" opacity=".75"><path d="M0 0L34 0M0 0L0 26M0 0L28 20"/>${[9, 18, 27].map((r) => `<path d="M${r} 0Q${r * 0.62} ${r * 0.3} ${r * 0.82} ${r * 0.58}Q${r * 0.4} ${r * 0.66} 0 ${r * 0.76}"/>`).join("")}</g>`).join("");
+    front = `<path d="M0 -60V-15" stroke="${bone}" stroke-width=".9"/>${[-1, 1].map((sd) => [-8, -3, 2, 7].map((dy, j) => `<path d="M${sd * 3} ${-12 + dy * 0.4}q${sd * (8 + j)} ${-6 + j * 3} ${sd * (13 + j)} ${dy}" stroke="${ink}" stroke-width="1.6" fill="none"/>`).join("")).join("")}<ellipse cx="0" cy="-12" rx="4.5" ry="6" fill="${ink}"/><path d="M-3.2 -12h6.4" stroke="#e8559a" stroke-width="2"/><circle cx="0" cy="-19" r="3" fill="${ink}"/>`;
   } else if (mark === "coins") { // J$: a spill of gold coins beneath
     front = [[-14, 40], [0, 43], [14, 40], [-7, 36], [7, 36]].map(([x, yy]) => `<ellipse cx="${x}" cy="${yy}" rx="7" ry="3" fill="${gold}" stroke="#8a6a1e" stroke-width=".8"/>`).join("") + `<text x="0" y="-30" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="${gold}">J$</text>`;
   }
@@ -584,7 +587,7 @@ const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
   return `<svg class="${cls}" viewBox="0 0 200 140" role="img" aria-label="${esc(D.managers[k].name)}'s crew flag" xmlns="http://www.w3.org/2000/svg">
     ${lgCloth(8, 10, 184, 120)}<path d="M8 10C72.4 3 136.8 17 192 10V130C136.8 137 72.4 123 8 130Z" fill="none" stroke="hsl(${h} 60% 45%)" stroke-width="5" transform="translate(0 0)" opacity=".95"/>
     ${[...Array(Math.min(titles, 5))].map((_, j) => star(26 + j * 15, 28)).join("")}
-    <g transform="translate(100 74) scale(1.12)">${behind}${crossed}${skull()}${front}</g></svg>`; };
+    ${corner}<g transform="translate(100 74) scale(1.12)">${behind}${crossed}${skull()}${front}</g></svg>`; };
 TROPHY.bowl = { art: (i) => { const r = -36 * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), tx = 121 + 46 * c, ty = 112 + 46 * sn;
   return `<g transform="translate(120 238) scale(1.2) translate(-120 -238)"><path d="M113 134h14l15 84H98z" fill="url(#g${i})"/>${trShine("M114 138h4l-8 76h-5z")}
   <path d="M107 138q13-12 26 0l-4 4h-18z" fill="url(#g${i})" stroke="#6e4a12" stroke-width=".8"/><path d="M86 216h68l6 22H80z" fill="url(#g${i})"/>
