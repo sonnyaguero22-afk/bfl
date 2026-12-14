@@ -1445,6 +1445,72 @@
    },
    "about": "game",
    "at": "2026-12-14T03:23:09.090Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: Dawgs 139.38, Habibsters 131.84. Dawgs take the Win and In game and the playoff spot. Habibsters' season is over.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T04:43:30.320Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Bryce Young put up twenty-eight, James Cook added twenty-five, and we are in. Seven and a half points. I will take it and not look at the Bass line.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T04:42:30.320Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Lost by seven and a half with Cam Ward, London and Tate all going off. Season over. I'm deleting the app and staring at the wall for a bit.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T04:42:30.320Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Habib at 21% on Thursday and still needing a miracle, and we didn't even need one. Kai goes dancing, Habibsters go home.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Bryce Young put up twenty-eight, James Cook added twenty-five, and we are in. Seven and a half points. I will take it and not look at the Bass line."
+   },
+   "about": "game",
+   "at": "2026-12-14T04:44:30.320Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "We're in. Dawgs 139.38, Habibsters 131.84. Bryce Young's big night and James Cook's 25 got it done. Playoffs, here we come. 🐕",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-14T04:44:30.320Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Jaxon Smith-Njigba for thirty-eight and Sonny wins by thirty-five without Swift. Nobody was nervous.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T04:41:30.320Z"
   }
  ],
  "batches": [
@@ -1479,7 +1545,8 @@
   "2026-12-14T01:43:21.626Z",
   "2026-12-14T02:13:16.821Z",
   "2026-12-14T02:43:44.460Z",
-  "2026-12-14T03:23:09.090Z"
+  "2026-12-14T03:23:09.090Z",
+  "2026-12-14T04:45:30.320Z"
  ],
  "usage": [
   {
@@ -1736,6 +1803,14 @@
    "input": 4,
    "output": 580,
    "cache_write": 13344,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T04:45:30.320Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 785,
+   "cache_write": 13521,
    "cache_read": 0
   }
  ],
