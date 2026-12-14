@@ -24,8 +24,9 @@ const PICKERS = ["data-owyear", "data-ly", "data-lpos", "data-lall", "data-nk", 
   let cur = "";
   await page.goto("file://" + path.join(pub, "index.html"));
   const settle = () => page.evaluate(() => new Promise((r) => setTimeout(r, 0)));
-  // The page as shown, without the scripts (code changes alone mustn't count as a difference)
-  const grab = () => page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll("script").forEach((s) => s.remove());
+  // The page as shown, without the scripts and the blank lines between them (code changes alone mustn't count as a difference)
+  const grab = () => page.evaluate(() => { const b = document.body.cloneNode(true); b.querySelectorAll("script").forEach((s) => {
+      if (s.previousSibling && s.previousSibling.nodeType === 3 && !s.previousSibling.data.trim()) s.previousSibling.remove(); s.remove(); });
     return document.title + "\n" + document.documentElement.getAttribute("data-theme") + " " + document.documentElement.getAttribute("data-skin") + "\n" + b.innerHTML; });
   const links = () => page.evaluate(() => [...new Set([...document.querySelectorAll("[data-go]")].map((e) => e.dataset.go)
     .concat([...document.querySelectorAll("a[href^='#']")].map((a) => a.getAttribute("href").slice(1))))]);
