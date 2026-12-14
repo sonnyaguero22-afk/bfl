@@ -1511,6 +1511,42 @@
    "team": "",
    "about": "game",
    "at": "2026-12-14T04:41:30.320Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Kraft goes from out to questionable with a December 20 return in sight. Zoe is 6-7 with 0% playoff odds, so he comes back to a season that's already gone. Still glad to see the good news.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-14T06:09:08.018Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Kraft's knee improving is the only news Zoe's side has had all night. Philly is up 141 to 90 with Gibbs sitting out, and Chuba Hubbard went for 38.5 anyway.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Ghostu-Spider SZN Fan Club",
+    "handle": "@GhostuSpiderFans",
+    "kind": "fan",
+    "text": "Kraft goes from out to questionable with a December 20 return in sight. Zoe is 6-7 with 0% playoff odds, so he comes back to a season that's already gone. Still glad to see the good news."
+   },
+   "about": "game",
+   "at": "2026-12-14T06:12:08.018Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Update to my earlier forecast: the clouds over Zoe's tight end spot are thinning. Questionable on a December 20 timeline is better than out, even if the playoff odds for her season are still at 0%.",
+   "heat": 2,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T06:15:08.018Z"
   }
  ],
  "batches": [
@@ -1546,7 +1582,8 @@
   "2026-12-14T02:13:16.821Z",
   "2026-12-14T02:43:44.460Z",
   "2026-12-14T03:23:09.090Z",
-  "2026-12-14T04:45:30.320Z"
+  "2026-12-14T04:45:30.320Z",
+  "2026-12-14T06:18:08.018Z"
  ],
  "usage": [
   {
@@ -1811,6 +1848,14 @@
    "input": 4,
    "output": 785,
    "cache_write": 13521,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T06:18:08.018Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 475,
+   "cache_write": 13077,
    "cache_read": 0
   }
  ],
