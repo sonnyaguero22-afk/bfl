@@ -981,3 +981,9 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .wt.guys .mv { font-size: 10px; font-weight: 700; white-space: nowrap; } .wt.guys .mv.up { color: var(--win); } .wt.guys .mv.dn { color: var(--loss); }
 .wt.guys tr.gone td { opacity: .55; } .wt.guys tr.sep td { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding-top: 10px; }
 .pill.mini { font-size: 10px; padding: 1px 6px; vertical-align: 1px; }
+
+/* Bum Bowl shame banners: toilet paper strips, smaller than the champions' banners and hung low */
+.shamerow { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; margin: 8px 0 18px; padding: 0 6px; }
+.shame { display: block; width: 132px; height: auto; filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
+.wikimain .shame { width: 104px; }
+@media (max-width: 520px) { .shame { width: 104px; } .wikimain .shame { width: 92px; } }

@@ -565,6 +565,40 @@ const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) =
   ${[...Array(n)].map((_, k) => star(60 + (k - (n - 1) / 2) * 12)).join("")}</svg>`; };
 // The rafters: every title banner in order, each linking to its Bowl
 const rafters = (ys) => (ys.length ? `<div class="rafters"><div class="beam"></div><div class="flags">${ys.map((y) => `<button class="rflag" data-go="bowl-${y}" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)}">${bannerArt(y)}</button>`).join("")}</div></div>` : "");
+// ---------- Bum Bowl shame banners: the champions' banners' opposite, a strip of toilet paper off a roll ----------
+// Each Bum Bowl loser gets one: BUM BOWL and its numeral, LAST PLACE, the year, the team as named that season, the manager
+// and record, and the Marines' ฿25M fine stamped across it crooked. A repeat loser's strip runs a sheet longer for each
+// time before, so the worst offenders have the most paper out.
+const bumLoser = (s) => { const g = bumGame(s); if (!g || !g.win) return null; const id = g.win === g.h ? g.a : g.h; return { t: s.byId[id], k: mgrAt(s.byId[id], g.wk) }; };
+let shameN = 0;
+const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "";
+  const { t, k } = L, i = `tp${shameN++}`, nm = nameAt(t, s.regWeeks).toUpperCase(), ink = "#4d4a44", rust = "#a5441c", red = "#c0392b";
+  const times = D.seasons.filter((x) => x.year <= y && (bumLoser(x) || {}).k === k).length, extra = times - 1, H = 196 + extra * 34;
+  const fit = (txt, w, max) => Math.min(max, w / (txt.length * 0.66));
+  const tx = (yy, size, fill, txt, ls = 0.8) => `<text x="60" y="${yy}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}">${esc(txt)}</text>`;
+  const perf = (yy) => `<path d="M14 ${yy}h92" stroke="#b9b3a3" stroke-width=".8" stroke-dasharray="2.5 2.5"/>`;
+  // The torn end: a ragged edge across the bottom
+  const tear = [...Array(13)].map((_, j) => `${14 + j * 7.67} ${H - (j % 2 ? 3 : 0) - ((j * 7) % 3)}`).join(" L");
+  const rec = `${t.w}–${t.l}${t.t ? `–${t.t}` : ""}`;
+  return `<svg class="shame" viewBox="0 0 120 ${H + 4}" role="img" aria-label="Bum Bowl ${roman(y - D.firstYear + 1)} last place, ${esc(nameAt(t, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg" style="--h:${H + 4}">
+  <defs><linearGradient id="r${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#ece6d6"/><stop offset="1" stop-color="#cfc8b4"/></linearGradient>
+  <pattern id="q${i}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".7" fill="#d9d2c0"/></pattern></defs>
+  <path d="M4 14h112" stroke="#9a9aa2" stroke-width="3" stroke-linecap="round"/><rect x="2" y="9" width="5" height="10" rx="1.5" fill="#7d7d86"/><rect x="113" y="9" width="5" height="10" rx="1.5" fill="#7d7d86"/>
+  <path d="M14 22 L14 ${H} L${tear} L106 22z" fill="#f7f4ea"/><path d="M14 22 L14 ${H} L${tear} L106 22z" fill="url(#q${i})" opacity=".8"/>
+  <path d="M14 22v${H - 22}" stroke="#ddd6c4" stroke-width="1"/><path d="M106 22v${H - 25}" stroke="#ddd6c4" stroke-width="1"/>
+  <rect x="10" y="4" width="100" height="22" rx="10" fill="url(#r${i})" stroke="#c9c1ac" stroke-width=".8"/><path d="M14 24q46 6 92 0" stroke="#bdb5a0" stroke-width=".8" fill="none"/>
+  ${perf(58)}${perf(104)}${perf(150)}${[...Array(extra)].map((_, j) => perf(184 + j * 34)).join("")}
+  ${tx(44, 7.6, ink, "BUM BOWL", 1.4)}
+  ${tx(86, fit(roman(y - D.firstYear + 1), 70, 28), rust, roman(y - D.firstYear + 1), 1)}
+  ${tx(99, 8, ink, "LAST PLACE", 1.6)}
+  ${tx(124, 14, ink, String(y), 1.5)}
+  ${tx(138, fit(nm, 84, 8.2), ink, nm, 0.4)}
+  ${tx(148, 6.2, ink, `${D.managers[k].name.toUpperCase()} · ${rec}`, 0.5).replace("<text", '<text opacity=".75"')}
+  <g transform="rotate(-11 60 170)" opacity=".82"><rect x="22" y="158" width="76" height="25" rx="2" fill="none" stroke="${red}" stroke-width="1.6"/>
+  ${tx(169.5, 9, red, "FINED ฿25M", 1)}${tx(178.3, 4.1, red, "BY ORDER OF THE MARINES", 0.2)}</g>
+  ${[...Array(extra)].map((_, j) => tx(204 + j * 34, 6.6, ink, `${ord(j + 2).toUpperCase()} TIME`, 1.2).replace("<text", '<text opacity=".55"')).join("")}</svg>`; };
+// The Hall of Shame: every Bum Bowl loser's strip, each off its own holder, linking to its Bum Bowl
+const shameRow = (ys) => (ys.length ? `<div class="shamerow">${ys.map((y) => `<button class="rflag" data-go="bum-${y}" aria-label="Bum Bowl ${roman(y - D.firstYear + 1)}">${shameArt(y)}</button>`).join("")}</div>` : "");
 // ---------- Championship rings: one per Buckaroo Bowl, in the champion's color, at the front of a ringed player's trophy case ----------
 // Each Buckaroo Bowl ring has its own build: a shape by Bowl number (ship's wheel, cushion, crown, Log Pose compass, shield,
 // then around again; RING_STORY can pick one), its own halo and stone cut, the gem nearest the champion's team color, and in the

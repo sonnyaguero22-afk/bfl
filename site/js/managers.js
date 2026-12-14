@@ -107,7 +107,7 @@ function mgrWiki(k, r) {
     ${bowls.length || grouped.length ? `<tr><th colspan="2" class="ibsec">Honors</th></tr><tr><td colspan="2">${r.titles.map((y) => `<div class="ibh gold">🏆 <button class="mlink" data-go="bowl-${y}">Buckaroo Bowl ${roman(y - D.firstYear + 1)}</button> Champion</div>`).join("")}${grouped.map((a) => `<div class="ibh${a.key === "bellamy" ? " l" : ""}">${a.e} ${awLink(a.key)} <span class="muted">${yrs(a.ys)}</span></div>`).join("")}</td></tr>` : ""}
     ${ltBlock(`m-${k}`)}
   </table></aside>`;
-  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"')}${season}${career}${awards}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
+  return `<div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"')}${season}${career}${awards}${((ys) => (ys.length ? `<h3 class="wikisub">Hall of Shame</h3>${shameRow(ys)}` : ""))(D.seasons.filter((x) => (bumLoser(x) || {}).k === k).map((x) => x.year))}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
 }
 
 // ---------- Manager article tables ----------
