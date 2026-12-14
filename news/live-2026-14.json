@@ -1677,6 +1677,58 @@
    "team": "",
    "about": "game",
    "at": "2026-12-14T16:45:26.478Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: Dawgs 139.38, Habibsters 131.84. Dawgs all but clinch a playoff spot at 7-7. Habibsters are eliminated at 6-8.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T20:48:19.695Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Bryce Young put up twenty-eight, James Cook added twenty-five, and Kai is in the playoffs after a year of draft-day disasters. Seven and seven never felt so good.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-14T20:48:19.695Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Seven and a half points. Habib scored 131 and went home anyway. First missed playoffs ever and it came down to one Bryce Young game. I need to lie down.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "re": {
+    "author": "GLSN",
+    "handle": "@GLSN",
+    "kind": "network",
+    "text": "🚨 FINAL: Dawgs 139.38, Habibsters 131.84. Dawgs all but clinch a playoff spot at 7-7. Habibsters are eliminated at 6-8."
+   },
+   "about": "game",
+   "at": "2026-12-14T20:49:19.695Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Replying to the guy whose team just got eliminated: the defending Bowl champs, ladies and gentlemen, are watching from the couch. Thanks for the points, Habib.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Habib Hive",
+    "handle": "@HabibHive",
+    "kind": "fan",
+    "text": "Seven and a half points. Habib scored 131 and went home anyway. First missed playoffs ever and it came down to one Bryce Young game. I need to lie down."
+   },
+   "about": "game",
+   "at": "2026-12-14T20:50:19.695Z"
   }
  ],
  "batches": [
@@ -1716,7 +1768,8 @@
   "2026-12-14T06:18:08.018Z",
   "2026-12-14T14:27:50.487Z",
   "2026-12-14T15:12:21.124Z",
-  "2026-12-14T16:48:26.478Z"
+  "2026-12-14T16:48:26.478Z",
+  "2026-12-14T20:50:19.695Z"
  ],
  "usage": [
   {
@@ -2013,6 +2066,14 @@
    "input": 4,
    "output": 426,
    "cache_write": 13396,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T20:50:19.695Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 567,
+   "cache_write": 13401,
    "cache_read": 0
   }
  ],
