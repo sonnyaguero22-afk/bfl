@@ -5,7 +5,11 @@ const glyphW = (str) => [...str].reduce((t, c) => t + (GLYPH[c] ?? (c === c.toUp
 const badge = (t, sm) => { const a = (t.abbrev || D.managers[t.mgr].first).slice(0, 4), k = Math.min(1, 2.05 / glyphW(a));
   return `<span class="badge${sm ? " sm" : ""}" style="--h:${hue[t.mgr]}${gray(t.mgr)}" aria-hidden="true"><span class="bt"${k < 1 ? ` style="font-size:${k.toFixed(2)}em"` : ""}>${esc(a)}</span></span>`; };
 // Manager squares show initials like the map pins (Sonny A. → SA, Zoe → Z²), so Randy D. and Ramon A. no longer both read "RA"
-const mbadge = (k, sm, txt) => `<span class="badge${sm ? " sm" : ""}" style="--h:${hue[k]}${gray(k)}" aria-hidden="true">${esc(txt || initials(k))}</span>`;
+// They show each crew's Jolly Roger now (Sonny: the flags are the teams' logos), its emblem on black in a ring of the team's
+// color; a key with no flag (no manager) keeps the initials
+const mbadge = (k, sm, txt) => D.managers[k] && k in CREW
+  ? `<span class="badge crew${sm ? " sm" : ""}" style="--h:${hue[k]}${gray(k)}" title="${esc(D.managers[k].name)}" aria-hidden="true"><svg viewBox="-50 -46 100 100" xmlns="http://www.w3.org/2000/svg">${crewFlag(k, "emblem")}</svg></span>`
+  : `<span class="badge${sm ? " sm" : ""}" style="--h:${hue[k]}${gray(k)}" aria-hidden="true">${esc(txt || initials(k))}</span>`;
 // First and last initials ("Sonny A." → SA), except the league's own nicknames: Zoe is Z², Jordan is J$
 const NICK_BADGE = { zoe: "Z²", jordan: "J$" };
 const initials = (k) => NICK_BADGE[k] || D.managers[k].name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();

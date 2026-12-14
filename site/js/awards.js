@@ -584,6 +584,7 @@ const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
     front = [[-14, 40], [0, 43], [14, 40], [-7, 36], [7, 36]].map(([x, yy]) => `<ellipse cx="${x}" cy="${yy}" rx="7" ry="3" fill="${gold}" stroke="#8a6a1e" stroke-width=".8"/>`).join("") + `<text x="0" y="-30" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="${gold}">J$</text>`;
   }
   const star = (x, yy) => `<path d="M${x} ${yy - 6}l1.8 3.9 4.2.5-3.1 2.9.8 4.2-3.7-2.1-3.7 2.1.8-4.2-3.1-2.9 4.2-.5z" fill="${gold}"/>`;
+  if (cls === "emblem") return `${behind}${crossed}${skull()}${front}`;
   return `<svg class="${cls}" viewBox="0 0 200 140" role="img" aria-label="${esc(D.managers[k].name)}'s crew flag" xmlns="http://www.w3.org/2000/svg">
     ${lgCloth(8, 10, 184, 120)}<path d="M8 10C72.4 3 136.8 17 192 10V130C136.8 137 72.4 123 8 130Z" fill="none" stroke="hsl(${h} 60% 45%)" stroke-width="5" transform="translate(0 0)" opacity=".95"/>
     ${[...Array(Math.min(titles, 5))].map((_, j) => star(26 + j * 15, 28)).join("")}

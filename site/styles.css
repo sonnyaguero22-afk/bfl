@@ -987,3 +987,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .shame { display: block; width: 132px; height: auto; filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
 .wikimain .shame { width: 104px; }
 @media (max-width: 520px) { .shamerow { gap: 12px; } .shame { width: 96px; } .wikimain .shame { width: 92px; } }
+
+/* Manager badges are the crews' Jolly Rogers: the emblem on black inside a ring of the team's color */
+.badge.crew { background: #141418; box-shadow: inset 0 0 0 2px hsl(var(--h) 62% 48%); padding: 0; }
+.badge.crew svg { width: 92%; height: 92%; display: block; }
