@@ -1321,6 +1321,48 @@
    "team": "",
    "about": "game",
    "at": "2026-12-14T01:41:21.626Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Kraft goes down and is now questionable with only 6.7 on the board. Zoe is already at 90 against 141, so the real question is whether Steelers D/ST and Cam Little can save a week that's gone. Pillbert's side is just laughing.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T02:04:16.821Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Kraft hurt for Zoe and Philly is up fifty with the whole team done. Gibbs sitting out and we're still not sweating it. Don't tell me I'm not allowed to enjoy this.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Ghostu-Spider SZN Fan Club",
+    "handle": "@GhostuSpiderFans",
+    "kind": "fan",
+    "text": "Kraft goes down and is now questionable with only 6.7 on the board. Zoe is already at 90 against 141, so the real question is whether Steelers D/ST and Cam Little can save a week that's gone. Pillbert's side is just laughing."
+   },
+   "about": "game",
+   "at": "2026-12-14T02:07:16.821Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Kraft questionable is a shrug at this point. Z² isn't losing this one because of a tight end, she's losing it because Chuba Hubbard went for thirty-eight.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pessimist",
+    "handle": "@SonnyHatesLosing",
+    "kind": "fan",
+    "text": "Kraft hurt for Zoe and Philly is up fifty with the whole team done. Gibbs sitting out and we're still not sweating it. Don't tell me I'm not allowed to enjoy this."
+   },
+   "about": "game",
+   "at": "2026-12-14T02:10:16.821Z"
   }
  ],
  "batches": [
@@ -1352,7 +1394,8 @@
   "2026-12-13T22:15:11.420Z",
   "2026-12-13T23:16:01.341Z",
   "2026-12-13T23:42:30.977Z",
-  "2026-12-14T01:43:21.626Z"
+  "2026-12-14T01:43:21.626Z",
+  "2026-12-14T02:13:16.821Z"
  ],
  "usage": [
   {
@@ -1585,6 +1628,14 @@
    "input": 4,
    "output": 578,
    "cache_write": 13798,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T02:13:16.821Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 467,
+   "cache_write": 13177,
    "cache_read": 0
   }
  ],
