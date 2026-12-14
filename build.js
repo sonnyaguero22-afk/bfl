@@ -410,7 +410,9 @@ for (const year of years) {
       console.log(`::notice::${year} waiver wire: ${out.length} players, top WRs ${out.filter((x) => x.pos === "WR").slice(0, 5).map((x) => x.n).join(", ")}`); return out; })(),
     on: matchups.some((m) => m.on), nflByes: done ? undefined : nflByes, kicks: done ? undefined : kicks, playoffTeams: ss.playoffTeamCount, periods: ss.matchupPeriods, teams, future, matchups, byes, lineups, draft, moves, trades: finalTrades, vetoed, rosters, wp,
   });
-  for (const w of [L.status.latestScoringPeriod - 1, L.status.latestScoringPeriod]) if (lineups[w]) { const all = Object.values(lineups[w]).flat(); console.log(`::notice::${year} week ${w}: on bye ${all.filter((p) => p.st === "bye").map((p) => p.n).join(", ") || "none"}; out ${all.filter((p) => p.st === "out").map((p) => p.n).join(", ") || "none"}; games on now: ${gamesOn}`); }
+  for (const w of [L.status.latestScoringPeriod - 1, L.status.latestScoringPeriod]) if (lineups[w]) {
+    const all = Object.values(lineups[w]).flat(), names = (st) => all.filter((p) => p.st === st).map((p) => p.n).join(", ") || "none";
+    console.log(`::notice::${year} week ${w}: on bye ${names("bye")}; out ${names("out")}; games on now: ${gamesOn}`); }
   if (!done) {
     const sch = L.settings.scheduleSettings || {};
     console.log(`::notice::${year} ESPN tiebreak settings: ${JSON.stringify(Object.fromEntries(Object.entries({ ...sch, ...(L.settings.scoringSettings || {}) }).filter(([k]) => /tie|seed|rule/i.test(k))))}`);

@@ -164,7 +164,6 @@ a.mlink:hover b, button.mlink:hover b, button.mlink:hover { text-decoration: und
 .side { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; }
 .side .pts { font-family: var(--f-mono); font-size: 20px; font-weight: 600; }
 .side.lost { opacity: .6; }
-.gmeta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
 .lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); font-size: 13px; }
 .lineups > div { padding: 10px 12px; min-width: 0; }
 .lineups > div + div { border-left: 1px solid var(--line); }
@@ -359,19 +358,9 @@ ol.path li:first-child::before { content: "•"; }
 tr.sel td { background: var(--brass-soft); }
 ol.swing { counter-reset: none; border-top: 0; padding-top: 0; }
 ol.swing li::before { content: none; }
-.gmeta .odds { font-variant-numeric: tabular-nums; }
 /* Home */
 .brandlink { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; letter-spacing: inherit; }
 .scoreboard { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; margin-bottom: 28px; }
-.sbgame { display: grid; gap: 6px; padding: 12px 14px; text-align: left; cursor: pointer; width: 100%; color: inherit; font: inherit; }
-.sbgame:hover { box-shadow: inset 0 0 0 1px var(--brass); }
-.sbtop { display: flex; justify-content: space-between; font-size: 12px; }
-.sbrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-.sbrow.lost { opacity: .55; }
-.sbname { min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sbname small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; white-space: normal; }
-.sbpts { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.sbpts.lead { color: var(--win); }
 .homegrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
 .homegrid > section { margin: 0; }
 .homeside { display: grid; gap: 12px; }
@@ -448,9 +437,6 @@ table.compact .team { min-width: 0; }
 .pinned { font-size: 12px; margin-bottom: -4px; }
 .wtfbox { padding: 12px 14px 6px; margin-bottom: 14px; } .wtfbox .k { font-weight: 700; margin-bottom: 4px; }
 .wtf { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; border: 0; background: none; padding: 5px 0; line-height: 1.25; border-top: 1px solid var(--line); cursor: pointer; text-align: left; color: inherit; font: inherit; }
-.tacc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; padding: 6px 0 8px; }
-.tacc button { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; } .tacc small { font-size: 11px; line-height: 1.2; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tacc .tava.sm, .tacc .tava.sm .badge, .tacc > button > .badge, .tacc > button > .avatar { width: 40px; height: 40px; } .tacc > button > .avatar.staff { font-size: 21px; } .tacc button:hover small { color: var(--ink); }
 .wtf > span > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: calc(100% - 18px); vertical-align: bottom; } .wtf small { display: block; } .wtf .avatar, .wtf .badge { width: 30px; height: 30px; }
 .post.take { grid-template-columns: minmax(0, 1fr); }
 .history { padding: 20px 22px; margin: 0 0 24px; }
@@ -536,7 +522,6 @@ table.compact .team { min-width: 0; }
 .top5 li small { display: block; }
 .top5 li.win span { font-weight: 700; } .top5 li .sc { font-weight: 400; margin-left: 2px; }
 td.ru { font-size: 12.5px; white-space: nowrap; }
-.awsub { margin: 14px 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .award { display: grid; gap: 4px; padding: 12px 14px; min-width: 0; align-content: start; }
 /* Cards in a row stay the same height, but their contents sit at the top; a team square stays on its line */
 .awgrid { align-items: start; } .award small .badge, .top5 .badge { display: inline-grid; vertical-align: middle; margin-right: 3px; }
@@ -714,13 +699,9 @@ aside.infobox.box th, aside.infobox.box td { padding-top: 8px; padding-bottom: 8
 @media (max-width: 860px) { .picwrap { grid-template-columns: 1fr; } .bracket { grid-auto-flow: row; } .bcol:not(.bfinal) .bgame::after { display: none; } }
 /* On Home the picture sits in the standings column, so it always uses the stacked layout */
 .homemain .picwrap { grid-template-columns: 1fr; } .homemain .bracket { grid-auto-flow: row; } .homemain .bcol:not(.bfinal) .bgame::after { display: none; }
-.bowlwrap { margin-bottom: 22px; }
 .bowlgame { background: linear-gradient(135deg, var(--gold-soft), var(--surface) 70%); border: 1.5px solid var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
-.bowlwrap .bowlgame { max-width: 720px; margin: 0 auto; }
-.bowlwrap .bowlgame .pts { font-size: 30px; }
 .bowlhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 12px 16px 0; color: var(--gold); font-weight: 800; letter-spacing: .02em; font-size: 15px; text-transform: uppercase; }
 .bowlhead small { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 12.5px; }
-.sbgame.bowlgame .bowlhead { padding: 0 0 6px; font-size: 12px; }
 /* The playoffs in silver, the Bum Bowl in rust; consolation games get a quiet banner */
 .pogame { background: linear-gradient(135deg, var(--silver-soft), var(--surface) 70%); border: 1.5px solid var(--silver); box-shadow: 0 0 0 4px var(--silver-soft); }
 .bumgame { background: linear-gradient(135deg, var(--rust-soft), var(--surface) 70%); border: 1.5px solid var(--rust); }
@@ -755,7 +736,6 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .sdvs { font-weight: 800; font-size: 13px; color: var(--muted); }
 .showdown p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; } .showdown p.muted { color: var(--muted); }
 .srshow { color: var(--gold); }
-.snotes { margin: 6px 0 14px; padding-left: 20px; } .snotes li { margin: 4px 0; line-height: 1.5; }
 /* NFL-style standings marks: x clinched, * No. 1 seed, e eliminated */
 .smark, .team b.smark { display: inline; color: var(--muted); font-weight: 700; margin-right: 1px; } .smark.out { opacity: .8; }
 .ltcrit { padding: 14px 16px; margin-bottom: 18px; } .ltcrit p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
@@ -794,9 +774,6 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .postsrc:hover { color: var(--brass); }
 .socialfeed, .profile, .wtfbox { max-width: 640px; }
 .socfeedonly { max-width: 680px; }
-.socgrid { display: grid; grid-template-columns: minmax(0, 640px) 300px; gap: 20px; align-items: start; } .socside { position: sticky; top: 12px; } .socside .wtfbox { margin: 50px 0 0; }
-.wtfin { padding: 10px 0 4px; } .wtfin .wtfbox { margin: 0; box-shadow: none; } .mob-only { display: none; }
-@media (max-width: 980px) { .socgrid { grid-template-columns: minmax(0, 1fr); } .socside { display: none; } .mob-only { display: block; } }
 .acstrip { display: flex; align-items: flex-start; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 0 14px; padding: 4px 0 6px; max-width: 960px; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
 .acstrip::-webkit-scrollbar { display: none; }
 @media (hover: hover) and (pointer: fine) { .acstrip { flex-wrap: wrap; row-gap: 10px; overflow: visible; -webkit-mask-image: none; mask-image: none; } .acstrip .acsep { flex-basis: 100%; height: 0; margin: 0; border: 0; background: none; } }
@@ -806,7 +783,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .acstrip small { font-size: 11px; color: var(--muted); max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acstrip button:hover small { color: var(--ink); }
 .acl { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); align-self: center; padding: 0 2px; flex: none; }
 .acsep { flex: none; width: 1px; align-self: stretch; background: var(--line); margin: 4px 8px; }
-.socialfeed .post + .post, .socialfeed .thread + .thread, .socialfeed .thread + .post, .socialfeed .post + .thread, .socialfeed .wtfin + .thread { border-top: 1px solid var(--line); padding-top: 14px; }
+.socialfeed .post + .post, .socialfeed .thread + .thread, .socialfeed .thread + .post, .socialfeed .post + .thread { border-top: 1px solid var(--line); padding-top: 14px; }
 .fanmoji { font-weight: 400; } .thread { display: grid; gap: 12px; } .socialfeed .thread .post + .post { border-top: 0; padding-top: 0; }
 .thread .post { position: relative; } .thread .post.tl::before { content: ""; position: absolute; left: 17px; top: 42px; bottom: -10px; width: 2px; border-radius: 2px; background: var(--muted); opacity: .45; }
 .thread .post.focus .pbody > p { font-size: 17px; } .thmore { margin-left: 46px; font-size: 13px; color: var(--brass); justify-self: start; }
@@ -1343,7 +1320,11 @@ function wtResults(s) {
     if (!m || !m.a) return `<td class="c lo">${bye ? (bye.tier === "WINNERS_BRACKET" ? "Bye" : "–") : "–"}</td>`;
     const me = m.h === t.id, o = s.byId[me ? m.a : m.h], p = me ? m.hp : m.ap, q = me ? m.ap : m.hp, fin = m.win !== null && !m.live;
     const r = !fin ? "" : m.win === t.id ? "W" : m.win === 0 ? "T" : "L", st = playoffStage(s, m);
-    return `<td class="c ${r}${st && st.kind === "bowl" && r === "W" ? " G" : ""}" title="${esc(`${st ? st.name + ": " : ""}${nameAt(t, wk)} ${f1(p)}, ${nameAt(o, wk)} ${f1(q)}`)}">${fin ? `<b>${r}</b> ` : ""}<span class="num">${f1(p)}</span><br><small class="muted">${o.abbrev ? esc(o.abbrev) : esc(o.name.slice(0, 4))}${st ? ` · ${st.kind === "bowl" ? "BB" : st.kind === "bum" ? "Bum" : st.kind === "playoff" ? (st.name === "Semifinal" ? "SF" : st.name === "Quarterfinal" ? "QF" : "WC") : st.kind === "winin" ? "W&amp;I" : "Cons"}` : ""}</small></td>`; }).join("")}<td class="n"><b>${f1(sum(s.played.filter((m) => m.h === t.id || m.a === t.id), (m) => (m.h === t.id ? m.hp : m.ap)))}</b></td></tr>`).join("");
+    const short = !st ? "" : st.kind === "bowl" ? "BB" : st.kind === "bum" ? "Bum" : st.kind === "winin" ? "W&amp;I" : st.kind !== "playoff" ? "Cons"
+      : st.name === "Semifinal" ? "SF" : st.name === "Quarterfinal" ? "QF" : "WC";
+    return `<td class="c ${r}${st && st.kind === "bowl" && r === "W" ? " G" : ""}" title="${esc(`${st ? st.name + ": " : ""}${nameAt(t, wk)} ${f1(p)}, ${nameAt(o, wk)} ${f1(q)}`)}">`
+      + `${fin ? `<b>${r}</b> ` : ""}<span class="num">${f1(p)}</span><br><small class="muted">${o.abbrev ? esc(o.abbrev) : esc(o.name.slice(0, 4))}${st ? ` · ${short}` : ""}</small></td>`; }).join("")}`
+    + `<td class="n"><b>${f1(sum(s.played.filter((m) => m.h === t.id || m.a === t.id), (m) => (m.h === t.id ? m.hp : m.ap)))}</b></td></tr>`).join("");
   return wt(`<tr><th>Team</th>${wks.map((wk) => `<th title="${wk > s.regWeeks ? "Postseason" : "Regular season"}">${wk > s.regWeeks ? `<span style="color:var(--gold)">${wk}</span>` : wk}</th>`).join("")}<th>Total</th></tr>`, rows,
     { note: `Each cell is that team's score and its opponent; postseason weeks are in gold (WC, QF, SF the playoff rounds, BB the Buckaroo Bowl, Cons the consolation ladder, Bum the Bum Bowl, W&amp;I a Win and In game). Hover a cell for the full score. Total counts every game, postseason included.` })
     + wtLeg([["W", "Win"], ["L", "Loss"], ["G", "Won the Buckaroo Bowl"]]);
@@ -1750,7 +1731,6 @@ function celebrate() {
   }
 }
 // ---------- An opened game, Apple Sports style: the two teams' colors, big scores, then stats side by side ----------
-const condensed = `font-family: var(--f-score); font-variant-numeric: tabular-nums;`;
 function gameHero(s, m) {
   const ka = mgrAt(s.byId[m.h], m.wk), kb = mgrAt(s.byId[m.a], m.wk), done = m.win !== null && !m.live;
   const status = m.on ? `<span class="live">● Live</span>` : m.showdown ? "⚔️ Showdown" : m.live ? "In Progress" : done ? "Final" : "Upcoming";
@@ -1977,7 +1957,11 @@ function watchLine(s, m, x, gw) {
 }
 function watchHtml(s, m) {
   const gw = gameWatch(s, m); if (!gw) return "";
-  return `<div class="watch"><div class="k" title="The players whose games swing this matchup most, one per team. The point lines are each player's top-20% and bottom-20% outcomes, from his projection, his position and his own history.">${owLink("bounty", "The Bounty Board")} <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· presented by ${owLink("baratie", "the Baratie")} ${OW.baratie[0]} · ${gw.final ? "picked at kickoff, graded · " : gw.locked ? "picked at kickoff · " : ""}${owLink("gear5")} = his top 20%, ${owLink("seastone")} = his bottom 20%</span></div>${gw.watch.map((x) => watchLine(s, m, x, gw)).join("")}${gw.scratched.map((x) => `<p class="note">${OW.bounty[0]} ${pn(x.n)} was scratched before his game (${esc(x.why)}), and ${pn(x.by)} took his place on the board.</p>`).join("")}</div>`;
+  const tip = "The players whose games swing this matchup most, one per team. The point lines are each player's top-20% and bottom-20% outcomes, from his projection, his position and his own history.";
+  const sub = `<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· presented by ${owLink("baratie", "the Baratie")} ${OW.baratie[0]} · `
+    + `${gw.final ? "picked at kickoff, graded · " : gw.locked ? "picked at kickoff · " : ""}${owLink("gear5")} = his top 20%, ${owLink("seastone")} = his bottom 20%</span>`;
+  const scratched = gw.scratched.map((x) => `<p class="note">${OW.bounty[0]} ${pn(x.n)} was scratched before his game (${esc(x.why)}), and ${pn(x.by)} took his place on the board.</p>`).join("");
+  return `<div class="watch"><div class="k" title="${tip}">${owLink("bounty", "The Bounty Board")} ${sub}</div>${gw.watch.map((x) => watchLine(s, m, x, gw)).join("")}${scratched}</div>`;
 }
 // Chance the home team wins (0-1). Live games use ESPN's live projected finals, with less
 // uncertainty the less there is left to play; otherwise team strength going into the week.
@@ -2004,16 +1988,12 @@ function winProb(s, m) {
 // ESPN's injury designation, as the short tag ESPN shows (Q, D, O, IR)
 const injTag = (s) => ({ QUESTIONABLE: "Q", DOUBTFUL: "D", OUT: "O", INJURY_RESERVE: "IR", SUSPENSION: "SSPD", DAY_TO_DAY: "DTD" })[s] || s;
 const winPct = (p) => (p >= 1 ? "100%" : p <= 0 ? "0%" : p >= 0.995 ? ">99%" : p <= 0.005 ? "<1%" : `${Math.round(p * 100)}%`);
-// "· 2 to go": starters whose NFL game hasn't finished, on live games
 // Settled once the team behind has nobody left to play
 const settled = (m) => m.hleft != null && m.aleft != null && m.hp !== m.ap && (m.hp < m.ap ? m.hleft : m.aleft) === 0;
 const luffyPick = (s, m, id) => { const p = teamWin(s, m, id); return m.win === null && p != null && p > 0.5 && !settled(m); };
-// Starters playing right now, and still to kick off
 // Starters still going across both teams: "2 in play · 1 to go" (in play = his NFL game is on now)
 const leftLabel = (m) => { const left = (m.hleft || 0) + (m.aleft || 0), on = (m.hplay || 0) + (m.aplay || 0);
   return left ? ` · ${[on && `${on} in play`, left - on && `${left - on} to go`].filter(Boolean).join(" · ")}` : ""; };
-const toGo = (m, id) => { const n = id === m.h ? m.hleft : m.aleft, on = (id === m.h ? m.hplay : m.aplay) || 0; if (!m.live || n == null) return "";
-  return ` · ${!n ? "all done" : [on && `${on} in play`, n - on && `${n - on} to go`].filter(Boolean).join(", ")}`; };
 const teamWin = (s, m, id) => { const p = winProb(s, m); return p == null ? null : id === m.h ? p : 1 - p; };
 // What happened to a team between checkpoints N-1 and N
 function oddsReason(s, id, N) {
@@ -3171,7 +3151,7 @@ const ringArt = (y, small) => { const s = S[y], c = s && s.teams.find((t) => t.f
   const sigil = (x, yy, sc) => `<g transform="translate(${x} ${yy}) scale(${sc})">${crossed()}${sg.clones ? army(sg.clones) : ""}${skull(0, 0, 1)}
     ${sg.head === "ivy" ? ivy() : ""}</g>`;
   // Silhouette behind the top, the bezel, the halo and the center stone, by form
-  let back = "", bezel = "", halo = "", stone = "", glints = "";
+  let back = "", bezel = "", halo = "", stone = "";
   if (form === "wheel") { // Bowl I: the ship's wheel, a round brilliant
     back = [...Array(8)].map((_, k) => { const a = k * 45 + 22.5, [x1, y1] = P(86, a), [x2, y2] = P(100, a), [x3, y3] = P(102, a);
       return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}" stroke="${V}" stroke-width="6" stroke-linecap="round"/><circle cx="${f(x3)}" cy="${f(y3)}" r="5.5" fill="${G}" stroke="#6e4a12" stroke-width=".8"/>`; }).join("");
@@ -3263,7 +3243,14 @@ function awardView() {
   if (now) { const wk = Math.max(0, ...now.s.played.filter((m) => m.wk <= now.s.regWeeks).map((m) => m.wk)); hist.push(`Through week ${wk} of ${now.s.year}, the leader is ${who(now)} (${why(now)}).`); }
   const history = hist.length ? `<h3 class="wikisub">History</h3><p>${hist.join(" ")}${multi.length ? ` ${andList(multi.map((x) => `${a.mgr ? mgrName(whoKey(x.r)) : esc(x.r.w.p.n)} has won it ${x.n === 2 ? "twice" : `${x.n} times`}`))}, the most of anyone.` : ""}</p>` : "";
   const criteria = `<h3 class="wikisub">Criteria</h3><p>${esc(a.why)}.${a.mgr ? " There is always exactly one winner." : " Points count only in weeks a lineup played a game, playoffs and consolation games included."}</p>`;
-  const table = `<div class="wtw"><table class="wt"><thead><tr><th>Season</th><th>Winner</th>${a.mgr ? "" : "<th>Team</th>"}<th>Why</th><th>Runners-up</th></tr></thead><tbody>${rows.map((r) => `<tr><td><button class="mlink" data-go="${r.s.year}"><b>${r.s.year}</b></button>${r.s.done ? "" : ` <span class="pill live">So far</span>`}</td><td>${link(r)}</td>${a.mgr ? "" : `<td><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${badge(r.w.t, 1)} ${esc(r.w.t.name)} <span class="muted">· <button class="mlink" data-go="mgr-${r.w.t.mgr}">${mgrName(r.w.t.mgr)}</button></span></span></td>`}<td>${r.w.stat}</td><td class="ru">${(r.w.top5 || []).slice(1, 5).map((x, i) => `<div><span class="muted">${i + 2}.</span> ${a.mgr ? `<button class="mlink" data-go="mgr-${x.k}">${mgrName(x.k)}</button>` : pn(x.p.n)}${x.sc != null ? ` <span class="muted">(${x.sc})</span>` : ""}</div>`).join("") || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+  const teamTd = (r) => `<td><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${badge(r.w.t, 1)} ${esc(r.w.t.name)} `
+    + `<span class="muted">· <button class="mlink" data-go="mgr-${r.w.t.mgr}">${mgrName(r.w.t.mgr)}</button></span></span></td>`;
+  const runnersUp = (r) => (r.w.top5 || []).slice(1, 5).map((x, i) => `<div><span class="muted">${i + 2}.</span> `
+    + `${a.mgr ? `<button class="mlink" data-go="mgr-${x.k}">${mgrName(x.k)}</button>` : pn(x.p.n)}${x.sc != null ? ` <span class="muted">(${x.sc})</span>` : ""}</div>`).join("") || "—";
+  const winnerRow = (r) => `<tr><td><button class="mlink" data-go="${r.s.year}"><b>${r.s.year}</b></button>${r.s.done ? "" : ` <span class="pill live">So far</span>`}</td>`
+    + `<td>${link(r)}</td>${a.mgr ? "" : teamTd(r)}<td>${r.w.stat}</td><td class="ru">${runnersUp(r)}</td></tr>`;
+  const table = `<div class="wtw"><table class="wt"><thead><tr><th>Season</th><th>Winner</th>${a.mgr ? "" : "<th>Team</th>"}<th>Why</th><th>Runners-up</th></tr></thead>`
+    + `<tbody>${rows.map((r) => winnerRow(r)).join("")}</tbody></table></div>`;
   const others = (a.mgr ? MGR_AWARDS : AWARDS).filter((x) => x[0] !== a.k).map((x) => `${x[1]} ${awLink(x[0])}`).join(" · ");
   const info = `<aside class="infobox box ibd-only"><div class="ibhead">${a.e} ${esc(a.nm)}</div><div class="ibimg">%TROPHY%</div><div class="ibsub">${a.mgr ? "Manager" : "Player"} award</div><table>
     <tr><th>Awarded for</th><td>${esc(a.cat)}</td></tr>
@@ -3296,7 +3283,14 @@ function owView() {
     seastone: `<p>A player on ${board} gets <b>Seastoned</b> ${e} when his game ends under his bottom-20% line. It is named for seastone, the sea-born rock that cancels a Devil Fruit user's powers and leaves him weak and helpless: a player whose powers switched off for a week. It is the opposite of a ${owLink("gear5")}, Luffy at full power. It only counts once his game is over, so a slow first half is not one yet. For a whole season of falling short, see ${awLink("buggy")}.</p>`,
   }[k];
   const how = `<h3 class="wikisub">How the Board Is Picked</h3><p>Before each game, the player simulation runs the matchup thousands of times. For each starter it compares his team's win chance in the runs where he has a big game (his top 20%) with the runs where he has a bad one (his bottom 20%), and on each team the starter with the biggest gap makes the board. His lines come from his projection, his position and his own history. The board is frozen at kickoff, shown at the top of the game's Lineups with both lines and his team's win chance on either side of them (his name is gold in the lineup), and graded once the game is over. Benched picks are not graded.</p>`;
-  const tbl = (rows) => rows.length ? `<div class="box scroll"><table class="compact"><thead><tr><th>Game</th><th>Player</th><th>Team</th><th class="n">Pts</th><th class="n">Line</th><th>Result</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${gm(r)}</td><td>${posTag(r.x.pos)}${pn(r.x.n)}</td><td><span style="display:inline-flex;align-items:center;gap:6px">${badge(r.s.byId[r.x.id], 1)} ${esc(D.managers[mgrAt(r.s.byId[r.x.id], r.m.wk)].first)}</span></td><td class="n"><b>${f1(r.pts)}</b></td><td class="n muted">${k === "seastone" || (k === "bounty" && r.seastone) ? `&lt; ${r.x.bustAt}` : `${r.x.boomAt}+`}</td><td>${k === "bounty" && (r.gear5 || r.seastone) ? `${r.gear5 ? `${OW.gear5[0]} Gear 5` : `${OW.seastone[0]} Seastoned`} · ` : ""}${won(r) ? `<span class="w">Won</span>` : `<span class="l">Lost</span>`} vs ${opp(r)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">None yet. The board has been saved at kickoff since the 2026 season; the first graded games will show up here.</p>`;
+  const result = (r) => `${k === "bounty" && (r.gear5 || r.seastone) ? `${r.gear5 ? `${OW.gear5[0]} Gear 5` : `${OW.seastone[0]} Seastoned`} · ` : ""}`
+    + `${won(r) ? `<span class="w">Won</span>` : `<span class="l">Lost</span>`} vs ${opp(r)}`;
+  const pickRow = (r) => `<tr><td>${gm(r)}</td><td>${posTag(r.x.pos)}${pn(r.x.n)}</td>`
+    + `<td><span style="display:inline-flex;align-items:center;gap:6px">${badge(r.s.byId[r.x.id], 1)} ${esc(D.managers[mgrAt(r.s.byId[r.x.id], r.m.wk)].first)}</span></td>`
+    + `<td class="n"><b>${f1(r.pts)}</b></td><td class="n muted">${k === "seastone" || (k === "bounty" && r.seastone) ? `&lt; ${r.x.bustAt}` : `${r.x.boomAt}+`}</td><td>${result(r)}</td></tr>`;
+  const tbl = (rows) => rows.length ? `<div class="box scroll"><table class="compact"><thead><tr><th>Game</th><th>Player</th><th>Team</th><th class="n">Pts</th><th class="n">Line</th>`
+    + `<th>Result</th></tr></thead><tbody>${rows.map((r) => pickRow(r)).join("")}</tbody></table></div>`
+    : `<p class="muted">None yet. The board has been saved at kickoff since the 2026 season; the first graded games will show up here.</p>`;
   // How much a pick's game decides the matchup: teams with a Gear 5 win, teams that get Seastoned lose
   const rate = (a) => (a.length ? `${a.filter(won).length} of ${a.length} (${Math.round((100 * a.filter(won).length) / a.length)}%)` : "none yet");
   // Picks benched before their game stay on the board but aren't graded, so say why the count is short (Tuten, 2026 week 12)
@@ -3319,7 +3313,14 @@ function owView() {
     for (const r of all.filter(inY)) { const w = (by[r.x.n] = by[r.x.n] || { x: r.x, n: 0, g5: 0, sst: 0, b: 0, mgrs: [] }); w.n++; w.b += bountyGain(r); if (r.gear5) w.g5++; if (r.seastone) w.sst++;
       const k = mgrAt(r.s.byId[r.x.id], r.m.wk); if (!w.mgrs.includes(k)) w.mgrs.push(k); } // by manager: a team is a new object each season
     const rows = Object.values(by).sort((p, q) => q.b - p.b || q.n - p.n).slice(0, 15);
-    return `<h3 class="wikisub">Most Wanted</h3><p>Every player on the board carries a bounty in berries, and like a real wanted poster it only goes up: ${berry(BOUNTY.posted, 1)} each time he's posted, and for every Gear 5 another ${berry(BOUNTY.gear5, 1)} plus ${berry(BOUNTY.perPt, 1)} for each point past his line, scaled by how much his game swung the matchup. Getting Seastoned costs nothing; it just doesn't help.</p>${rows.length ? `<div class="box scroll"><table class="compact mwtab"><thead><tr><th class="n">#</th><th>Player</th><th class="n">Bounty</th><th class="n">Picks</th><th class="n">${OW.gear5[0]}</th><th class="n">${OW.seastone[0]}</th></tr></thead><tbody>${rows.map((w, i) => `<tr><td class="n muted">${i + 1}</td><td><span style="white-space:nowrap">${posTag(w.x.pos)}${pn(w.x.n)}</span><br><small class="muted" style="display:inline-flex;gap:4px;align-items:center;margin-top:3px">for ${w.mgrs.map((k) => mbadge(k, 1)).join("")}</small></td><td class="n" style="white-space:nowrap"><b>${berry(Math.round(w.b / 1e6) * 1e6, 1)}</b></td><td class="n">${w.n}</td><td class="n">${w.g5 || "—"}</td><td class="n">${w.sst || "—"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Nobody yet.</p>`}`; };
+    const row = (w, i) => `<tr><td class="n muted">${i + 1}</td><td><span style="white-space:nowrap">${posTag(w.x.pos)}${pn(w.x.n)}</span><br>`
+      + `<small class="muted" style="display:inline-flex;gap:4px;align-items:center;margin-top:3px">for ${w.mgrs.map((k) => mbadge(k, 1)).join("")}</small></td>`
+      + `<td class="n" style="white-space:nowrap"><b>${berry(Math.round(w.b / 1e6) * 1e6, 1)}</b></td><td class="n">${w.n}</td><td class="n">${w.g5 || "—"}</td><td class="n">${w.sst || "—"}</td></tr>`;
+    const table = `<div class="box scroll"><table class="compact mwtab"><thead><tr><th class="n">#</th><th>Player</th><th class="n">Bounty</th><th class="n">Picks</th>`
+      + `<th class="n">${OW.gear5[0]}</th><th class="n">${OW.seastone[0]}</th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>`;
+    return `<h3 class="wikisub">Most Wanted</h3><p>Every player on the board carries a bounty in berries, and like a real wanted poster it only goes up: ${berry(BOUNTY.posted, 1)} each time he's posted, `
+      + `and for every Gear 5 another ${berry(BOUNTY.gear5, 1)} plus ${berry(BOUNTY.perPt, 1)} for each point past his line, scaled by how much his game swung the matchup. `
+      + `Getting Seastoned costs nothing; it just doesn't help.</p>${rows.length ? table : `<p class="muted">Nobody yet.</p>`}`; };
   // Gear 5 and Seastoned: one season in full, or all-time's ten biggest
   const pickList = () => { if (Y) return `<h3 class="wikisub">Every ${esc(nm)} in ${Y}</h3>${tbl(mine.filter(inY))}`;
     const far = (r) => (k === "gear5" ? r.pts - r.x.boomAt : r.x.bustAt - r.pts);
@@ -3995,7 +3996,11 @@ function wtPlayerStats(p) {
 function wtPlayerPost(p) {
   const rows = p.weeks.filter((w) => w.fin && isPost(w)).sort((a, b) => a.y - b.y || a.wk - b.wk).map((w) => { const s = S[w.y], mp = s.sp2mp[w.wk] ?? w.wk, m = s.matchups.find((x) => x.wk === mp && (x.h === w.t.id || x.a === w.t.id));
     if (!m || !m.a) return ""; const st = playoffStage(s, m) || { name: "Postseason" }, o = s.byId[m.h === w.t.id ? m.a : m.h], won = m.win === w.t.id;
-    return `<tr class="${st.kind === "bowl" && won ? "G" : ""}"><td>${go_(`${w.y}`, w.y)}</td><td>${st.kind === "bowl" || st.kind === "bum" ? gameLink(st.kind, w.y, st.name) : esc(st.name)}${s.spans(mp).length > 1 ? ` <small class="muted">wk ${w.wk}</small>` : ""}</td><td>${badge(w.t, 1)}${esc(nameAt(w.t, mp))}</td><td>${badge(o, 1)}${esc(nameAt(o, mp))}</td><td class="c">${esc(w.slot)}</td><td class="n ${w.start ? "" : "lo"}">${f1(w.pts)}</td><td class="c ${won ? "W" : m.win === 0 ? "T" : "L"}">${won ? "W" : m.win === 0 ? "T" : "L"} <span class="num">${scoreStr(m.h === w.t.id ? m.hp : m.ap, m.h === w.t.id ? m.ap : m.hp)}</span></td></tr>`; }).join("");
+    const res = won ? "W" : m.win === 0 ? "T" : "L", mine = m.h === w.t.id;
+    return `<tr class="${st.kind === "bowl" && won ? "G" : ""}"><td>${go_(`${w.y}`, w.y)}</td>`
+      + `<td>${st.kind === "bowl" || st.kind === "bum" ? gameLink(st.kind, w.y, st.name) : esc(st.name)}${s.spans(mp).length > 1 ? ` <small class="muted">wk ${w.wk}</small>` : ""}</td>`
+      + `<td>${badge(w.t, 1)}${esc(nameAt(w.t, mp))}</td><td>${badge(o, 1)}${esc(nameAt(o, mp))}</td><td class="c">${esc(w.slot)}</td><td class="n ${w.start ? "" : "lo"}">${f1(w.pts)}</td>`
+      + `<td class="c ${res}">${res} <span class="num">${scoreStr(mine ? m.hp : m.ap, mine ? m.ap : m.hp)}</span></td></tr>`; }).join("");
   return wt(`<tr><th>Year</th><th>Round</th><th>Team</th><th>Opponent</th><th>Slot</th><th>Pts</th><th>Result</th></tr>`, rows, { note: "Bench (BN) points don't count toward the score." });
 }
 // Career highs and records, like a pro's records section
@@ -4515,7 +4520,23 @@ function buzz(p) {
   return { likes, reposts: Math.round(likes * (0.08 + 0.1 * r2)), replies: Math.round(likes * (heat >= 7 ? 0.25 : 0.06) * (0.5 + r)), viral: likes >= 3000 };
 }
 const kfmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n));
-const postHtml = (p, a, src = a) => { const tm = postTeam(p, src), u = `data-go="u-${hkey(p.handle)}"`; return `<div class="post"><button class="pava" ${u} aria-label="${esc(p.author)}'s profile">${tm ? teamAva(tm) : `${letterAva(p.author, p.handle)}`}</button><div class="pbody"><div class="phead"><button class="plink" ${u}><b>${esc(p.author)}</b>${p.kind === "fan" || p.kind === "pundit" ? ((t, e) => (t || e ? ` <span class="fanmoji"${t ? ` title="Fan of ${esc(t.name)}"` : ""}>${t && p.kind === "fan" ? teamEmoji(t) : ""}${esc(e)}</span>` : ""))(fanTeam(p.handle), acctEmoji(p.handle)) : ""}${OFFICIAL[p.kind] ? ` <span class="tick" title="Verified">✓</span>` : ""} <span class="muted">${esc(p.handle.startsWith("@") ? p.handle : "@" + p.handle)}</span></button>${OFFICIAL[p.kind] ? ` <span class="pill gold">${OFFICIAL[p.kind]}</span>` : ""}${p.at ? ` <span class="muted">· ${stamp(p.at)}</span>` : ""}</div>${p.re ? `<div class="replyto">Replying to <button class="mlink" data-go="u-${hkey(p.re.handle)}">${esc(atHandle(p.re.handle))}</button></div>` : ""}<p>${esc(p.text)}</p>${p.qt ? qtCard(p.qt) : ""}${(() => { const b = buzz(p), ratio = ratioed(p, b); return `<div class="buzz">${b.viral ? `<span class="pill gold">🔥 Viral</span>` : ""}${ratio ? `<span class="pill l" title="More likes than the post it answered">📉 Ratio</span>` : ""}<span>💬 ${kfmt(b.replies)}</span><span>🔁 ${kfmt(b.reposts)}</span><span>♥ ${kfmt(b.likes)}</span></div>`; })()}${(() => { const T = threads(); return T.parent.has(p) || T.kids.has(p) ? `<button class="mlink postsrc" data-go="th-${postId(p)}">💬 View thread</button>` : ""; })()}${a && sharesStory(p, a) ? linkCard(a) : ""}</div></div>`; };
+// A post: avatar, name with any fan and verified marks, handle, time, what it replies to, the text, a quoted post,
+// likes and reposts, a link to its thread and the story it shares
+const postHtml = (p, a, src = a) => {
+  const tm = postTeam(p, src), u = `data-go="u-${hkey(p.handle)}"`;
+  const fanMarks = (t, e) => (t || e ? ` <span class="fanmoji"${t ? ` title="Fan of ${esc(t.name)}"` : ""}>${t && p.kind === "fan" ? teamEmoji(t) : ""}${esc(e)}</span>` : "");
+  const name = `<button class="plink" ${u}><b>${esc(p.author)}</b>${p.kind === "fan" || p.kind === "pundit" ? fanMarks(fanTeam(p.handle), acctEmoji(p.handle)) : ""}`
+    + `${OFFICIAL[p.kind] ? ` <span class="tick" title="Verified">✓</span>` : ""} <span class="muted">${esc(p.handle.startsWith("@") ? p.handle : "@" + p.handle)}</span></button>`;
+  const head = `<div class="phead">${name}${OFFICIAL[p.kind] ? ` <span class="pill gold">${OFFICIAL[p.kind]}</span>` : ""}${p.at ? ` <span class="muted">· ${stamp(p.at)}</span>` : ""}</div>`;
+  const replyTo = p.re ? `<div class="replyto">Replying to <button class="mlink" data-go="u-${hkey(p.re.handle)}">${esc(atHandle(p.re.handle))}</button></div>` : "";
+  const body = `<p>${esc(p.text)}</p>${p.qt ? qtCard(p.qt) : ""}`;
+  const b = buzz(p), ratio = ratioed(p, b);
+  const counts = `<div class="buzz">${b.viral ? `<span class="pill gold">🔥 Viral</span>` : ""}${ratio ? `<span class="pill l" title="More likes than the post it answered">📉 Ratio</span>` : ""}`
+    + `<span>💬 ${kfmt(b.replies)}</span><span>🔁 ${kfmt(b.reposts)}</span><span>♥ ${kfmt(b.likes)}</span></div>`;
+  const T = threads(), thread = T.parent.has(p) || T.kids.has(p) ? `<button class="mlink postsrc" data-go="th-${postId(p)}">💬 View thread</button>` : "";
+  return `<div class="post"><button class="pava" ${u} aria-label="${esc(p.author)}'s profile">${tm ? teamAva(tm) : letterAva(p.author, p.handle)}</button>`
+    + `<div class="pbody">${head}${replyTo}${body}${counts}${thread}${a && sharesStory(p, a) ? linkCard(a) : ""}</div></div>`;
+};
 // A post links its story only when the poster is sharing it, the way a tweet carries a link preview: GLSN's own account,
 // or a GLSN writer posting his piece (his byline, or a "📰 New from" / "read" share); everyone else just reacts
 const sharesStory = (p, a) => a.type !== "live" && NEWS.some((x) => x.id === a.id) && (p.kind === "network" || (p.kind === "reporter" && (((bylineOf(a) || {}).name === p.author) || /📰|new from|\bread\b|story|column|piece/i.test(p.text))));
@@ -4680,9 +4701,22 @@ function picksHtml(a) {
   const s = S[a.year], res = (g) => s && s.matchups.find((x) => x.wk === a.wk && x.h === g.h && x.a === g.a);
   const games = a.picks.map((g) => { const m = res(g), fin = m && m.win !== null && !m.live;
     return `<div class="box pgame"><div class="k">${esc(g.game)}${fin ? ` <span class="muted">· Final: ${esc(s.byId[m.win].name)} won</span>` : ""}</div>${g.panel.map((p) => { const t = s && s.byId[p.id], hit = fin ? (p.id === m.win ? " hit" : " miss") : "";
-      return `<div class="ppick${hit}">${STAFF_BY[p.panelist] ? letterAva(p.panelist, STAFF_BY[p.panelist].handle) : `<span class="avatar" style="--h:${avatarHue(p.panelist)}" aria-hidden="true">${esc(p.panelist.replace("Dr. ", "")[0])}</span>`}<div><div class="phead"><b>${esc(p.panelist)}</b>${GUEST_BIO[p.panelist] ? (LEGENDS.has(p.panelist) ? ` <span class="pill gold">Special Guest</span>` : ` <span class="pill">Guest</span>`) : ""} <span class="pill gold">${CONF[p.confidence] || ""}</span> ${t ? badge(t, 1) : ""} <b>${esc(p.pick)}</b>${hit ? ` <span class="pill${hit === " hit" ? "" : " live"}">${hit === " hit" ? "✓" : "✗"}</span>` : ""}</div><p>${esc(p.take)}</p></div></div>`; }).join("")}</div>`; }).join("");
+      const ava = STAFF_BY[p.panelist] ? letterAva(p.panelist, STAFF_BY[p.panelist].handle)
+        : `<span class="avatar" style="--h:${avatarHue(p.panelist)}" aria-hidden="true">${esc(p.panelist.replace("Dr. ", "")[0])}</span>`;
+      const guest = GUEST_BIO[p.panelist] ? (LEGENDS.has(p.panelist) ? ` <span class="pill gold">Special Guest</span>` : ` <span class="pill">Guest</span>`) : "";
+      const graded = hit ? ` <span class="pill${hit === " hit" ? "" : " live"}">${hit === " hit" ? "✓" : "✗"}</span>` : "";
+      return `<div class="ppick${hit}">${ava}<div><div class="phead"><b>${esc(p.panelist)}</b>${guest} <span class="pill gold">${CONF[p.confidence] || ""}</span> `
+        + `${t ? badge(t, 1) : ""} <b>${esc(p.pick)}</b>${graded}</div><p>${esc(p.take)}</p></div></div>`; }).join("")}</div>`; }).join("");
   const rec = panelRecord(a.year, a.wk), names = [...new Set(a.picks.flatMap((g) => g.panel.map((p) => p.panelist)))];
-  const table = Object.keys(rec).length ? `<div class="box scroll"><table><thead><tr><th>Panelist</th><th class="n">Picks</th><th class="n">Locks</th><th class="n" title="Each starts the season with ${berry(BANKROLL, 1)} and bets on every pick (lean ${berry(STAKE.lean, 1)}, confident ${berry(STAKE.confident, 1)}, lock ${berry(STAKE.lock, 1)}) at Luffy's pregame odds">Berries</th></tr></thead><tbody>${[...names].sort((p, q) => (rec[q] || { b: BANKROLL }).b - (rec[p] || { b: BANKROLL }).b).map((n) => { const x = rec[n] || { w: 0, l: 0, lw: 0, ll: 0, b: BANKROLL }, d = x.b - BANKROLL; return `<tr><td><b>${esc(n)}</b></td><td class="n">${x.w}-${x.l}</td><td class="n">${x.lw}-${x.ll}</td><td class="n" style="white-space:nowrap"><b>${berry(x.b, 1)}</b>${Math.abs(d) >= 1e6 ? ` <span class="${d > 0 ? "w" : "l"}">${d > 0 ? "+" : ""}${berry(d, 1)}</span>` : ""}</td></tr>`; }).join("")}</tbody></table></div><p class="note">Berries: each panelist starts the season with ${berry(BANKROLL, 1)} and bets every pick (lean ${berry(STAKE.lean, 1)}, confident ${berry(STAKE.confident, 1)}, lock ${berry(STAKE.lock, 1)}), paid at Luffy's pregame odds, so backing an underdog pays more.</p>` : "";
+  const bets = `lean ${berry(STAKE.lean, 1)}, confident ${berry(STAKE.confident, 1)}, lock ${berry(STAKE.lock, 1)}`;
+  const standing = (n) => { const x = rec[n] || { w: 0, l: 0, lw: 0, ll: 0, b: BANKROLL }, d = x.b - BANKROLL;
+    return `<tr><td><b>${esc(n)}</b></td><td class="n">${x.w}-${x.l}</td><td class="n">${x.lw}-${x.ll}</td><td class="n" style="white-space:nowrap"><b>${berry(x.b, 1)}</b>`
+      + `${Math.abs(d) >= 1e6 ? ` <span class="${d > 0 ? "w" : "l"}">${d > 0 ? "+" : ""}${berry(d, 1)}</span>` : ""}</td></tr>`; };
+  const byBerries = (p, q) => (rec[q] || { b: BANKROLL }).b - (rec[p] || { b: BANKROLL }).b;
+  const table = !Object.keys(rec).length ? "" : `<div class="box scroll"><table><thead><tr><th>Panelist</th><th class="n">Picks</th><th class="n">Locks</th>`
+    + `<th class="n" title="Each starts the season with ${berry(BANKROLL, 1)} and bets on every pick (${bets}) at Luffy's pregame odds">Berries</th></tr></thead>`
+    + `<tbody>${[...names].sort(byBerries).map(standing).join("")}</tbody></table></div>`
+    + `<p class="note">Berries: each panelist starts the season with ${berry(BANKROLL, 1)} and bets every pick (${bets}), paid at Luffy's pregame odds, so backing an underdog pays more.</p>`;
   return `<section><h3>The Panel's Picks</h3><div class="pgrid">${games}</div>${table ? `<h3>Panel Standings, ${a.year}</h3>${table}` : ""}</section>`;
 }
 // Power Rankings tab: one release per finished week (Tuesday mornings), any week selectable
@@ -4840,16 +4874,6 @@ function accountStrip() {
     <span class="acsep"></span><span class="acl">Straw Hats</span>${STRAWHATS.map((sh) => btn(hkey(sh.handle), letterAva(sh.name, sh.handle), sh.name.replace(/^(Monkey D\. |Roronoa |Nico |Tony Tony )/, ""), `${sh.name} · ${sh.role}`)).join("")}
     ${teams.length ? `<span class="acsep"></span><span class="acl">Teams</span>${teams.map(([t, u]) => btn(u.k, teamAva(t, "sm"), t.name, t.name)).join("")}` : ""}</div>`;
 }
-// GLSN and its staff, like a network's accounts on a real timeline
-function glsnAccounts() { const A = accounts();
-  return `<div class="box wtfbox teamaccts"><div class="k">📡 GLSN · Grand Line Sports Network</div><div class="tacc">${GLSN_STAFF.map((st) => { const u = A[hkey(st.handle)];
-    return `<button data-go="u-${hkey(st.handle)}" title="${esc(st.name)}${st.role ? ` · ${esc(st.role)}` : ""}">${letterAva(st.name, st.handle)}<small>${esc(st.name)}</small></button>`; }).join("")}</div></div>`; }
-function teamAccounts() {
-  const y = Math.max(...years.filter((yy) => S[yy])), s = S[y], A = Object.values(accounts());
-  const acct = (t) => A.find((u) => u.kind === "team" && u.team && u.team.t.id === t.id && u.team.y === y);
-  const list = [...s.teams].sort((a, b) => a.name.localeCompare(b.name)).map((t) => [t, acct(t)]).filter(([, u]) => u);
-  return list.length ? `<div class="box wtfbox teamaccts"><div class="k">Team Accounts</div><div class="tacc">${list.map(([t, u]) => `<button data-go="u-${u.k}" title="${esc(t.name)}">${teamAva(t, "sm")}<small>${esc(t.name)}</small></button>`).join("")}</div></div>` : "";
-}
 // ---------- Odds page (top menu): one season at a time, newest first ----------
 // Playoff Picture: the bracket if the season ended today (seeds, projected matchups, what next week is worth,
 // clinches), with the teams still chasing a spot beside it
@@ -4956,7 +4980,12 @@ function render() {
   chrome(); $("#ticker").innerHTML = tickerHtml();
   if (mapObj) { mapObj.remove(); mapObj = null; }
   const v = state.view;
-  $("#app").innerHTML = sectionTabs(v) + (v === "thread" ? threadView() : v === "season" ? seasonView() : v === "mgr" ? mgrView() : v === "managers" ? managers() : v === "players" ? playersView() : v === "leaders" ? leadersView() : v === "player" ? playerView() : v === "home" ? home() : v === "news" ? newsView() : v === "rankings" ? rankingsView() : v === "article" ? articleView() : v === "social" ? socialView() : v === "accounts" ? accountsView() : v === "odds" ? oddsView() : v === "map" ? mapView() : v === "overrated" ? overratedView() : v === "transactions" ? txView() : v === "h2h" ? h2h() : v === "rivalry" ? rivalryView() : v === "ratings" ? ratingsView() : v === "records" ? records() : v === "award" ? awardView() : v === "ow" ? owView() : v === "user" ? userView() : v === "laughtale" ? laughTaleView() : v === "ltclass" ? ltClassView() : v === "game" ? gameView() : v === "awards" ? awardsView("p") : v === "mgrawards" ? awardsView("m") : trophies());
+  // Each view's page; anything else is the History tab's trophy room
+  const page = { thread: threadView, season: seasonView, mgr: mgrView, managers, players: playersView, leaders: leadersView, player: playerView, home, news: newsView,
+    rankings: rankingsView, article: articleView, social: socialView, accounts: accountsView, odds: oddsView, map: mapView, overrated: overratedView, transactions: txView,
+    h2h, rivalry: rivalryView, ratings: ratingsView, records, award: awardView, ow: owView, user: userView, laughtale: laughTaleView, ltclass: ltClassView, game: gameView,
+    awards: () => awardsView("p"), mgrawards: () => awardsView("m") }[v] || trophies;
+  $("#app").innerHTML = sectionTabs(v) + page();
   document.title = "Buckaroo League History";
   if (v === "map") initMap();
   if (v === "season") setTimeout(celebrate, 200);

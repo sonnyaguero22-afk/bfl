@@ -140,7 +140,9 @@ if (before && before.wk === W) {
       // Saves from before injuries were kept count every designation as already seen.
       const wasInj = before.inj ? before.inj[k] : p.inj;
       if (p.inj && p.inj !== wasInj) {
-        if (p.g === "on" || (p.g === "done" && was !== p.pts)) { events.push(`INJURY: ${p.n} (${p.pos}, ${p.pro}) got hurt during his game and is now listed ${injured(p.inj)}, with ${p.pts} points so far, for ${team(id)} (${label})`); const mine = list.find((x) => x[1] === p.n && !x[3]); if (mine) mine[3] = "INJ"; else list.push([id === m.h ? 0 : 1, p.n, gain, "INJ"]); }
+        if (p.g === "on" || (p.g === "done" && was !== p.pts)) {
+          events.push(`INJURY: ${p.n} (${p.pos}, ${p.pro}) got hurt during his game and is now listed ${injured(p.inj)}, with ${p.pts} points so far, for ${team(id)} (${label})`);
+          const mine = list.find((x) => x[1] === p.n && !x[3]); if (mine) mine[3] = "INJ"; else list.push([id === m.h ? 0 : 1, p.n, gain, "INJ"]); }
         else if (p.g === "pre" && ["OUT", "DOUBTFUL", "INJURY_RESERVE", "SUSPENSION"].includes(p.inj)) events.push(`INJURY NEWS: ${p.n} (${p.pos}, ${p.pro}) is now listed ${injured(p.inj)} before his game, and he's still in ${team(id)}'s starting lineup (${label})`);
       }
     }

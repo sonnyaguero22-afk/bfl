@@ -469,7 +469,10 @@ function missingStars(s, W) {
     const ranked = ps.map((p) => ({ p, ...st(p.n) })).sort((a, b) => b.pts - a.pts);
     ranked.forEach((r, i) => { const { p } = r; if (!["OUT", "INJURY_RESERVE", "SUSPENSION"].includes(p.inj) || !(i < 3 || (r.wks && r.starts / r.wks >= 0.5))) return;
       const gone = r.last ? W - r.last : null;
-      out.push(`${p.n} (${p.pos}) for ${who(s.byId[id], W)}: ${i === 0 ? "the team's top scorer" : `its ${["", "", "second", "third"][i + 1] || `No. ${i + 1}`} scorer`} (${r.pts} points in ${r.starts} starts), ${p.injSeason ? "out for the season" : p.inj === "INJURY_RESERVE" ? "on IR" : p.inj === "SUSPENSION" ? "suspended" : "out"}${gone ? `, last played week ${r.last}` : ""}${p.injBack && !p.injSeason ? `, expected back around ${p.injBack}` : ""}${p.injNote ? `; ESPN: ${p.injNote}` : ""}`); });
+      const rank = i === 0 ? "the team's top scorer" : `its ${["", "", "second", "third"][i + 1] || `No. ${i + 1}`} scorer`;
+      const status = p.injSeason ? "out for the season" : p.inj === "INJURY_RESERVE" ? "on IR" : p.inj === "SUSPENSION" ? "suspended" : "out";
+      out.push(`${p.n} (${p.pos}) for ${who(s.byId[id], W)}: ${rank} (${r.pts} points in ${r.starts} starts), ${status}${gone ? `, last played week ${r.last}` : ""}`
+        + `${p.injBack && !p.injSeason ? `, expected back around ${p.injBack}` : ""}${p.injNote ? `; ESPN: ${p.injNote}` : ""}`); });
   }
   return out;
 }
@@ -916,9 +919,13 @@ function gameFacts(s, kind) {
   const topOf = (x, id) => { const per = {}; for (const sp of spans(s, x.wk)) for (const e of at(id, sp)) if (isStart(e)) per[e.n] = (per[e.n] || 0) + (e.pts || 0); const b = Object.entries(per).sort((a, c) => c[1] - a[1])[0]; return b ? `${b[0]} ${r1(b[1])}` : undefined; };
   const side = (id) => {
     const t = s.byId[id], per = {};
-    for (const sp of sps) for (const e of at(id, sp)) { const x = (per[e.n] = per[e.n] || { player: `${e.n} (${e.pos}, ${e.pro})`, n: e.n, points: 0, projected: 0, by_week: {}, started: false }); x.points += e.pts || 0; x.projected += e.proj || 0; if (two) x.by_week[`week ${sp}`] = r1(e.pts || 0); if (isStart(e)) x.started = true; }
+    for (const sp of sps) for (const e of at(id, sp)) {
+      const x = (per[e.n] = per[e.n] || { player: `${e.n} (${e.pos}, ${e.pro})`, n: e.n, points: 0, projected: 0, by_week: {}, started: false });
+      x.points += e.pts || 0; x.projected += e.proj || 0; if (two) x.by_week[`week ${sp}`] = r1(e.pts || 0); if (isStart(e)) x.started = true; }
     const all = Object.values(per).map((x) => ({ player: x.player, points: r1(x.points), projected: r1(x.projected), by_week: two ? x.by_week : undefined, started: x.started, season_before: x.started ? seasonFor(id, x.n) : undefined }));
-    const path = s.matchups.filter((x) => done(x) && x.wk > s.regWeeks && x.wk < m.wk && (x.h === id || x.a === id)).map((x) => ({ round: `${spans(s, x.wk).length > 1 ? "weeks" : "week"} ${spans(s, x.wk).sort((a, c) => a - c).join("-")}`, result: `${x.win === id ? "beat" : "lost to"} ${who(s.byId[x.h === id ? x.a : x.h], x.wk)} ${x.h === id ? x.hp : x.ap}-${x.h === id ? x.ap : x.hp}`, top_scorer: topOf(x, id) }));
+    const path = s.matchups.filter((x) => done(x) && x.wk > s.regWeeks && x.wk < m.wk && (x.h === id || x.a === id)).map((x) => ({
+      round: `${spans(s, x.wk).length > 1 ? "weeks" : "week"} ${spans(s, x.wk).sort((a, c) => a - c).join("-")}`,
+      result: `${x.win === id ? "beat" : "lost to"} ${who(s.byId[x.h === id ? x.a : x.h], x.wk)} ${x.h === id ? x.hp : x.ap}-${x.h === id ? x.ap : x.hp}`, top_scorer: topOf(x, id) }));
     const series = s.matchups.filter((x) => done(x) && x.wk <= s.regWeeks && [x.h, x.a].includes(m.h) && [x.h, x.a].includes(m.a)).map((x) => `week ${x.wk}: ${x.win === id ? "won" : "lost"} ${x.h === id ? x.hp : x.ap}-${x.h === id ? x.ap : x.hp}`);
     const k = mgrAt(t, m.wk), titles = D.seasons.filter((z) => z.done && z.year < s.year && z.teams.some((u) => u.final === 1 && mgrAt(u, 99) === k)).map((z) => z.year);
     const odds = oddsAt(s, m.wk - 1, id);
