@@ -1275,6 +1275,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-13T23:42:30.977Z"
+  },
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "Cook catches the touchdown and Kai is within eleven of Habib with only Bass left behind him. Six percent feels like a typo. Loser goes home and I'm pacing the kitchen.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T01:34:21.626Z"
+  },
+  {
+   "author": "Nami",
+   "handle": "@NamiCharts",
+   "text": "Allen throws a touchdown and the Nami race tightens. He's still about twenty behind Burrow, and I'd say that's a nice price for Brucie's side. Anyone betting against him without checking the odds first is just handing me berries.",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T01:37:21.626Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Habib's win chance at six percent and he's still up eleven. Cook scoring doesn't change that Dawgs are out of players. Kai, check your forecast.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawg Pound Dispatch",
+    "handle": "@DawgPoundDispatch",
+    "kind": "fan",
+    "text": "Cook catches the touchdown and Kai is within eleven of Habib with only Bass left behind him. Six percent feels like a typo. Loser goes home and I'm pacing the kitchen."
+   },
+   "about": "game",
+   "at": "2026-12-14T01:39:21.626Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Habibsters fell from 36 to 6 percent for a reason: Dawgs have only Cook and Bass left, and Habib already has a lead. A cold front is moving in on Kai's season, though not a closed one.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T01:41:21.626Z"
   }
  ],
  "batches": [
@@ -1305,7 +1351,8 @@
   "2026-12-13T21:40:11.589Z",
   "2026-12-13T22:15:11.420Z",
   "2026-12-13T23:16:01.341Z",
-  "2026-12-13T23:42:30.977Z"
+  "2026-12-13T23:42:30.977Z",
+  "2026-12-14T01:43:21.626Z"
  ],
  "usage": [
   {
@@ -1530,6 +1577,14 @@
    "input": 4,
    "output": 576,
    "cache_write": 13385,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T01:43:21.626Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 578,
+   "cache_write": 13798,
    "cache_read": 0
   }
  ],
