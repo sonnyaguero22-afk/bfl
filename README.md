@@ -31,11 +31,11 @@ If an update fails with "ESPN login missing or expired", copy fresh values from 
 
 ## Files
 
-- `site/index.html`: the website (page, styles and code)
+- `site/`: the website, by area (`index.html` the page shell, `styles.css`, `cast.js`, the code in `js/`), stitched into one page by `build.js`
 - `build.js`: turns ESPN data into `public/`
 - `fetch.js`: downloads data from ESPN
 - `check-games.js`: decides when to update
-- `news.js`: writes league news with Claude
+- `news.js`: writes league news with Claude (`live.js` the live social posts; their prompt text is in `prompts/`)
 - `history/`: in-game win chances saved during each update
 - `news/`: saved news stories
 - `archive/`: finished seasons, stripped down to what the site shows
