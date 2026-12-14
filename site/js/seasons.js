@@ -623,7 +623,7 @@ function trophies() {
   const history = H ? `<section class="box history"><div class="eyebrow">The Story So Far</div><h2 class="headline" style="margin:6px 0 4px">${esc(HISTORY.title)}</h2><p class="dek big" style="margin-bottom:14px">${esc(HISTORY.dek)}</p>
     <div class="artbody">${(open ? H : H.slice(0, 1)).map((c) => `<h3>${esc(c.heading)}</h3>${c.body.map((p) => `<p>${esc(p)}</p>`).join("")}`).join("")}</div>
     <button class="morebtn" data-hist="1">${open ? "Show less ▲" : `Read the full history · ${H.length} chapters ▼`}</button>${open ? aiNote : ""}</section>` : "";
-  return `<div class="vhead"><div><div class="eyebrow">Trophy Room</div><h2>The Buckaroo Bowls</h2><p>Every championship since the league started in ${D.firstYear}.</p></div></div>${history}
+  return `<div class="vhead"><div><div class="eyebrow">Trophy Room</div><h2>The Buckaroo Bowls</h2><p>Every championship since the league started in ${D.firstYear}.</p></div></div>${rafters(years.filter((y) => S[y] && S[y].done))}${history}
     <div class="bowls">${cards}</div>
     <section><h3>Rings by Manager</h3>${champs.length ? `<div class="box scroll"><table><tbody>${champs.map(([k, n]) => `<tr><td><button class="mlink team" data-go="mgr-${k}">${mbadge(k)}<b>${mgrName(k)}</b></button></td><td class="n rings">${"🏆".repeat(n)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">No completed seasons loaded yet. Champions show up here as past seasons are added.</p>`}</section>`;
 }

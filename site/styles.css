@@ -963,3 +963,15 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 :root[data-skin="grandline"] .routebox { background: radial-gradient(ellipse at 50% 40%, rgba(29, 94, 134, .08), transparent 70%), var(--surface); }
 :root[data-skin="grandline"] .route .rname { font-family: "IM Fell English", Georgia, serif; font-size: 12.5px; font-weight: 400; }
 :root[data-skin="grandline"] .route .risle.lt .rname { font-family: "Pirata One", Georgia, serif; font-size: 16px; }
+
+/* Championship banners hung from a rafter beam; they scroll sideways on phones once there are many */
+.rafters { position: relative; margin: 4px 0 18px; padding-top: 10px; overflow-x: auto; }
+.rafters .beam { position: absolute; left: 0; right: 0; top: 4px; height: 8px; border-radius: 3px; background: linear-gradient(#55555d, #2c2c32); box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.rafters .flags { display: flex; gap: 14px; padding: 0 14px; width: max-content; min-width: 100%; justify-content: center; box-sizing: border-box; }
+.rflag { all: unset; cursor: pointer; transform-origin: top center; transition: transform .25s; }
+.rflag:hover, .rflag:focus-visible { transform: rotate(1.5deg); }
+.rflag:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.banner { display: block; width: 150px; height: 265px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+.wikimain .rafters .flags { justify-content: flex-start; }
+.wikimain .banner { width: 96px; height: 170px; }
+@media (max-width: 520px) { .banner { width: 104px; height: 184px; } .wikimain .banner { width: 84px; height: 149px; } }

@@ -540,6 +540,31 @@ TROPHY.bowl = { art: (i) => { const r = -36 * Math.PI / 180, c = Math.cos(r), sn
 const trPlinth = () => `${lgCloth(103, 243, 34, 18, 1.5)}${lgEmblem(120, 252, 0.13)}`;
 // Names and links for a trophy: the awards, plus the Buckaroo Bowl
 const trInfo = (k) => (k === "bowl" ? { nm: "Buckaroo Bowl", cat: "Champion", go: "trophies" } : { ...awInfo(k), go: `aw-${k}` });
+// ---------- Championship banners: one per Buckaroo Bowl, hung in the rafters like an NBA title banner ----------
+// The cloth is the champion's team color with gold trim; the league flag, the Bowl's numeral, the year, the team as it was
+// named that season, the manager and record, and a star per title he had won by then at the point.
+const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) => t.final === 1); if (!c) return "";
+  const h = hue[c.mgr] ?? 210, nm = nameAt(c, s.regWeeks).toUpperCase(), gold = "#e9c46a", cream = "#f4ecd6";
+  const titles = D.seasons.filter((x) => x.done && x.year <= y && x.teams.some((t) => t.final === 1 && t.mgr === c.mgr)).length;
+  const fit = (t, w, max) => Math.min(max, w / (t.length * 0.66));
+  const tx = (yy, size, fill, t, ls = 0.8) => `<text x="60" y="${yy}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}">${esc(t)}</text>`;
+  const star = (x) => `<path d="M${x} 181l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="${gold}"/>`;
+  const n = Math.min(titles, 5), rec = `${c.w}–${c.l}${c.t ? `–${c.t}` : ""}`;
+  return `<svg class="banner" viewBox="0 0 120 212" role="img" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)} champions banner, ${esc(nameAt(c, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">
+  <path d="M30 0v12M90 0v12" stroke="#8a8a92" stroke-width="1.5"/>
+  <path d="M6 10h108v168l-54 30-54-30z" fill="hsl(${h} 48% 22%)"/><path d="M6 10h108v12H6z" fill="hsl(${h} 48% 16%)"/>
+  <path d="M11 26h98v149.5l-49 27.2-49-27.2z" fill="none" stroke="${gold}" stroke-width="1.6"/><path d="M14.5 29h91v144.4l-45.5 25.2-45.5-25.2z" fill="none" stroke="${gold}" stroke-width=".6" opacity=".7"/>
+  ${lgEmblem(60, 48, 0.25)}
+  ${tx(76, 7.4, cream, "BUCKAROO BOWL", 1.4)}
+  ${tx(110, fit(roman(y - D.firstYear + 1), 80, 34), gold, roman(y - D.firstYear + 1), 1)}
+  ${tx(124, 8.6, cream, "CHAMPIONS", 1.8)}
+  <path d="M34 132h52" stroke="${gold}" stroke-width=".8"/>
+  ${tx(149, 15, gold, String(y), 1.5)}
+  ${tx(162, fit(nm, 84, 8.4), cream, nm, 0.4)}
+  ${tx(173, 6.4, cream, `${D.managers[c.mgr].name.toUpperCase()} · ${rec}`, 0.6).replace("<text", '<text opacity=".75"')}
+  ${[...Array(n)].map((_, k) => star(60 + (k - (n - 1) / 2) * 12)).join("")}</svg>`; };
+// The rafters: every title banner in order, each linking to its Bowl
+const rafters = (ys) => (ys.length ? `<div class="rafters"><div class="beam"></div><div class="flags">${ys.map((y) => `<button class="rflag" data-go="bowl-${y}" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)}">${bannerArt(y)}</button>`).join("")}</div></div>` : "");
 // ---------- Championship rings: one per Buckaroo Bowl, in the champion's color, at the front of a ringed player's trophy case ----------
 // Each Buckaroo Bowl ring has its own build: a shape by Bowl number (ship's wheel, cushion, crown, Log Pose compass, shield,
 // then around again; RING_STORY can pick one), its own halo and stone cut, the gem nearest the champion's team color, and in the

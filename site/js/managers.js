@@ -83,7 +83,7 @@ function mgrWiki(k, r) {
   const t = S[lastYear] && S[lastYear].teams.find((x) => x.mgr === k), b = t && D.news && D.news.bios[lastYear] && D.news.bios[lastYear][t.id];
   const season = live && b ? `<h3 class="wikisub">${lastYear} Season</h3><p>${esc(b.bio)} <span class="muted">(after week ${b.wk})</span></p>` : "";
   const career = PROFILE[k] ? `<h3 class="wikisub">Career</h3><p class="muted" style="margin-top:-4px"><i>${esc(PROFILE[k].title)}</i></p>${PROFILE[k].body.map((p) => `<p>${esc(p)}</p>`).join("")}${aiNote}` : "";
-  const awards = aw.length || r.titles.length ? `<h3 class="wikisub">Awards</h3>${trophyCase([...(r.titles.length ? [{ k: "bowl", ys: r.titles }] : []), ...grouped.map((a) => ({ k: a.key, ys: a.ys }))])}<ul class="wikirefs" style="list-style:none;padding:0">${aw.map((x) => `<li>${x.e} ${awLink(x.key)} <span class="muted">· ${x.cat} · <button class="mlink" data-go="${x.y}">${x.y}</button></span> — ${x.stat}</li>`).join("")}</ul>` : "";
+  const awards = aw.length || r.titles.length ? `<h3 class="wikisub">Awards</h3>${rafters(r.titles)}${trophyCase([...(r.titles.length ? [{ k: "bowl", ys: r.titles }] : []), ...grouped.map((a) => ({ k: a.key, ys: a.ys }))])}<ul class="wikirefs" style="list-style:none;padding:0">${aw.map((x) => `<li>${x.e} ${awLink(x.key)} <span class="muted">· ${x.cat} · <button class="mlink" data-go="${x.y}">${x.y}</button></span> — ${x.stat}</li>`).join("")}</ul>` : "";
   // Infobox
   const row = (a, v) => (v ? `<tr><th>${a}</th><td>${v}</td></tr>` : "");
   const where = LOC ? journey(k) : [];
