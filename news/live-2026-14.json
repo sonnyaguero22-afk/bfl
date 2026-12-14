@@ -1399,6 +1399,52 @@
    },
    "about": "game",
    "at": "2026-12-14T02:41:44.460Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Tucker Kraft (knee) is now listed OUT for Ghostu-Spider SZN after being carted off in the first quarter. He finishes with 6.7 points.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T03:21:09.090Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Kraft is officially out now, so Steelers D/ST and Cam Little are all that's left of the week. Zoe's lineup is down to a prayer and a kicker.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-14T03:19:09.090Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Imagine losing your tight end and it barely changes the scoreboard. Philly is up fifty, so Kraft's knee is just a sad footnote on a gone week.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-14T03:22:09.090Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Kraft being ruled out changes nothing for this week: Team Pillbert is at 100 percent. The real forecast is Zoe's tight end spot for the next few weeks, which looks cloudy.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "re": {
+    "author": "Ghostu-Spider SZN Fan Club",
+    "handle": "@GhostuSpiderFans",
+    "kind": "fan",
+    "text": "Kraft is officially out now, so Steelers D/ST and Cam Little are all that's left of the week. Zoe's lineup is down to a prayer and a kicker."
+   },
+   "about": "game",
+   "at": "2026-12-14T03:23:09.090Z"
   }
  ],
  "batches": [
@@ -1432,7 +1478,8 @@
   "2026-12-13T23:42:30.977Z",
   "2026-12-14T01:43:21.626Z",
   "2026-12-14T02:13:16.821Z",
-  "2026-12-14T02:43:44.460Z"
+  "2026-12-14T02:43:44.460Z",
+  "2026-12-14T03:23:09.090Z"
  ],
  "usage": [
   {
@@ -1681,6 +1728,14 @@
    "input": 4,
    "output": 431,
    "cache_write": 13206,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T03:23:09.090Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 580,
+   "cache_write": 13344,
    "cache_read": 0
   }
  ],
