@@ -133,7 +133,7 @@ for (const p of PL) {
 }
 const pickupWho = (x) => `${posTag(x.p.pos)}${pn(x.p.n)}`;
 const pickupSub = (x) => `Picked up by ${esc(x.t.name)} (${esc(D.managers[x.mgr].first)}) · ${x.y} wk ${x.wk} · ${x.starts} starts`;
-const mgrPlayers = (k) => PL.map((p) => { const ws = p.weeks.filter((w) => w.mgr === k); return { p, wks: ws.length, starts: ws.filter((w) => w.start).length, ptsS: sum(ws.filter((w) => w.start), (w) => w.pts), ptsB: sum(ws.filter((w) => w.slot === "BN"), (w) => w.pts), years: [...new Set(ws.map((w) => w.y))] }; }).filter((x) => x.wks);
+const mgrPlayers = (k, keep) => PL.map((p) => { const ws = p.weeks.filter((w) => w.mgr === k && (!keep || keep(w))); return { p, wks: ws.length, starts: ws.filter((w) => w.start).length, ptsS: sum(ws.filter((w) => w.start), (w) => w.pts), ptsB: sum(ws.filter((w) => w.slot === "BN"), (w) => w.pts), years: [...new Set(ws.map((w) => w.y))] }; }).filter((x) => x.wks);
 
 function mgrStats(k) {
   const g = games.filter((x) => x.mgr === k);

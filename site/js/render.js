@@ -46,6 +46,8 @@ $("#app").addEventListener("click", (e) => {
   const ot = e.target.closest("[data-oddsteam]"); if (ot) { state.oddsFocus = state.oddsFocus === +ot.dataset.oddsteam ? null : +ot.dataset.oddsteam; render(); return; }
   const fs2 = e.target.closest("[data-feedsort]"); if (fs2) { state.feedSort = fs2.dataset.feedsort; render(); return; }
   const rw = e.target.closest("[data-rankwk]"); if (rw) { state.rankWk = +rw.dataset.rankwk; render(); return; }
+  const gy = e.target.closest("[data-guys]"); if (gy) { state.guys = gy.dataset.guys; render(); return; }
+  if (e.target.closest("[data-guysall]")) { state.guysAll = !state.guysAll; render(); return; }
   if (e.target.closest("[data-hist]")) { state.histOpen = !state.histOpen; render(); return; }
   const ry = e.target.closest("[data-recyear]"); if (ry) { state.recYear = ry.dataset.recyear === "all" ? null : +ry.dataset.recyear; render(); return; }
   const my = e.target.closest("[data-mapyear]"); if (my) { state.mapYear = my.dataset.mapyear === "all" ? "all" : +my.dataset.mapyear; render(); return; }

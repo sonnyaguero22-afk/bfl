@@ -248,6 +248,38 @@ function rivalryView() {
     <h3 class="wikisub">See Also</h3><p>${others.join(" · ")}</p>${navbox("Buckaroo Football League rivalries", PEOPLE.filter((k) => games.some((g) => g.mgr === k)).map((k) => [esc(D.managers[k].first), PEOPLE.filter((o) => o !== k && games.some((g) => g.mgr === k && g.oppMgr === o)).map((o) => go_(rvKey(k, o), esc(D.managers[o].first)))]))}
   </article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"')}</div>`;
 }
+// Their Guys: a manager's top 10 players on three lists, with each one's move since last week, the ones knocking on
+// the door (and what it takes to reach No. 10), who fell off the list this season, and whether each is still his.
+const GUYS = { loyal: ["Most Loyal To", (x) => x.wks * 1000 + x.ptsS, (x) => `${x.wks} wks`, (x) => `${x.starts} starts · ${yrs(x.years)}`, (d) => `${Math.ceil(d / 1000) || 1} wk${Math.ceil(d / 1000) > 1 ? "s" : ""}`],
+  starters: ["Best Starters", (x) => x.ptsS, (x) => f1(x.ptsS), (x) => `${x.starts} starts · ${yrs(x.years)}`, (d) => `${f1(d)} pts`],
+  bench: ["Bench Regrets", (x) => x.ptsB, (x) => f1(x.ptsB), (x) => `${x.wks - x.starts} weeks on the bench`, (d) => `${f1(d)} pts`] };
+function theirGuys(k) {
+  const mp = mgrPlayers(k); if (!mp.length) return "";
+  const key = (w) => w.y * 100 + w.wk, keys = [...new Set(PL.flatMap((p) => p.weeks.map(key)))].sort((a, b) => a - b);
+  const now = keys[keys.length - 1], prev = keys.filter((x) => x < now).pop(), Y = Math.floor(now / 100), wk = now % 100;
+  const g = GUYS[state.guys] ? state.guys : "loyal", [, score, val, sub, gap] = GUYS[g], N = 10;
+  const rank = (list) => { const r = list.filter((x) => score(x) > 0).sort((a, b) => score(b) - score(a)); return { r, at: new Map(r.map((x, i) => [x.p, i + 1])) }; };
+  const id = (x) => x.p, cur = rank(mp);
+  const was = prev ? rank(mgrPlayers(k, (w) => key(w) <= prev)).at : new Map(), start = rank(mgrPlayers(k, (w) => w.y < Y)).at;
+  // Still his: on his roster in his own latest week (a team out of the playoffs has no lineup in the last weeks)
+  const last = Math.max(...mp.flatMap((x) => x.p.weeks.filter((w) => w.mgr === k).map(key)));
+  const his = (x) => last >= Y * 100 && x.p.weeks.some((w) => key(w) === last && w.mgr === k);
+  const move = (x, i) => { const o = was.get(id(x)); if (!prev) return ""; if (!o) return `<span class="mv up">NEW</span>`;
+    return o === i ? `<span class="mv muted">–</span>` : `<span class="mv ${o > i ? "up" : "dn"}">${o > i ? "▲" : "▼"}${Math.abs(o - i)}</span>`; };
+  const row = (x, i, extra) => `<tr${his(x) ? "" : ' class="gone"'}><td class="c num">${i}<br>${move(x, i)}</td><td>${posTag(x.p.pos)}${pn(x.p.n)}${his(x) ? ` <span class="pill mini">On roster</span>` : ""}${i <= N && start.size && !(start.get(id(x)) <= N) ? ` <span class="pill mini gold">New in ${Y}</span>` : ""}<br><small class="muted">${sub(x)}${extra ? ` · <b>${extra}</b>` : ""}</small></td><td class="num"><b>${val(x)}</b></td></tr>`;
+  const all = state.guysAll, top = cur.r.slice(0, all ? cur.r.length : N), cut = cur.r[N - 1];
+  const doors = all ? [] : cur.r.slice(N).filter(his).slice(0, 3); // only guys still his can climb
+  const head = `<tr><th title="Rank, and the move since last week">#</th><th>Player</th><th>${g === "loyal" ? "Weeks" : "Points"}</th></tr>`;
+  const rows = top.map((x, i) => row(x, i + 1)).join("")
+    + (doors.length ? `<tr class="sep"><td colspan="3">Knocking on the door</td></tr>` + doors.map((x) => row(x, cur.at.get(id(x)), `${gap(score(cut) - score(x))} to No. ${N}`)).join("") : "");
+  // Fell off: on the list when the season started, not now
+  const fell = [...start.entries()].filter(([, r]) => r <= N).map(([pid]) => cur.r.find((x) => id(x) === pid)).filter((x) => x && cur.at.get(id(x)) > N);
+  const bar = `<div class="weekbar" style="margin:0 0 10px">${Object.entries(GUYS).map(([g2, [l]]) => `<button data-guys="${g2}" aria-current="${g2 === g}">${l}</button>`).join("")}</div>`;
+  return `<section><h3>Their Guys</h3>${bar}${wt(head, rows, { cls: "guys" })}
+    ${cur.r.length > N ? `<button class="morebtn" data-guysall="1">${all ? "Show the top 10 ▲" : `Show all ${cur.r.length} ▼`}</button>` : ""}
+    ${fell.length ? `<p class="note"><b>Fell off since ${Y} began:</b> ${fell.map((x) => `${pn(x.p.n)} <span class="muted">(${ord(start.get(id(x)))} → ${ord(cur.at.get(id(x)))})</span>`).join(", ")}</p>` : ""}
+    <p class="note">Moves are since ${prev ? `${Math.floor(prev / 100) === Y ? "" : `${Math.floor(prev / 100)} `}week ${prev % 100}` : "the start"}; through ${Y} week ${wk}. Faded rows are no longer on his roster.</p></section>`;
+}
 function mgrView() {
   const k = state.mgr, r = mgrStats(k);
   return `<div class="vhead"><div style="display:flex;gap:14px;align-items:center">${mbadge(k)}<div><div class="eyebrow">Manager</div><h2>${mgrName(k)}</h2>${(() => { const j = LOC ? journey(k) : []; return j.length ? `<p class="whereline"><button class="mlink" data-go="map">📍</button> ${j.map((s, i) => `${placeLabel(s.pk)} <span class="muted num">${yearSpan(s.years, i === j.length - 1)}</span>`).join(` <span class="muted">→</span> `)}</p>` : ""; })()}</div></div>
@@ -261,14 +293,7 @@ function mgrView() {
   ${wtMgrDraft(k) ? `<h3 class="wikisub">Draft History</h3>${wtMgrDraft(k)}` : ""}
   ${wtMgrTrades(k) ? `<h3 class="wikisub">Trades</h3>${wtMgrTrades(k)}` : ""}
   <h3 class="wikisub">Statistics</h3>
-  ${(() => { const mp = mgrPlayers(k); if (!mp.length) return "";
-    const top = (f) => [...mp].sort((a, b) => f(b) - f(a)).slice(0, 5);
-    const who = (x) => `${posTag(x.p.pos)}${pn(x.p.n)}`;
-    return `<section><h3>Their Guys</h3><div class="recs">
-      ${board("Most Loyal To", top((x) => x.wks * 1000 + x.ptsS), (x) => x.wks + " wks", who, (x) => `${x.starts} starts across ${x.years.join(", ")}`)}
-      ${board("Best Starters", top((x) => x.ptsS), (x) => f1(x.ptsS), who, (x) => `${x.starts} starts`)}
-      ${board("Bench Regrets", top((x) => x.ptsB), (x) => f1(x.ptsB), who, (x) => `Points scored while on the bench`)}
-    </div></section>`; })()}
+  ${theirGuys(k)}
   ${leagueNav()}`;
 }
 

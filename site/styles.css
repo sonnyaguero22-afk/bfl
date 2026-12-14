@@ -975,3 +975,9 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .wikimain .rafters .flags { justify-content: flex-start; }
 .wikimain .banner { width: 96px; height: 170px; }
 @media (max-width: 520px) { .banner { width: 104px; height: 184px; } .wikimain .banner { width: 84px; height: 149px; } }
+
+/* Their Guys: moves since last week, faded rows for players he no longer has, a divider before the ones knocking on the door */
+.wt.guys td:first-child { width: 2.6em; } .wt.guys td:nth-child(2) { white-space: normal; } .wt.guys td:last-child { width: 1%; white-space: nowrap; }
+.wt.guys .mv { font-size: 10px; font-weight: 700; white-space: nowrap; } .wt.guys .mv.up { color: var(--win); } .wt.guys .mv.dn { color: var(--loss); }
+.wt.guys tr.gone td { opacity: .55; } .wt.guys tr.sep td { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding-top: 10px; }
+.pill.mini { font-size: 10px; padding: 1px 6px; vertical-align: 1px; }
