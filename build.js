@@ -66,6 +66,10 @@ for (const year of years) {
         const now = (t.name || `${t.location} ${t.nickname}`).trim(), base = (read(`names_base_${year}.json`) || {})[t.id], log = read(`names_${year}.json`) || [];
         const xs = [...new Set([base && base.split("|")[0], ...log.filter((c) => c.id === t.id).flatMap((c) => [c.from, c.to])].filter((n) => n && n !== now))];
         return xs.length ? xs : undefined; })(),
+      // When each rename was first seen (history/names_<year>.json), so the site shows the name a team had that week and
+      // Randy's page says he was the fumblers through most of 2026, not only until 2025
+      renames: (() => { try { const log = JSON.parse(fs.readFileSync(path.join(__dirname, "history", `names_${year}.json`), "utf8")).filter((c) => c.id === t.id);
+        return log.length ? log.sort((a, b) => a.wk - b.wk).map(({ wk, from, to }) => ({ wk, from, to })) : undefined; } catch { return undefined; } })(),
       // A logo fetch.js saved goes out with the site (logos/), so it loads wherever ESPN refuses to serve it to other pages
       logo: (() => { const dir = path.join(__dirname, "archive", "logos"), f = fs.existsSync(dir) && fs.readdirSync(dir).find((x) => x.startsWith(`${year}_${t.id}.`)); if (!f) return t.logo || "";
         fs.mkdirSync(path.join(__dirname, "public", "logos"), { recursive: true }); fs.copyFileSync(path.join(dir, f), path.join(__dirname, "public", "logos", f)); return `logos/${f}`; })(),

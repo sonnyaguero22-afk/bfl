@@ -27,7 +27,8 @@ const mgrAt = (t, wk) => (eraAt(t, wk) || t).mgr;
 const kickedAt = (t, wk) => !!(eraAt(t, wk) || {}).kicked;
 const kickNote = (t) => { const e = (t.eras || []).find((x) => x.kicked); return e ? `Kicked for Inactivity after Wk ${e.from - 1}` : ""; };
 const hasKick = (k) => D.seasons.some((s) => s.teams.some((t) => (t.eras || []).some((e) => e.kicked && e.mgr === k)));
-const nameAt = (t, wk) => (eraAt(t, wk) || t).name;
+// The name a team went by that week: its manager era's, else the one it had before any rename seen later in the season
+const nameAt = (t, wk) => { const e = eraAt(t, wk); if (e) return e.name; const r = (t.renames || []).find((x) => wk < x.wk); return r ? r.from : t.name; };
 const eraLine = (t) => kickNote(t) ? `${D.managers[t.mgr].name} · ${kickNote(t)}` : t.eras.map((e, i) => `${D.managers[e.mgr].name} ${i < t.eras.length - 1 ? `wk ${e.from}–${t.eras[i + 1].from - 1}` : `wk ${e.from}+`}`).join(" · ");
 
 for (const s of D.seasons) {

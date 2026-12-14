@@ -65,7 +65,10 @@ function managers() {
 function mgrWiki(k, r) {
   const ref = refMaker();
   // Team names, run together across seasons: "Ben Dover (2023–2025), The Horse is Hea (2026)"
-  const names = []; for (const s of r.seasons) { const t = s.teams.find((x) => x.mgr === k || (x.eras || []).some((e) => e.mgr === k)); const nm = t.eras ? [...new Set(t.eras.filter((e) => e.mgr === k).map((e) => e.name))].join(", then ") : t.name; const last = names[names.length - 1]; if (last && last.nm === nm) last.ys.push(s.year); else names.push({ nm, ys: [s.year] }); }
+  // and a rename mid-season counts both names that year: the fumblers (2023–2026), The Terrorists (2026)
+  const names = []; for (const s of r.seasons) { const t = s.teams.find((x) => x.mgr === k || (x.eras || []).some((e) => e.mgr === k));
+    const seq = t.eras ? [[...new Set(t.eras.filter((e) => e.mgr === k).map((e) => e.name))].join(", then ")] : [...(t.renames || []).map((x) => x.from), t.name];
+    for (const nm of seq) { const last = names[names.length - 1]; if (last && last.nm === nm) { if (!last.ys.includes(s.year)) last.ys.push(s.year); } else names.push({ nm, ys: [s.year] }); } }
   // "the Habibsters", "the Dawgs", but "Ben Dover" and "The fumblers" as they are
   const teamList = names.map((x) => `${/s$/.test(x.nm) && !/^The /.test(x.nm) ? "the " : ""}${esc(x.nm)} (${yrs(x.ys)})`);
   const ys = r.seasons.map((s) => s.year), run = ys.length > 1 && ys[ys.length - 1] - ys[0] === ys.length - 1;
