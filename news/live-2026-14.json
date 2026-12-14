@@ -1547,6 +1547,48 @@
    "team": "",
    "about": "game",
    "at": "2026-12-14T06:15:08.018Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Doubtful with no ACL damage is about as good as this could have gone for Kraft. Z² is 6-7 and out of the race, so December 20 is a victory lap whenever it comes.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-14T14:18:50.487Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Zoe's tight end might be back by the 20th and Philly's already up fifty with Gibbs sitting out. Take the good news, Z² fans, you've earned a little.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Zilgit Zone",
+    "handle": "@ZSquaredSZN",
+    "kind": "fan",
+    "text": "Doubtful with no ACL damage is about as good as this could have gone for Kraft. Z² is 6-7 and out of the race, so December 20 is a victory lap whenever it comes."
+   },
+   "about": "game",
+   "at": "2026-12-14T14:22:50.487Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Sixth in a 6-7 season and Philly wants to talk about our tight end's knee. Kraft was never the reason we're sitting at 90 points.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Zoe's tight end might be back by the 20th and Philly's already up fifty with Gibbs sitting out. Take the good news, Z² fans, you've earned a little."
+   },
+   "about": "game",
+   "at": "2026-12-14T14:25:50.487Z"
   }
  ],
  "batches": [
@@ -1583,7 +1625,8 @@
   "2026-12-14T02:43:44.460Z",
   "2026-12-14T03:23:09.090Z",
   "2026-12-14T04:45:30.320Z",
-  "2026-12-14T06:18:08.018Z"
+  "2026-12-14T06:18:08.018Z",
+  "2026-12-14T14:27:50.487Z"
  ],
  "usage": [
   {
@@ -1856,6 +1899,14 @@
    "input": 4,
    "output": 475,
    "cache_write": 13077,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-14T14:27:50.487Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 437,
+   "cache_write": 13177,
    "cache_read": 0
   }
  ],
