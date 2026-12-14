@@ -986,4 +986,4 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .shamerow { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; margin: 8px 0 18px; padding: 0 6px; }
 .shame { display: block; width: 132px; height: auto; filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
 .wikimain .shame { width: 104px; }
-@media (max-width: 520px) { .shame { width: 104px; } .wikimain .shame { width: 92px; } }
+@media (max-width: 520px) { .shamerow { gap: 12px; } .shame { width: 96px; } .wikimain .shame { width: 92px; } }

@@ -542,62 +542,106 @@ const trPlinth = () => `${lgCloth(103, 243, 34, 18, 1.5)}${lgEmblem(120, 252, 0.
 const trInfo = (k) => (k === "bowl" ? { nm: "Buckaroo Bowl", cat: "Champion", go: "trophies" } : { ...awInfo(k), go: `aw-${k}` });
 // ---------- Championship banners: one per Buckaroo Bowl, hung in the rafters like an NBA title banner ----------
 // The cloth is the champion's team color with gold trim; the league flag, the Bowl's numeral, the year, the team as it was
-// named that season, the manager and record, and a star per title he had won by then at the point.
+// named that season, the manager and record, and a star per title he had won by then in the header band. Each Bowl has
+// its own cut (BANNER_FORMS by Bowl number, like the rings): a point, a swallowtail, a fringe, scallops, a shield.
+const BANNER_FORMS = ["point", "swallow", "fringe", "scallop", "shield"];
+const BANNER_CUT = {
+  point: "M6 10H114V178L60 208L6 178Z", swallow: "M6 10H114V208L60 182L6 208Z", fringe: "M6 10H114V194H6Z",
+  scallop: "M6 10H114V186A18 18 0 0 1 78 186A18 18 0 0 1 42 186A18 18 0 0 1 6 186Z", shield: "M6 10H114V160Q114 192 60 208Q6 192 6 160Z" };
+// Trim: the cut drawn again smaller, as a double line, a rope or a single band
+const BANNER_TRIM = { point: [1.6, 0.6], swallow: [2.2], fringe: [1.4, "rope"], scallop: [1.6, 0.6], shield: [2.2] };
 const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) => t.final === 1); if (!c) return "";
-  const h = hue[c.mgr] ?? 210, nm = nameAt(c, s.regWeeks).toUpperCase(), gold = "#e9c46a", cream = "#f4ecd6";
+  const h = hue[c.mgr] ?? 210, nm = nameAt(c, s.regWeeks).toUpperCase(), gold = "#e9c46a", cream = "#f4ecd6", bn = y - D.firstYear + 1;
+  const form = BANNER_FORMS[(bn - 1) % BANNER_FORMS.length], cut = BANNER_CUT[form], [w1, w2] = BANNER_TRIM[form];
   const titles = D.seasons.filter((x) => x.done && x.year <= y && x.teams.some((t) => t.final === 1 && t.mgr === c.mgr)).length;
   const fit = (t, w, max) => Math.min(max, w / (t.length * 0.66));
   const tx = (yy, size, fill, t, ls = 0.8) => `<text x="60" y="${yy}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}">${esc(t)}</text>`;
-  const star = (x) => `<path d="M${x} 181l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="${gold}"/>`;
-  const n = Math.min(titles, 5), rec = `${c.w}–${c.l}${c.t ? `–${c.t}` : ""}`;
-  return `<svg class="banner" viewBox="0 0 120 212" role="img" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)} champions banner, ${esc(nameAt(c, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">
+  const inset = (sx, sy) => `transform="translate(60 112) scale(${sx} ${sy}) translate(-60 -112)"`;
+  const trim = `<path d="${cut}" ${inset(0.86, 0.87)} fill="none" stroke="${gold}" stroke-width="${w1}" vector-effect="non-scaling-stroke"${w2 === "rope" ? ' stroke-dasharray="3 1.5"' : ""}/>`
+    + (typeof w2 === "number" ? `<path d="${cut}" ${inset(0.8, 0.83)} fill="none" stroke="${gold}" stroke-width="${w2}" opacity=".7" vector-effect="non-scaling-stroke"/>` : "");
+  const fringe = form === "fringe" ? `<path d="${[...Array(27)].map((_, j) => `M${8 + j * 4} 194v13`).join("")}" stroke="${gold}" stroke-width="1.6"/><path d="M6 194H114" stroke="${gold}" stroke-width="2"/>` : "";
+  const star = (x) => `<path d="M${x} 11.5l1.6 3.3 3.6.4-2.7 2.5.7 3.6-3.2-1.8-3.2 1.8.7-3.6-2.7-2.5 3.6-.4z" fill="${gold}"/>`;
+  const n = Math.min(titles, 6), rec = `${c.w}–${c.l}${c.t ? `–${c.t}` : ""}`;
+  return `<svg class="banner" viewBox="0 0 120 212" role="img" aria-label="Buckaroo Bowl ${roman(bn)} champions banner, ${esc(nameAt(c, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">
   <path d="M30 0v12M90 0v12" stroke="#8a8a92" stroke-width="1.5"/>
-  <path d="M6 10h108v168l-54 30-54-30z" fill="hsl(${h} 48% 22%)"/><path d="M6 10h108v12H6z" fill="hsl(${h} 48% 16%)"/>
-  <path d="M11 26h98v149.5l-49 27.2-49-27.2z" fill="none" stroke="${gold}" stroke-width="1.6"/><path d="M14.5 29h91v144.4l-45.5 25.2-45.5-25.2z" fill="none" stroke="${gold}" stroke-width=".6" opacity=".7"/>
-  ${lgEmblem(60, 48, 0.25)}
-  ${tx(76, 7.4, cream, "BUCKAROO BOWL", 1.4)}
-  ${tx(110, fit(roman(y - D.firstYear + 1), 80, 34), gold, roman(y - D.firstYear + 1), 1)}
-  ${tx(124, 8.6, cream, "CHAMPIONS", 1.8)}
-  <path d="M34 132h52" stroke="${gold}" stroke-width=".8"/>
-  ${tx(149, 15, gold, String(y), 1.5)}
-  ${tx(162, fit(nm, 84, 8.4), cream, nm, 0.4)}
-  ${tx(173, 6.4, cream, `${D.managers[c.mgr].name.toUpperCase()} · ${rec}`, 0.6).replace("<text", '<text opacity=".75"')}
-  ${[...Array(n)].map((_, k) => star(60 + (k - (n - 1) / 2) * 12)).join("")}</svg>`; };
+  <path d="${cut}" fill="hsl(${h} 48% 22%)"/><path d="M6 10h108v13H6z" fill="hsl(${h} 48% 15%)"/>${fringe}${trim}
+  ${[...Array(n)].map((_, k) => star(60 + (k - (n - 1) / 2) * 10)).join("")}
+  ${lgEmblem(60, 46, 0.25)}
+  ${tx(74, 6.8, cream, "BUCKAROO BOWL", 1.2)}
+  ${tx(108, fit(roman(bn), 76, 32), gold, roman(bn), 1)}
+  ${tx(122, 8.6, cream, "CHAMPIONS", 1.8)}
+  <path d="M34 130h52" stroke="${gold}" stroke-width=".8"/>
+  ${tx(146, 15, gold, String(y), 1.5)}
+  ${tx(158, fit(nm, 80, 8.4), cream, nm, 0.4)}
+  ${tx(168, 6.2, cream, `${D.managers[c.mgr].name.toUpperCase()} · ${rec}`, 0.6).replace("<text", '<text opacity=".75"')}</svg>`; };
 // The rafters: every title banner in order, each linking to its Bowl
 const rafters = (ys) => (ys.length ? `<div class="rafters"><div class="beam"></div><div class="flags">${ys.map((y) => `<button class="rflag" data-go="bowl-${y}" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)}">${bannerArt(y)}</button>`).join("")}</div></div>` : "");
-// ---------- Bum Bowl shame banners: the champions' banners' opposite, a strip of toilet paper off a roll ----------
-// Each Bum Bowl loser gets one: BUM BOWL and its numeral, LAST PLACE, the year, the team as named that season, the manager
-// and record, and the Marines' ฿25M fine stamped across it crooked. A repeat loser's strip runs a sheet longer for each
-// time before, so the worst offenders have the most paper out.
+// ---------- The Hall of Shame: one Bum Bowl loser's mark of shame per season, bum-themed with a few One Piece punishments ----------
+// Each Bum Bowl has its own (SHAME_FORMS by Bum Bowl number): a toilet paper strip, a cardboard sign by a tin can, an Impel
+// Down cell plate, a sign nailed to the plank, a tag on a hobo's bindle. All carry BUM BOWL and its numeral, LAST PLACE,
+// the year, the team as named that season, the manager and record, and the Marines' ฿25M fine stamped crooked; a repeat
+// loser's says which time it is (the toilet paper runs a sheet longer for each).
+const SHAME_FORMS = ["tp", "sign", "cell", "plank", "bindle"];
 const bumLoser = (s) => { const g = bumGame(s); if (!g || !g.win) return null; const id = g.win === g.h ? g.a : g.h; return { t: s.byId[id], k: mgrAt(s.byId[id], g.wk) }; };
 let shameN = 0;
 const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "";
-  const { t, k } = L, i = `tp${shameN++}`, nm = nameAt(t, s.regWeeks).toUpperCase(), ink = "#4d4a44", rust = "#a5441c", red = "#c0392b";
-  const times = D.seasons.filter((x) => x.year <= y && (bumLoser(x) || {}).k === k).length, extra = times - 1, H = 196 + extra * 34;
+  const { t, k } = L, i = `tp${shameN++}`, nm = nameAt(t, s.regWeeks).toUpperCase(), bn = y - D.firstYear + 1, form = SHAME_FORMS[(bn - 1) % SHAME_FORMS.length];
+  const times = D.seasons.filter((x) => x.year <= y && (bumLoser(x) || {}).k === k).length, rec = `${t.w}–${t.l}${t.t ? `–${t.t}` : ""}`;
   const fit = (txt, w, max) => Math.min(max, w / (txt.length * 0.66));
-  const tx = (yy, size, fill, txt, ls = 0.8) => `<text x="60" y="${yy}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}">${esc(txt)}</text>`;
-  const perf = (yy) => `<path d="M14 ${yy}h92" stroke="#b9b3a3" stroke-width=".8" stroke-dasharray="2.5 2.5"/>`;
-  // The torn end: a ragged edge across the bottom
-  const tear = [...Array(13)].map((_, j) => `${14 + j * 7.67} ${H - (j % 2 ? 3 : 0) - ((j * 7) % 3)}`).join(" L");
-  const rec = `${t.w}–${t.l}${t.t ? `–${t.t}` : ""}`;
-  return `<svg class="shame" viewBox="0 0 120 ${H + 4}" role="img" aria-label="Bum Bowl ${roman(y - D.firstYear + 1)} last place, ${esc(nameAt(t, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg" style="--h:${H + 4}">
-  <defs><linearGradient id="r${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#ece6d6"/><stop offset="1" stop-color="#cfc8b4"/></linearGradient>
-  <pattern id="q${i}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".7" fill="#d9d2c0"/></pattern></defs>
-  <path d="M4 14h112" stroke="#9a9aa2" stroke-width="3" stroke-linecap="round"/><rect x="2" y="9" width="5" height="10" rx="1.5" fill="#7d7d86"/><rect x="113" y="9" width="5" height="10" rx="1.5" fill="#7d7d86"/>
-  <path d="M14 22 L14 ${H} L${tear} L106 22z" fill="#f7f4ea"/><path d="M14 22 L14 ${H} L${tear} L106 22z" fill="url(#q${i})" opacity=".8"/>
-  <path d="M14 22v${H - 22}" stroke="#ddd6c4" stroke-width="1"/><path d="M106 22v${H - 25}" stroke="#ddd6c4" stroke-width="1"/>
-  <rect x="10" y="4" width="100" height="22" rx="10" fill="url(#r${i})" stroke="#c9c1ac" stroke-width=".8"/><path d="M14 24q46 6 92 0" stroke="#bdb5a0" stroke-width=".8" fill="none"/>
-  ${perf(58)}${perf(104)}${perf(150)}${[...Array(extra)].map((_, j) => perf(184 + j * 34)).join("")}
-  ${tx(44, 7.6, ink, "BUM BOWL", 1.4)}
-  ${tx(86, fit(roman(y - D.firstYear + 1), 70, 28), rust, roman(y - D.firstYear + 1), 1)}
-  ${tx(99, 8, ink, "LAST PLACE", 1.6)}
-  ${tx(124, 14, ink, String(y), 1.5)}
-  ${tx(138, fit(nm, 84, 8.2), ink, nm, 0.4)}
-  ${tx(148, 6.2, ink, `${D.managers[k].name.toUpperCase()} · ${rec}`, 0.5).replace("<text", '<text opacity=".75"')}
-  <g transform="rotate(-11 60 170)" opacity=".82"><rect x="22" y="158" width="76" height="25" rx="2" fill="none" stroke="${red}" stroke-width="1.6"/>
-  ${tx(169.5, 9, red, "FINED ฿25M", 1)}${tx(178.3, 4.1, red, "BY ORDER OF THE MARINES", 0.2)}</g>
-  ${[...Array(extra)].map((_, j) => tx(204 + j * 34, 6.6, ink, `${ord(j + 2).toUpperCase()} TIME`, 1.2).replace("<text", '<text opacity=".55"')).join("")}</svg>`; };
-// The Hall of Shame: every Bum Bowl loser's strip, each off its own holder, linking to its Bum Bowl
+  const SERIF = "Georgia, 'Times New Roman', serif", HAND = "'Marker Felt', 'Comic Sans MS', 'Chalkboard SE', cursive";
+  const tx = (yy, size, fill, txt, ls = 0.8, o = {}) => `<text x="${o.x ?? 60}" y="${yy}" text-anchor="middle" font-family="${o.f || SERIF}" font-weight="700" font-size="${size.toFixed(1)}" fill="${fill}" letter-spacing="${ls}"${o.op ? ` opacity="${o.op}"` : ""}${o.rot ? ` transform="rotate(${o.rot} ${o.x ?? 60} ${yy})"` : ""}>${esc(txt)}</text>`;
+  // The words every form carries, from a top line down, in its own ink, accent and lettering
+  const words = (y0, ink, acc, f, w = 84) => tx(y0, 7.4, ink, "BUM BOWL", 1.4, { f }) + tx(y0 + 41, fit(roman(bn), 64, 27), acc, roman(bn), 1, { f })
+    + tx(y0 + 54, 7.8, ink, "LAST PLACE", 1.5, { f }) + tx(y0 + 78, 14, ink, String(y), 1.5, { f }) + tx(y0 + 92, fit(nm, w, 8.2), ink, nm, 0.4, { f })
+    + tx(y0 + 102, 6, ink, `${D.managers[k].name.toUpperCase()} · ${rec}`, 0.5, { f, op: 0.75 });
+  const stamp = (cy, red = "#c0392b") => `<g transform="rotate(-11 60 ${cy})" opacity=".85"><rect x="22" y="${cy - 12}" width="76" height="25" rx="2" fill="none" stroke="${red}" stroke-width="1.6"/>${tx(cy - 0.5, 9, red, "FINED ฿25M", 1)}${tx(cy + 8.3, 4.1, red, "BY ORDER OF THE MARINES", 0.2)}</g>`;
+  const again = (yy, ink, f) => (times > 1 ? tx(yy, 6.6, ink, `${ord(times).toUpperCase()} TIME`, 1.2, { f, op: 0.7 }) : "");
+  let H, art;
+  if (form === "tp") {
+    // A strip off a roll on a holder, a sheet longer for each time before, torn at the end
+    const extra = times - 1, ink = "#4d4a44"; H = 200 + extra * 34;
+    const tear = [...Array(13)].map((_, j) => `${14 + j * 7.67} ${H - 4 - (j % 2 ? 3 : 0) - ((j * 7) % 3)}`).join(" L");
+    const perf = (yy) => `<path d="M14 ${yy}h92" stroke="#b9b3a3" stroke-width=".8" stroke-dasharray="2.5 2.5"/>`;
+    art = `<defs><linearGradient id="r${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#ece6d6"/><stop offset="1" stop-color="#cfc8b4"/></linearGradient>
+      <pattern id="q${i}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".7" fill="#d9d2c0"/></pattern></defs>
+      <path d="M4 14h112" stroke="#9a9aa2" stroke-width="3" stroke-linecap="round"/><rect x="2" y="9" width="5" height="10" rx="1.5" fill="#7d7d86"/><rect x="113" y="9" width="5" height="10" rx="1.5" fill="#7d7d86"/>
+      <path d="M14 22 L14 ${H - 4} L${tear} L106 22z" fill="#f7f4ea"/><path d="M14 22 L14 ${H - 4} L${tear} L106 22z" fill="url(#q${i})" opacity=".8"/>
+      <rect x="10" y="4" width="100" height="22" rx="10" fill="url(#r${i})" stroke="#c9c1ac" stroke-width=".8"/><path d="M14 24q46 6 92 0" stroke="#bdb5a0" stroke-width=".8" fill="none"/>
+      ${perf(58)}${perf(104)}${perf(150)}${[...Array(extra)].map((_, j) => perf(184 + j * 34)).join("")}
+      ${words(44, ink, "#a5441c")}${stamp(170)}${[...Array(extra)].map((_, j) => tx(204 + j * 34, 6.6, ink, `${ord(j + 2).toUpperCase()} TIME`, 1.2, { op: 0.55 })).join("")}`;
+  } else if (form === "sign") {
+    // A plain cardboard sign on a string from a nail, WILL DRAFT FOR FOOD across the top in marker
+    const ink = "#2b2520", f = HAND; H = 226;
+    art = `<circle cx="60" cy="5" r="2.2" fill="#8a8a92"/><path d="M60 5L24 22M60 5L96 22" stroke="#6b5a45" stroke-width="1"/>
+      <rect x="10" y="20" width="100" height="202" rx="3" fill="#c49a62"/><rect x="14" y="24" width="92" height="194" rx="2" fill="none" stroke="#a37a46" stroke-width=".8"/>
+      ${tx(38, 6.2, "#7a1f12", "WILL DRAFT FOR FOOD", 0.4, { f })}<path d="M30 45h60" stroke="#7a1f12" stroke-width=".8" opacity=".6"/>
+      ${words(60, ink, "#7a1f12", f, 82)}${stamp(186)}${again(212, ink, f)}`;
+  } else if (form === "cell") {
+    // An Impel Down cell: bars, and an iron plate bolted across them with the inmate's sentence
+    const ink = "#e6ddd0"; H = 222;
+    art = `<rect x="4" y="2" width="112" height="${H - 4}" rx="3" fill="#24201d"/>${[...Array(8)].map((_, j) => `<rect x="${10 + j * 14}" y="2" width="4" height="${H - 4}" fill="#5b5f66"/>`).join("")}
+      <rect x="4" y="6" width="112" height="5" fill="#4a4e55"/><rect x="4" y="${H - 12}" width="112" height="5" fill="#4a4e55"/>
+      <rect x="14" y="22" width="92" height="${H - 46}" rx="3" fill="#5d3a26" stroke="#3a2418" stroke-width="2"/><rect x="18" y="26" width="84" height="${H - 54}" rx="2" fill="none" stroke="#8a5a38" stroke-width=".8"/>
+      ${[[20, 28], [100, 28], [20, H - 32], [100, H - 32]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="2" fill="#9a8a7a"/>`).join("")}
+      ${tx(40, 6.4, "#e0a060", "IMPEL DOWN", 1.6)}${words(52, ink, "#e0a060", SERIF, 76)}${stamp(176, "#e05a48")}${again(H - 26, ink)}`;
+  } else if (form === "plank") {
+    // A sign of three boards nailed together, hung from the end of the plank, WALK THE PLANK burned in
+    const ink = "#2e1d10"; H = 214;
+    art = `<rect x="0" y="6" width="120" height="9" rx="1.5" fill="#7a5530"/><path d="M0 10h120" stroke="#5e3f22" stroke-width=".6"/><path d="M34 15v12M86 15v12" stroke="#6b5a45" stroke-width="1.2"/>
+      ${[0, 1, 2, 3].map((j) => `<rect x="10" y="${26 + j * 44}" width="100" height="43" rx="2" fill="${["#b07a46", "#a8713e", "#b5804c", "#a46c3a"][j]}" stroke="#6e4522" stroke-width="1"/><path d="M14 ${36 + j * 44}q30 -3 50 0t42 1M14 ${54 + j * 44}q36 3 60 0t32 -1" stroke="#8a5a30" stroke-width=".6" fill="none" opacity=".7"/>`).join("")}
+      ${[0, 1, 2, 3].flatMap((j) => [16, 104].map((x) => `<circle cx="${x}" cy="${47 + j * 44}" r="1.6" fill="#3d2a1a"/>`)).join("")}
+      ${tx(40, 7, "#4a1a0a", "WALK THE PLANK", 1.2)}${words(54, ink, "#5a1608", SERIF, 80)}${stamp(180)}${again(H - 4, "#ccc")}`;
+  } else {
+    // A hobo's bindle on its stick, with a manila tag hanging from it
+    const ink = "#3b2f1e"; H = 224;
+    art = `<path d="M2 30L118 8" stroke="#7a5530" stroke-width="4" stroke-linecap="round"/>
+      <path d="M84 14q-10 2-12 16q4 16 22 14q16-2 18-16q-2-14-18-16q-6 0-10 2z" fill="#b8322a"/>${[[80, 26], [92, 20], [100, 32], [88, 38], [104, 22]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="2" fill="#f4e6d0"/>`).join("")}
+      <path d="M94 12l-4-6 6 2 4-6 0 8" fill="#9a2620"/><path d="M60 21L60 34" stroke="#8a7a60" stroke-width="1"/>
+      <path d="M22 44L38 34H82L98 44V${H - 8}H22Z" fill="#e2c891" stroke="#b89a5c" stroke-width="1.2"/><circle cx="60" cy="40" r="3" fill="none" stroke="#b89a5c" stroke-width="1.5"/>
+      ${words(60, ink, "#8a2a1a", SERIF, 70)}${stamp(186)}${again(H - 14, ink)}`;
+  }
+  return `<svg class="shame" viewBox="0 0 120 ${H}" role="img" aria-label="Bum Bowl ${roman(bn)} last place, ${esc(nameAt(t, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">${art}</svg>`; };
+// The Hall of Shame row: each loser's mark, linking to its Bum Bowl
 const shameRow = (ys) => (ys.length ? `<div class="shamerow">${ys.map((y) => `<button class="rflag" data-go="bum-${y}" aria-label="Bum Bowl ${roman(y - D.firstYear + 1)}">${shameArt(y)}</button>`).join("")}</div>` : "");
 // ---------- Championship rings: one per Buckaroo Bowl, in the champion's color, at the front of a ringed player's trophy case ----------
 // Each Buckaroo Bowl ring has its own build: a shape by Bowl number (ship's wheel, cushion, crown, Log Pose compass, shield,
