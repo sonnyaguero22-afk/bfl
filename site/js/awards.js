@@ -567,9 +567,8 @@ const crewFlag = (k, cls = "crewflag") => { if (!D.managers[k]) return "";
     front = `<path d="M-26 12Q-29 -25 0 -26Q29 -25 26 12" fill="none" stroke="#2b6b36" stroke-width="2.4" stroke-linecap="round"/>${[[-27, 6, -100], [-23, -14, -60], [-9, -26, -20], [9, -26, 20], [23, -14, 60], [27, 6, 100]].map(([x, yy, r]) => leaf(x, yy, r)).join("")}`;
   } else if (mark === "fumble") { // a third football squirting loose overhead
     front = `<g transform="translate(38 -30) rotate(28) scale(.42)">${ball}</g><path d="M14 -38q6-8 12-10M10 -30q6-6 12-7M18 -46q5-6 10-7" stroke="${bone}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
-  } else if (mark === "dog") { // big dark floppy dog ears and a red spiked collar under the jaw
-    front = [-1, 1].map((sd) => `<path d="M${sd * 12} -17Q${sd * 40} -26 ${sd * 37} 6Q${sd * 35} 22 ${sd * 24} 12Q${sd * 25} -2 ${sd * 13} -11Z" fill="#3b2414" stroke="${bone}" stroke-width="2"/>`).join("")
-      + `<rect x="-17" y="29" width="34" height="7" rx="3" fill="#c0392b" stroke="${bone}" stroke-width="1"/>${[-11, -4, 3, 10].map((x) => `<path d="M${x - 2.5} 36l2.5 5 2.5-5z" fill="#cfd3d8"/>`).join("")}<circle cx="0" cy="41" r="3" fill="${gold}"/>`;
+  } else if (mark === "dog") { // big dark floppy dog ears (a collar under the jaw read as a chain to Sonny)
+    front = [-1, 1].map((sd) => `<path d="M${sd * 12} -17Q${sd * 40} -26 ${sd * 37} 6Q${sd * 35} 22 ${sd * 24} 12Q${sd * 25} -2 ${sd * 13} -11Z" fill="#3b2414" stroke="${bone}" stroke-width="2"/>`).join("");
   } else if (mark === "monogram") { // a gold P on a crest, from Pillbert
     front = `<path d="M-10 31h20v7q0 6-10 9q-10-3-10-9z" fill="${gold}" stroke="#8a6a1e" stroke-width="1"/><text x="0" y="42.5" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="#141418">P</text>`;
   } else if (mark === "anchor") { // an anchor below: the one crew that never changed its name
