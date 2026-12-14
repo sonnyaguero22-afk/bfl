@@ -90,7 +90,7 @@ function mgrWiki(k, r) {
   // Infobox
   const row = (a, v) => (v ? `<tr><th>${a}</th><td>${v}</td></tr>` : "");
   const where = LOC ? journey(k) : [];
-  const info = `<aside class="infobox box"><div class="ibhead">${mbadge(k, 1)} ${mgrName(k)}</div><div class="ibsub">Manager${live ? ` · ${esc(t.name)}` : ""}</div><table>
+  const info = `<aside class="infobox box"><div class="ibhead">${mbadge(k, 1)} ${mgrName(k)}</div><div class="ibsub">Manager${live ? ` · ${esc(t.name)}` : ""}</div><div class="ibflag">${crewFlag(k)}</div><table>
     ${row("Seasons", yrs(ys))}
     ${row("Teams", names.map((x) => `${esc(x.nm)} <span class="muted">${yrs(x.ys)}</span>`).join("<br>"))}
     ${row("Based in", where.length ? placeLabel(where[where.length - 1].pk) : "")}

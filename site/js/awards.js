@@ -665,7 +665,7 @@ const bannerArt = (y) => { const s = S[y], c = s && s.done && s.teams.find((t) =
   ${tx(158, fit(nm, 80, 8.4), cream, nm, 0.4)}
   ${tx(168, 6.2, cream, `${D.managers[c.mgr].name.toUpperCase()} · ${rec}`, 0.6).replace("<text", '<text opacity=".75"')}</svg>`; };
 // The rafters: every title banner in order, each linking to its Bowl
-const rafters = (ys) => (ys.length ? `<div class="rafters"><div class="beam"></div><div class="flags">${ys.map((y) => `<button class="rflag" data-go="bowl-${y}" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)}">${bannerArt(y)}</button>`).join("")}</div></div>` : "");
+const rafters = (ys) => (ys.length ? `<div class="rafters"><div class="beam"></div><div class="flags">${ys.map((y) => `<button class="bflag" data-go="bowl-${y}" aria-label="Buckaroo Bowl ${roman(y - D.firstYear + 1)}">${bannerArt(y)}</button>`).join("")}</div></div>` : "");
 // ---------- The Hall of Shame: one Bum Bowl loser's mark of shame per season, bum-themed with a few One Piece punishments ----------
 // Each Bum Bowl has its own, never repeated (Sonny: new ones every year, some built off the league's lore): SHAME picks each
 // season's form and an optional line of lore printed on it; a season without an entry takes the next form no season has used.
@@ -794,7 +794,7 @@ const shameArt = (y) => { const s = S[y], L = s && bumLoser(s); if (!L) return "
   }
   return `<svg class="shame" viewBox="0 0 120 ${H}" role="img" aria-label="Bum Bowl ${roman(bn)} last place, ${esc(nameAt(t, s.regWeeks))}, ${y}" xmlns="http://www.w3.org/2000/svg">${art}</svg>`; };
 // The Hall of Shame row: each loser's mark, linking to its Bum Bowl
-const shameRow = (ys) => (ys.length ? `<div class="shamerow">${ys.map((y) => `<button class="rflag" data-go="bum-${y}" aria-label="Bum Bowl ${roman(y - D.firstYear + 1)}">${shameArt(y)}</button>`).join("")}</div>` : "");
+const shameRow = (ys) => (ys.length ? `<div class="shamerow">${ys.map((y) => `<button class="bflag" data-go="bum-${y}" aria-label="Bum Bowl ${roman(y - D.firstYear + 1)}">${shameArt(y)}</button>`).join("")}</div>` : "");
 // ---------- Championship rings: one per Buckaroo Bowl, in the champion's color, at the front of a ringed player's trophy case ----------
 // Each Buckaroo Bowl ring has its own build: a shape by Bowl number (ship's wheel, cushion, crown, Log Pose compass, shield,
 // then around again; RING_STORY can pick one), its own halo and stone cut, the gem nearest the champion's team color, and in the

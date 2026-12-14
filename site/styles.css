@@ -968,9 +968,9 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .rafters { position: relative; margin: 4px 0 18px; padding-top: 10px; overflow-x: auto; }
 .rafters .beam { position: absolute; left: 0; right: 0; top: 4px; height: 8px; border-radius: 3px; background: linear-gradient(#55555d, #2c2c32); box-shadow: 0 2px 4px rgba(0,0,0,.35); }
 .rafters .flags { display: flex; align-items: flex-start; gap: 14px; padding: 0 14px; width: max-content; min-width: 100%; justify-content: center; box-sizing: border-box; }
-.rflag { all: unset; cursor: pointer; transform-origin: top center; transition: transform .25s; }
-.rflag:hover, .rflag:focus-visible { transform: rotate(1.5deg); }
-.rflag:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.bflag { all: unset; cursor: pointer; transform-origin: top center; transition: transform .25s; }
+.bflag:hover, .bflag:focus-visible { transform: rotate(1.5deg); }
+.bflag:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .banner { display: block; width: 150px; height: auto; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
 .wikimain .rafters .flags { justify-content: flex-start; }
 .wikimain .banner { width: 96px; }
@@ -991,3 +991,7 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 /* Manager badges are the crews' Jolly Rogers: the emblem on black inside a ring of the team's color */
 .badge.crew { background: #141418; box-shadow: inset 0 0 0 2px hsl(var(--h) 62% 48%); padding: 0; }
 .badge.crew svg { width: 92%; height: 92%; display: block; }
+
+/* The crew's flag: in full at the top of a manager's infobox, small on its ship in the Route to Laugh Tale's fleet */
+.ibflag { padding: 10px 14px 4px; } .ibflag .crewflag { display: block; width: 100%; max-width: 230px; margin: 0 auto; }
+.fship { white-space: nowrap; } .fship .fflag { position: absolute; left: 8px; top: -9px; width: 15px; height: 10.5px; }
