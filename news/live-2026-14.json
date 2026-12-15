@@ -1765,6 +1765,82 @@
    },
    "about": "game",
    "at": "2026-12-14T21:21:07.869Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast update: Habibsters went from zero to fifteen percent on the odds, and Dawgs slid from a clear sky to eighty-five. Habibsters are still at 0% to win this one, but the clouds have not fully cleared over Kai's playoff spot.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:16:22.695Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Fifteen percent. I'll take fifteen percent. Habib is an Emperor on the Laboon ratings and still has a pulse in the playoff race. Nobody count us out yet.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:14:22.695Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Eighty-five percent after being a lock is a stomach drop, but it's still the better side of this. Kai just needs the Win and In math to stay boring.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:12:22.695Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "Steelers defense just added ten for Zoe and it's still not enough to make this a game. Alan is sitting at 141 and Z² is down forty. Nice try, Pittsburgh.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:09:22.695Z"
+  },
+  {
+   "author": "Counting or not Counting GV",
+   "handle": "@CountingornotCountingGV",
+   "text": "Dobbins punches it in for the score. Not enough to catch Brucie's side, but it's a nice way to close out the night. Good effort, band.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-15T02:06:29.563Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Dobbins scores and JMoney is still down forty-five with the Jaguars back in the locker room. Brucie's Josh Allen night already did the damage. Cute touchdown, though.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Counting or not Counting GV",
+    "handle": "@CountingornotCountingGV",
+    "kind": "team",
+    "text": "Dobbins punches it in for the score. Not enough to catch Brucie's side, but it's a nice way to close out the night. Good effort, band."
+   },
+   "about": "game",
+   "at": "2026-12-15T02:09:29.563Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Dobbins' touchdown is a light shower on a long drought. Counting or not Counting GV stays at 0%, and the forecast for the Win and In game is unchanged. Habibsters still trail Dawgs by seven and a half, with nobody left to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T02:12:29.563Z"
   }
  ],
  "batches": [
@@ -1806,7 +1882,9 @@
   "2026-12-14T15:12:21.124Z",
   "2026-12-14T16:48:26.478Z",
   "2026-12-14T20:50:19.695Z",
-  "2026-12-14T21:24:07.869Z"
+  "2026-12-14T21:24:07.869Z",
+  "2026-12-15T01:18:22.695Z",
+  "2026-12-15T02:15:29.563Z"
  ],
  "usage": [
   {
@@ -2119,6 +2197,22 @@
    "input": 4,
    "output": 434,
    "cache_write": 13472,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T01:18:22.695Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 575,
+   "cache_write": 13698,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T02:15:29.563Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 458,
+   "cache_write": 13566,
    "cache_read": 0
   }
  ],
