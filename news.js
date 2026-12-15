@@ -838,7 +838,7 @@ function lineupTwists(s) {
   for (const m of s.matchups.filter((x) => done(x) && x.a && x.win && spans(s, x.wk).length === 1)) {
     const margin = r1(Math.abs(m.hp - m.ap)), W = m.win, L = W === m.h ? m.a : m.h;
     for (const [id, won] of [[W, true], [L, false]]) {
-      const ps = (s.lineups[m.wk] || {})[id] || [], st = ps.filter((p) => p.slot !== "BN" && p.slot !== "IR");
+      const ps = (s.lineups[spans(s, m.wk)[0]] || {})[id] || [], st = ps.filter((p) => p.slot !== "BN" && p.slot !== "IR");
       const isEmpty = (k) => st.filter((p) => p.slot === k).length < (need[k] || 0);
       let best = null;
       for (const b of ps.filter((p) => p.slot === "BN")) for (const slot of ELIG[b.pos] || []) {

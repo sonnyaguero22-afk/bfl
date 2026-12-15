@@ -355,10 +355,13 @@ function gameWatch(s, m) {
 function watchNow(s, m, x, final) {
   const ps = s.spans(m.wk).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean);
   if (!ps.length) return { gone: true };
-  const last = ps[ps.length - 1], pts = sum(ps, (q) => q.pts || 0), g = final ? "done" : last.g;
+  const last = ps[ps.length - 1], pts = sum(ps, (q) => q.pts || 0);
+  // A two-week matchup (the semifinals) with a week still to come: his first game being over isn't the end of his line
+  const sps = s.spans(m.wk), more = !final && !s.lineups[sps[sps.length - 1]];
+  const g = final ? "done" : more && last.g === "done" ? "half" : last.g, early = ps.length > 1 ? sum(ps.slice(0, -1), (q) => q.pts || 0) : 0;
   const started = ps.some((q) => q.slot !== "BN" && q.slot !== "IR");
   const gear5 = started && x.boomAt != null && g !== "pre" && pts >= x.boomAt, seastone = started && g === "done" && x.bustAt != null && pts < x.bustAt;
-  return { pts, g, inj: last.inj, started, gear5, seastone };
+  return { pts, g, early, inj: last.inj, started, gear5, seastone };
 }
 // Every graded pick from finished games, for the wiki pages
 function watchLog() {
@@ -422,7 +425,7 @@ function watchLine(s, m, x, gw) {
   const marks = x.boomAt != null ? `If he scores <b>${x.boomAt}+</b>, ${who} wins <b>${x.boom}%</b> · under <b>${x.bustAt}</b>, <b>${x.bust}%</b>` : `If he has a Gear 5, ${who} wins <b>${x.boom}%</b> · Seastoned, <b>${x.bust}%</b>`;
   let now = "";
   if (gw.locked) { const n = watchNow(s, m, x, gw.final), hurt = n.inj ? ` · <b class="inj">${injTag(n.inj)}</b>` : "";
-    now = n.gone ? "Off the Roster" : !n.started ? "Benched" : n.g === "pre" ? `Yet to Play${hurt}` : `<b>${f1(n.pts)}</b> pts${n.g === "on" ? " · In Play" : n.g === "done" ? " · Final" : ""}${n.gear5 ? ` · ${OW.gear5[0]} Gear 5` : n.seastone ? ` · ${OW.seastone[0]} Seastoned` : ""}${hurt}`;
+    now = n.gone ? "Off the Roster" : !n.started ? "Benched" : n.g === "pre" && !n.early ? `Yet to Play${hurt}` : `<b>${f1(n.pts)}</b> pts${n.g === "on" ? " · In Play" : n.g === "done" ? " · Final" : n.g === "half" ? " · Week 1 of 2" : n.g === "pre" ? " · Yet to Play" : ""}${n.gear5 ? ` · ${OW.gear5[0]} Gear 5` : n.seastone ? ` · ${OW.seastone[0]} Seastoned` : ""}${hurt}`;
     now = `<br><small class="wstat${n.gear5 ? " hit" : n.seastone ? " miss" : ""}">${now}</small>`; }
   return `<div class="wrow">${badge(s.byId[x.id], 1)}<span><b class="wname">${pn(x.n)}</b> <small class="muted">${esc(x.pos)} · ${esc(x.pro)}${x.proj != null ? ` · proj ${f1(x.proj)}` : ""}</small><br><small>${marks}${st ? ` · <span class="pill">Stack: ${esc(st.qb === x.n ? st.rec : st.qb)}</span>` : ""}</small>${now}</span></div>`;
 }

@@ -300,15 +300,31 @@ for (const year of years) {
   // So the stat ids can be checked against the box scores from a cloud session
   if (!done && nflClock && lineups[L.status.latestScoringPeriod]) console.log(`::notice::${year} scoring plays so far: ${Object.values(lineups[L.status.latestScoringPeriod]).flat().filter((p) => p.x).map((p) => `${p.n} ${JSON.stringify(p.x)} (${p.pts})`).join("; ") || "none"}`);
   // Live scores for the week in progress
-  if (exists(`wk_${year}_${L.status.currentMatchupPeriod}.json`)) {
-    const W = load(`wk_${year}_${L.status.currentMatchupPeriod}.json`);
+  // The NFL week now on: in a two-week matchup (the semifinals) its second week, and the Bowl after it, run a week ahead of
+  // the matchup's number, and each week's file holds that week's starters and points
+  const csp = L.status.latestScoringPeriod;
+  // A starter's projection for each later week of a two-week matchup: ESPN's once it has one, else this week's (none on his
+  // bye; on a bye this week, his recent ones)
+  const recentProj = (n) => { const ps = Object.keys(lineups).map(Number).sort((a, b) => b - a).flatMap((w) => Object.values(lineups[w]).flat().filter((q) => q.n === n && q.proj > 0)).slice(0, 3);
+    return ps.length ? ps.reduce((t, q) => t + q.proj, 0) / ps.length : 0; };
+  const moreFor = (p, now, later) => later.map((sp) => { const pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === sp);
+    return pj ? pj.appliedTotal : nflBye[p.proTeamId] === sp ? 0 : now > 0 ? now : nflBye[p.proTeamId] === csp ? recentProj(p.fullName) : 0; });
+  // ...and what each starter put up in its earlier weeks, counted in his points (players who started then but not now
+  // carry their points as starters with nothing left to play)
+  const bank = (tid, earlier, rows) => { if (!earlier.length) return rows;
+    const b = {}; for (const sp of earlier) for (const q of ((lineups[sp] || {})[tid] || [])) if (q.slot !== "BN" && q.slot !== "IR") b[q.n] = { q, pts: ((b[q.n] || {}).pts || 0) + (q.pts || 0) };
+    const out = rows.map((p) => (b[p.n] ? { ...p, pts: (p.pts || 0) + b[p.n].pts } : p));
+    for (const n in b) if (!rows.some((p) => p.n === n)) out.push({ n, pos: b[n].q.pos, pro: b[n].q.pro || `FA-${n}`, proj: 0, pts: b[n].pts, left: 0 });
+    return out; };
+  if (exists(`wk_${year}_${csp}.json`)) {
+    const W = load(`wk_${year}_${csp}.json`);
     for (const m of matchups) {
       if (m.win !== null || m.wk !== L.status.currentMatchupPeriod) continue;
       const s = W.schedule.find((x) => x.matchupPeriodId === m.wk && x.home.teamId === m.h);
       if (!s) continue;
       // ESPN only marks winners and updates records hours after Monday night's game. Once every starter's NFL game
       // in the matchup's last week is final, settle it ourselves (ESPN's result replaces it on the next run if a stat correction flips it)
-      const sps = ss.matchupPeriods[m.wk] || [m.wk], starters = [s.home, s.away].flatMap((side) => (side.rosterForCurrentScoringPeriod || { entries: [] }).entries.filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21));
+      const sps = (ss.matchupPeriods[m.wk] || [m.wk]).map(Number), later = sps.filter((sp) => sp > csp), earlier = sps.filter((sp) => sp < csp), starters = [s.home, s.away].flatMap((side) => (side.rosterForCurrentScoringPeriod || { entries: [] }).entries.filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21));
       // (whether or not another NFL game is on: waiting for none flipped Sunday's finished games back to live during Monday
       // night, and took their clinches and eliminations with them)
       if (nflClock && L.status.latestScoringPeriod === Math.max(...sps) && starters.length && starters.every((e) => nflClock(e.playerPoolEntry.player.proTeamId) === 0)) {
@@ -327,34 +343,37 @@ for (const year of years) {
       if (s.home.winProbability != null) m.espn = Math.round(s.home.winProbability * 1000) / 1000; // ESPN's own win chance for the home team
       m.hp = r2(s.home.totalPointsLive || 0);
       m.ap = r2(s.away.totalPointsLive || 0);
+      // ESPN's live score should be the whole matchup; checked against the starters' points week by week until a two-week one has run
+      if (earlier.length) { const ours = (tid) => r2(sps.filter((sp) => sp <= csp).reduce((t, sp) => t + ((lineups[sp] || {})[tid] || []).filter((q) => q.slot !== "BN" && q.slot !== "IR").reduce((u, q) => u + (q.pts || 0), 0), 0));
+        console.log(`::notice::${year} matchup ${m.wk} (NFL weeks ${sps.join(", ")}, now ${csp}): ESPN ${m.hp} to ${m.ap}, the weeks added up ${ours(m.h)} to ${ours(m.a)}`); }
       // Live projected finals: points so far plus what each starter is still expected to score.
       // (ESPN's totalProjectedPoints is only the pre-game total, so it can't be used here.)
       // Starters for the player-level sim (players.js), run once every season is loaded.
       // left: share of his NFL game still to play. Without a scoreboard, only a game that hasn't started can be simulated.
-      if (nflClock || (m.hp === 0 && m.ap === 0)) m._sides = [s.home, s.away].map((side) => (side.rosterForCurrentScoringPeriod || { entries: [] }).entries
+      if (nflClock || (m.hp === 0 && m.ap === 0)) { m._sp = csp; m._later = later; m._sides = [s.home, s.away].map((side) => bank(side.teamId, earlier, (side.rosterForCurrentScoringPeriod || { entries: [] }).entries
         .filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21).map((e) => {
-          const p = e.playerPoolEntry.player, pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === m.wk);
-          const left = leftFor(p, m.wk);
-          return { n: p.fullName, pos: POS[p.defaultPositionId] || "", pro: PRO[p.proTeamId] || `FA-${p.id}`, proj: pj ? pj.appliedTotal : 0, pts: e.playerPoolEntry.appliedStatTotal || 0, left, inj: p.injuryStatus };
-        }));
+          const p = e.playerPoolEntry.player, pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === csp);
+          const left = leftFor(p, csp), proj = pj ? pj.appliedTotal : 0;
+          return { n: p.fullName, pos: POS[p.defaultPositionId] || "", pro: PRO[p.proTeamId] || `FA-${p.id}`, proj, pts: e.playerPoolEntry.appliedStatTotal || 0, left, inj: p.injuryStatus, ...(later.length ? { more: moreFor(p, proj, later) } : {}) };
+        }))); }
       // Starters on bye or ruled out whose spot can still be filled, and the lineup with each swapped for the best
       // bench player at his position whose game hasn't started, so stories can tell "as set" from "if he fixes it"
       if (m._sides && m.win === null) {
         const OUT = ["OUT", "INJURY_RESERVE", "SUSPENSION"];
         m.holes = []; m._fixed = [s.home, s.away].map((side, k) => {
           const es = (side.rosterForCurrentScoringPeriod || { entries: [] }).entries, used = new Set();
-          const row = (e) => { const p = e.playerPoolEntry.player, pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === m.wk);
-            const bye = nflBye[p.proTeamId] === m.wk, left = leftFor(p, m.wk);
-            return { n: p.fullName, pos: POS[p.defaultPositionId] || "", pro: PRO[p.proTeamId] || `FA-${p.id}`, proj: pj ? pj.appliedTotal : 0, pts: e.playerPoolEntry.appliedStatTotal || 0, left,
+          const row = (e) => { const p = e.playerPoolEntry.player, pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === csp);
+            const bye = nflBye[p.proTeamId] === csp, left = leftFor(p, csp), proj = pj ? pj.appliedTotal : 0;
+            return { n: p.fullName, pos: POS[p.defaultPositionId] || "", pro: PRO[p.proTeamId] || `FA-${p.id}`, proj, pts: e.playerPoolEntry.appliedStatTotal || 0, left, ...(later.length ? { more: moreFor(p, proj, later) } : {}),
               why: bye ? "on bye" : left === 1 && OUT.includes(p.injuryStatus) ? "ruled out" : null }; };
           const bench = es.filter((e) => e.lineupSlotId === 20).map(row).filter((p) => !p.why && p.left === 1);
-          return es.filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21).map(row).map((p) => {
+          return bank(side.teamId, earlier, es.filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21).map(row).map((p) => {
             if (!p.why) return p;
             m.holes.push({ id: k ? m.a : m.h, n: p.n, pos: p.pos, why: p.why });
             const sub = bench.filter((b) => b.pos === p.pos && !used.has(b)).sort((a, b) => b.proj - a.proj)[0];
             if (sub) used.add(sub);
             return sub || { ...p, proj: 0 };
-          });
+          }));
         });
         if (!m.holes.length) { delete m.holes; delete m._fixed; }
       }
@@ -365,12 +384,13 @@ for (const year of years) {
           for (const e of (side.rosterForCurrentScoringPeriod || { entries: [] }).entries) {
             if (e.lineupSlotId === 20 || e.lineupSlotId === 21) continue; // bench / IR
             const p = e.playerPoolEntry.player;
-            const pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === m.wk);
-            const f = leftFor(p, m.wk), r = (pj ? pj.appliedTotal : 0) * f;
-            if (f > 0) left++;
+            const pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === csp);
+            const f = leftFor(p, csp), r = (pj ? pj.appliedTotal : 0) * f, more = moreFor(p, pj ? pj.appliedTotal : 0, later);
+            if (f > 0 || more.some((x) => x > 0)) left++; // a two-week matchup isn't over when its first week's games are
             if (f > 0 && f < 1) play++; // his game is on right now
             rem += r;
             vr += (0.6 * r) ** 2;
+            for (const x of more) { rem += x; vr += (0.6 * x) ** 2; } // the weeks still to come in a two-week matchup
           }
           m[key + "proj"] = r2(m[key + "p"] + rem);
           m[key + "left"] = left;
@@ -602,7 +622,8 @@ const { fit, simGame } = require("./players");
 const playerModel = fit(seasons.map((s) => ({ ...s, lineups: Object.fromEntries(Object.entries(s.lineups).filter(([w]) => s.done || +w < s.curWeek)) })));
 for (const s of seasons) for (const m of s.matchups) {
   if (!m._sides) continue;
-  const g = simGame(playerModel, m._sides[0], m._sides[1], s.year * 1000 + m.wk * 10 + m.h, oppFor(s.year)[m.wk] || {});
+  const nflOpp = oppFor(s.year), opp = nflOpp[m._sp ?? m.wk] || {}, later = (m._later || []).map((sp) => nflOpp[sp] || {});
+  const g = simGame(playerModel, m._sides[0], m._sides[1], s.year * 1000 + m.wk * 10 + m.h, opp, later);
   m.psim = Math.round(g.home * 1000) / 1000;
   // Over once every starter on both sides is done: exactly 100% or 0%, not a simulated 99.9%
   // (not sooner: the team ahead can still lose points, to interceptions or a defense's bad day)
@@ -614,7 +635,7 @@ for (const s of seasons) for (const m of s.matchups) {
   m.watch = watchOf(g); m.stacks = stacksOf(m._sides);
   // With holes filled too, so the preview's Ones to Watch match its win chances
   if (m._fixed) {
-    const f = simGame(playerModel, m._fixed[0], m._fixed[1], s.year * 1000 + m.wk * 10 + m.h, oppFor(s.year)[m.wk] || {});
+    const f = simGame(playerModel, m._fixed[0], m._fixed[1], s.year * 1000 + m.wk * 10 + m.h, opp, later);
     m.psimFixed = Math.round(f.home * 1000) / 1000; m.watchFixed = watchOf(f); m.stacksFixed = stacksOf(m._fixed);
     delete m._fixed;
   }
@@ -622,7 +643,7 @@ for (const s of seasons) for (const m of s.matchups) {
   // ruled out before his game (below)
   m._yet = [0, 1].map((k) => ({ id: k ? m.a : m.h, starters: Object.fromEntries(m._sides[k].map((p) => [p.n, p])),
     next: g.watch.filter((x) => x.side === k && (m._sides[k].find((p) => p.n === x.n) || {}).left === 1).map(pickOf) }));
-  delete m._sides;
+  delete m._sides; delete m._sp; delete m._later;
   const nm = (id) => s.teams.find((t) => t.id === id).name;
   console.log(`::notice::Week ${m.wk}: ${nm(m.h)} ${Math.round(m.psim * 100)}%${m.espn != null ? ` (ESPN ${Math.round(m.espn * 100)}%)` : ""} vs ${nm(m.a)} | watch ${m.watch.map((x) => `${x.n} for ${nm(x.id)} (${x.boomAt}+: ${x.boom}%, under ${x.bustAt}: ${x.bust}%)`).join("; ")}${m.stacks.length ? ` | stacks ${m.stacks.map((k) => `${k.qb}+${k.rec}`).join(", ")}` : ""}${m.holes ? ` | holes ${m.holes.map((x) => `${x.n} (${nm(x.id)}, ${x.why})`).join(", ")} -> ${nm(m.h)} ${Math.round(m.psimFixed * 100)}% if fixed` : ""}`);
 }
