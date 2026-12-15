@@ -309,7 +309,9 @@ for (const year of years) {
       // ESPN only marks winners and updates records hours after Monday night's game. Once every starter's NFL game
       // in the matchup's last week is final, settle it ourselves (ESPN's result replaces it on the next run if a stat correction flips it)
       const sps = ss.matchupPeriods[m.wk] || [m.wk], starters = [s.home, s.away].flatMap((side) => (side.rosterForCurrentScoringPeriod || { entries: [] }).entries.filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21));
-      if (nflClock && !gamesOn && L.status.latestScoringPeriod === Math.max(...sps) && starters.length && starters.every((e) => nflClock(e.playerPoolEntry.player.proTeamId) === 0)) {
+      // (whether or not another NFL game is on: waiting for none flipped Sunday's finished games back to live during Monday
+      // night, and took their clinches and eliminations with them)
+      if (nflClock && L.status.latestScoringPeriod === Math.max(...sps) && starters.length && starters.every((e) => nflClock(e.playerPoolEntry.player.proTeamId) === 0)) {
         m.hp = r2(s.home.totalPointsLive ?? s.home.totalPoints); m.ap = r2(s.away.totalPointsLive ?? s.away.totalPoints);
         m.win = m.hp > m.ap ? m.h : m.ap > m.hp ? m.a : 0; m.early = true;
         if (m.wk <= ss.matchupPeriodCount) for (const [id, p, op] of [[m.h, m.hp, m.ap], [m.a, m.ap, m.hp]]) {
