@@ -1,0 +1,71 @@
+{
+ "id": "live-2026-15",
+ "type": "live",
+ "year": 2026,
+ "wk": 15,
+ "created": "2026-12-15T11:25:17.699Z",
+ "title": "Week 15 Live",
+ "dek": "",
+ "body": [],
+ "social": [
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Seventh seed to fourth by Tuesday morning and Habib is the one on the outside looking in. Kai just needs the bracket to hold up, and Brucie is the only thing standing between us and Buckaroo Bowl IV.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-15T11:13:23.468Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Sixth place at 6-8 and the consolation ladder is the only thing left. Zoey in the Bum Bowl race is the last thing I wanted to be rooting against, and I still can't make myself care less.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T11:16:23.468Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast for the Dawgs: a 28% chance of Buckaroo Bowl IV, now with a bracket spot to go with it. Habibsters have fallen to 5th, and a 58% chance of beating Ghostu-Spider SZN is a thin umbrella in a storm.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T11:19:23.468Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Dawgs sneak in at 7-7 and suddenly they're the story. Fine. Brucie's team has been the best one all year and a 45% number doesn't scare us.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Seventh seed to fourth by Tuesday morning and Habib is the one on the outside looking in. Kai just needs the bracket to hold up, and Brucie is the only thing standing between us and Buckaroo Bowl IV."
+   },
+   "about": "game",
+   "at": "2026-12-15T11:22:23.468Z"
+  }
+ ],
+ "batches": [
+  "2026-12-15T11:25:23.468Z"
+ ],
+ "usage": [
+  {
+   "at": "2026-12-15T11:25:23.468Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 615,
+   "cache_write": 11912,
+   "cache_read": 0
+  }
+ ]
+}
