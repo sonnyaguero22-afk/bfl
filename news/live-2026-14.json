@@ -1805,6 +1805,42 @@
    "team": "",
    "about": "game",
    "at": "2026-12-15T01:09:22.695Z"
+  },
+  {
+   "author": "Counting or not Counting GV",
+   "handle": "@CountingornotCountingGV",
+   "text": "Dobbins punches it in for the score. Not enough to catch Brucie's side, but it's a nice way to close out the night. Good effort, band.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-15T02:06:29.563Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Dobbins scores and JMoney is still down forty-five with the Jaguars back in the locker room. Brucie's Josh Allen night already did the damage. Cute touchdown, though.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Counting or not Counting GV",
+    "handle": "@CountingornotCountingGV",
+    "kind": "team",
+    "text": "Dobbins punches it in for the score. Not enough to catch Brucie's side, but it's a nice way to close out the night. Good effort, band."
+   },
+   "about": "game",
+   "at": "2026-12-15T02:09:29.563Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Dobbins' touchdown is a light shower on a long drought. Counting or not Counting GV stays at 0%, and the forecast for the Win and In game is unchanged. Habibsters still trail Dawgs by seven and a half, with nobody left to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T02:12:29.563Z"
   }
  ],
  "batches": [
@@ -1847,7 +1883,8 @@
   "2026-12-14T16:48:26.478Z",
   "2026-12-14T20:50:19.695Z",
   "2026-12-14T21:24:07.869Z",
-  "2026-12-15T01:18:22.695Z"
+  "2026-12-15T01:18:22.695Z",
+  "2026-12-15T02:15:29.563Z"
  ],
  "usage": [
   {
@@ -2168,6 +2205,14 @@
    "input": 4,
    "output": 575,
    "cache_write": 13698,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T02:15:29.563Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 458,
+   "cache_write": 13566,
    "cache_read": 0
   }
  ],
