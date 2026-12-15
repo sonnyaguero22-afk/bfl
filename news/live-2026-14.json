@@ -1765,6 +1765,46 @@
    },
    "about": "game",
    "at": "2026-12-14T21:21:07.869Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast update: Habibsters went from zero to fifteen percent on the odds, and Dawgs slid from a clear sky to eighty-five. Habibsters are still at 0% to win this one, but the clouds have not fully cleared over Kai's playoff spot.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:16:22.695Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Fifteen percent. I'll take fifteen percent. Habib is an Emperor on the Laboon ratings and still has a pulse in the playoff race. Nobody count us out yet.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:14:22.695Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Eighty-five percent after being a lock is a stomach drop, but it's still the better side of this. Kai just needs the Win and In math to stay boring.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:12:22.695Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "Steelers defense just added ten for Zoe and it's still not enough to make this a game. Alan is sitting at 141 and Z² is down forty. Nice try, Pittsburgh.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T01:09:22.695Z"
   }
  ],
  "batches": [
@@ -1806,7 +1846,8 @@
   "2026-12-14T15:12:21.124Z",
   "2026-12-14T16:48:26.478Z",
   "2026-12-14T20:50:19.695Z",
-  "2026-12-14T21:24:07.869Z"
+  "2026-12-14T21:24:07.869Z",
+  "2026-12-15T01:18:22.695Z"
  ],
  "usage": [
   {
@@ -2119,6 +2160,14 @@
    "input": 4,
    "output": 434,
    "cache_write": 13472,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T01:18:22.695Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 575,
+   "cache_write": 13698,
    "cache_read": 0
   }
  ],
