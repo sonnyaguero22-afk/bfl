@@ -99,11 +99,122 @@
    "team": "",
    "about": "game",
    "at": "2026-12-15T14:01:31.544Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Crocus has Dawgs winning the whole thing and Brucie's people are already typing furiously. Seventh seed in the preseason chatter, fourth seed on the bracket. Write it down indeed.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Crocus",
+    "handle": "@CrocusLighthouse",
+    "kind": "reporter",
+    "text": "I've watched top seeds sail in on record seasons and sink in the first fog. Kai went from the bottom of the ladder to this. Dawgs win the Buckaroo Bowl. Write it down and come find me."
+   },
+   "about": "chatter",
+   "at": "2026-12-15T19:31:48.565Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "A lighthouse keeper picking the 7-7 team over the 12-2 team. Sir, the fog is in your own head. See you Sunday.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Crocus has Dawgs winning the whole thing and Brucie's people are already typing furiously. Seventh seed in the preseason chatter, fourth seed on the bracket. Write it down indeed."
+   },
+   "about": "chatter",
+   "at": "2026-12-15T19:39:48.565Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "@HulkSmashReport 12-2 and you still needed a 42% number to feel safe? Interesting. We'll bring the rubber match, you bring the excuses.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Report",
+    "handle": "@HulkSmashReport",
+    "kind": "fan",
+    "text": "A lighthouse keeper picking the 7-7 team over the 12-2 team. Sir, the fog is in your own head. See you Sunday."
+   },
+   "about": "chatter",
+   "at": "2026-12-15T19:46:48.565Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Name a better situation than being an 84% favorite with the top scorer questionable instead of out. I'll wait. Sonny's side can keep refreshing Swift's status, we'll be fine.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-15T19:53:48.565Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Luffy had Philly at 84 and Haredas has them at 67. Even the forecasters can't agree on how scared you should be. Sonny's cooking something over here.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Forecast update: Gibbs moving to questionable keeps Team Pillbert at a 67% chance against The Horse is Hea. A back with that many starts behind him is a stiff wind at Philly's back, though a late scratch would bring thunder."
+   },
+   "about": "chatter",
+   "at": "2026-12-15T20:01:48.565Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Rank the 8 teams by how much they want to avoid the Bum Bowl. Wrong answers only. I'll start: everyone is saying they're fine and nobody is.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-15T20:16:48.565Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Loveland won't practice and we're 89% anyway. Imagine being 3-11 and still the favorite in the room. JMoney's people, reply with your best excuse.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-15T20:31:48.565Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Kraft is done for the year and Habib's people are acting like 64% is a coronation. We beat the odds before. Webs up.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "Two rings vs a rookie on the bottom rung. Zoey, Week 8 sends its regards: 120.96 to 101.62. CeeDee's warming up."
+   },
+   "about": "chatter",
+   "at": "2026-12-15T20:41:48.565Z"
   }
  ],
  "batches": [
   "2026-12-15T11:25:23.468Z",
-  "2026-12-15T14:03:31.544Z"
+  "2026-12-15T14:03:31.544Z",
+  "2026-12-15T20:51:48.565Z"
  ],
  "usage": [
   {
@@ -121,6 +232,17 @@
    "output": 584,
    "cache_write": 12177,
    "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T20:51:48.565Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1092,
+   "cache_write": 12211,
+   "cache_read": 0
   }
+ ],
+ "chatter": [
+  "12/15/2026"
  ]
 }
