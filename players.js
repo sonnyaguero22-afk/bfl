@@ -17,6 +17,11 @@ const SHRINK = 10;      // weeks of position-average spread each player's own sp
 const LOAD = { QB: { P: 0.968, G: 0.25 }, WR: { P: 0.32, G: 0.25 }, TE: { P: 0.17, G: 0.25 }, RB: { R: 0.5, G: 0.25 } };
 const DEF = { P: -0.55, R: -0.55, G: -0.2 };
 const BOOM = 0.8, BUST = 0.2; // a boom is a top-20% game for that player, a bust a bottom-20% one
+// A week still to come in a two-week matchup is played from this week's lineups and projections, which say less about
+// it than its own will: on 173 games of 2023-26, the projected gap between two teams a week ahead carried through at
+// 0.45 a point (0.87 the same week) and the margin missed by 31.3 (27.7 the same week). So each team's edge in a later
+// week counts at LATER_GAP, and each team gets LATER_SD more spread there (sqrt((31.3² - 27.7²) / 2)). December 2026.
+const LATER_GAP = 0.45, LATER_SD = 10.3;
 
 function rng(seed) {
   let a = seed >>> 0;
@@ -79,6 +84,7 @@ function simGame(model, home, away, seed = 1, opp = {}, later = []) {
     return v + Math.sqrt(Math.max(0, 1 - (L.P || 0) ** 2 - (L.R || 0) ** 2 - (L.G || 0) ** 2)) * R.z();
   };
   const pros2 = later.map((o) => [...new Set(sides.flat().flatMap((p) => [p.pro, o[p.pro]]).filter(Boolean))]);
+  const laterSum = later.map((o, w) => sides.map((L) => L.reduce((t, p) => t + ((p.more || [])[w] || 0), 0))), laterAvg = laterSum.map(([a, b]) => (a + b) / 2);
   let hw = 0;
   const us = sides.map((L) => new Float64Array(L.length));
   for (let i = 0; i < SIMS; i++) {
@@ -95,11 +101,13 @@ function simGame(model, home, away, seed = 1, opp = {}, later = []) {
       } else us[k][j] = -1;
       tot[k] += pts;
     }));
-    // The matchup's later weeks, each its own draw with its own NFL games
+    // The matchup's later weeks, each its own draw with its own NFL games, each team's projected edge there shrunk
+    // toward even and its score spread wider (LATER_GAP, LATER_SD)
     later.forEach((o, w) => {
       const f2 = { P: {}, R: {}, G: {} };
       for (const t of pros2[w]) { f2.P[t] = R.z(); f2.R[t] = R.z(); const g = gameOf(t, o); if (f2.G[g] == null) f2.G[g] = R.z(); }
       sides.forEach((L, k) => L.forEach((p) => { const pj = (p.more || [])[w] || 0; if (pj > 0) tot[k] += pj * ratioAt(model, p.pos, Phi(draw(p, f2, o)), p.scale); }));
+      sides.forEach((L, k) => { tot[k] += (1 - LATER_GAP) * (laterAvg[w] - laterSum[w][k]) + LATER_SD * R.z(); });
     });
     const win = tot[0] > tot[1] ? 0 : tot[1] > tot[0] ? 1 : R.u() < 0.5 ? 0 : 1;
     if (win === 0) hw++;
