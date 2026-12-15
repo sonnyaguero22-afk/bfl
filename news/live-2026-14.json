@@ -1841,6 +1841,62 @@
    "team": "",
    "about": "game",
    "at": "2026-12-15T02:12:29.563Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: Dawgs 139.38, Habibsters 131.84 in the Win and In game. Dawgs take the playoff spot. Habibsters' season is over.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T02:51:59.313Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Bryce Young for twenty-eight, Cook for twenty-five, and Kai's team is in the playoffs. Seven and a half points. We'll take every one and not look at the replay.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-15T02:53:59.313Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Cam Ward, London and Tate all showed up and it still ended seven and a half short. First time Habib misses the playoffs, and I'm going to bed angry.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-15T02:55:59.313Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Win and In. Done. Dawgs are playoff bound. 🐾",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-15T02:57:59.313Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Kai is an Emperor and a playoff team on the same night. Habib held the crown for a while and gave it back.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Bryce Young for twenty-eight, Cook for twenty-five, and Kai's team is in the playoffs. Seven and a half points. We'll take every one and not look at the replay."
+   },
+   "about": "game",
+   "at": "2026-12-15T03:00:59.313Z"
   }
  ],
  "batches": [
@@ -1884,7 +1940,8 @@
   "2026-12-14T20:50:19.695Z",
   "2026-12-14T21:24:07.869Z",
   "2026-12-15T01:18:22.695Z",
-  "2026-12-15T02:15:29.563Z"
+  "2026-12-15T02:15:29.563Z",
+  "2026-12-15T03:04:59.313Z"
  ],
  "usage": [
   {
@@ -2213,6 +2270,14 @@
    "input": 4,
    "output": 458,
    "cache_write": 13566,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T03:04:59.313Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 638,
+   "cache_write": 13954,
    "cache_read": 0
   }
  ],
