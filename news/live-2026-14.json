@@ -1897,6 +1897,52 @@
    },
    "about": "game",
    "at": "2026-12-15T03:00:59.313Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "No Gibbs, DeVonta zero, and Chuba still drops 38.5 on Zoe's side. Philly wins by 38 and nobody in this league is allowed to be happy about it.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T04:04:04.247Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Goff for 25 and we still lose by almost 40, with Kraft done for the year. Z² deserved a better send-off into the week 15 mess.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T04:07:04.247Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Josh Allen put up 35 and Brucie beats JMoney by 45. Everyone keeps asking who can stop this team and the answer is still nobody.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T04:10:04.247Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Final reading for the night: No Banner only HULK finishes 117.24 to 71.98, and the skies stay clear over the top seed. Everyone else is forecasting around it.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Central",
+    "handle": "@HulkSmashCentral",
+    "kind": "fan",
+    "text": "Josh Allen put up 35 and Brucie beats JMoney by 45. Everyone keeps asking who can stop this team and the answer is still nobody."
+   },
+   "about": "game",
+   "at": "2026-12-15T04:12:04.247Z"
   }
  ],
  "batches": [
@@ -1941,7 +1987,8 @@
   "2026-12-14T21:24:07.869Z",
   "2026-12-15T01:18:22.695Z",
   "2026-12-15T02:15:29.563Z",
-  "2026-12-15T03:04:59.313Z"
+  "2026-12-15T03:04:59.313Z",
+  "2026-12-15T04:13:04.247Z"
  ],
  "usage": [
   {
@@ -2278,6 +2325,14 @@
    "input": 4,
    "output": 638,
    "cache_write": 13954,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T04:13:04.247Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 557,
+   "cache_write": 13470,
    "cache_read": 0
   }
  ],

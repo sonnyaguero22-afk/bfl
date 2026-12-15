@@ -1,0 +1,159 @@
+{
+ "id": "regseason-2026-reg",
+ "type": "regseason",
+ "year": 2026,
+ "wk": 14,
+ "by": "Morgans",
+ "created": "2026-12-15T04:12:58.638Z",
+ "title": "The Gamma Ray Season: Brucie Rules at 12-2, Philly Lurks, and Randy's Fall Is One for the History Books",
+ "dek": "Fourteen weeks, one runaway top seed, one record-setting collapse and a rookie who out-won her own scoring: Morgans hands out the regular season's verdicts.",
+ "body": [
+  "Stop the presses, and then stop them again, because No Banner only HULK has finished the regular season at 12-2, the best record this league has ever printed. Ramon led the league with 1868.2 points, won the last five straight, and was a 49% playoff bet on draft night with 11% title odds. He leaves the regular season at 30%. The only wobble came at 3-1, when his odds dipped to 73%, and he answered by never letting them dip again. After a 2025 that ended without him, Brucie returns to the bracket as its first No. 1 seed.",
+  "If Ramon is the headline, Alan is the second deck that keeps editors up at night. Team Pillbert went 10-4 on 1797.1 points, second in the league, and opened the year 0-1 at 44% before climbing to a lock. Philly worked harder than almost anyone, with six trades and 25 pickups, and the Chuba Hubbard deal with Sonny has put 187.6 points in his lineup. He missed the playoffs in 2025. He did not miss them in 2026, and Luffy now rates him the title favorite at 40%, ten points better than the man seeded above him.",
+  "The defending champion is back to defend, which history will note is never a given. Sonny went 9-5 with the third-most points, 1614.5, and squeezed almost a full win of good fortune out of an 8.1 expected-wins schedule. Nobody in the league was busier: seven trades and 38 pickups, a commissioner who treats Impel Down like a revolving door. Not every deal broke his way, since James Cook has 129.2 points for the Dawgs, and that 62.72 in Week 13 still haunts the barn. Luffy gives him 12% to repeat.",
+  "The most improbable climb of the year belongs to Kai. The Dawgs started 0-3 with 14% playoff odds and finished 7-7 in the fourth chair, built on 20 pickups and four trades, including the one that pried Jonathan Taylor and Amon-Ra St. Brown out of Randy's hands, a sentence this newspaper never expected to typeset. That pair has 171.8 points in Mekhi's lineup. The cost of his entry was Habib, whose 1612.9 points ranked fourth and should have bought 7.7 wins, not six. Kaushal peaked at 5-4 with 56% odds, lost four of his last five, and a two-time champion will watch a bracket from the outside for the first time.",
+  "Now for the fall, and what a fall. The Terrorists opened 3-0 with 88% playoff odds, then lost eleven straight, the longest skid in league history, to finish 3-11. Randy ranked sixth in points with 1420 and was owed roughly a win and a half by the schedule, but one season removed from playing in the Buckaroo Bowl, he misses the playoffs for the first time ever. Counting or not Counting GV joins him at 3-11, last in scoring with 1278.5. JMoney was a 4% title pick on draft night, so this was less a collapse than a confirmation, though his win over Habib in Week 13 did as much to shape the bracket as any result all year.",
+  "Which brings us to the rookie. Zoe went 6-8 in her first fantasy season with the seventh-best scoring total, 1395.6, and turned 3.9 expected wins into six, the luckiest record in the league by a full two wins. She made zero trades, worked the wire for 13 pickups, and stayed alive on paper until the final weekend. Z² joins Randy, Jordan and Habib on the consolation ladder, where last place gets settled, while the four seeds play for Buckaroo Bowl IV. The regular season is over. The BIG NEWS is just beginning."
+ ],
+ "social": [
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "📰 New from @BigNewsMorgans: The 2026 regular season review and report card. A 12-2 record for the ages, an 11-game skid for the ages, and grades for all eight teams.",
+   "when": 8,
+   "heat": 2,
+   "kind": "network",
+   "team": ""
+  },
+  {
+   "author": "Morgans",
+   "handle": "@BigNewsMorgans",
+   "text": "Two A's at the top, one F at the bottom, and a rookie with the best luck in the building. Philly has Luffy's love at 40%, Brucie has the seed. One of them is about to be WRONG.",
+   "when": 25,
+   "heat": 4,
+   "kind": "reporter",
+   "team": ""
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "An F. We scored more than two teams and got owed a win and a half by the schedule. Grade the schedule, Morgans.",
+   "when": 71,
+   "heat": 6,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Eleven straight. You were 3-0 at 88%. The schedule didn't trade Amon-Ra to Kai, Randy did. The one trade he ever made and it built a playoff team for somebody else.",
+   "when": 96,
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "An F. We scored more than two teams and got owed a win and a half by the schedule. Grade the schedule, Morgans."
+   }
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Fourth in points, 7.7 expected wins, outside the bracket. Zoey wins six with the seventh-best offense. Make it make sense.",
+   "when": 183,
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Morgans",
+    "handle": "@BigNewsMorgans",
+    "kind": "reporter",
+    "text": "Two A's at the top, one F at the bottom, and a rookie with the best luck in the building. Philly has Luffy's love at 40%, Brucie has the seed. One of them is about to be WRONG."
+   }
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "'Luckiest record in the league' is a funny way to spell 'rookie who beat Philly's crew in Week 7.' Zero trades, all vibes, we take the C+. 🕷️",
+   "when": 412,
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Habib Hive",
+    "handle": "@HabibHive",
+    "kind": "fan",
+    "text": "Fourth in points, 7.7 expected wins, outside the bracket. Zoey wins six with the seventh-best offense. Make it make sense."
+   }
+  }
+ ],
+ "teams": [],
+ "stage": "reg",
+ "grades": [
+  {
+   "team": "No Banner only HULK",
+   "grade": "A+",
+   "headline": "The Best Regular Season Ever Printed",
+   "blurb": "A 12-2 record, a league-leading 1868.2 points and a perfect WWWWW finish, all earned, with only one win of luck over 11 expected. Ramon turned 11% draft-night title odds into 30% and the first No. 1 seed of his career.",
+   "id": 7
+  },
+  {
+   "team": "Team Pillbert",
+   "grade": "A",
+   "headline": "The Title Favorite Wears the Two Seed",
+   "blurb": "Philly went 10-4 with the second-most points, 1797.1, and was slightly unlucky at 10.3 expected wins. Six trades and 25 pickups, including a Hubbard deal worth 187.6 points, have Luffy making him the favorite at 40%.",
+   "id": 4
+  },
+  {
+   "team": "The Horse is Hea",
+   "grade": "B+",
+   "headline": "The Champ Hustled His Way Back In",
+   "blurb": "A 9-5 finish on the third-most points, helped by 0.9 wins of luck against 8.1 expected. Seven trades and 38 pickups led the league in activity, though the 62.72 in Week 13 and Luffy's 12% title odds say this defense will be uphill.",
+   "id": 1
+  },
+  {
+   "team": "Dawgs",
+   "grade": "B",
+   "headline": "From 0-3 to the Bracket",
+   "blurb": "Kai was 14% to make it after three weeks and got in at 7-7 anyway, with points that ranked only fifth. The Taylor and St. Brown trade has delivered 171.8 points, and Luffy's 18% title odds are higher than the defending champ's.",
+   "id": 5
+  },
+  {
+   "team": "Ghostu-Spider SZN",
+   "grade": "C+",
+   "headline": "A Rookie Who Beat Her Own Numbers",
+   "blurb": "Zoe ranked seventh in scoring and earned 3.9 wins on paper, then won six, the league's best luck at plus-2.1. No trades and 13 pickups kept her alive until the final weekend of her first season.",
+   "id": 8
+  },
+  {
+   "team": "Habibsters",
+   "grade": "C-",
+   "headline": "Scored Like a Contender, Finished Like a Spectator",
+   "blurb": "Fourth in points with 1612.9 but only 6-8, a full 1.7 wins below what the scoring deserved. A 56% high at 5-4 gave way to four losses in the last five, and a 63% draft-night playoff bet ends at zero.",
+   "id": 6
+  },
+  {
+   "team": "Counting or not Counting GV",
+   "grade": "D-",
+   "headline": "Low Expectations, Met",
+   "blurb": "Last in points at 1278.5 and 3-11, almost exactly the 3.1 wins the scoring earned. JMoney started as a 4% title pick, and his upset of Habib still shook the bracket.",
+   "id": 3
+  },
+  {
+   "team": "The Terrorists",
+   "grade": "F",
+   "headline": "3-0, Then the Longest Fall in League History",
+   "blurb": "Randy sat at 88% playoff odds after three weeks, then lost eleven straight to finish 3-11. Sixth in points and owed 1.6 wins by the schedule, but a year after the Buckaroo Bowl, it's his first playoff miss ever.",
+   "id": 2
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 5717,
+  "cache_write": 19098,
+  "cache_read": 0
+ }
+}
