@@ -100,7 +100,7 @@ function tickerHtml() {
 function wantedWall(s, wk) {
   const picks = s.matchups.filter((m) => m.wk === wk && m.a).flatMap((m) => ((gameWatch(s, m) || {}).watch || []).map((x) => ({ m, x, now: watchNow(s, m, x) })));
   if (!picks.length) return "";
-  const poster = ({ m, x, now }) => { const fin = m.win != null && !m.live, played = now.g && (now.g !== "pre" || now.early) && !now.gone;
+  const poster = ({ m, x, now }) => { const fin = m.win != null && !m.live, played = now.g && now.g !== "pre" && !now.gone;
     return `<button class="wanted${now.gear5 ? " g5" : now.seastone ? " sea" : ""}"${P[slug(x.n)] ? ` data-go="p-${slug(x.n)}"` : ""}><span class="wtop">Wanted</span><span class="wname">${esc(x.n)}</span><span class="wsub">${esc(x.pos)} · ${esc(s.byId[x.id].name)}</span>
       <span class="wbounty">${berry(bountyOf(x.n) + (fin ? 0 : BOUNTY.posted), 1)}</span><span class="wline">${played ? `${f1(now.pts)} pts · ` : ""}Gear 5 at ${x.boomAt}</span>${now.gear5 ? `<span class="stamp">Gear 5 🔥</span>` : now.seastone ? `<span class="stamp">Seastoned 🪨</span>` : ""}</button>`; };
   return `<section class="wantedwall"><div class="vhead" style="margin-bottom:10px"><h3 style="margin:0">Wanted: ${wk <= s.regWeeks ? `Week ${wk}` : esc(roundName(s, s.matchups.find((m) => m.wk === wk && m.a)) || "Playoffs")}'s Bounty Board</h3><button class="morebtn" data-go="ow-bounty">Most Wanted →</button></div>

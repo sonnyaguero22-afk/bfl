@@ -58,8 +58,6 @@ const injured = (s) => INJ[s] || (s ? s.toLowerCase().replace(/_/g, " ") : "");
 // lineups, and the Bowl after it is a week ahead of its number; SP is that week, SPS all of the matchup's
 const SPS = ((cur.periods || {})[W] || [W]).map(Number).sort((a, b) => a - b), SP = [...SPS].reverse().find((sp) => cur.lineups[sp]) ?? W;
 const starters = (id) => ((cur.lineups[SP] || {})[id] || []).filter((p) => p.slot !== "BN" && p.slot !== "IR");
-// What a starter scored in the matchup's earlier weeks, so a Bounty Board pick is held to his line over the whole matchup
-const banked = (id, n) => SPS.filter((sp) => sp < SP).reduce((t, sp) => t + (((cur.lineups[sp] || {})[id] || []).filter((q) => q.n === n && q.slot !== "BN" && q.slot !== "IR").reduce((u, q) => u + (q.pts || 0), 0)), 0);
 const now = {
   wk: W, sp: SP,
   games: Object.fromEntries(games.map((m) => [`${m.h}-${m.a}`, { hp: m.hp, ap: m.ap, p: m.psim, win: m.win }])),
@@ -140,9 +138,9 @@ if (before && before.wk === W) {
       else if (gain >= BIG_PLAY) events.push(`BIG PLAY: ${p.n} (${p.pos}, ${p.pro})${what ? ` ${what},` : ""} +${gain} since the last update, ${p.pts} now${status}, for ${team(id)} (${label})`);
       else if (d.to && p.pos !== "D/ST") events.push(`TURNOVER: ${p.n} (${p.pos}, ${p.pro}) ${what}, ${p.pts} now${status}, for ${team(id)} (${label})`);
       const x = (m.watch || []).find((w) => w.n === p.n && w.id === id);
-      const early = banked(id, p.n), tot = Math.round((early + p.pts) * 10) / 10, over = early ? ` (${tot} across the matchup's two weeks)` : "";
-      if (x && early + was < x.boomAt && tot >= x.boomAt) events.push(`GEAR 5: Bounty Board pick ${p.n} cleared his ${x.boomAt}-point line${over} for ${team(id)}; that line was worth a ${x.boom}% win chance (${label})`);
-      if (x && SP === SPS[SPS.length - 1] && p.g === "done" && before.done && !before.done[k] && tot < x.bustAt) events.push(`SEASTONED: Bounty Board pick ${p.n}'s game is over and he finished with ${tot}${over ? " across the matchup's two weeks" : ""}, under his ${x.bustAt}-point line, for ${team(id)}; under that line his team's win chance was ${x.bust}% (${label})`);
+      // (each NFL week of a two-week matchup has its own board, with this week's lines)
+      if (x && was < x.boomAt && p.pts >= x.boomAt) events.push(`GEAR 5: Bounty Board pick ${p.n} cleared his ${x.boomAt}-point line for ${team(id)}; that line was worth a ${x.boom}% win chance (${label})`);
+      if (x && p.g === "done" && before.done && !before.done[k] && p.pts < x.bustAt) events.push(`SEASTONED: Bounty Board pick ${p.n}'s game is over and he finished with ${p.pts}, under his ${x.bustAt}-point line, for ${team(id)}; under that line his team's win chance was ${x.bust}% (${label})`);
       if (Math.abs(gain) >= 1 || tag(d)) list.push([id === m.h ? 0 : 1, p.n, gain, tag(d)]);
       // Injuries: hurt during his game (any new designation), or ruled out before it while still in the lineup.
       // Saves from before injuries were kept count every designation as already seen.

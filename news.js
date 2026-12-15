@@ -443,14 +443,15 @@ function playoffWeekFacts(s, W) {
   };
 }
 // How each frozen Ones to Watch pick did: Gear 5 at or over his top line, Seastoned under his bottom line
+// (a two-week matchup has a board for each NFL week, each graded on its own week)
 function watchResults(s, m, W) {
-  const pre = (s.pregame || {})[`${m.wk}-${m.h}-${m.a}`];
-  if (!pre) return undefined;
-  return pre.watch.map((x) => { const ps = spans(s, m.wk).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean);
+  const base = `${m.wk}-${m.h}-${m.a}`, sps = spans(s, m.wk), boards = [(s.pregame || {})[base], ...sps.slice(1).map((sp) => (s.pregame || {})[`${base}-${sp}`])].filter(Boolean);
+  if (!boards.length) return undefined;
+  return boards.flatMap((pre) => pre.watch.map((x) => { const ps = (pre.sp ? [pre.sp] : sps).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean);
     const pts = r1(ps.reduce((a, q) => a + (q.pts || 0), 0)), started = ps.some((q) => q.slot !== "BN" && q.slot !== "IR");
-    return { player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), points: pts, top_line: x.boomAt, bottom_line: x.bustAt,
+    return { player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), nfl_week: pre.sp, points: pts, top_line: x.boomAt, bottom_line: x.bustAt,
       result: !started ? "benched" : pts >= x.boomAt ? "Gear 5" : pts < x.bustAt ? "Seastoned" : "in between",
-      replaced_on_the_board: x.was ? `${x.was}, scratched before his game (${((pre.scratched || []).find((y) => y.by === x.n) || {}).why || "out"})` : undefined }; });
+      replaced_on_the_board: x.was ? `${x.was}, scratched before his game (${((pre.scratched || []).find((y) => y.by === x.n) || {}).why || "out"})` : undefined }; }));
 }
 // Stars a team is playing without: a top-three scorer or regular starter who's out, suspended or on IR right now (the
 // season in progress only; rosters are current), with how long he's been gone, when he's due back and ESPN's line on it,

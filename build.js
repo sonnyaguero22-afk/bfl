@@ -313,8 +313,8 @@ for (const year of years) {
   // carry their points as starters with nothing left to play)
   const bank = (tid, earlier, rows) => { if (!earlier.length) return rows;
     const b = {}; for (const sp of earlier) for (const q of ((lineups[sp] || {})[tid] || [])) if (q.slot !== "BN" && q.slot !== "IR") b[q.n] = { q, pts: ((b[q.n] || {}).pts || 0) + (q.pts || 0) };
-    const out = rows.map((p) => (b[p.n] ? { ...p, pts: (p.pts || 0) + b[p.n].pts } : p));
-    for (const n in b) if (!rows.some((p) => p.n === n)) out.push({ n, pos: b[n].q.pos, pro: b[n].q.pro || `FA-${n}`, proj: 0, pts: b[n].pts, left: 0 });
+    const out = rows.map((p) => (b[p.n] ? { ...p, pts: (p.pts || 0) + b[p.n].pts, early: b[p.n].pts } : p));
+    for (const n in b) if (!rows.some((p) => p.n === n)) out.push({ n, pos: b[n].q.pos, pro: b[n].q.pro || `FA-${n}`, proj: 0, pts: b[n].pts, early: b[n].pts, left: 0 });
     return out; };
   if (exists(`wk_${year}_${csp}.json`)) {
     const W = load(`wk_${year}_${csp}.json`);
@@ -350,6 +350,8 @@ for (const year of years) {
       // (ESPN's totalProjectedPoints is only the pre-game total, so it can't be used here.)
       // Starters for the player-level sim (players.js), run once every season is loaded.
       // left: share of his NFL game still to play. Without a scoreboard, only a game that hasn't started can be simulated.
+      // A two-week matchup has a Bounty Board for each NFL week (m.watchSp), picked before that week's first kickoff
+      if (sps.length > 1) { m.watchSp = csp; m._spPre = (lineups[csp] || {})[m.h] && [m.h, m.a].every((id) => ((lineups[csp] || {})[id] || []).filter((q) => q.slot !== "BN" && q.slot !== "IR").every((q) => (q.g ? q.g === "pre" : !q.pts))); }
       if (nflClock || (m.hp === 0 && m.ap === 0)) { m._sp = csp; m._later = later; m._sides = [s.home, s.away].map((side) => bank(side.teamId, earlier, (side.rosterForCurrentScoringPeriod || { entries: [] }).entries
         .filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21).map((e) => {
           const p = e.playerPoolEntry.player, pj = (p.stats || []).find((x) => x.statSourceId === 1 && x.scoringPeriodId === csp);
@@ -653,27 +655,29 @@ for (const s of seasons) {
   if (s.done) { for (const m of s.matchups) delete m._yet; continue; }
   const f = path.join(HISTORY, `pregame_${s.year}.json`), pre = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
   let changed = false;
-  for (const m of s.matchups) if (m.live && m.psim != null && !m.hp && !m.ap && process.env.GITHUB_ACTIONS === "true") {
-    const k = `${m.wk}-${m.h}-${m.a}`, watch = JSON.stringify(m.watch || []), stacks = JSON.stringify(m.stacks || []);
+  // A two-week matchup's later weeks have their own boards, under <matchup>-<home>-<away>-<NFL week> (the first week's
+  // keeps the matchup's key, with the matchup's pregame win chance); each says its NFL week (sp)
+  const keyOf = (m) => { const sps = ((s.periods || {})[m.wk] || [m.wk]).map(Number).sort((a, b) => a - b), base = `${m.wk}-${m.h}-${m.a}`;
+    return !m.watchSp || m.watchSp === sps[0] ? base : `${base}-${m.watchSp}`; };
+  for (const m of s.matchups) if (m.live && m.psim != null && (m.watchSp ? m._spPre : !m.hp && !m.ap) && process.env.GITHUB_ACTIONS === "true") {
+    const k = keyOf(m), watch = JSON.stringify(m.watch || []), stacks = JSON.stringify(m.stacks || []);
     if (!pre[k] || pre[k].p !== m.psim || pre[k].fixed !== m.psimFixed || pre[k].espn !== m.espn || JSON.stringify(pre[k].watch || []) !== watch || JSON.stringify(pre[k].stacks || []) !== stacks) {
-      pre[k] = { p: m.psim, fixed: m.psimFixed, odds: winOdds(s, m), espn: m.espn, watch: m.watch, stacks: m.stacks, at: new Date().toISOString() }; changed = true; }
+      pre[k] = { p: m.psim, fixed: m.psimFixed, odds: winOdds(s, m), espn: m.espn, watch: m.watch, stacks: m.stacks, ...(m.watchSp ? { sp: m.watchSp } : {}), at: new Date().toISOString() }; changed = true; }
   }
   // Once a game is under way its Ones to Watch stay the ones picked at kickoff, with their pregame lines:
   // recomputed live they drift to whoever is left to play, which makes no sense mid-game
   const OUT = ["OUT", "INJURY_RESERVE", "SUSPENSION"];
   for (const m of s.matchups) {
-    const k = `${m.wk}-${m.h}-${m.a}`, yet = m._yet; delete m._yet;
-    if (!m.live || !(m.hp || m.ap) || !pre[k] || !pre[k].watch) continue;
+    const k = keyOf(m), yet = m._yet, spPre = m._spPre; delete m._yet; delete m._spPre;
+    if (!m.live || (m.watchSp ? spPre : !(m.hp || m.ap)) || !pre[k] || !pre[k].watch) continue;
     // Except a pick scratched before his own game kicks off (ruled out, not projected to play, or benched): his team's
     // biggest swing among the starters still to kick off takes his place, with lines from now. Sonny: Thursday's game
     // locked 2026 week 14's board with Gibbs still Alan's pick, though by Sunday ESPN didn't expect him to play.
     if (yet && process.env.GITHUB_ACTIONS === "true") pre[k].watch = pre[k].watch.map((x) => {
       const side = yet.find((y) => y.id === x.id); if (!side) return x;
-      // A two-week matchup (the semifinals): a pick who started in its first week has played, whatever his second
-      const sps = [...((s.periods || {})[m.wk] || [m.wk])].sort((a, b) => a - b), cur = sps.filter((sp) => s.lineups[sp]).pop();
-      if (sps.some((sp) => sp < cur && ((s.lineups[sp] || {})[x.id] || []).some((q) => q.n === x.n && q.slot !== "BN" && q.slot !== "IR"))) return x;
+      // (his points this week: in a two-week matchup's second week, the first week's don't count against a scratch)
       const p = side.starters[x.n];
-      const why = !p ? "benched" : p.left !== 1 || p.pts ? null : OUT.includes(p.inj) ? "ruled out" : !(p.proj > 0) ? "not expected to play" : null;
+      const why = !p ? "benched" : p.left !== 1 || p.pts - (p.early || 0) ? null : OUT.includes(p.inj) ? "ruled out" : !(p.proj > 0) ? "not expected to play" : null;
       const sub = why && side.next.find((y) => !pre[k].watch.some((w) => w.n === y.n));
       if (!sub) return x;
       (pre[k].scratched = pre[k].scratched || []).push({ id: x.id, n: x.n, pos: x.pos, pro: x.pro, why, by: sub.n, at: new Date().toISOString() });
@@ -682,7 +686,7 @@ for (const s of seasons) {
       return { ...sub, was: x.n };
     });
     m.scratched = pre[k].scratched;
-    const L = Object.assign({}, ...((s.periods || {})[m.wk] || [m.wk]).map((sp) => s.lineups[sp] || {}));
+    const L = Object.assign({}, ...(m.watchSp ? [m.watchSp] : (s.periods || {})[m.wk] || [m.wk]).map((sp) => s.lineups[sp] || {}));
     m.watch = pre[k].watch.map((x) => ({ ...x, proj: x.proj ?? ((L[x.id] || []).find((p) => p.n === x.n) || {}).proj ?? null }));
     m.stacks = pre[k].stacks || []; m.watchLocked = true;
   }
@@ -741,7 +745,7 @@ for (const s of seasons) {
 for (const s of seasons) {
   const f = path.join(HISTORY, `pregame_${s.year}.json`);
   if (!fs.existsSync(f)) continue;
-  s.pregame = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, "utf8"))).filter(([, v]) => v.watch && v.watch.length).map(([k, v]) => [k, { p: v.p, watch: v.watch, stacks: v.stacks || [], scratched: v.scratched }]));
+  s.pregame = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, "utf8"))).filter(([, v]) => v.watch && v.watch.length).map(([k, v]) => [k, { p: v.p, watch: v.watch, stacks: v.stacks || [], scratched: v.scratched, sp: v.sp }]));
 }
 
 // In-game win chance history: GitHub saves one point per update while a week is under way

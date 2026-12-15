@@ -292,8 +292,8 @@ function seasonStory(p, y, ref = refMaker()) {
   const mineN = seasonNotes(s).filter((x) => x.p === p && x.vp && !(x.k === "milestone" && !x.reach) && !["gamerec", "gear5", "gear5run", "seastone"].includes(x.k) && !(x.k === "karoo" && !(x.lead && / record /.test(x.vp))));
   if (mineN.length) out.push(notesProse(mineN, `Along the way ${he}`, He));
   // Ones to Watch
-  const picks = Object.entries(s.pregame || {}).flatMap(([k, v]) => v.watch.filter((x) => sameName(x.n, p.n)).map((x) => { const wk = +k.split("-")[0], e = s.spans(wk).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean), pts = sum(e, (q) => q.pts || 0);
-    const done = s.matchups.some((m) => m.wk === wk && m.win !== null && !m.live);
+  const picks = Object.entries(s.pregame || {}).flatMap(([k, v]) => v.watch.filter((x) => sameName(x.n, p.n)).map((x) => { const wk = +k.split("-")[0], e = (v.sp ? [v.sp] : s.spans(wk)).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean), pts = sum(e, (q) => q.pts || 0);
+    const done = s.matchups.some((m) => m.wk === wk && m.win !== null && !m.live) || (v.sp && Object.keys(s.lineups).some((w) => +w > v.sp)); // a two-week matchup's first-week board is done once the second week is on
     return { big: x.boomAt != null && pts >= x.boomAt, sunk: done && x.bustAt != null && pts < x.bustAt && e.some((q) => q.slot !== "BN" && q.slot !== "IR") }; }));
   if (picks.length) { const n = picks.length, times = (k) => (k === 1 ? (n === 1 ? "that time" : "once") : `${k} times`), big = picks.filter((x) => x.big).length, sunk = picks.filter((x) => x.sunk).length;
     const how = [big && `went ${owLink("gear5")} ${times(big)}`, sunk && `got ${owLink("seastone")} ${times(sunk)}`].filter(Boolean);

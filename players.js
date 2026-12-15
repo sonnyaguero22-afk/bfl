@@ -63,7 +63,9 @@ function ratioAt(model, pos, u, scale) {
 // when he booms and when he busts.
 // opp maps an NFL team to the team it plays this week (by abbreviation); without it, games aren't linked.
 // A matchup over two NFL weeks (the semifinals): a starter may carry more, his projections for the weeks after this one,
-// with later the NFL opponents for each of them, and pts then holds what he scored in its earlier weeks too.
+// with later the NFL opponents for each of them, and pts then holds what he scored in its earlier weeks too (early).
+// Each week has its own Bounty Board, so a pick's boom or bust and his lines are this week's game alone, and his
+// team's win chances with them the whole matchup's.
 function simGame(model, home, away, seed = 1, opp = {}, later = []) {
   const R = rng(seed);
   const sides = [home, away].map((L) => L.map((p) => ({ ...p, scale: playerScale(model, p.n, p.pos), boomW: 0, boomN: 0, bustW: 0, bustN: 0 })));
@@ -76,7 +78,7 @@ function simGame(model, home, away, seed = 1, opp = {}, later = []) {
     const v = (L.P || 0) * f.P[p.pro] + (L.R || 0) * f.R[p.pro] + (L.G || 0) * f.G[gameOf(p.pro, o)];
     return v + Math.sqrt(Math.max(0, 1 - (L.P || 0) ** 2 - (L.R || 0) ** 2 - (L.G || 0) ** 2)) * R.z();
   };
-  if (sides.some((L) => L.some((p) => (p.more || []).some((x) => x > 0)))) return simSpan(model, sides, R, [opp, ...later], draw);
+  const pros2 = later.map((o) => [...new Set(sides.flat().flatMap((p) => [p.pro, o[p.pro]]).filter(Boolean))]);
   let hw = 0;
   const us = sides.map((L) => new Float64Array(L.length));
   for (let i = 0; i < SIMS; i++) {
@@ -93,6 +95,12 @@ function simGame(model, home, away, seed = 1, opp = {}, later = []) {
       } else us[k][j] = -1;
       tot[k] += pts;
     }));
+    // The matchup's later weeks, each its own draw with its own NFL games
+    later.forEach((o, w) => {
+      const f2 = { P: {}, R: {}, G: {} };
+      for (const t of pros2[w]) { f2.P[t] = R.z(); f2.R[t] = R.z(); const g = gameOf(t, o); if (f2.G[g] == null) f2.G[g] = R.z(); }
+      sides.forEach((L, k) => L.forEach((p) => { const pj = (p.more || [])[w] || 0; if (pj > 0) tot[k] += pj * ratioAt(model, p.pos, Phi(draw(p, f2, o)), p.scale); }));
+    });
     const win = tot[0] > tot[1] ? 0 : tot[1] > tot[0] ? 1 : R.u() < 0.5 ? 0 : 1;
     if (win === 0) hw++;
     sides.forEach((L, k) => L.forEach((p, j) => {
@@ -104,41 +112,9 @@ function simGame(model, home, away, seed = 1, opp = {}, later = []) {
     side: k, n: p.n, pos: p.pos, pro: p.pro, proj: Math.round(p.proj * p.left * 10) / 10,
     boom: Math.round((p.boomW / p.boomN) * 100), bust: Math.round((p.bustW / p.bustN) * 100),
     // The point lines that make a boom or a bust for him, counting what he's already scored
-    boomAt: Math.round((p.pts || 0) + p.proj * p.left * ratioAt(model, p.pos, BOOM, p.scale)),
-    bustAt: Math.max(0, Math.round((p.pts || 0) + p.proj * p.left * ratioAt(model, p.pos, BUST, p.scale))),
+    boomAt: Math.round((p.pts || 0) - (p.early || 0) + p.proj * p.left * ratioAt(model, p.pos, BOOM, p.scale)),
+    bustAt: Math.max(0, Math.round((p.pts || 0) - (p.early || 0) + p.proj * p.left * ratioAt(model, p.pos, BUST, p.scale))),
   }))).map((x) => ({ ...x, swing: x.boom - x.bust })).sort((a, b) => b.swing - a.swing);
   return { home: hw / SIMS, watch };
 }
-// simGame over every NFL week of a matchup still to play: each week its own draw with its own NFL games, so a starter's
-// lines are the top and bottom 20% of what he adds across all of them (two average weeks clear a one-week top-20% line;
-// the semifinal Bounty Board's would have gone Gear 5 just by playing twice)
-function simSpan(model, sides, R, opps, draw) {
-  const pros = opps.map((o) => [...new Set(sides.flat().flatMap((p) => [p.pro, o[p.pro]]).filter(Boolean))]);
-  const gameOf = (t, o) => (o[t] ? [t, o[t]].sort().join("-") : t);
-  const projAt = (p, w) => (w ? (p.more || [])[w - 1] || 0 : p.left > 0 ? (p.proj || 0) * p.left : 0);
-  const V = sides.map((L) => L.map(() => new Float64Array(SIMS))), won = new Uint8Array(SIMS);
-  let hw = 0;
-  for (let i = 0; i < SIMS; i++) {
-    opps.forEach((o, w) => {
-      const f = { P: {}, R: {}, G: {} };
-      for (const t of pros[w]) { f.P[t] = R.z(); f.R[t] = R.z(); const g = gameOf(t, o); if (f.G[g] == null) f.G[g] = R.z(); }
-      sides.forEach((L, k) => L.forEach((p, j) => { const pj = projAt(p, w); if (pj > 0) V[k][j][i] += pj * ratioAt(model, p.pos, Phi(draw(p, f, o)), p.scale); }));
-    });
-    const tot = sides.map((L, k) => L.reduce((t, p, j) => t + (p.pts || 0) + V[k][j][i], 0));
-    const win = tot[0] > tot[1] ? 0 : tot[1] > tot[0] ? 1 : R.u() < 0.5 ? 0 : 1;
-    won[i] = win; if (win === 0) hw++;
-  }
-  const at = (a, q) => a[Math.min(a.length - 1, Math.floor(q * a.length))];
-  const watch = sides.flatMap((L, k) => L.flatMap((p, j) => {
-    const all = opps.reduce((t, o, w) => t + projAt(p, w), 0); if (!(all > 0)) return [];
-    const v = V[k][j], q = Float64Array.from(v).sort(), hi = at(q, BOOM), lo = at(q, BUST);
-    let bw = 0, bn = 0, uw = 0, un = 0;
-    for (let i = 0; i < SIMS; i++) { if (v[i] >= hi) { bn++; if (won[i] === k) bw++; } if (v[i] <= lo) { un++; if (won[i] === k) uw++; } }
-    if (!bn || !un || hi === lo) return [];
-    return [{ side: k, n: p.n, pos: p.pos, pro: p.pro, proj: Math.round(all * 10) / 10, boom: Math.round((bw / bn) * 100), bust: Math.round((uw / un) * 100),
-      boomAt: Math.round((p.pts || 0) + hi), bustAt: Math.max(0, Math.round((p.pts || 0) + lo)) }];
-  })).map((x) => ({ ...x, swing: x.boom - x.bust })).sort((a, b) => b.swing - a.swing);
-  return { home: hw / SIMS, watch };
-}
-
 module.exports = { fit, simGame };

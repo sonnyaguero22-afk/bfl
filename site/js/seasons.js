@@ -131,7 +131,7 @@ function lineupWeek(s, wk, id, m) {
   const sorted = [...L].sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot) || b.pts - a.pts);
   const start = sorted.filter((p) => p.slot !== "BN" && p.slot !== "IR"), bench = sorted.filter((p) => p.slot === "BN" || p.slot === "IR");
   // This game's Bounty Board picks stand out in gold
-  const gw = m && gameWatch(s, m), picks = new Map(gw ? gw.watch.filter((x) => x.id === id).map((x) => [x.n, x]) : []);
+  const gw = m && gameWatch(s, m, wk), picks = new Map(gw ? gw.watch.filter((x) => x.id === id).map((x) => [x.n, x]) : []);
   const row = (p) => { const x = picks.get(p.n);
     return `<div class="pl${p.slot === "BN" || p.slot === "IR" ? " bn" : ""}${x ? " watchp" : ""}"><span class="slot">${esc(p.slot)}</span><span class="nm">${pn(p.n)} <small>${esc(p.pos)} · ${esc(p.pro)}${p.st ? ` · <b>${p.st === "bye" ? "BYE" : "OUT"}</b>` : p.inj ? ` · <b class="inj">${injTag(p.inj)}</b>` : ""}</small></span><span class="p">${f1(p.pts)}</span></div>`; };
   const bpts = bench.filter((p) => p.slot === "BN").reduce((a, p) => a + p.pts, 0);
@@ -343,33 +343,39 @@ const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
 // (Luffy's peak form; the model is Luffy), a Seastoned one under his bottom-20% line once his game is over.
 const OW = { bounty: ["📜", "The Bounty Board"], baratie: ["🍽️", "The Baratie"], gear5: ["🔥", "Gear 5"], seastone: ["🪨", "Seastoned"] };
 const owLink = (k, label) => `<button class="mlink awl" data-go="ow-${k}">${label ?? OW[k][1]}</button>`;
-// This game's picks: live ones while it's on, the ones frozen at kickoff once it's over
-function gameWatch(s, m) {
-  const saved = !m.live && (s.pregame || {})[`${m.wk}-${m.h}-${m.a}`];
-  const watch = saved ? saved.watch : m.live ? m.watch : null;
-  if (!watch || !watch.length) return null;
+// This game's picks: live ones while it's on, the ones frozen at kickoff once it's over. A two-week matchup (the
+// semifinals) has a board for each NFL week, picked before that week's kickoff and graded on that week alone (sp on
+// each pick; Sonny, December 2026): the week being played is the live one, the earlier one frozen
+function gameBoards(s, m) {
   // One pick per team, whatever the data holds
-  return { watch: watch.filter((x, i) => watch.findIndex((y) => y.id === x.id) === i), stacks: (saved ? saved.stacks : m.stacks) || [], scratched: (saved ? saved.scratched : m.scratched) || [], locked: !!saved || !!m.watchLocked, final: !m.live };
+  const one = (src, sp, locked, final) => { const watch = src && src.watch; if (!watch || !watch.length) return null;
+    return { sp, watch: watch.filter((x, i) => watch.findIndex((y) => y.id === x.id) === i).map((x) => (sp ? { ...x, sp } : x)), stacks: src.stacks || [], scratched: src.scratched || [], locked, final }; };
+  const sps = s.spans(m.wk), base = `${m.wk}-${m.h}-${m.a}`;
+  if (sps.length === 1) { const saved = !m.live && (s.pregame || {})[base], b = one(saved || (m.live ? m : null), null, !!saved || !!m.watchLocked, !m.live); return b ? [b] : []; }
+  const cur = m.watchSp ?? [...sps].reverse().find((sp) => s.lineups[sp]) ?? sps[0];
+  return sps.map((sp, i) => (m.live && sp === cur ? one(m, sp, !!m.watchLocked, false) : !m.live || sp < cur ? one((s.pregame || {})[i ? `${base}-${sp}` : base], sp, true, true) : null)).filter(Boolean);
 }
-// How a pick is doing: his points across the game's NFL weeks, whether he started, Gear 5 or Seastoned
+// One week's board (sp: its NFL week, in a two-week matchup), or the latest
+function gameWatch(s, m, sp) { const bs = gameBoards(s, m); return (sp == null ? bs[bs.length - 1] : bs.find((b) => !b.sp || b.sp === sp)) || null; }
+// How a pick is doing: his points across the game's NFL weeks (his board's week alone in a two-week matchup), whether he started, Gear 5 or Seastoned
 function watchNow(s, m, x, final) {
-  const ps = s.spans(m.wk).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean);
+  const ps = (x.sp ? [x.sp] : s.spans(m.wk)).map((sp) => ((s.lineups[sp] || {})[x.id] || []).find((q) => q.n === x.n)).filter(Boolean);
   if (!ps.length) return { gone: true };
-  const last = ps[ps.length - 1], pts = sum(ps, (q) => q.pts || 0);
-  // A two-week matchup (the semifinals) with a week still to come: his first game being over isn't the end of his line
-  const sps = s.spans(m.wk), more = !final && !s.lineups[sps[sps.length - 1]];
-  const g = final ? "done" : more && last.g === "done" ? "half" : last.g, early = ps.length > 1 ? sum(ps.slice(0, -1), (q) => q.pts || 0) : 0;
+  const last = ps[ps.length - 1], pts = sum(ps, (q) => q.pts || 0), g = final ? "done" : last.g;
   const started = ps.some((q) => q.slot !== "BN" && q.slot !== "IR");
   const gear5 = started && x.boomAt != null && g !== "pre" && pts >= x.boomAt, seastone = started && g === "done" && x.bustAt != null && pts < x.bustAt;
-  return { pts, g, early, inj: last.inj, started, gear5, seastone };
+  return { pts, g, inj: last.inj, started, gear5, seastone };
 }
 // Every graded pick from finished games, for the wiki pages
 function watchLog() {
   const out = [];
   for (const s of D.seasons) for (const k in s.pregame || {}) {
-    const [wk, h, a] = k.split("-").map(Number), m = s.matchups.find((y) => y.wk === wk && y.h === h && y.a === a);
-    if (!m || m.live || m.win === null) continue;
-    for (const x of gameWatch(s, m).watch) out.push({ s, m, x, ...watchNow(s, m, x, true) }); // benched picks are on the board but not graded
+    const [wk, h, a, sp] = k.split("-").map(Number), m = s.matchups.find((y) => y.wk === wk && y.h === h && y.a === a);
+    if (!m) continue;
+    // A two-week matchup's first week is graded once the second is on, without waiting for the matchup
+    const sps = s.spans(wk), want = sp || (sps.length > 1 ? sps[0] : null), b = gameBoards(s, m).find((b) => b.final && (b.sp || null) === want);
+    if (!b || (!b.sp && (m.live || m.win === null))) continue;
+    for (const x of b.watch) out.push({ s, m, x, ...watchNow(s, m, x, true) }); // benched picks are on the board but not graded
   }
   return out.sort((p, q) => q.s.year - p.s.year || q.m.wk - p.m.wk);
 }
@@ -425,15 +431,16 @@ function watchLine(s, m, x, gw) {
   const marks = x.boomAt != null ? `If he scores <b>${x.boomAt}+</b>, ${who} wins <b>${x.boom}%</b> · under <b>${x.bustAt}</b>, <b>${x.bust}%</b>` : `If he has a Gear 5, ${who} wins <b>${x.boom}%</b> · Seastoned, <b>${x.bust}%</b>`;
   let now = "";
   if (gw.locked) { const n = watchNow(s, m, x, gw.final), hurt = n.inj ? ` · <b class="inj">${injTag(n.inj)}</b>` : "";
-    now = n.gone ? "Off the Roster" : !n.started ? "Benched" : n.g === "pre" && !n.early ? `Yet to Play${hurt}` : `<b>${f1(n.pts)}</b> pts${n.g === "on" ? " · In Play" : n.g === "done" ? " · Final" : n.g === "half" ? " · Week 1 of 2" : n.g === "pre" ? " · Yet to Play" : ""}${n.gear5 ? ` · ${OW.gear5[0]} Gear 5` : n.seastone ? ` · ${OW.seastone[0]} Seastoned` : ""}${hurt}`;
+    now = n.gone ? "Off the Roster" : !n.started ? "Benched" : n.g === "pre" ? `Yet to Play${hurt}` : `<b>${f1(n.pts)}</b> pts${n.g === "on" ? " · In Play" : n.g === "done" ? " · Final" : ""}${n.gear5 ? ` · ${OW.gear5[0]} Gear 5` : n.seastone ? ` · ${OW.seastone[0]} Seastoned` : ""}${hurt}`;
     now = `<br><small class="wstat${n.gear5 ? " hit" : n.seastone ? " miss" : ""}">${now}</small>`; }
   return `<div class="wrow">${badge(s.byId[x.id], 1)}<span><b class="wname">${pn(x.n)}</b> <small class="muted">${esc(x.pos)} · ${esc(x.pro)}${x.proj != null ? ` · proj ${f1(x.proj)}` : ""}</small><br><small>${marks}${st ? ` · <span class="pill">Stack: ${esc(st.qb === x.n ? st.rec : st.qb)}</span>` : ""}</small>${now}</span></div>`;
 }
-function watchHtml(s, m) {
-  const gw = gameWatch(s, m); if (!gw) return "";
+// Every board this game has, the week being played first (a two-week matchup's say which NFL week)
+function watchHtml(s, m) { return gameBoards(s, m).reverse().map((gw) => boardHtml(s, m, gw)).join(""); }
+function boardHtml(s, m, gw) {
   const tip = "The players whose games swing this matchup most, one per team. The point lines are each player's top-20% and bottom-20% outcomes, from his projection, his position and his own history.";
   const sub = `<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· presented by ${owLink("baratie", "the Baratie")} ${OW.baratie[0]} · `
-    + `${gw.final ? "picked at kickoff, graded · " : gw.locked ? "picked at kickoff · " : ""}${owLink("gear5")} = his top 20%, ${owLink("seastone")} = his bottom 20%</span>`;
+    + `${gw.sp ? `NFL week ${gw.sp} · ` : ""}${gw.final ? "picked at kickoff, graded · " : gw.locked ? "picked at kickoff · " : ""}${owLink("gear5")} = his top 20%, ${owLink("seastone")} = his bottom 20%</span>`;
   const scratched = gw.scratched.map((x) => `<p class="note">${OW.bounty[0]} ${pn(x.n)} was scratched before his game (${esc(x.why)}), and ${pn(x.by)} took his place on the board.</p>`).join("");
   return `<div class="watch"><div class="k" title="${tip}">${owLink("bounty", "The Bounty Board")} ${sub}</div>${gw.watch.map((x) => watchLine(s, m, x, gw)).join("")}${scratched}</div>`;
 }
