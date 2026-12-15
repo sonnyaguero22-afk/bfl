@@ -745,7 +745,7 @@ for (const s of seasons) {
 for (const s of seasons) {
   const f = path.join(HISTORY, `pregame_${s.year}.json`);
   if (!fs.existsSync(f)) continue;
-  s.pregame = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, "utf8"))).filter(([, v]) => v.watch && v.watch.length).map(([k, v]) => [k, { p: v.p, watch: v.watch, stacks: v.stacks || [], scratched: v.scratched, sp: v.sp }]));
+  s.pregame = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, "utf8"))).filter(([, v]) => v.watch && v.watch.length).map(([k, v]) => [k, { p: v.p, espn: v.espn, watch: v.watch, stacks: v.stacks || [], scratched: v.scratched, sp: v.sp }]));
 }
 
 // In-game win chance history: GitHub saves one point per update while a week is under way

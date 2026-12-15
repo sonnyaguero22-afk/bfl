@@ -54,6 +54,55 @@ function stretchHtml(s) {
   return `<section style="margin:0 0 28px"><h3>Down the Stretch</h3><div class="box scroll"><table class="compact stretch"><thead><tr><th>Team</th><th>Rest of Schedule</th><th class="n">Opp. Strength</th><th>Root For in Week ${P.week + 1}</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Opponent strength is the average points per game Luffy expects from a team's remaining opponents (recent weeks count more, and next lineups are folded in), so higher is harder; the small number under each opponent is the week. "Root for" lists the other games next week that move a team's playoff odds the most, with the gain in percentage points if they go that way.</p></section>`;
 }
+// ---------- Luffy's Report Card: his pregame win chances graded, every finished game ----------
+// Every game since his chances were first saved at kickoff (2026 week 8), beside ESPN's own win chance for the same
+// games (Sonny, December 2026: grade Luffy every week, toward a predictor he can trust). Brier is the average squared
+// miss: 0 is perfect, 0.25 is a coin flip on every game, lower is better
+function luffyLog(s) {
+  const out = [];
+  for (const m of s.matchups) { if (!m.a || m.live || m.win === null) continue;
+    const v = (s.pregame || {})[`${m.wk}-${m.h}-${m.a}`]; if (!v || v.p == null) continue;
+    out.push({ m, p: v.p, espn: v.espn, y: m.win === 0 ? 0.5 : m.win === m.h ? 1 : 0 }); }
+  return out;
+}
+// Picks right (a tie or a 50% call counts half) and Brier, from Luffy's chances (k "p") or ESPN's ("espn")
+function luffyGrade(rows, k = "p") {
+  const r = rows.filter((x) => x[k] != null); if (!r.length) return null;
+  const right = sum(r, (x) => (x[k] === 0.5 || x.y === 0.5 ? 0.5 : (x[k] > 0.5) === (x.y === 1) ? 1 : 0));
+  return { n: r.length, right, pct: right / r.length, brier: sum(r, (x) => (x[k] - x.y) ** 2) / r.length };
+}
+const luffyRec = (g) => { const n = (x) => (x % 1 ? f1(x) : String(x)); return `${n(g.right)}–${n(g.n - g.right)}`; };
+// For the stories: this week's grade and the season's, with ESPN's on the same games
+function luffyFacts(y, wk) {
+  const s = S[y]; if (!s) return null; const all = luffyLog(s), wkRows = all.filter((x) => x.m.wk === wk);
+  const g = (r, k) => { const x = luffyGrade(r, k); return x && { picks_right: `${luffyRec(x)} (${Math.round(x.pct * 100)}%)`, brier: +x.brier.toFixed(3) }; };
+  if (!all.length) return null;
+  const miss = wkRows.filter((x) => x.y !== 0.5 && (x.p > 0.5) !== (x.y === 1)).map((x) => { const fav = x.p > 0.5 ? x.m.h : x.m.a, dog = fav === x.m.h ? x.m.a : x.m.h;
+    return `${nameAt(s.byId[dog], wk)} beat ${nameAt(s.byId[fav], wk)}, whom Luffy had at ${Math.round(Math.max(x.p, 1 - x.p) * 100)}%`; });
+  return { this_week: wkRows.length ? { luffy: g(wkRows, "p"), espn: g(wkRows, "espn"), upsets_he_missed: miss.length ? miss : undefined } : undefined,
+    season: { games: all.length, luffy: g(all, "p"), espn: g(all, "espn") }, note: "Brier: average squared miss of the win chances, 0 perfect, 0.25 a coin flip; lower is better" };
+}
+function luffyCard(s) {
+  const all = luffyLog(s); if (!all.length) return "";
+  const L = luffyGrade(all), E = luffyGrade(all, "espn"), first = Math.min(...all.map((x) => x.m.wk));
+  const wkLab = (wk) => (wk > s.regWeeks ? esc(roundName(s, s.matchups.find((m) => m.wk === wk && m.tier === "WINNERS_BRACKET") || s.matchups.find((m) => m.wk === wk)) || `Week ${wk}`) : `Week ${wk}`);
+  const cell = (g) => (g ? `${luffyRec(g)} <small class="muted">· ${g.brier.toFixed(3)}</small>` : "—");
+  const better = (a, b) => (a && b ? (a.brier < b.brier ? " class=\"W\"" : a.brier > b.brier ? " class=\"L\"" : "") : "");
+  const weeks = [...new Set(all.map((x) => x.m.wk))].sort((a, b) => b - a).map((wk) => { const r = all.filter((x) => x.m.wk === wk), l = luffyGrade(r), e = luffyGrade(r, "espn");
+    const miss = r.filter((x) => x.y !== 0.5 && (x.p > 0.5) !== (x.y === 1)).sort((a, b) => Math.abs(b.p - 0.5) - Math.abs(a.p - 0.5))[0];
+    const up = miss ? (() => { const fav = miss.p > 0.5 ? miss.m.h : miss.m.a, dog = fav === miss.m.h ? miss.m.a : miss.m.h; return `${badge(s.byId[dog], 1)} over ${badge(s.byId[fav], 1)} <small class="muted">(${Math.round(Math.max(miss.p, 1 - miss.p) * 100)}% favorite)</small>`; })() : `<span class="muted">None</span>`;
+    return `<tr><td>${wkLab(wk)}</td><td${better(l, e)}>${cell(l)}</td><td>${cell(e)}</td><td>${up}</td></tr>`; }).join("");
+  // How sure he was against how often his favorite won: a well-graded 70% wins about 70% of the time
+  const bands = [[0.5, 0.6], [0.6, 0.7], [0.7, 0.8], [0.8, 0.9], [0.9, 1.01]].map(([lo, hi]) => { const r = all.filter((x) => { const c = Math.max(x.p, 1 - x.p); return c >= lo && c < hi; });
+    if (!r.length) return "";
+    const won = sum(r, (x) => (x.y === 0.5 ? 0.5 : (x.p >= 0.5) === (x.y === 1) ? 1 : 0)), said = sum(r, (x) => Math.max(x.p, 1 - x.p)) / r.length;
+    return `<tr><td>${Math.round(lo * 100)}–${hi > 1 ? 100 : Math.round(hi * 100)}%</td><td class="n">${r.length}</td><td class="n">${Math.round(said * 100)}%</td><td class="n">${Math.round((won / r.length) * 100)}%</td></tr>`; }).join("");
+  const vs = E ? ` ESPN's own win chance on the same ${E.n === L.n ? "games" : `${E.n} games`}: ${luffyRec(E)} (${Math.round(E.pct * 100)}%), Brier ${E.brier.toFixed(3)}.` : "";
+  return `<section style="margin:0 0 28px"><h3>Luffy's Report Card</h3>
+    <p>Luffy has picked <b>${luffyRec(L)}</b> (${Math.round(L.pct * 100)}%) since week ${first}, when his pregame win chances started being saved at kickoff, with a Brier score of <b>${L.brier.toFixed(3)}</b>.${vs}</p>
+    ${wt(`<tr><th>Week</th><th>Luffy</th><th>ESPN</th><th>Biggest miss</th></tr>`, weeks, { note: "Picks right · Brier score (the average squared miss of the win chances: 0 is perfect, 0.25 is a coin flip, lower is better). Green where Luffy beat ESPN that week, red where ESPN beat him." })}
+    ${wt(`<tr><th>Luffy said</th><th class="n">Games</th><th class="n">Average</th><th class="n">Favorite won</th></tr>`, bands, { cap: "How sure he was", note: "A well-calibrated favorite at 70% wins about 70% of the time. Small samples swing a lot." })}</section>`;
+}
 // A season's Playoffs tab appears once its playoffs have started
 const hasPlayoffs = (s) => s.matchups.some((m) => m.tier === "WINNERS_BRACKET");
 // The playoffs as played (or being played): the winners' bracket to the 🏆 Buckaroo Bowl, the consolation
@@ -95,6 +144,6 @@ function oddsView() {
   const y = ys.includes(+state.oddsYear) ? +state.oddsYear : ys[0];
   state.oddsYear = y;
   return `<div class="vhead"><div><div class="eyebrow">Buckaroo Bowl ${roman(y - D.firstYear + 1)}</div><h2>Odds</h2><p>${S[y].done ? `How the ${y} race unfolded.` : `The ${y} race, updated after every finished week.`}</p></div>
-    <div class="weekbar" style="margin:0">${ys.map((yy) => `<button data-oddsyear="${yy}" aria-current="${yy === y}">${yy}</button>`).join("")}</div></div>${pictureHtml(S[y])}${stretchHtml(S[y])}${oddsTab(S[y])}`;
+    <div class="weekbar" style="margin:0">${ys.map((yy) => `<button data-oddsyear="${yy}" aria-current="${yy === y}">${yy}</button>`).join("")}</div></div>${pictureHtml(S[y])}${stretchHtml(S[y])}${luffyCard(S[y])}${oddsTab(S[y])}`;
 }
 

@@ -554,6 +554,8 @@ function recapFacts(s, W) {
     grand_line: (() => { try { const { run } = require("./sitecode"); return JSON.parse(run(`JSON.stringify({ four_emperors: emperors().map((e) => D.managers[e.k].first + " (Laboon " + e.r + ")"),
       haki: Object.fromEntries(Object.keys(hakiAll()[${s.year}] || {}).map((k) => { const h = hakiOf(k, ${s.year}); return [D.managers[k].first, "Observation " + h.obs + ", Armament " + h.arm + ", Conqueror's " + h.con]; })) })`)); } catch { return undefined; } })(),
     season_notes: seasonNotesFacts(s.year, (x) => x.new_this_week || x.still_in_play, 10),
+    // How Luffy's pregame win chances did this week and this season, beside ESPN's (the Odds page's Report Card)
+    luffy_report_card: (() => { try { return JSON.parse(require("./sitecode").run(`JSON.stringify(luffyFacts(${s.year}, ${W}))`)) || undefined; } catch { return undefined; } })(),
     missing_stars: (() => { const x = missingStars(s, W + 1); return x.length ? x : undefined; })(),
     // Teams that renamed themselves this week (live.js saves them as it sees them)
     name_changes: (() => { try { const x = JSON.parse(fs.readFileSync(path.join(__dirname, "history", `names_${s.year}.json`), "utf8")).filter((c) => c.wk === W);
@@ -1305,6 +1307,9 @@ function cardIndex() {
 if (require.main === module) (async () => {
   // Says whether each lore secret arrived (lengths only, never the contents)
   console.log(`::notice::Lore: LEAGUE_LORE ${(process.env.LEAGUE_LORE || "").trim().length} characters, LEAGUE_LORE_EXTRA ${LORE_EXTRA.length} characters`);
+  // Luffy's grade so far (the Odds page's Report Card), every run
+  try { const y = Math.max(...D.seasons.map((z) => z.year)), g = JSON.parse(require("./sitecode").run(`JSON.stringify(luffyFacts(${y}, 0))`));
+    if (g) console.log(`::notice::Luffy's Report Card ${y}: ${g.season.games} games, picks ${g.season.luffy.picks_right}, Brier ${g.season.luffy.brier}${g.season.espn ? `; ESPN ${g.season.espn.picks_right}, Brier ${g.season.espn.brier}` : ""}`); } catch (e) { console.log(`::warning::Luffy's Report Card: ${e.message}`); }
   if (!DRY) cardIndex();
   const todo = pending();
   if (!todo.length) { console.log("News is up to date."); if (!DRY && process.env.ANTHROPIC_API_KEY && LORE) try { await writeBios(new Anthropic()); } catch (err) { console.log(`::warning::Bios: ${err.message}`); } return; }
