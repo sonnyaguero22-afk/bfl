@@ -1,0 +1,73 @@
+{
+ "id": "rankings-2026-14",
+ "type": "rankings",
+ "year": 2026,
+ "wk": 14,
+ "by": "Duval",
+ "created": "2026-12-15T14:03:24.619Z",
+ "title": "Power Rankings, Week 14: Brucie Breaks the Record Book, Kai Crashes the Party",
+ "dek": "The regular season is over, No Banner only HULK finished it with the best record in league history, and Dawgs climb into the top three just in time for the Buckaroo Bowl bracket.",
+ "body": [
+  "The regular season has left the stage, and the final walk down the runway settled almost everything. No Banner only HULK closed at 12-2 with a sixth straight win, the best regular-season record the league has ever seen, topping the 13-3 mark Ben Dover set in 2025. Team Pillbert won its third straight behind a 141.48-point night, and Luffy now likes Philly's title chances (40%) twice as much as Brucie's (20%). The crown and the favorite's sash have gone to two different contestants.",
+  "The real drama came in the middle. Dawgs beat Habibsters 139.38 to 131.84 in a win-and-in game, punched the last playoff ticket, and sent the two-time champs to the consolation ladder. Kai's team finished last a year ago and now has the second-best title odds in the building, and I have never been so moved by a .500 record. The semifinals are set: HULK vs. Dawgs and Team Pillbert vs. The Horse is Hea. Down below, the ladder starts with a 3-11 grudge match that history will remember for the wrong reasons."
+ ],
+ "social": [],
+ "teams": [],
+ "power_rankings": [
+  {
+   "rank": 1,
+   "team": "No Banner only HULK",
+   "blurb": "Brucie's team handled JMoney 117.24 to 71.98 behind 35.14 from Josh Allen, ran the win streak to six, and finished 12-2 with a league-high 1,868.2 points. That is the best regular-season record in league history, and it isn't close to a fluke. The one blemish is Luffy, who dropped their title odds from 25% to 20%, presumably because a semifinal against the hottest team in the bracket is not the prize you ask for. Still the queen of the pageant until someone takes the crown off her head.",
+   "id": 7
+  },
+  {
+   "rank": 2,
+   "team": "Team Pillbert",
+   "blurb": "Philly didn't need much drama: 141.48 to 103.04 over Ghostu-Spider SZN, with Chuba Hubbard going for 38.5. That's three straight wins and three straight Rayleigh's Manager of the Week awards, and his 1,797.1 points rank second only to Brucie. Luffy has seen enough and made Team Pillbert the title favorite at 40%. Next up is the defending champ, which is the kind of semifinal people buy tickets for.",
+   "id": 4
+  },
+  {
+   "rank": 3,
+   "team": "Dawgs",
+   "blurb": "Up from fourth, and this one is earned. Kai needed a win, got 28.18 from Bryce Young, and outlasted Habib by 7.54 to take playoff odds from 86% to 100% and title odds up to 28%. Yes, the record is 7-7, and yes, The Horse is Hea finished two games better. But Luffy rates this team as the second-most likely champion, it's been playing like a contender, and its prize is a shot at the 12-2 juggernaut in the semis.",
+   "id": 5
+  },
+  {
+   "rank": 4,
+   "team": "The Horse is Hea",
+   "blurb": "Sonny's team did exactly what it had to do, beating The Terrorists 123.06 to 88.08 as Jaxon Smith-Njigba put up 38.6. That's 15.6 past his Bounty Board line, the biggest Gear 5 of the season. The 9-5 record and 1,614.5 points are a fine résumé for a defending champion, so the slide to fourth is about the field, not the horse. Luffy has the title odds down to 12%, and the semifinal draw is Philly at his hottest. Win that and every ranking above this one looks silly.",
+   "id": 1
+  },
+  {
+   "rank": 5,
+   "team": "Habibsters",
+   "blurb": "A heartbreaker. Habib put up 131.84, enough to beat most teams in most weeks, and lost to the one team that couldn't afford to lose. Drake London led with 22.6. Three straight losses turned 14% playoff odds into zero, and the two-time champ misses the bracket at 6-8 despite the fourth-most points in the league. The consolation ladder starts against Z², which is no way to treat a dynasty, but the points say this team is better than its record.",
+   "id": 6
+  },
+  {
+   "rank": 6,
+   "team": "Ghostu-Spider SZN",
+   "blurb": "Z² ran into Team Pillbert at full volume and lost 141.48 to 103.04, with Jared Goff's 25.84 doing most of the work. The rookie season ends at 6-8, tied with Habibsters in the standings but 217.3 points behind them. That gap is why she stays at sixth. Next is the ladder opener against Habib, a game where she gets to play spoiler against two rings.",
+   "id": 8
+  },
+  {
+   "rank": 7,
+   "team": "The Terrorists",
+   "blurb": "Randy's team lost 123.06 to 88.08 to The Horse is Hea, and that makes 11 straight losses since week 4, the longest losing streak in league history. Tony Pollard's 22.3 was the lone bright spot. So why the climb out of the basement? Their 1,420 points rank sixth, well clear of the team below them, and they outscored their ladder opponent again this week. Next week, against JMoney, the streak either ends or keeps writing history.",
+   "id": 2
+  },
+  {
+   "rank": 8,
+   "team": "Counting or not Counting GV",
+   "blurb": "Down one spot after a 117.24 to 71.98 loss to HULK in which the top scorer was kicker Evan McPherson with 16. A team that relies on its kicker is a team in crisis. JMoney finishes 3-11 with the fewest points in the league (1,278.5), and that's why he sits below a team riding an 11-game skid. The consolation ladder opens against Randy, where one of these two finally gets a happy ending.",
+   "id": 3
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 3327,
+  "cache_write": 11574,
+  "cache_read": 0
+ }
+}

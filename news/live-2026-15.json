@@ -53,10 +53,57 @@
    },
    "about": "game",
    "at": "2026-12-15T11:22:23.468Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Gibbs is questionable instead of out going into a semifinal against Sonny. Top scorer on the team, 325 points, and he might actually suit up. Nobody say anything, I'm not touching this.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T13:52:31.544Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Swift is questionable, which for us means we've gone from nothing to a coin flip. Sonny has to hold the lineup lock until the very last minute and I'll be refreshing like a lunatic.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T13:55:31.544Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Philly keeps getting the news first and we keep getting the footnotes. Fine. Swift is a fifth of what Gibbs is and we still have a bracket spot.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Gibbs is questionable instead of out going into a semifinal against Sonny. Top scorer on the team, 325 points, and he might actually suit up. Nobody say anything, I'm not touching this."
+   },
+   "about": "game",
+   "at": "2026-12-15T13:58:31.544Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast update: Gibbs moving to questionable keeps Team Pillbert at a 67% chance against The Horse is Hea. A back with that many starts behind him is a stiff wind at Philly's back, though a late scratch would bring thunder.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-15T14:01:31.544Z"
   }
  ],
  "batches": [
-  "2026-12-15T11:25:23.468Z"
+  "2026-12-15T11:25:23.468Z",
+  "2026-12-15T14:03:31.544Z"
  ],
  "usage": [
   {
@@ -65,6 +112,14 @@
    "input": 4,
    "output": 615,
    "cache_write": 11912,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-15T14:03:31.544Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 584,
+   "cache_write": 12177,
    "cache_read": 0
   }
  ]
