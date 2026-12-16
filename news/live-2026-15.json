@@ -209,12 +209,59 @@
    },
    "about": "chatter",
    "at": "2026-12-15T20:41:48.565Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Sonny grabbed DJ Moore, swapped in the 49ers D/ST, and cut Etienne loose, all before breakfast. Semifinal morning and the man is rearranging the furniture. I'm choosing to call that confidence.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-16T08:17:18.201Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Sonny is out here picking up DJ Moore on the morning of a semifinal like a fresh wide receiver fixes a 75% deficit. Bold. Philly will be fine.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "Sonny grabbed DJ Moore, swapped in the 49ers D/ST, and cut Etienne loose, all before breakfast. Semifinal morning and the man is rearranging the furniture. I'm choosing to call that confidence."
+   },
+   "about": "move",
+   "at": "2026-12-16T08:29:18.201Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Kaushal swaps Dylan Sampson for Sean Tucker with a consolation game on the line. Zero points in one week is the whole résumé. Zoey, enjoy it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-16T08:41:18.201Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Sonny's waiver work gives The Horse is Hea a better pocket of wind, but Team Pillbert still sits at a 75% chance this morning. One defense swap does not turn a front, though I will keep watching the sky.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-16T08:53:18.202Z"
   }
  ],
  "batches": [
   "2026-12-15T11:25:23.468Z",
   "2026-12-15T14:03:31.544Z",
-  "2026-12-15T20:51:48.565Z"
+  "2026-12-15T20:51:48.565Z",
+  "2026-12-16T12:03:58.915Z"
  ],
  "usage": [
   {
@@ -239,6 +286,14 @@
    "input": 4,
    "output": 1092,
    "cache_write": 12211,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-16T12:03:58.915Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 590,
+   "cache_write": 13650,
    "cache_read": 0
   }
  ],
