@@ -369,6 +369,68 @@
    },
    "about": "move",
    "at": "2026-12-16T17:02:44.272Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Tucker Kraft (TE, GB) has been placed on injured reserve. He is still in Ghostu-Spider SZN's starting lineup for the consolation game against Habibsters.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-16T21:38:14.385Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Zoe's starting a tight end on injured reserve in a game where the loser slides toward the Bum Bowl. That's a free zero for her and I'll take it, thank you.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-16T21:41:14.385Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Zoey has all morning to fix this and Kraft is only one slot. Let's see how many of you are still laughing when Bijan and Saquon go off.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Habib Hive",
+    "handle": "@HabibHive",
+    "kind": "fan",
+    "text": "Zoe's starting a tight end on injured reserve in a game where the loser slides toward the Bum Bowl. That's a free zero for her and I'll take it, thank you."
+   },
+   "about": "game",
+   "at": "2026-12-16T21:44:14.385Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Kraft going on injured reserve while still in the lineup is a small cloud, but Habibsters at 63% was already the better front. Zoe has time to swap him out. If she doesn't, the forecast gets a good deal darker for Ghostu-Spider SZN.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-16T21:47:14.385Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Doesn't matter, Z² still has Bijan, Saquon and Nico Collins. Habib is the one who should be nervous, with CeeDee questionable.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Kraft going on injured reserve while still in the lineup is a small cloud, but Habibsters at 63% was already the better front. Zoe has time to swap him out. If she doesn't, the forecast gets a good deal darker for Ghostu-Spider SZN."
+   },
+   "about": "game",
+   "at": "2026-12-16T21:49:14.385Z"
   }
  ],
  "batches": [
@@ -377,7 +439,8 @@
   "2026-12-15T20:51:48.565Z",
   "2026-12-16T12:03:58.915Z",
   "2026-12-16T15:03:09.743Z",
-  "2026-12-16T17:02:44.272Z"
+  "2026-12-16T17:02:44.272Z",
+  "2026-12-16T21:51:14.385Z"
  ],
  "usage": [
   {
@@ -426,6 +489,14 @@
    "input": 4,
    "output": 720,
    "cache_write": 13545,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-16T21:51:14.385Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 710,
+   "cache_write": 13438,
    "cache_read": 0
   }
  ],
