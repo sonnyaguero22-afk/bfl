@@ -307,6 +307,68 @@
    },
    "about": "game",
    "at": "2026-12-16T15:01:09.743Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Roster moves are in for the semifinal: Josh Williams and the Packers D/ST join the squad, and the Bengals D/ST heads out. Everyone in the Kennel, let's go.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "move",
+   "at": "2026-12-16T16:55:10.442Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Kai dropped a defense that gave him 35 points in five weeks for a Packers D/ST that has none yet. Waiver king doing waiver king things on semifinal morning. I'm choosing to trust it.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "move",
+   "at": "2026-12-16T17:02:44.272Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Mekhi is picking up a free-agent running back with zero points and a new defense while Brucie's team just sits there at 51%. Panic looks like a transaction log.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "qt": {
+    "author": "Dawgs",
+    "handle": "@Dawgs",
+    "kind": "team",
+    "text": "Roster moves are in for the semifinal: Josh Williams and the Packers D/ST join the squad, and the Bengals D/ST heads out. Everyone in the Kennel, let's go."
+   },
+   "about": "move",
+   "at": "2026-12-16T17:02:44.272Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "A defense swap an hour before a semifinal means somebody at the Dawgs table is nervous. I set the line and I'm not moving it.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-16T17:02:44.272Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Hulk fans are analyzing a Josh Williams pickup like it's a Super Bowl trade. Kai grabbed a defense, you can all calm down. We still have Chase, Bowers and Taylor.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Hulk Smash Central",
+    "handle": "@HulkSmashCentral",
+    "kind": "fan",
+    "text": "Mekhi is picking up a free-agent running back with zero points and a new defense while Brucie's team just sits there at 51%. Panic looks like a transaction log."
+   },
+   "about": "move",
+   "at": "2026-12-16T17:02:44.272Z"
   }
  ],
  "batches": [
@@ -314,7 +376,8 @@
   "2026-12-15T14:03:31.544Z",
   "2026-12-15T20:51:48.565Z",
   "2026-12-16T12:03:58.915Z",
-  "2026-12-16T15:03:09.743Z"
+  "2026-12-16T15:03:09.743Z",
+  "2026-12-16T17:02:44.272Z"
  ],
  "usage": [
   {
@@ -355,6 +418,14 @@
    "input": 4,
    "output": 573,
    "cache_write": 13491,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-16T17:02:44.272Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 720,
+   "cache_write": 13545,
    "cache_read": 0
   }
  ],
