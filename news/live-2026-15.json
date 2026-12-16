@@ -255,13 +255,66 @@
    "team": "",
    "about": "move",
    "at": "2026-12-16T08:53:18.202Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The front moved overnight. No Banner only HULK climbs from 45% to 66% against Dawgs with not a single point scored, which means a lineup change or injury news did the work, not a play. Mekhi's pocket of wind got thinner.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-16T14:54:09.743Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "66% and the game hasn't even kicked off. Brucie's roster is doing this to people before breakfast. Dre, how are those excuses coming along?",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-16T14:56:09.743Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Win chances swing 21 points on a Wednesday and you're celebrating? We have Bowers, Chase and Taylor still to play. Bring the rubber match, I'll bring the receipts.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Report",
+    "handle": "@HulkSmashReport",
+    "kind": "fan",
+    "text": "66% and the game hasn't even kicked off. Brucie's roster is doing this to people before breakfast. Dre, how are those excuses coming along?"
+   },
+   "about": "game",
+   "at": "2026-12-16T14:58:09.743Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Bucky Irving questionable and the number drops 21 points. Funny how nobody mentions it when we hang on at 34% every week. Kai has been the underdog all year and he's still here.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "The front moved overnight. No Banner only HULK climbs from 45% to 66% against Dawgs with not a single point scored, which means a lineup change or injury news did the work, not a play. Mekhi's pocket of wind got thinner."
+   },
+   "about": "game",
+   "at": "2026-12-16T15:01:09.743Z"
   }
  ],
  "batches": [
   "2026-12-15T11:25:23.468Z",
   "2026-12-15T14:03:31.544Z",
   "2026-12-15T20:51:48.565Z",
-  "2026-12-16T12:03:58.915Z"
+  "2026-12-16T12:03:58.915Z",
+  "2026-12-16T15:03:09.743Z"
  ],
  "usage": [
   {
@@ -294,6 +347,14 @@
    "input": 4,
    "output": 590,
    "cache_write": 13650,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-16T15:03:09.743Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 573,
+   "cache_write": 13491,
    "cache_read": 0
   }
  ],
