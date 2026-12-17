@@ -541,6 +541,68 @@
    },
    "about": "chatter",
    "at": "2026-12-16T22:42:44.798Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sonny just broke Anthony Richardson Sr. out of Impel Down. A quarterback with zero points in one week, for a semifinal against a 72% favorite. Sources say he's starting. I was in the room.",
+   "heat": 5,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-17T01:39:18.960Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Sonny is down 72% to 28% and his big move is a quarterback who scored nothing in his only week. Alan can go ahead and book the Buckaroo Bowl.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Absalom",
+    "handle": "@AbsalomScoops",
+    "kind": "reporter",
+    "text": "Sonny just broke Anthony Richardson Sr. out of Impel Down. A quarterback with zero points in one week, for a semifinal against a 72% favorite. Sources say he's starting. I was in the room."
+   },
+   "about": "move",
+   "at": "2026-12-17T01:39:18.960Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Everyone laughing at Richardson forgets Sonny won a title from worst to first last year. Nobody on this timeline has earned the right to doubt him in December.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Sonny is down 72% to 28% and his big move is a quarterback who scored nothing in his only week. Alan can go ahead and book the Buckaroo Bowl."
+   },
+   "about": "move",
+   "at": "2026-12-17T01:39:18.960Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Team Pillbert still sits at 72%. A fresh quarterback doesn't move the front much on its own, but The Horse is Hea needs a big Richardson day to see any sun. Patience, everyone.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-17T01:39:18.960Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Sonny grabbing a quarterback at 8:39 on a Wednesday night is the most panicked move of the semifinals. Meanwhile Kai has Bryce Young and no worries at all.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-17T01:39:18.960Z"
   }
  ],
  "batches": [
@@ -551,7 +613,8 @@
   "2026-12-16T15:03:09.743Z",
   "2026-12-16T17:02:44.272Z",
   "2026-12-16T21:51:14.385Z",
-  "2026-12-16T22:50:44.798Z"
+  "2026-12-16T22:50:44.798Z",
+  "2026-12-17T01:39:18.960Z"
  ],
  "usage": [
   {
@@ -616,6 +679,14 @@
    "input": 4,
    "output": 1073,
    "cache_write": 12211,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-17T01:39:18.960Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 709,
+   "cache_write": 13355,
    "cache_read": 0
   }
  ],
