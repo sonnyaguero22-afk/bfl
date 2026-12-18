@@ -879,6 +879,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-18T03:23:41.253Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Mike Evans is out and we're at 13.1 with Henry, Higgins and Caleb Williams still to come. Jordan has Burrow questionable and nobody started yet. I'm nervous about a game we're 93% to win, which tells you what this ladder does to people.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T04:07:41.898Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Mike Evans leaves with 13.1 banked, and The Terrorists stay at 93% over Counting or not Counting GV. A good lead absorbs one lost receiver. Last place is a long way down this ladder, and nobody wants the drop.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T04:09:41.898Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Evans down, Jordan still at 0, and Randy needs a consolation win to stay off the Bum Bowl road. Every Terrorists fan is suddenly very quiet about 93%.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T04:11:41.898Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Quiet? Evans scored 13.1 before he left and Jordan has nobody on the board yet. Come back when Burrow plays.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Z Squared Nation",
+    "handle": "@ZSquaredNation",
+    "kind": "fan",
+    "text": "Evans down, Jordan still at 0, and Randy needs a consolation win to stay off the Bum Bowl road. Every Terrorists fan is suddenly very quiet about 93%."
+   },
+   "about": "game",
+   "at": "2026-12-18T04:12:41.898Z"
   }
  ],
  "batches": [
@@ -896,7 +942,8 @@
   "2026-12-18T02:02:03.103Z",
   "2026-12-18T02:29:44.042Z",
   "2026-12-18T03:07:45.037Z",
-  "2026-12-18T03:30:41.253Z"
+  "2026-12-18T03:30:41.253Z",
+  "2026-12-18T04:13:41.898Z"
  ],
  "usage": [
   {
@@ -1017,6 +1064,14 @@
    "input": 4,
    "output": 613,
    "cache_write": 13551,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T04:13:41.898Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 598,
+   "cache_write": 13566,
    "cache_read": 0
   }
  ],
