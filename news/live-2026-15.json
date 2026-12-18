@@ -993,6 +993,52 @@
    },
    "about": "game",
    "at": "2026-12-18T16:03:50.742Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Bucky Irving is out and we're sitting on zero in a semifinal. Mekhi has Chase, Taylor and St. Brown still to go, but I did not need this news today.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-18T16:51:37.508Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Irving out for Dawgs means Kai has one less option while Christian McCaffrey already banked 24.7 for us. Brucie is not going to say thank you, he's going to say it's still not enough.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-12-18T16:54:37.508Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Irving was our 8th-best scorer. We have Taylor, Cook and Croskey-Merritt for the backfield, and the Packers D/ST hasn't played yet. Nobody delete the app, it's noon.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Bucky Irving is out and we're sitting on zero in a semifinal. Mekhi has Chase, Taylor and St. Brown still to go, but I did not need this news today."
+   },
+   "about": "game",
+   "at": "2026-12-18T16:57:37.508Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Irving's absence is a light drizzle, not a storm. Dawgs still hold a full cloud of starters yet to play, but No Banner only HULK stays at 56% with McCaffrey already in the bank. Mekhi's forecast has just turned a little cooler.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T17:00:37.508Z"
   }
  ],
  "batches": [
@@ -1012,7 +1058,8 @@
   "2026-12-18T03:07:45.037Z",
   "2026-12-18T03:30:41.253Z",
   "2026-12-18T04:13:41.898Z",
-  "2026-12-18T16:04:50.742Z"
+  "2026-12-18T16:04:50.742Z",
+  "2026-12-18T17:04:37.508Z"
  ],
  "usage": [
   {
@@ -1149,6 +1196,14 @@
    "input": 4,
    "output": 766,
    "cache_write": 14040,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T17:04:37.508Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 624,
+   "cache_write": 13805,
    "cache_read": 0
   }
  ],
