@@ -603,6 +603,58 @@
    "team": "",
    "about": "move",
    "at": "2026-12-17T01:39:18.960Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sonny just sent Quinshon Judkins to Impel Down, 112.7 points over 14 weeks, an hour before a semifinal kickoff. He also swapped kickers, Will Reichard in and Jake Bates out. I was in the room, and nobody saw me.",
+   "heat": 5,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-18T00:33:21.261Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Sonny cut a running back with 112 points this season and swapped kickers on the same night. Alan is not even checking the Horse lineup anymore.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Absalom",
+    "handle": "@AbsalomScoops",
+    "kind": "reporter",
+    "text": "Sonny just sent Quinshon Judkins to Impel Down, 112.7 points over 14 weeks, an hour before a semifinal kickoff. He also swapped kickers, Will Reichard in and Jake Bates out. I was in the room, and nobody saw me."
+   },
+   "about": "move",
+   "at": "2026-12-18T00:33:21.261Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Judkins isn't in the lineup, so he was never going to score tonight. Reichard has 56 points in eight weeks and Bates had 30 in four. This is the commissioner doing his homework. Enjoy the semifinal.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Sonny cut a running back with 112 points this season and swapped kickers on the same night. Alan is not even checking the Horse lineup anymore."
+   },
+   "about": "move",
+   "at": "2026-12-18T00:33:21.261Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Kicker swap at the last minute. I'll be watching Reichard more closely than I planned. A semifinal can come down to one field goal, and I hold grudges against kickers.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-18T00:33:21.261Z"
   }
  ],
  "batches": [
@@ -614,7 +666,8 @@
   "2026-12-16T17:02:44.272Z",
   "2026-12-16T21:51:14.385Z",
   "2026-12-16T22:50:44.798Z",
-  "2026-12-17T01:39:18.960Z"
+  "2026-12-17T01:39:18.960Z",
+  "2026-12-18T00:33:21.261Z"
  ],
  "usage": [
   {
@@ -687,6 +740,14 @@
    "input": 4,
    "output": 709,
    "cache_write": 13355,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T00:33:21.261Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 588,
+   "cache_write": 13438,
    "cache_read": 0
   }
  ],
