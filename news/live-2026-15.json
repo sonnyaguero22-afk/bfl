@@ -655,6 +655,52 @@
    "team": "",
    "about": "move",
    "at": "2026-12-18T00:33:21.261Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Randy just broke Cade Otton out of Impel Down and sent Kyle Pitts Sr. and Jake Elliott in the other direction. A tight end with zero points in one week, a kicker gone, and no Loveland in sight. Sources say Randy is not trading anyone, only dropping them. I was in the room.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-18T01:12:29.374Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Randy cut Pitts and a kicker in the same minute and we're still 93% against JMoney. Whatever he's doing, he's doing it with a safety net.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "move",
+   "at": "2026-12-18T01:12:29.374Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Randy dumped Jake Elliott and I assume he now has a kicker he found on a napkin. Jason Sanders is on his roster, so who exactly is this for? Meanwhile Z² has Cam Little and a clear conscience.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "move",
+   "at": "2026-12-18T01:12:29.374Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Randy drops two players tonight and still won't answer a single trade offer. Sonny made three moves and gets laughed at. Funny how that works.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Fumbler Faithful",
+    "handle": "@FumblerFaithful",
+    "kind": "fan",
+    "text": "Randy cut Pitts and a kicker in the same minute and we're still 93% against JMoney. Whatever he's doing, he's doing it with a safety net."
+   },
+   "about": "move",
+   "at": "2026-12-18T01:12:29.374Z"
   }
  ],
  "batches": [
@@ -667,7 +713,8 @@
   "2026-12-16T21:51:14.385Z",
   "2026-12-16T22:50:44.798Z",
   "2026-12-17T01:39:18.960Z",
-  "2026-12-18T00:33:21.261Z"
+  "2026-12-18T00:33:21.261Z",
+  "2026-12-18T01:12:29.374Z"
  ],
  "usage": [
   {
@@ -748,6 +795,14 @@
    "input": 4,
    "output": 588,
    "cache_write": 13438,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T01:12:29.374Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 627,
+   "cache_write": 13487,
    "cache_read": 0
   }
  ],
