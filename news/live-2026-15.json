@@ -839,6 +839,46 @@
    },
    "about": "game",
    "at": "2026-12-18T03:07:45.037Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Purdy goes back in front, 20.64 to 20.4, and Philly gets to be insufferable about a lead of 0.24. Gibbs, Jefferson and Charbonnet all still to come. Please, nobody touch anything.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T03:29:41.253Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Four points ahead, behind, ahead again. Alan and Sonny are trading one quarterback and one tight end for a Buckaroo Bowl spot while my Dawgs sit there at 0 and watch. Cute.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T03:27:41.253Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The lead changes hands again, 20.64 to 20.4, and Team Pillbert holds at 71%. Barely a breeze between them. The real weather arrives with Jeanty and Smith-Njigba still to play for the Horse is Hea.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T03:25:41.253Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Down by 0.24 with Jeanty, Smith-Njigba and Watson not even started. Alan can enjoy 71% while it lasts, Luffy has been wrong about us before.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T03:23:41.253Z"
   }
  ],
  "batches": [
@@ -855,7 +895,8 @@
   "2026-12-18T01:12:29.374Z",
   "2026-12-18T02:02:03.103Z",
   "2026-12-18T02:29:44.042Z",
-  "2026-12-18T03:07:45.037Z"
+  "2026-12-18T03:07:45.037Z",
+  "2026-12-18T03:30:41.253Z"
  ],
  "usage": [
   {
@@ -968,6 +1009,14 @@
    "input": 4,
    "output": 611,
    "cache_write": 13596,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T03:30:41.253Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 613,
+   "cache_write": 13551,
    "cache_read": 0
   }
  ],
