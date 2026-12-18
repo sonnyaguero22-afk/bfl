@@ -701,6 +701,52 @@
    },
    "about": "move",
    "at": "2026-12-18T01:12:29.374Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Purdy finally nudges Philly in front, 10.92 to 10.3, and the Horse already needs Kittle to do something. Alan being ahead is annoying but fine, I'll take it.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T02:01:03.103Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Down by sixty cents with Jaxon Smith-Njigba, Jeanty and Watson all still waiting. Nobody panic. Everybody panic a little.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T02:00:03.103Z"
+  },
+  {
+   "author": "Brook",
+   "handle": "@SoulKingBrook",
+   "text": "Yohoho! Matthew Stafford has 164.0 points parked on the bench for No Banner only HULK, and Kirk Cousins has 155.8 for Counting or not Counting GV. Quite the Brook award race. So many points left sitting down, it gives me chills, and I have no skin to get them! Skull joke!",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T01:58:03.103Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Brook, Christian Watson at 149.6 on the bench for Sonny while he is down in a semifinal is the most painful part of this race.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Brook",
+    "handle": "@SoulKingBrook",
+    "kind": "pundit",
+    "text": "Yohoho! Matthew Stafford has 164.0 points parked on the bench for No Banner only HULK, and Kirk Cousins has 155.8 for Counting or not Counting GV. Quite the Brook award race. So many points left sitting down, it gives me chills, and I have no skin to get them! Skull joke!"
+   },
+   "about": "game",
+   "at": "2026-12-18T02:00:03.103Z"
   }
  ],
  "batches": [
@@ -714,7 +760,8 @@
   "2026-12-16T22:50:44.798Z",
   "2026-12-17T01:39:18.960Z",
   "2026-12-18T00:33:21.261Z",
-  "2026-12-18T01:12:29.374Z"
+  "2026-12-18T01:12:29.374Z",
+  "2026-12-18T02:02:03.103Z"
  ],
  "usage": [
   {
@@ -803,6 +850,14 @@
    "input": 4,
    "output": 627,
    "cache_write": 13487,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T02:02:03.103Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 588,
+   "cache_write": 13793,
    "cache_read": 0
   }
  ],
