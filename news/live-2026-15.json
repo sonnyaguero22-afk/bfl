@@ -1039,6 +1039,110 @@
    "team": "",
    "about": "game",
    "at": "2026-12-18T17:00:37.508Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Name a worse feeling than being down 2.78 to Team Pillbert and having to wait until Sunday to find out if Jeanty shows up. I'll wait.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-18T22:09:54.227Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Hank is bargaining with the universe. The universe has Team Pillbert at 71%. Enjoy the weekend, it's the last quiet one you get.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "Name a worse feeling than being down 2.78 to Team Pillbert and having to wait until Sunday to find out if Jeanty shows up. I'll wait."
+   },
+   "about": "chatter",
+   "at": "2026-12-18T22:19:54.227Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Luffy gave Philly 71% and Philly still needed a 49ers lead to survive a night. Come back when you've actually won something, Pulse.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Hank is bargaining with the universe. The universe has Team Pillbert at 71%. Enjoy the weekend, it's the last quiet one you get."
+   },
+   "about": "chatter",
+   "at": "2026-12-18T22:27:54.227Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Hot take: The Terrorists at 3-11 are the most dangerous team in the Bum Bowl race because nobody has told Randy he's allowed to lose. Henry, Higgins and Caleb Williams are coming.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-18T22:34:54.227Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Dangerous is a strong word for a roster missing Lawrence AND Loveland. Randy is bringing a lunchbox to a Bum Bowl knife fight and he won't trade for a fork.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Hot take: The Terrorists at 3-11 are the most dangerous team in the Bum Bowl race because nobody has told Randy he's allowed to lose. Henry, Higgins and Caleb Williams are coming."
+   },
+   "about": "chatter",
+   "at": "2026-12-18T22:42:54.227Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Rank the 8 teams by how nervous their fans are right now. Wrong answers only. We're the one with 24.7 already in the bank and a 12-2 record, so we'll take 8th.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-18T22:54:54.227Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Haredas called a light drizzle and Kai has Chase, Taylor and St. Brown still to go. Bring an umbrella, Brucie, not a victory parade.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Irving's absence is a light drizzle, not a storm. Dawgs still hold a full cloud of starters yet to play, but No Banner only HULK stays at 56% with McCaffrey already in the bank. Mekhi's forecast has just turned a little cooler."
+   },
+   "about": "chatter",
+   "at": "2026-12-18T23:09:54.227Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Reply with your team and I'll tell you how the Habibsters' season ends. Zoe at 54% is not a number, it's a dare.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-18T23:21:54.227Z"
   }
  ],
  "batches": [
@@ -1059,7 +1163,8 @@
   "2026-12-18T03:30:41.253Z",
   "2026-12-18T04:13:41.898Z",
   "2026-12-18T16:04:50.742Z",
-  "2026-12-18T17:04:37.508Z"
+  "2026-12-18T17:04:37.508Z",
+  "2026-12-18T23:29:54.227Z"
  ],
  "usage": [
   {
@@ -1205,10 +1310,19 @@
    "output": 624,
    "cache_write": 13805,
    "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T23:29:54.227Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1091,
+   "cache_write": 12595,
+   "cache_read": 0
   }
  ],
  "chatter": [
   "12/15/2026",
-  "12/16/2026"
+  "12/16/2026",
+  "12/18/2026"
  ]
 }
