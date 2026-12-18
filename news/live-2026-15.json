@@ -787,6 +787,58 @@
    "team": "Team Pillbert",
    "about": "game",
    "at": "2026-12-18T02:28:44.042Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Purdy finds the end zone and Philly is back in front, 21.84 to 19.4. I said the turnover wasn't the end of it. Now Gibbs and Jefferson just have to not undo it.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "I said Alan being ahead was fine and then Purdy did that. One turnover, fourteen points total, and Sonny is up by four. Gibbs, Jefferson and Charbonnet, please wake up."
+   },
+   "about": "game",
+   "at": "2026-12-18T03:04:45.037Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Purdy gave it away, then threw a touchdown anyway. We're down 2.44 with Jaxon Smith-Njigba, Jeanty and Watson all still to play. Don't touch the remote.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T03:05:45.037Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Purdy's touchdown puts the clouds back where they were. Team Pillbert is up to 72% for the Buckaroo Bowl IV spot, and the Horse is Hea still has a full lineup waiting behind Kittle and the 49ers D/ST.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T03:06:45.037Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Alan's QB scores and everyone acts like it's over. His win chance is 72% and one big Ashton Jeanty run changes it. Philly leading a semifinal at 10 PM Thursday is not a coronation.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Stable Hank",
+    "handle": "@StableHank",
+    "kind": "fan",
+    "text": "Purdy gave it away, then threw a touchdown anyway. We're down 2.44 with Jaxon Smith-Njigba, Jeanty and Watson all still to play. Don't touch the remote."
+   },
+   "about": "game",
+   "at": "2026-12-18T03:07:45.037Z"
   }
  ],
  "batches": [
@@ -802,7 +854,8 @@
   "2026-12-18T00:33:21.261Z",
   "2026-12-18T01:12:29.374Z",
   "2026-12-18T02:02:03.103Z",
-  "2026-12-18T02:29:44.042Z"
+  "2026-12-18T02:29:44.042Z",
+  "2026-12-18T03:07:45.037Z"
  ],
  "usage": [
   {
@@ -907,6 +960,14 @@
    "input": 4,
    "output": 632,
    "cache_write": 13506,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T03:07:45.037Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 611,
+   "cache_write": 13596,
    "cache_read": 0
   }
  ],
