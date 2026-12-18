@@ -925,6 +925,74 @@
    },
    "about": "game",
    "at": "2026-12-18T04:12:41.898Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Trevor Lawrence is out for Sunday with a concussion and back around the 27th. Great, that's the third-best scorer on a 3-11 team gone. We were only playing for pride and last place anyway.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-18T15:53:50.742Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Lawrence out, Loveland out, and Randy still thinks 93% means he can relax. Bum Bowl road has a lot of room in the passenger seat.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Fumbler Faithful",
+    "handle": "@FumblerFaithful",
+    "kind": "fan",
+    "text": "Trevor Lawrence is out for Sunday with a concussion and back around the 27th. Great, that's the third-best scorer on a 3-11 team gone. We were only playing for pride and last place anyway."
+   },
+   "about": "game",
+   "at": "2026-12-18T15:56:50.742Z"
+  },
+  {
+   "author": "Jinbe",
+   "handle": "@JinbeTheWall",
+   "text": "Defense is a sacred duty, and Sonny's 49ers D/ST did its duty last night against Team Pillbert's lead. Fishman Island karate dojo teaches that a wall holds when everything else moves. Sign up today, the first lesson is free. #ad",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-18T15:59:50.742Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Lawrence was never what this week hinged on. Henry, Higgins and Caleb Williams are all still to play against a Jordan lineup with Burrow questionable. Stay calm.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "re": {
+    "author": "Fumbler Faithful",
+    "handle": "@FumblerFaithful",
+    "kind": "fan",
+    "text": "Trevor Lawrence is out for Sunday with a concussion and back around the 27th. Great, that's the third-best scorer on a 3-11 team gone. We were only playing for pride and last place anyway."
+   },
+   "about": "game",
+   "at": "2026-12-18T16:01:50.742Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Jinbe, respect the wall talk, but the wall needs Jeanty and Smith-Njigba to show up tonight. We're down 2.78 and I'm already bargaining with the universe.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Jinbe",
+    "handle": "@JinbeTheWall",
+    "kind": "pundit",
+    "text": "Defense is a sacred duty, and Sonny's 49ers D/ST did its duty last night against Team Pillbert's lead. Fishman Island karate dojo teaches that a wall holds when everything else moves. Sign up today, the first lesson is free. #ad"
+   },
+   "about": "game",
+   "at": "2026-12-18T16:03:50.742Z"
   }
  ],
  "batches": [
@@ -943,7 +1011,8 @@
   "2026-12-18T02:29:44.042Z",
   "2026-12-18T03:07:45.037Z",
   "2026-12-18T03:30:41.253Z",
-  "2026-12-18T04:13:41.898Z"
+  "2026-12-18T04:13:41.898Z",
+  "2026-12-18T16:04:50.742Z"
  ],
  "usage": [
   {
@@ -1072,6 +1141,14 @@
    "input": 4,
    "output": 598,
    "cache_write": 13566,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-18T16:04:50.742Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 766,
+   "cache_write": 14040,
    "cache_read": 0
   }
  ],
