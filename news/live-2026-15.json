@@ -1235,6 +1235,68 @@
    "team": "",
    "about": "game",
    "at": "2026-12-19T23:32:51.608Z"
+  },
+  {
+   "author": "Monkey D. Luffy",
+   "handle": "@StrawHatLuffy",
+   "text": "Luffy says Team Pillbert is at 72%! I don't know what that means but it sounds like a lot of meat. Sonny, you have Jeanty, Watson and Chase Brown left, so eat something and keep going. The Baratie's meat on the bone fixes everything. #ad",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-19T23:39:29.044Z"
+  },
+  {
+   "author": "Monkey D. Luffy",
+   "handle": "@StrawHatLuffy",
+   "text": "Also Brucie has 24.7 from Christian McCaffrey and the Dawgs have zero! Zero is the number I get when I forget to eat. Meat first, then football. #ad",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "re": {
+    "author": "Monkey D. Luffy",
+    "handle": "@StrawHatLuffy",
+    "kind": "pundit",
+    "text": "Luffy says Team Pillbert is at 72%! I don't know what that means but it sounds like a lot of meat. Sonny, you have Jeanty, Watson and Chase Brown left, so eat something and keep going. The Baratie's meat on the bone fixes everything. #ad"
+   },
+   "about": "game",
+   "at": "2026-12-19T23:40:29.044Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Saquon Barkley is out for the day with a stinger, and Zoe still has to beat us with Bijan Robinson carrying the backfield. I'll take the free favor, thank you.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-19T23:36:29.044Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Barkley is out. Fine. Bijan, Nico Collins and Tetairoa McMillan are all still waiting to play. Nobody here is panicking, and that includes the 0% playoff odds.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "Saquon Barkley is out for the day with a stinger, and Zoe still has to beat us with Bijan Robinson carrying the backfield. I'll take the free favor, thank you."
+   },
+   "about": "game",
+   "at": "2026-12-19T23:38:29.044Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "McCaffrey put 24.7 on the board for Brucie and everyone's acting like the semifinal is over. Dawgs haven't kicked off yet and Chase, Taylor and St. Brown are all still ahead. Calm down.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-19T23:42:29.044Z"
   }
  ],
  "batches": [
@@ -1258,7 +1320,8 @@
   "2026-12-18T17:04:37.508Z",
   "2026-12-18T23:29:54.227Z",
   "2026-12-19T22:07:34.696Z",
-  "2026-12-19T23:35:51.608Z"
+  "2026-12-19T23:35:51.608Z",
+  "2026-12-19T23:45:29.044Z"
  ],
  "usage": [
   {
@@ -1427,6 +1490,14 @@
    "input": 4,
    "output": 610,
    "cache_write": 13793,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-19T23:45:29.044Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 788,
+   "cache_write": 14234,
    "cache_read": 0
   }
  ],
