@@ -1143,6 +1143,52 @@
    "team": "",
    "about": "chatter",
    "at": "2026-12-18T23:21:54.227Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Seahawks D/ST just got ten points on the board for Philly. Sonny is down 12.78 with Jeanty and Watson still to go and the quiet weekend is officially over.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-19T22:04:34.696Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Ten for the Seahawks defense and I'm supposed to feel good about Jeanty still being yet to play. Alan's defense is outscoring our entire Saturday. Fine. Fine.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-19T22:05:34.696Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Seahawks D/ST just pushed Team Pillbert's front to 78%. Sonny still has Jeanty, Watson and Chase Brown in the sky, so the sun hasn't set, but a cold front has arrived.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-19T22:06:34.696Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Seahawks defense scores ten and Philly gets to act like the plan was always this. Two Sundays ago you needed a 49ers lead to survive, Pulse. Don't spike it yet.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Seahawks D/ST just got ten points on the board for Philly. Sonny is down 12.78 with Jeanty and Watson still to go and the quiet weekend is officially over."
+   },
+   "about": "game",
+   "at": "2026-12-19T22:07:34.696Z"
   }
  ],
  "batches": [
@@ -1164,7 +1210,8 @@
   "2026-12-18T04:13:41.898Z",
   "2026-12-18T16:04:50.742Z",
   "2026-12-18T17:04:37.508Z",
-  "2026-12-18T23:29:54.227Z"
+  "2026-12-18T23:29:54.227Z",
+  "2026-12-19T22:07:34.696Z"
  ],
  "usage": [
   {
@@ -1317,6 +1364,14 @@
    "input": 4,
    "output": 1091,
    "cache_write": 12595,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-19T22:07:34.696Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 583,
+   "cache_write": 13713,
    "cache_read": 0
   }
  ],
