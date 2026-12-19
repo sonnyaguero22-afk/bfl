@@ -1189,6 +1189,52 @@
    },
    "about": "game",
    "at": "2026-12-19T22:07:34.696Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Saquon Barkley is out and Zoe is in a must-win consolation game with Bijan Robinson, Nico Collins and Tetairoa McMillan still to play. Nobody tell Habib we're the ones with the bruise.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-19T23:23:51.608Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Barkley out for Zoe in a game the loser slides toward the Bum Bowl. I'm not saying the football gods are on our side, I'm saying we've earned one favor all year.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Ghostu-Spider SZN Fan Club",
+    "handle": "@GhostuSpiderFans",
+    "kind": "fan",
+    "text": "Saquon Barkley is out and Zoe is in a must-win consolation game with Bijan Robinson, Nico Collins and Tetairoa McMillan still to play. Nobody tell Habib we're the ones with the bruise."
+   },
+   "about": "game",
+   "at": "2026-12-19T23:26:51.608Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Barkley was our No. 7 scorer, which tells you how deep this roster runs. Blake Corum and KC Concepcion have a Saturday to fill, and I'm not worried.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-19T23:29:51.608Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Barkley's absence cuts into Ghostu-Spider SZN's side of a coin-flip game. Habibsters opened at 48%, and a rain cloud over Zoe's backfield is worth watching. Bijan Robinson now carries the sky.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-19T23:32:51.608Z"
   }
  ],
  "batches": [
@@ -1211,7 +1257,8 @@
   "2026-12-18T16:04:50.742Z",
   "2026-12-18T17:04:37.508Z",
   "2026-12-18T23:29:54.227Z",
-  "2026-12-19T22:07:34.696Z"
+  "2026-12-19T22:07:34.696Z",
+  "2026-12-19T23:35:51.608Z"
  ],
  "usage": [
   {
@@ -1372,6 +1419,14 @@
    "input": 4,
    "output": 583,
    "cache_write": 13713,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-19T23:35:51.608Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 610,
+   "cache_write": 13793,
    "cache_read": 0
   }
  ],
