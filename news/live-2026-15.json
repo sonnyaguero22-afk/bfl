@@ -1559,6 +1559,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-20T03:51:09.594Z"
+  },
+  {
+   "author": "Habibsters",
+   "handle": "@Habibsters",
+   "text": "Roster move: Buccaneers D/ST are in, RJ Harvey heads back to the wire. Lamb, London, Hall and the rest kick off soon. Let's get on the board.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Habibsters",
+   "about": "move",
+   "at": "2026-12-20T16:30:43.581Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Swapping out RJ Harvey for a Bucs defense while we sit on zero is a very Habib move. At least we're doing something. Now someone please score a point.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "move",
+   "at": "2026-12-20T16:30:43.581Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Habibsters are at 0 and picking up a defense. Zoe has Kincaid's 1.1 and Bijan, Nico and Tet still to play. We'll take the head start.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Swapping out RJ Harvey for a Bucs defense while we sit on zero is a very Habib move. At least we're doing something. Now someone please score a point."
+   },
+   "about": "move",
+   "at": "2026-12-20T16:30:43.581Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Kaushal dropped RJ Harvey and grabbed the Buccaneers defense at the last moment before kickoff. Whether it helps, the wire will remember it either way. I was in the room, naturally.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-20T16:30:43.581Z"
   }
  ],
  "batches": [
@@ -1589,7 +1635,8 @@
   "2026-12-20T01:47:44.889Z",
   "2026-12-20T01:56:59.558Z",
   "2026-12-20T03:28:43.627Z",
-  "2026-12-20T03:52:09.594Z"
+  "2026-12-20T03:52:09.594Z",
+  "2026-12-20T16:30:43.581Z"
  ],
  "usage": [
   {
@@ -1814,6 +1861,14 @@
    "input": 4,
    "output": 806,
    "cache_write": 14318,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T16:30:43.581Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 589,
+   "cache_write": 13872,
    "cache_read": 0
   }
  ],
