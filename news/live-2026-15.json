@@ -1749,6 +1749,62 @@
    },
    "about": "game",
    "at": "2026-12-20T19:24:01.579Z"
+  },
+  {
+   "author": "Counting or not Counting GV",
+   "handle": "@CountingornotCountingGV",
+   "text": "Bhayshul Tuten punches it in for Jordan's side. Down 30 to The Terrorists, but Garrett Wilson, Aaron Jones Sr. and the Lions defense are still to come. The band isn't done playing. 🎺",
+   "heat": 2,
+   "kind": "team",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-20T19:26:39.451Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Tuten scores for JMoney and it's still 82 to 52. Jordan needs Wilson, Jones and a defense miracle. Randy has Coleman and the Chiefs defense just sitting there. Bum Bowl dread can take the afternoon off.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-20T19:27:39.451Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Anthony Richardson runs one in and Sonny's up 22 with Javonte Williams and Reichard left. Gibbs and Jefferson are our whole season now. Nobody breathe near the TV.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-20T19:30:39.451Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Richardson walks it in himself. 69.98 to 47.88 and Alan needs Gibbs and Jefferson to both go nuclear. Philly's 51% looked a lot like hope, Luffy. Not anymore.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Anthony Richardson runs one in and Sonny's up 22 with Javonte Williams and Reichard left. Gibbs and Jefferson are our whole season now. Nobody breathe near the TV."
+   },
+   "about": "game",
+   "at": "2026-12-20T19:31:39.451Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Richardson's touchdown is a cold front over Team Pillbert's forecast. Sonny leads by 22 with only Williams and Reichard to come, while Alan still has Gibbs and Jefferson. Patience, a 51% chance can fade fast.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T19:33:39.451Z"
   }
  ],
  "batches": [
@@ -1783,7 +1839,8 @@
   "2026-12-20T16:30:43.581Z",
   "2026-12-20T18:03:43.446Z",
   "2026-12-20T18:08:27.876Z",
-  "2026-12-20T19:26:01.579Z"
+  "2026-12-20T19:26:01.579Z",
+  "2026-12-20T19:35:39.451Z"
  ],
  "usage": [
   {
@@ -2040,6 +2097,14 @@
    "input": 4,
    "output": 635,
    "cache_write": 14335,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T19:35:39.451Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 827,
+   "cache_write": 14187,
    "cache_read": 0
   }
  ],
