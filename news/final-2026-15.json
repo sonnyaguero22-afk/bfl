@@ -1,0 +1,76 @@
+{
+ "id": "final-2026-15",
+ "type": "final",
+ "year": 2026,
+ "wk": 15,
+ "by": "Haredas",
+ "created": "2026-12-20T16:45:51.849Z",
+ "title": "Sunday Final Word: Brucie Gets the Early Jump, Philly's Sky Clouds Over, and Two Open Gates on the Ladder",
+ "dek": "Since Thursday's preview, Luffy has swung the top semifinal toward No Banner only HULK, trimmed Philly's edge, and watched Randy and Sonny shuffle their ladders.",
+ "body": [
+  "The biggest shift on the map is the opening game. When the preview went up Thursday evening, Luffy had No Banner only HULK at 49% against the Dawgs; with the early games banked, Brucie sits at 57.24 to Mekhi's 20.5 and the chance has climbed to 69%. That is a 20-point swing before the 1pm kickoffs, which is about as fast as weather moves in this league. Josh Allen and Ja'Marr Chase are still on the board, and Kai needs Chase to go Gear 5 to drag this back toward even.",
+  "The other semifinal has cooled for Philly, from 72% to 62%. Sonny's Horse is Hea leads 49.3 to 35.78 after the early action, and he made a few moves since Thursday: Will Reichard in for Jake Bates at kicker, and Quinshon Judkins sent to Impel Down. Jahmyr Gibbs and Jaxon Smith-Njigba are the names that decide whether the lead holds. I would still call it a 62% chance of Philly, which means a 38% chance of rain on his parade.",
+  "On the ladder, Habibsters traded RJ Harvey for a Buccaneers D/ST and sit at zero against Zoe's 1.1, and Luffy has trimmed Habib from 63% to 57%. Randy, meanwhile, lost Trevor Lawrence to a ruled-out tag and has been tinkering, adding Cade Otton and dropping Kyle Pitts Sr. and Jake Elliott, so The Terrorists slipped from 91% to 81% even with a 45.14 to 22.5 lead over Jordan. No unfilled spots to report in any lineup, which in December is its own kind of clear sky."
+ ],
+ "social": [
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "📰 New from @HaredasForecast: The Sunday final word. Luffy moves HULK to 69% over the Dawgs, Philly slips to 62%, and the ladder gets last-minute lineup moves.",
+   "when": 2,
+   "heat": 2,
+   "kind": "network",
+   "team": ""
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "57 to 20 and people are acting like it's over. Chase hasn't played yet. Hold the funeral.",
+   "when": 8,
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Hold the funeral? We're already 37 points up. Bring flowers, Dre.",
+   "when": 14,
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "57 to 20 and people are acting like it's over. Chase hasn't played yet. Hold the funeral."
+   }
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "49.3 to 35.78 and Philly's chance drops 10 points. Luffy noticed what the Phillies of this world won't admit. Sonny's got Reichard too.",
+   "when": 20,
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Lawrence out and we're still at 81%. Randy added Otton. We're fine. Jordan, enjoy the band room.",
+   "when": 30,
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Terrorists"
+  }
+ ],
+ "teams": [],
+ "model": "claude-sonnet-5-5",
+ "usage": {
+  "input": 4,
+  "output": 1317,
+  "cache_write": 19136,
+  "cache_read": 0
+ }
+}
