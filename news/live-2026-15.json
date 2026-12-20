@@ -1897,6 +1897,46 @@
    },
    "about": "game",
    "at": "2026-12-20T20:38:28.015Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Jonah Coleman runs it in for Denver and The Terrorists are at 112 against Jordan's 66. Chiefs defense still to play and Randy is complaining anyway, I guarantee it.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-20T22:00:08.078Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Coleman scores for Randy and Jordan needs Wilson, Aaron Jones and a Lions defense to find 46 points. Somebody tell the band to start the sad song.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-20T21:58:08.078Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "Coleman's touchdown also pushes the Broncos defense higher in my head. Denver's D/ST is on Brucie's roster, and watching a Denver offense score is making me nervous for no reason.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-12-20T21:56:08.078Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Coleman's touchdown moves The Terrorists to a 97% chance in the consolation game. Counting or not Counting GV needs a hurricane from Wilson, Jones and the Lions defense, and I see only clear skies.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T21:53:08.078Z"
   }
  ],
  "batches": [
@@ -1934,7 +1974,8 @@
   "2026-12-20T19:26:01.579Z",
   "2026-12-20T19:35:39.451Z",
   "2026-12-20T20:37:52.707Z",
-  "2026-12-20T20:42:28.015Z"
+  "2026-12-20T20:42:28.015Z",
+  "2026-12-20T22:01:08.078Z"
  ],
  "usage": [
   {
@@ -2215,6 +2256,14 @@
    "input": 4,
    "output": 586,
    "cache_write": 14242,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T22:01:08.078Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 609,
+   "cache_write": 13973,
    "cache_read": 0
   }
  ],
