@@ -1509,6 +1509,56 @@
    "team": "",
    "about": "game",
    "at": "2026-12-20T03:21:43.627Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Shakir scores and Jordan is at 22.5, which is more than nothing, I'll give him that. Still 10 behind with Caleb on the field and Henry, Higgins and Pollard waiting. Burrow can have his night, we're fine.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:43:09.594Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Shakir's touchdown lifts Counting or not Counting GV to 22.5 and brings a few clouds over The Terrorists. Luffy still has Randy at 72%, because Jordan has Burrow, Wilson and most of the roster still to play, but the gap is closing from a rout to a contest.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:44:09.594Z"
+  },
+  {
+   "author": "Nami",
+   "handle": "@NamiCharts",
+   "text": "Allen's touchdown puts him at 26.58 tonight, and Burrow still hasn't played. Anyone who locked the Nami race at a flat price is about to feel that in the wallet. I like the underdog here, and the underdog is whoever isn't Burrow.",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:47:09.594Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Khalil Shakir scoring for Jordan while Habibsters have not played one single snap yet. Zero points, still waiting on Lamb and London, and every other team in the consolation bracket is already moving. Please start the games.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:49:09.594Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Josh Allen throws another one and Ramon is somehow at 51 while Kai has 10. I'm not panicking, I'm just refreshing the app every four seconds. Chase and Taylor, please remember how to score.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:51:09.594Z"
   }
  ],
  "batches": [
@@ -1538,7 +1588,8 @@
   "2026-12-20T00:55:52.698Z",
   "2026-12-20T01:47:44.889Z",
   "2026-12-20T01:56:59.558Z",
-  "2026-12-20T03:28:43.627Z"
+  "2026-12-20T03:28:43.627Z",
+  "2026-12-20T03:52:09.594Z"
  ],
  "usage": [
   {
@@ -1755,6 +1806,14 @@
    "input": 4,
    "output": 603,
    "cache_write": 14222,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T03:52:09.594Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 806,
+   "cache_write": 14318,
    "cache_read": 0
   }
  ],
