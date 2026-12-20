@@ -1605,6 +1605,52 @@
    "team": "",
    "about": "move",
    "at": "2026-12-20T16:30:43.581Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Bucs defense gets ten before the early games even finish and Habib is on the board. The Harvey swap was the right call. Don't make me say that twice, Zoe.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-20T17:54:43.446Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "Steelers defense adds ten right back for Zoe. Cute that Kaushal got his ten first, he's allowed to enjoy it for about four minutes.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Habib Hive",
+    "handle": "@HabibHive",
+    "kind": "fan",
+    "text": "Bucs defense gets ten before the early games even finish and Habib is on the board. The Harvey swap was the right call. Don't make me say that twice, Zoe."
+   },
+   "about": "game",
+   "at": "2026-12-20T17:57:43.446Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Both defenses scoring ten cancels out, and the consolation game is nearly even at 10 to 11.1 with Bijan, Lamb and London all still ahead. Luffy still leans Habibsters at 57%, but patience, the forecast changes by the hour.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T17:59:43.446Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN",
+   "handle": "@GhostuSpiderSZN",
+   "text": "Steelers D/ST just put ten on the board for Zoe. Bijan, Nico and Tet are still to come. Z² season, stay locked in. 🕷️",
+   "heat": 2,
+   "kind": "team",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-20T18:01:43.446Z"
   }
  ],
  "batches": [
@@ -1636,7 +1682,8 @@
   "2026-12-20T01:56:59.558Z",
   "2026-12-20T03:28:43.627Z",
   "2026-12-20T03:52:09.594Z",
-  "2026-12-20T16:30:43.581Z"
+  "2026-12-20T16:30:43.581Z",
+  "2026-12-20T18:03:43.446Z"
  ],
  "usage": [
   {
@@ -1869,6 +1916,14 @@
    "input": 4,
    "output": 589,
    "cache_write": 13872,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T18:03:43.446Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 598,
+   "cache_write": 13918,
    "cache_read": 0
   }
  ],
