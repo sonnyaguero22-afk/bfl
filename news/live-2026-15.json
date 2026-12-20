@@ -1983,6 +1983,52 @@
    "team": "Ghostu-Spider SZN",
    "about": "game",
    "at": "2026-12-20T22:20:34.074Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Garrett Wilson scores for Jordan and it's 15.7 from him, which is lovely. Jordan's still 36 behind Randy with Aaron Jones and the Lions defense left. Enjoy the garbage-time points, band director.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-20T23:13:27.771Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Wilson's touchdown lifts the front in Counting or not Counting GV, but only to a light drizzle. The Terrorists still sit at 93% with the Chiefs defense yet to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T23:15:27.771Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "A 36-point gap, Wilson just scored, and the Lions defense is the plan. Jordan has a better chance of finding the Chiefs defense in a marching band formation.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Garrett Wilson scores for Jordan and it's 15.7 from him, which is lovely. Jordan's still 36 behind Randy with Aaron Jones and the Lions defense left. Enjoy the garbage-time points, band director."
+   },
+   "about": "game",
+   "at": "2026-12-20T23:18:27.771Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@DawgPoundDan",
+   "text": "Wilson's touchdown doesn't matter to us, but I'm watching Brucie's Walker and Kelce like a hawk anyway. Kai is down four and McBride and St. Brown are all we've got.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-20T23:20:27.771Z"
   }
  ],
  "batches": [
@@ -2022,7 +2068,8 @@
   "2026-12-20T20:37:52.707Z",
   "2026-12-20T20:42:28.015Z",
   "2026-12-20T22:01:08.078Z",
-  "2026-12-20T22:21:34.074Z"
+  "2026-12-20T22:21:34.074Z",
+  "2026-12-20T23:22:27.771Z"
  ],
  "usage": [
   {
@@ -2319,6 +2366,14 @@
    "input": 4,
    "output": 560,
    "cache_write": 13954,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T23:22:27.771Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 608,
+   "cache_write": 13932,
    "cache_read": 0
   }
  ],
