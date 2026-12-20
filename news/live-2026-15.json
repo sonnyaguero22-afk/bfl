@@ -1297,6 +1297,46 @@
    "team": "Dawgs",
    "about": "game",
    "at": "2026-12-19T23:42:29.044Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Charbonnet is out with 7.2 and the game is 34.78 to 34.8. Alan trails by two cents with Gibbs, Jefferson and Hubbard still to play. Fine, I can live with that.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-20T00:35:48.208Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Charbonnet's knee goes and Philly's lead is gone. Sonny still has Jeanty, Watson and Chase Brown, so the Seahawks defense just stopped being the only thing worth watching.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T00:33:48.208Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Of course the one Seahawk Alan needed to stay on the field is the one who left. 63% means nothing in a win-or-go-home game when your RB is on the cart.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T00:31:48.208Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Charbonnet leaving is a cloud over Team Pillbert, but the game is level with Gibbs and Jefferson still to play. Luffy had Alan at 63%, and I'd call that a light shower rather than a storm.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T00:30:48.208Z"
   }
  ],
  "batches": [
@@ -1321,7 +1361,8 @@
   "2026-12-18T23:29:54.227Z",
   "2026-12-19T22:07:34.696Z",
   "2026-12-19T23:35:51.608Z",
-  "2026-12-19T23:45:29.044Z"
+  "2026-12-19T23:45:29.044Z",
+  "2026-12-20T00:36:48.208Z"
  ],
  "usage": [
   {
@@ -1498,6 +1539,14 @@
    "input": 4,
    "output": 788,
    "cache_write": 14234,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T00:36:48.208Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 596,
+   "cache_write": 14009,
    "cache_read": 0
   }
  ],
