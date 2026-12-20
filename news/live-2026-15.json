@@ -1383,6 +1383,46 @@
    },
    "about": "game",
    "at": "2026-12-20T00:55:52.698Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Caleb Williams runs it in himself and The Terrorists are up 25 to nothing on Jordan's team. Randy gets a Bears touchdown on a Saturday night and still won't trade anyone, naturally.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-20T01:38:44.889Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Caleb scrambles in for six and we're 85% with Henry, Higgins and Pollard all still to play. Zero Trevor, zero Loveland, and the consolation ladder is still looking up at us. Fine by me.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-20T01:40:44.889Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Caleb Williams just took the Terrorists' sky from clear to very clear. 85% was the forecast, and Jordan has only Shakir on the field, at zero, with Burrow still to come. A big lead, but not a closed door.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T01:42:44.889Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Caleb Williams with the rushing touchdown and Jordan has a goose egg. Marching band has a halftime show, but this lineup has nothing to perform yet.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-20T01:45:44.889Z"
   }
  ],
  "batches": [
@@ -1409,7 +1449,8 @@
   "2026-12-19T23:35:51.608Z",
   "2026-12-19T23:45:29.044Z",
   "2026-12-20T00:36:48.208Z",
-  "2026-12-20T00:55:52.698Z"
+  "2026-12-20T00:55:52.698Z",
+  "2026-12-20T01:47:44.889Z"
  ],
  "usage": [
   {
@@ -1602,6 +1643,14 @@
    "input": 4,
    "output": 623,
    "cache_write": 13988,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T01:47:44.889Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 615,
+   "cache_write": 13850,
    "cache_read": 0
   }
  ],
