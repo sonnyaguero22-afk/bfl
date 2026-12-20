@@ -1937,6 +1937,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-20T21:53:08.078Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Blake Corum walks in from the goal line and Z² is at 115.8 with the game basically over. Habib Hive wanted a victory lap and now he's getting lapped twice.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Z Squared Nation",
+    "handle": "@ZSquaredNation",
+    "kind": "fan",
+    "text": "Jordan Love throws another touchdown and Z² is past 100 with Blake Corum still to play. Habib Hive wanted a victory lap and got a lapping."
+   },
+   "about": "game",
+   "at": "2026-12-20T22:19:34.074Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Corum scores and we're down 44 with Lamb and Breece still playing. Cool. Zoe didn't even need Tetairoa McMillan to go 30 and she still got it.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T22:17:34.074Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Corum's touchdown piles onto a front that was already settled: Habibsters at 14% and falling. Ghostu-Spider SZN is cruising toward the safe side of the consolation ladder.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T22:20:34.074Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN",
+   "handle": "@GhostuSpiderSZN",
+   "text": "Blake Corum punches it in for the Rams. Z² is up big and the Bum Bowl is looking further away. 🕷️",
+   "heat": 2,
+   "kind": "team",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-20T22:20:34.074Z"
   }
  ],
  "batches": [
@@ -1975,7 +2021,8 @@
   "2026-12-20T19:35:39.451Z",
   "2026-12-20T20:37:52.707Z",
   "2026-12-20T20:42:28.015Z",
-  "2026-12-20T22:01:08.078Z"
+  "2026-12-20T22:01:08.078Z",
+  "2026-12-20T22:21:34.074Z"
  ],
  "usage": [
   {
@@ -2264,6 +2311,14 @@
    "input": 4,
    "output": 609,
    "cache_write": 13973,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T22:21:34.074Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 560,
+   "cache_write": 13954,
    "cache_read": 0
   }
  ],
