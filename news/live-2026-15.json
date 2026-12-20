@@ -1851,6 +1851,52 @@
    },
    "about": "game",
    "at": "2026-12-20T20:34:52.707Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "Malik Nabers catches a touchdown and Brucie is at 99.94 to Kai's 81.2. Walker, Kelce, Aubrey and Denver's defense are all still sitting there. Nobody touch anything in this house.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T20:29:28.015Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Nabers scores and the 80% is staring at us again. Fine. McBride and St. Brown haven't played and Bryce Young is at 30. Nobody call it yet.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T20:32:28.015Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Nabers' touchdown clears the sky over No Banner only HULK: 80% now, with Walker, Kelce, Aubrey and the Broncos defense still to come. The Dawgs need McBride and St. Brown to bring a storm.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T20:35:28.015Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Nabers in the end zone, Brucie up 19 with four starters left. Dawgs fans can keep the hold-the-funeral talk, we brought the flowers early.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Nabers scores and the 80% is staring at us again. Fine. McBride and St. Brown haven't played and Bryce Young is at 30. Nobody call it yet."
+   },
+   "about": "game",
+   "at": "2026-12-20T20:38:28.015Z"
   }
  ],
  "batches": [
@@ -1887,7 +1933,8 @@
   "2026-12-20T18:08:27.876Z",
   "2026-12-20T19:26:01.579Z",
   "2026-12-20T19:35:39.451Z",
-  "2026-12-20T20:37:52.707Z"
+  "2026-12-20T20:37:52.707Z",
+  "2026-12-20T20:42:28.015Z"
  ],
  "usage": [
   {
@@ -2160,6 +2207,14 @@
    "input": 4,
    "output": 604,
    "cache_write": 14556,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T20:42:28.015Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 586,
+   "cache_write": 14242,
    "cache_read": 0
   }
  ],
