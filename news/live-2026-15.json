@@ -1337,6 +1337,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-20T00:30:48.208Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Seahawks defense gets six and Philly is back in front, 35.78 to 34.8. A one-point lead with Gibbs and Jefferson still to play, and I will take it and not look at the scoreboard again.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-20T00:54:52.698Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Down by one with Jeanty, Watson and Chase Brown all still waiting to play. Sonny is fine. I'm only refreshing the app every four seconds.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-20T00:53:52.698Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The lead has changed hands, but it is under a point, and Team Pillbert's 63% still holds the better sky. Gibbs and Jefferson haven't played, and Jeanty, Watson and Brown are Sonny's answer. I'd carry an umbrella either way.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T00:52:52.698Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Philly leads by under a point and the Pillbert fans are already acting like it's the Buckaroo Bowl. Charbonnet is out. Let's see how the lead looks after Jeanty plays.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Seahawks defense gets six and Philly is back in front, 35.78 to 34.8. A one-point lead with Gibbs and Jefferson still to play, and I will take it and not look at the scoreboard again."
+   },
+   "about": "game",
+   "at": "2026-12-20T00:55:52.698Z"
   }
  ],
  "batches": [
@@ -1362,7 +1408,8 @@
   "2026-12-19T22:07:34.696Z",
   "2026-12-19T23:35:51.608Z",
   "2026-12-19T23:45:29.044Z",
-  "2026-12-20T00:36:48.208Z"
+  "2026-12-20T00:36:48.208Z",
+  "2026-12-20T00:55:52.698Z"
  ],
  "usage": [
   {
@@ -1547,6 +1594,14 @@
    "input": 4,
    "output": 596,
    "cache_write": 14009,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T00:55:52.698Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 623,
+   "cache_write": 13988,
    "cache_read": 0
   }
  ],
