@@ -1469,6 +1469,46 @@
    "team": "No Banner only HULK",
    "about": "game",
    "at": "2026-12-20T01:56:59.558Z"
+  },
+  {
+   "author": "Nami",
+   "handle": "@NamiCharts",
+   "text": "Josh Allen at 295.0 and Burrow at 296.3. That touchdown just cut the gap to a bargain, and Jordan's quarterback hasn't even played yet. I'd price this award race at a sharp discount and nobody's paying attention.",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:27:43.627Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Allen throws one and the lead is 32 points. Fine. Chase, McBride, Taylor and St. Brown haven't touched the field. Ask me again at midnight.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:25:43.627Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Allen touchdown, McCaffrey already done at 24.7, and Dawgs have one guy scoring on the field. Brucie is 65% and still has Walker, Olave and Nabers to go. The Buckaroo Bowl is calling.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:23:43.627Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Everyone is watching Brucie's touchdown and I'm over here with Philly down 5.8 and Gibbs and Jefferson still to play. 64% is not a number that calms me down.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T03:21:43.627Z"
   }
  ],
  "batches": [
@@ -1497,7 +1537,8 @@
   "2026-12-20T00:36:48.208Z",
   "2026-12-20T00:55:52.698Z",
   "2026-12-20T01:47:44.889Z",
-  "2026-12-20T01:56:59.558Z"
+  "2026-12-20T01:56:59.558Z",
+  "2026-12-20T03:28:43.627Z"
  ],
  "usage": [
   {
@@ -1706,6 +1747,14 @@
    "input": 4,
    "output": 611,
    "cache_write": 13841,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T03:28:43.627Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 603,
+   "cache_write": 14222,
    "cache_read": 0
   }
  ],
