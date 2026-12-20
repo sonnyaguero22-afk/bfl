@@ -1703,6 +1703,52 @@
    },
    "about": "game",
    "at": "2026-12-20T18:07:27.876Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Derrick Henry walks one in and we're up 36 on Jordan with Jonah Coleman and the Chiefs defense still waiting. Bum Bowl watch is very much cancelled for now.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-20T19:13:01.579Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Chuba Hubbard scores for Philly and I have to pretend that's fine. Sonny is up 17 and Gibbs and Jefferson haven't even played. It's still bad that Alan is breathing in this game.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T19:17:01.579Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Drake London leaving with a concussion is a heavy front moving in for Habibsters. They trail 42.32 to 73.82 and Luffy has them at 29%. Lamb and Breece will need to carry the whole storm.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T19:22:01.579Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Jordan Love throws a touchdown and Zoe's up 31 with Habib's third-best receiver done for the day. Not saying it's over, but Habib Hive can stop with the Harvey swap victory lap.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Habib Hive",
+    "handle": "@HabibHive",
+    "kind": "fan",
+    "text": "Bucs defense gets ten before the early games even finish and Habib is on the board. The Harvey swap was the right call. Don't make me say that twice, Zoe."
+   },
+   "about": "game",
+   "at": "2026-12-20T19:24:01.579Z"
   }
  ],
  "batches": [
@@ -1736,7 +1782,8 @@
   "2026-12-20T03:52:09.594Z",
   "2026-12-20T16:30:43.581Z",
   "2026-12-20T18:03:43.446Z",
-  "2026-12-20T18:08:27.876Z"
+  "2026-12-20T18:08:27.876Z",
+  "2026-12-20T19:26:01.579Z"
  ],
  "usage": [
   {
@@ -1985,6 +2032,14 @@
    "input": 4,
    "output": 586,
    "cache_write": 13934,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T19:26:01.579Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 635,
+   "cache_write": 14335,
    "cache_read": 0
   }
  ],
