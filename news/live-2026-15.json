@@ -1651,6 +1651,58 @@
    "team": "Ghostu-Spider SZN",
    "about": "game",
    "at": "2026-12-20T18:01:43.446Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Habibsters lead 15.92 to 14.22 and the Bucs defense is carrying the whole thing. Lamb and Breece haven't even kicked off. I'm checking the app with one eye closed.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-20T18:02:27.876Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "Enjoy the lead, Habib Nation. It's a defense and a Carnell Tate catch against Bijan, Nico and Tet. We'll talk at 4.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Habibsters lead 15.92 to 14.22 and the Bucs defense is carrying the whole thing. Lamb and Breece haven't even kicked off. I'm checking the app with one eye closed."
+   },
+   "about": "game",
+   "at": "2026-12-20T18:04:27.876Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Packers defense puts ten up for Kai and it's 31.5 to 57.24. Still a hole, but Chase, Taylor, McBride and St. Brown have barely started. Nobody touch the remote.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-20T18:06:27.876Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Kai gets ten from the Packers defense and we're still up 25. Cute. Walker, Kelce and Aubrey haven't even played yet.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Packers defense puts ten up for Kai and it's 31.5 to 57.24. Still a hole, but Chase, Taylor, McBride and St. Brown have barely started. Nobody touch the remote."
+   },
+   "about": "game",
+   "at": "2026-12-20T18:07:27.876Z"
   }
  ],
  "batches": [
@@ -1683,7 +1735,8 @@
   "2026-12-20T03:28:43.627Z",
   "2026-12-20T03:52:09.594Z",
   "2026-12-20T16:30:43.581Z",
-  "2026-12-20T18:03:43.446Z"
+  "2026-12-20T18:03:43.446Z",
+  "2026-12-20T18:08:27.876Z"
  ],
  "usage": [
   {
@@ -1924,6 +1977,14 @@
    "input": 4,
    "output": 598,
    "cache_write": 13918,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T18:08:27.876Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 586,
+   "cache_write": 13934,
    "cache_read": 0
   }
  ],
