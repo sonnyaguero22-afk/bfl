@@ -1423,6 +1423,52 @@
    "team": "The Terrorists",
    "about": "game",
    "at": "2026-12-20T01:45:44.889Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "Josh Allen throws a touchdown and Brucie is already at 31 with Olave, Walker, Kelce and Nabers still waiting. Kai has 1.5 and James Cook is the only guy on the field. This is not a fair fight.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T01:55:59.558Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Calm down. Chase, McBride, Taylor and St. Brown haven't played yet. We have seven guys left and you're celebrating a Josh Allen touchdown pass like it's the Buckaroo Bowl.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Brucie Watch",
+    "handle": "@BrucieWatch",
+    "kind": "fan",
+    "text": "Josh Allen throws a touchdown and Brucie is already at 31 with Olave, Walker, Kelce and Nabers still waiting. Kai has 1.5 and James Cook is the only guy on the field. This is not a fair fight."
+   },
+   "about": "game",
+   "at": "2026-12-20T01:56:59.558Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Josh Allen's touchdown pass has the sky clearing over No Banner only HULK. Luffy has Ramon at 61% with 31.06 banked, but Dawgs have most of their roster still to play. A lead that size can still catch a storm.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-20T01:55:59.558Z"
+  },
+  {
+   "author": "No Banner only HULK",
+   "handle": "@NoBanneronlyHULK",
+   "text": "Josh Allen finds the end zone. Christian McCaffrey is done at 24.7 and the quarterback is rolling. 🔥",
+   "heat": 1,
+   "kind": "team",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-12-20T01:56:59.558Z"
   }
  ],
  "batches": [
@@ -1450,7 +1496,8 @@
   "2026-12-19T23:45:29.044Z",
   "2026-12-20T00:36:48.208Z",
   "2026-12-20T00:55:52.698Z",
-  "2026-12-20T01:47:44.889Z"
+  "2026-12-20T01:47:44.889Z",
+  "2026-12-20T01:56:59.558Z"
  ],
  "usage": [
   {
@@ -1651,6 +1698,14 @@
    "input": 4,
    "output": 615,
    "cache_write": 13850,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T01:56:59.558Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 611,
+   "cache_write": 13841,
    "cache_read": 0
   }
  ],
