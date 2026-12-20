@@ -1805,6 +1805,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-20T19:33:39.451Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Christian Watson catches a touchdown and Sonny is up 18 on Philly with Javonte Williams and Reichard still to come. Gibbs and Jefferson can have their big finish, we'll take the cushion.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-20T20:24:52.707Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Bryce Young throws a touchdown and Kai is at 79 against Brucie's 91 with McBride and St. Brown still to play. 74% was a little rude, Luffy.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-20T20:27:52.707Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Tyler Warren is questionable and Drake London and Carnell Tate are already out. Habib is down 47 with Lamb and Breece left. Somebody check on the Habibsters' injury report, because I can't.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-20T20:33:52.707Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Jordan Love throws another touchdown and Z² is past 100 with Blake Corum still to play. Habib Hive wanted a victory lap and got a lapping.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Tyler Warren is questionable and Drake London and Carnell Tate are already out. Habib is down 47 with Lamb and Breece left. Somebody check on the Habibsters' injury report, because I can't."
+   },
+   "about": "game",
+   "at": "2026-12-20T20:34:52.707Z"
   }
  ],
  "batches": [
@@ -1840,7 +1886,8 @@
   "2026-12-20T18:03:43.446Z",
   "2026-12-20T18:08:27.876Z",
   "2026-12-20T19:26:01.579Z",
-  "2026-12-20T19:35:39.451Z"
+  "2026-12-20T19:35:39.451Z",
+  "2026-12-20T20:37:52.707Z"
  ],
  "usage": [
   {
@@ -2105,6 +2152,14 @@
    "input": 4,
    "output": 827,
    "cache_write": 14187,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-20T20:37:52.707Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 604,
+   "cache_write": 14556,
    "cache_read": 0
   }
  ],
