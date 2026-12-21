@@ -2079,6 +2079,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-21T01:01:54.364Z"
+  },
+  {
+   "author": "Counting or not Counting GV",
+   "handle": "@CountingornotCountingGV",
+   "text": "The Lions defense just added 10 and it's up to 10 on the day. Jordan is still 29 back of The Terrorists, but we'll take it. 🦁",
+   "heat": 2,
+   "kind": "team",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-21T01:26:28.243Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Fine, the Lions defense got ten. Jordan is down 29 with Aaron Jones still sitting on zero. Calm down, nobody is rushing the field over a D/ST.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-21T01:25:28.243Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Lions defense lifts the pressure in Counting or not Counting GV, but only a little. The Terrorists still hold the high ground at 85%, and the Chiefs defense has yet to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T01:24:28.243Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Lions D/ST scores ten and Jordan finally has a real chance of losing by only 19. We believe in progress.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "Counting or not Counting GV",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Fine, the Lions defense got ten. Jordan is down 29 with Aaron Jones still sitting on zero. Calm down, nobody is rushing the field over a D/ST."
+   },
+   "about": "game",
+   "at": "2026-12-21T01:27:28.243Z"
   }
  ],
  "batches": [
@@ -2120,7 +2166,8 @@
   "2026-12-20T22:01:08.078Z",
   "2026-12-20T22:21:34.074Z",
   "2026-12-20T23:22:27.771Z",
-  "2026-12-21T01:13:54.364Z"
+  "2026-12-21T01:13:54.364Z",
+  "2026-12-21T01:27:28.243Z"
  ],
  "usage": [
   {
@@ -2433,6 +2480,14 @@
    "input": 4,
    "output": 764,
    "cache_write": 14375,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-21T01:27:28.243Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 565,
+   "cache_write": 13957,
    "cache_read": 0
   }
  ],
