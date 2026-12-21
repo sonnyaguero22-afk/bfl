@@ -2125,6 +2125,52 @@
    },
    "about": "game",
    "at": "2026-12-21T01:27:28.243Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Amon-Ra St. Brown is questionable after getting hurt during his game. Dawgs trail No Banner only HULK 110.94 to 107.1 in the semifinal.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T02:07:58.746Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "St. Brown is hurt, he has 4.9 and Kai is down under four. Brucie still has Walker and Kelce. I am not breathing until this is over.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-21T02:09:58.746Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Questionable? Sounds like Dawgs fans are already checking the bench. We've got Walker and Kelce still to play. Enjoy the nerves.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawgs Den",
+    "handle": "@DawgsDenBFL",
+    "kind": "fan",
+    "text": "St. Brown is hurt, he has 4.9 and Kai is down under four. Brucie still has Walker and Kelce. I am not breathing until this is over."
+   },
+   "about": "game",
+   "at": "2026-12-21T02:12:58.746Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The St. Brown injury is a cloud over Dawgs. No Banner only HULK is at 75% with two players still to play, and Mekhi has little left to throw at it.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T02:15:58.746Z"
   }
  ],
  "batches": [
@@ -2167,7 +2213,8 @@
   "2026-12-20T22:21:34.074Z",
   "2026-12-20T23:22:27.771Z",
   "2026-12-21T01:13:54.364Z",
-  "2026-12-21T01:27:28.243Z"
+  "2026-12-21T01:27:28.243Z",
+  "2026-12-21T02:18:58.746Z"
  ],
  "usage": [
   {
@@ -2488,6 +2535,14 @@
    "input": 4,
    "output": 565,
    "cache_write": 13957,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-21T02:18:58.746Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 547,
+   "cache_write": 13930,
    "cache_read": 0
   }
  ],
