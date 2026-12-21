@@ -28,7 +28,10 @@ function seasonView() {
     <div class="box lockcard"><h3>Not Loaded Yet</h3><p>ESPN only shares past seasons with league members who are signed in. Once this season is pulled with a league login, its standings, matchups, lineups, draft and trades will appear here.</p></div>`;
   const leader = s.standings[0];
   const champ = s.done ? s.teams.find((t) => t.final === 1) : null;
-  const status = s.done ? `Champion: ${esc(champ.name)} (${mgrName(champ.mgr)})` : `Week ${s.curWeek} of ${s.regWeeks} · regular season in progress`;
+  // In the postseason the matchup number runs past the regular season's weeks ("Week 15 of 14"), so name the round and the NFL week
+  const poNow = !s.done && s.curWeek > s.regWeeks && (s.matchups.find((m) => m.wk === s.curWeek && m.tier === "WINNERS_BRACKET" && m.a) || s.matchups.find((m) => m.wk === s.curWeek && m.a));
+  const poName = poNow && ((st) => (st ? (st.kind === "playoff" ? st.name + "s" : st.name) : "Playoffs"))(playoffStage(s, poNow));
+  const status = s.done ? `Champion: ${esc(champ.name)} (${mgrName(champ.mgr)})` : poNow ? `${esc(poName)} · ${poNow.leg ? `NFL Week ${poNow.leg.sp}, ${legLabel(poNow).toLowerCase()}` : `NFL Week ${s.curSp || s.spans(s.curWeek).slice(-1)[0]}`} · postseason in progress` : `Week ${s.curWeek} of ${s.regWeeks} · regular season in progress`;
   if (state.tab === "playoffs" && !hasPlayoffs(s)) state.tab = "standings";
   const tabBody = { overview: seasonOverview, standings, playoffs: bracketHtml, odds: oddsTab, weekly, draft, trades, moves, rosters }[state.tab](s);
   return `<div class="vhead"><div><div class="eyebrow">Buckaroo Bowl ${roman(n)}</div><h2>${y} Season</h2><p>${status}</p></div>
@@ -168,6 +171,15 @@ function playoffStage(s, m) {
   return { kind: "ladder", name: "Consolation", stakes: "Winner is safe from last place · loser drops toward the Bum Bowl", after: fin ? `${W} safe from last · ${L} drop toward the Bum Bowl` : null };
 }
 const roundName = (s, m) => { const st = playoffStage(s, m); return st ? st.name : null; };
+// A two-week matchup's own weeks (build.js m.leg): between them once week 1's scoring is over for both lineups or week 2
+// hasn't kicked off, so the semifinals read like a two-leg tie (Sonny: Zoe done for the week, Kaushal 50 back with a week left)
+const legBreak = (m) => !!(m.leg && m.live && m.win == null && ((m.leg.at === 1 && m.leg.over) || m.leg.pre));
+const legDone = (m) => (m.leg ? (m.leg.pre ? m.leg.at - 1 : m.leg.at) : 0);
+const legLabel = (m) => (!m.leg ? "" : legBreak(m) ? `End of Week ${legDone(m)} of ${m.leg.of}` : `Week ${m.leg.at} of ${m.leg.of}`);
+// "Zoe leads by 50.2 with a week to play"
+const legLead = (s, m, short) => { const d = m.hp - m.ap, left = m.leg.of - legDone(m);
+  if (short) return d ? `${D.managers[mgrAt(s.byId[d > 0 ? m.h : m.a], m.wk)].first} +${f1(Math.abs(d))}` : "Tied";
+  return d ? `${D.managers[mgrAt(s.byId[d > 0 ? m.h : m.a], m.wk)].first} leads by ${f1(Math.abs(d))}${left > 0 ? ` with ${left === 1 ? "a week" : `${left} weeks`} to play` : ""}` : `All square${left > 0 ? ` with ${left === 1 ? "a week" : `${left} weeks`} to play` : ""}`; };
 // Every postseason game's stage in a season, keyed week-home-away, for news.js and live.js
 const stagesOf = (y) => Object.fromEntries(S[y].matchups.map((m) => [`${m.wk}-${m.h}-${m.a}`, playoffStage(S[y], m)]).filter(([, x]) => x));
 // A postseason game sheet's banner and frame: gold for the Bowl, silver for the playoffs, rust for the Bum Bowl
@@ -197,15 +209,15 @@ function celebrate() {
 // ---------- An opened game, Apple Sports style: the two teams' colors, big scores, then stats side by side ----------
 function gameHero(s, m) {
   const ka = mgrAt(s.byId[m.h], m.wk), kb = mgrAt(s.byId[m.a], m.wk), done = m.win !== null && !m.live;
-  const status = m.on ? `<span class="live">● Live</span>` : m.showdown ? "⚔️ Showdown" : m.live ? "In Progress" : done ? "Final" : "Upcoming";
+  const status = m.on ? `<span class="live">● Live</span>${m.leg ? `<br><small>${legLabel(m)}</small>` : ""}` : m.showdown ? "⚔️ Showdown" : legBreak(m) ? `End of Wk ${m.leg.pre ? m.leg.sp - 1 : m.leg.sp}` : m.live ? (m.leg ? legLabel(m) : "In Progress") : done ? "Final" : "Upcoming";
   const rec = asOf(s, Math.min(m.wk, s.regWeeks)), r = (id) => { const x = rec.rows.find((y) => y.t.id === id); return x ? recStr(x) : ""; };
   const sideH = (id, pts) => { const t = s.byId[id], lost = done && m.win !== id && m.win !== 0;
     return `<div class="hs${lost ? " lost" : ""}"><div class="hscore">${m.live || done ? f1(pts) : "–"}</div>${badge(t)}<b>${esc(nameAt(t, m.wk))}</b><small>${mgrName(mgrAt(t, m.wk))} · ${r(id)}</small></div>`; };
   // Two-week games get a line score by NFL week
   const sps = s.spans(m.wk), wkPts = (id, sp) => sum(((s.lineups[sp] || {})[id] || []).filter((e) => e.slot !== "BN" && e.slot !== "IR"), (e) => e.pts || 0);
-  const line = sps.length > 1 ? `<table class="hline"><tr><th></th>${sps.map((sp) => `<th>Wk ${sp}</th>`).join("")}<th>T</th></tr>${[m.h, m.a].map((id) => `<tr><td>${esc(s.byId[id].abbrev || nameAt(s.byId[id], m.wk))}</td>${sps.map((sp) => `<td>${f1(wkPts(id, sp))}</td>`).join("")}<td><b>${f1(id === m.h ? m.hp : m.ap)}</b></td></tr>`).join("")}</table>` : "";
+  const line = sps.length > 1 ? `<table class="hline"><tr><th></th>${sps.map((sp) => `<th>Wk ${sp}</th>`).join("")}<th>T</th></tr>${[m.h, m.a].map((id) => `<tr><td>${esc(s.byId[id].abbrev || nameAt(s.byId[id], m.wk))}</td>${sps.map((sp) => `<td>${m.leg && (sp > m.leg.sp || (sp === m.leg.sp && m.leg.pre)) ? "–" : f1(wkPts(id, sp))}</td>`).join("")}<td><b>${f1(id === m.h ? m.hp : m.ap)}</b></td></tr>`).join("")}</table>` : "";
   return `<div class="hero" style="--ha:${hue[ka]};--hb:${hue[kb]}"><span class="grab"></span><div class="hlabel">${roundName(s, m) || `Week ${m.wk}`} · ${esc(islandOf(s, m.wk))} · ${s.year}</div>
-    <div class="hgrid">${sideH(m.h, m.hp)}<div class="hstat">${status}</div>${sideH(m.a, m.ap)}</div>${line}</div>`;
+    <div class="hgrid">${sideH(m.h, m.hp)}<div class="hstat">${status}</div>${sideH(m.a, m.ap)}</div>${legBreak(m) ? `<div class="hleg">${legLabel(m)} · ${esc(legLead(s, m))}</div>` : ""}${line}</div>`;
 }
 // Points by position, bench and against projection, both sides on one bar like Apple's team stats
 function teamStats(s, m) {
@@ -548,7 +560,7 @@ function oddsTab(s) {
   for (const t of s.teams) { const v = o.t[t.id].c; for (let i = 1; i < n; i++) if (o.weeks[i] <= s.regWeeks) swings.push({ t, N: o.weeks[i], from: v[i - 1], to: v[i], d: v[i] - v[i - 1] }); }
   const sw = (list, up) => list.map((x) => `<li><span>${badge(x.t, 1)} <b>${esc(x.t.name)}</b> <span class="muted">· after week ${x.N}</span><small class="ctx sub">${oddsReason(s, x.t.id, x.N) || "No game or moves recorded"}</small></span><span class="num ${up ? "w" : "l"}">${pct1(x.from)} → ${pct1(x.to)}</span></li>`).join("");
   const ups = [...swings].sort((a, b) => b.d - a.d).slice(0, 8).filter((x) => x.d > 0), downs = [...swings].sort((a, b) => a.d - b.d).slice(0, 8).filter((x) => x.d < 0);
-  return `<div class="vhead" style="margin-bottom:12px"><div><h3 style="margin:0">${{ c: "Chances to Win the Buckaroo Bowl", p: "Chances to Make the Playoffs", l: "Chances to Finish Last" }[key]}, ${byDay ? "Day by Day" : "Week by Week"}</h3><p>${s.done ? "How the race looked at every point of the season." : byDay ? "Updated every day with lineup moves, pickups and trades, not just after games." : `Updated after every finished week. Week ${s.curWeek} counts once its games are final.`} Click a team to highlight it.</p></div>${pills}</div>
+  return `<div class="vhead" style="margin-bottom:12px"><div><h3 style="margin:0">${{ c: "Chances to Win the Buckaroo Bowl", p: "Chances to Make the Playoffs", l: "Chances to Finish Last" }[key]}, ${byDay ? "Day by Day" : "Week by Week"}</h3><p>${s.done ? "How the race looked at every point of the season." : byDay ? "Updated every day with lineup moves, pickups and trades, not just after games." : `Updated after every finished week. ${s.curWeek > s.regWeeks ? `This round counts` : `Week ${s.curWeek} counts`} once its games are final.`} Click a team to highlight it.</p></div>${pills}</div>
   ${byDay ? `<div class="box oddswrap" data-y="${s.year}" data-key="${key}" data-span="day" style="padding:10px 8px 4px">${oddsDailyChart(s, key)}<div class="oddstip" hidden></div></div><p class="note">Each day's latest odds, updated with every lineup move, pickup and trade; ⇄ marks the day a trade went through (hover it for the details). Before ${new Date(Object.keys(s.oddsDaily.days).sort().find((d) => !s.oddsDaily.days[d].weekly) + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}, points are each week's final odds.</p>` : `<div class="box oddswrap" data-y="${s.year}" data-key="${key}" style="padding:10px 8px 4px">${oddsChart(s, key)}<div class="oddstip" hidden></div></div>`}
   <section style="margin-top:16px">${legend}</section>
   <section><h3>Biggest Swings in Title Odds</h3><div class="recs">

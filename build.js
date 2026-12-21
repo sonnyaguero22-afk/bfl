@@ -262,7 +262,7 @@ for (const year of years) {
 
   // Share of each NFL team's game still to play this week: 1 before kickoff, 0 when final
   // or on bye, in between by the game clock. Null when the saved scoreboard is for another week.
-  let nflClock = null, gamesOn = false, kicks;
+  let nflClock = null, nflGame = () => undefined, gamesOn = false, kicks;
   if (exists("nfl_scoreboard.json")) {
     const sb = load("nfl_scoreboard.json");
     if (sb.season && sb.season.year === +year && sb.week && sb.week.number === L.status.latestScoringPeriod) {
@@ -274,6 +274,7 @@ for (const year of years) {
         for (const c of ev.competitions[0].competitors) games[+c.team.id] = f;
       }
       nflClock = (proTeamId) => games[proTeamId] ?? 0;
+      nflGame = (proTeamId) => games[proTeamId]; // undefined on a bye
       gamesOn = (sb.events || []).some((ev) => ev.status && ev.status.type && ev.status.type.state === "in");
       kicks = [...new Set((sb.events || []).map((ev) => ev.date && new Date(ev.date).toISOString()).filter(Boolean))].sort(); // this NFL week's kickoff times, for when.js and news.js
     }
@@ -351,6 +352,13 @@ for (const year of years) {
       // Starters for the player-level sim (players.js), run once every season is loaded.
       // left: share of his NFL game still to play. Without a scoreboard, only a game that hasn't started can be simulated.
       // A two-week matchup has a Bounty Board for each NFL week (m.watchSp), picked before that week's first kickoff
+      // Where a two-week matchup stands: which NFL week of it is on, and whether that week's scoring is over (every starter's
+      // game final) or the next week hasn't kicked off, so the site and live posts can call the end of week 1 (Sonny, 2026 semifinals)
+      if (sps.length > 1) { const i = [...sps].sort((a, b) => a - b).indexOf(csp), pros = starters.map((e) => e.playerPoolEntry.player.proTeamId).filter((id) => nflGame(id) !== undefined);
+        m.leg = { at: i + 1, of: sps.length, sp: csp,
+          over: !!nflClock && pros.length > 0 && pros.every((id) => nflGame(id) === 0),
+          pre: i > 0 && (nflClock ? pros.every((id) => nflGame(id) === 1) : [m.h, m.a].every((id) => !((lineups[csp] || {})[id] || []).some((q) => q.slot !== "BN" && q.slot !== "IR" && q.pts))) };
+        m.leg.split = [...sps].sort((a, b) => a - b).filter((sp) => sp <= csp).map((sp) => [m.h, m.a].map((id) => r2(((lineups[sp] || {})[id] || []).filter((q) => q.slot !== "BN" && q.slot !== "IR").reduce((t, q) => t + (q.pts || 0), 0)))); }
       if (sps.length > 1) { m.watchSp = csp; m._spPre = (lineups[csp] || {})[m.h] && [m.h, m.a].every((id) => ((lineups[csp] || {})[id] || []).filter((q) => q.slot !== "BN" && q.slot !== "IR").every((q) => (q.g ? q.g === "pre" : !q.pts))); }
       if (nflClock || (m.hp === 0 && m.ap === 0)) { m._sp = csp; m._later = later; m._sides = [s.home, s.away].map((side) => bank(side.teamId, earlier, (side.rosterForCurrentScoringPeriod || { entries: [] }).entries
         .filter((e) => e.lineupSlotId !== 20 && e.lineupSlotId !== 21).map((e) => {
@@ -422,7 +430,7 @@ for (const year of years) {
   if (!done) console.log(`::notice::${year} injured on rosters: ${Object.entries(rosters).flatMap(([id, ps]) => ps.filter((p) => p.inj).map((p) => `${p.n} (team ${id}, ${p.inj}${p.injSeason ? ", out for the season" : ""}${p.injBack ? `, back ${p.injBack}` : ""}${p.injNote ? `: ${p.injNote}` : ""})`)).join("; ") || "none"}`);
 
   seasons.push({
-    year: +year, name: L.settings.name, done, curWeek: L.status.currentMatchupPeriod, regWeeks,
+    year: +year, name: L.settings.name, done, curWeek: L.status.currentMatchupPeriod, curSp: L.status.latestScoringPeriod, regWeeks,
     // Weekly points (actual, every week, on a roster or not) for traded players, from fetch.js
     tradedPts: (() => { if (!exists(`traded_${year}.json`)) return undefined; const out = {};
       for (const e of load(`traded_${year}.json`).players || []) { const p = e.player || {}, wk = {};

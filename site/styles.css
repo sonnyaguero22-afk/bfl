@@ -641,6 +641,7 @@ aside.infobox.box th, aside.infobox.box td { padding-top: 8px; padding-bottom: 8
 .hs b { font-size: 16px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hs small { color: rgba(255,255,255,.65); font-size: 12.5px; }
 .hstat { align-self: center; font-weight: 700; font-size: 15px; padding-top: 18px; white-space: nowrap; } .hstat .live { color: #ff6961; }
+.hleg { margin-top: 12px; text-align: center; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); }
 .hline { width: 100%; margin-top: 14px; font-size: 13px; color: #fff; } .hline th { color: rgba(255,255,255,.6); text-align: center; padding: 4px; border: 0; font-size: 12px; }
 .hline td { text-align: center; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.15); } .hline td:first-child { text-align: left; font-weight: 600; }
 .tstats { margin: 12px 0; padding: 14px 16px 6px; }

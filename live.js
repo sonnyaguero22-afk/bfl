@@ -86,6 +86,8 @@ const now = {
   emperors: (() => { try { return JSON.parse(require("./sitecode").run("JSON.stringify(emperors().map((e) => e.k))")); } catch { return null; } })(),
   // Each team's name and abbreviation, so a rename is news (it's then saved to history/names_<year>.json for the recap)
   names: Object.fromEntries(cur.teams.map((t) => [t.id, `${nameAt(t, W)}|${t.abbrev || ""}`])),
+  // Two-week matchups whose first week's scoring is over (build.js m.leg), so the end of week 1 is told once
+  legs: games.filter((m) => m.leg && m.win == null && ((m.leg.at === 1 && m.leg.over) || m.leg.pre)).map((m) => `${m.h}-${m.a}`),
   podds: Object.fromEntries(cur.teams.map((t) => { const o = cur.odds && cur.odds.t && cur.odds.t[t.id]; return [t.id, o ? Math.round(o.p[o.p.length - 1]) : null]; })),
   at: Date.now(),
 };
@@ -228,6 +230,16 @@ const sdHow = (m) => { const out = [];
 const sdNew = [];
 if (before && before.wk === W) for (const m of games) if (m.showdown && !(before.showdowns || []).includes(`${m.h}-${m.a}`)) {
   events.push(`SHOWDOWN: ${sdLine(m)}.${sdStakes(m)}${sdHow(m)}`); sdNew.push(`${m.h}-${m.a}`); }
+// The end of a two-week matchup's first week (the semifinals and the ladder, NFL weeks 15 and 16): where it stands, what
+// the team behind needs in the week left and Luffy's read on it, the storyline before the second week starts (Sonny, 2026:
+// Zoe done for the week and Kaushal 50 back with a week to play)
+if (before && before.wk === W) for (const m of games) { const k = `${m.h}-${m.a}`;
+  if (!now.legs.includes(k) || (before.legs || []).includes(k)) continue;
+  const st = stageOf(cur, m) || {}, done = m.leg.pre ? m.leg.at - 1 : m.leg.at, sps = SPS.slice(0, done), rest = SPS.slice(done), d = Math.round((m.hp - m.ap) * 100) / 100;
+  const lead = d > 0 ? m.h : d < 0 ? m.a : null, chase = lead === m.h ? m.a : m.h, split = (m.leg.split || []).slice(0, done);
+  const proj = (id) => { const p = id === m.h ? m.hproj : m.aproj, now_ = id === m.h ? m.hp : m.ap; return p != null ? Math.round((p - now_) * 10) / 10 : null; };
+  const pj = [m.h, m.a].map(proj), luffy = m.psim != null ? (lead ? (lead === m.h ? m.psim : 1 - m.psim) : m.psim) : null;
+  events.push(`END OF WEEK: ${st.name ? `${st.name} (${st.stakes}), ` : ""}a two-week matchup, and NFL week ${sps.join(" and ")} is over for both lineups: ${lead ? `${team(lead)} leads ${team(chase)} ${Math.max(m.hp, m.ap)} to ${Math.min(m.hp, m.ap)}` : `${team(m.h)} and ${team(m.a)} are tied at ${m.hp}`}${split.length ? ` (week ${sps.map((sp, i) => `${sp}: ${split[i] ? split[i].join(" to ") : "?"}`).join("; ")})` : ""}, with NFL week ${rest.join(" and ")} still to play. ${lead ? `${team(chase)} needs to outscore ${team(lead)} by more than ${Math.abs(d)} in week ${rest.join(" and ")} to come back` : "It's a one-week game now"}${pj.every((x) => x != null) ? `; projected for the week left: ${team(m.h)} ${pj[0]}, ${team(m.a)} ${pj[1]}` : ""}${luffy != null ? `; Luffy has ${team(lead || m.h)} at ${pct(luffy)} to win the matchup` : ""}. Nothing is decided yet: the matchup ends after week ${rest[rest.length - 1]} (${team(m.h)} vs ${team(m.a)})`); }
 // A Showdown's final says so
 for (let i = 0; i < events.length; i++) { const m = before && games.find((g) => /^(FINAL|CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL|LADDER FINAL)/.test(events[i]) && events[i].includes(`(${team(g.h)} vs ${team(g.a)})`) && (before.showdowns || []).includes(`${g.h}-${g.a}`));
   if (m) events[i] += "; it came down to a Showdown, one NFL game deciding it"; }
@@ -272,7 +284,7 @@ if (before && before.rinj) {
   }
 }
 // Most important first, and at most 10 per update: finals, lead changes, touchdowns, injuries, swings, the Bounty Board's Gear 5s and Seastoneds, the biggest plays, turnovers, then moves
-const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "SHOWDOWN", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "SCRATCHED", "BIG PLAY", "TURNOVER", "ODDS", "NAME CHANGE", "MOVE"];
+const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "END OF WEEK", "SHOWDOWN", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "SCRATCHED", "BIG PLAY", "TURNOVER", "ODDS", "NAME CHANGE", "MOVE"];
 const gain = (e) => +((e.match(/\+([\d.]+)/) || [])[1] || 0);
 events.sort((a, b) => ORDER.findIndex((k) => a.startsWith(k)) - ORDER.findIndex((k) => b.startsWith(k)) || gain(b) - gain(a)).splice(10);
 // Between games the timeline doesn't go quiet: once a day on a day without NFL games, at an hour picked by the date
@@ -311,13 +323,13 @@ if (cameo) { const hs = new Set(Object.values(NAMESAKES).map((x) => x.handle));
 let straw = null;
 { const hs = new Set(STRAWHATS.map((x) => x.handle)), mine = feed.social.filter((p) => hs.has(p.handle)), last = mine[mine.length - 1];
   const day = [...todayET].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 11);
-  if (!cameo && !mine.some((p) => etDay(p.at) === todayET) && Math.random() < (CHAT ? 0.5 : 0.08) && !events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL)/.test(e))) {
+  if (!cameo && !mine.some((p) => etDay(p.at) === todayET) && Math.random() < (CHAT ? 0.5 : 0.08) && !events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL|END OF WEEK)/.test(e))) {
     let i = day % STRAWHATS.length; if (last && STRAWHATS[i].handle === last.handle) i = (i + 1) % STRAWHATS.length;
     const sh = STRAWHATS[i], race = sh.award ? (awardRaces(cur.year)[sh.award] || []) : [];
     straw = { ...sh, ad: (day >> 3) % 2 === 0, race }; console.log(`Straw Hat drop-in: ${sh.name} (${straw.ad ? "ad read" : "analysis"})`); } }
 const strawAsk = prompts.strawAsk({ straw });
 // A champion, a team knocked out, last place decided or a team's new name is posted whatever the caps say: it happens once and can't wait
-const decided = events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL|NAME CHANGE)/.test(e));
+const decided = events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL|END OF WEEK|NAME CHANGE)/.test(e));
 if (!decided && feed.batches.filter((b) => new Date(b).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= MAX_BATCHES_PER_DAY) skip("Daily cap on live posts reached; skipping.");
 if (!decided && feed.batches.filter((b) => Date.now() - new Date(b).getTime() < 3600e3).length >= MAX_BATCHES_PER_HOUR) skip("Hourly cap on live posts reached; skipping.");
 if (!process.env.ANTHROPIC_API_KEY || !LORE) skip("No API key or lore; skipping live posts.");
