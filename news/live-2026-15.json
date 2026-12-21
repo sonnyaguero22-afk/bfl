@@ -2171,6 +2171,68 @@
    "team": "",
    "about": "game",
    "at": "2026-12-21T02:15:58.746Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Gibbs walks it in and Philly takes the lead back, 111.28 to 105.2. Jefferson is still playing too. I'm sitting on my hands and not touching the remote.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-21T03:22:10.900Z"
+  },
+  {
+   "author": "Sanji",
+   "handle": "@SanjiKicks",
+   "text": "Gibbs at 26.6 is a proper main course: crisp on the outside, tender in the red zone. Alan finally has a dish worth serving, and I hate that I'm saying it. McCaffrey is the chef's special, but this one is plating beautifully.",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "qt": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Gibbs walks it in and Philly takes the lead back, 111.28 to 105.2. Jefferson is still playing too. I'm sitting on my hands and not touching the remote."
+   },
+   "about": "game",
+   "at": "2026-12-21T03:23:10.900Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Jefferson catches a touchdown and the lead is Alan's again. Gibbs and Jefferson both cooking in the same hour is a crime. Sonny only has Reichard left, so we need a miracle.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-21T03:26:10.900Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "St. Brown is out with 4.9 and Kai is already down. Brucie still has Walker and Kelce coming. Of course the ribs go in the semifinal. Somebody find me a lucky charm.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-21T03:29:10.900Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Dawgs fans checking the injury report like it owes them money. We have Walker and Kelce left and a 79% chance. Breathe, Kennel.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "St. Brown is out with 4.9 and Kai is already down. Brucie still has Walker and Kelce coming. Of course the ribs go in the semifinal. Somebody find me a lucky charm."
+   },
+   "about": "game",
+   "at": "2026-12-21T03:30:10.900Z"
   }
  ],
  "batches": [
@@ -2214,7 +2276,8 @@
   "2026-12-20T23:22:27.771Z",
   "2026-12-21T01:13:54.364Z",
   "2026-12-21T01:27:28.243Z",
-  "2026-12-21T02:18:58.746Z"
+  "2026-12-21T02:18:58.746Z",
+  "2026-12-21T03:31:10.900Z"
  ],
  "usage": [
   {
@@ -2543,6 +2606,14 @@
    "input": 4,
    "output": 547,
    "cache_write": 13930,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-21T03:31:10.900Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 759,
+   "cache_write": 14556,
    "cache_read": 0
   }
  ],
