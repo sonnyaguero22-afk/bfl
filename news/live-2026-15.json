@@ -2029,6 +2029,56 @@
    "team": "Dawgs",
    "about": "game",
    "at": "2026-12-20T23:20:27.771Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "Halftime in the Habibsters vs Ghostu-Spider SZN consolation matchup: Ghostu-Spider SZN leads 125.2 to 71.66. Habibsters need to outscore them by more than 53.54 in NFL week 16 to come back. Nothing is decided yet.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T01:12:54.364Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast for the second leg: Habibsters projected at 114.4, Ghostu-Spider SZN at 111.7. Even if the projections hold, Habibsters only make up about three points of a 53-point gap. Luffy has Zoe at 95%, and I see no reason to argue with him.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T01:10:54.364Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Fifty-three points. Lamb gave us 3.1 and London gave us a zero. We need a miracle and a Tampa defense that scores like a quarterback. I'm not going anywhere, though.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T01:07:54.364Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "We are not allowed to say anything about next week. Z² has 125.2 in the bank and I'm knocking on every piece of wood I own. Not a word about the Bum Bowl.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T01:04:54.364Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Habib Hive said they wanted a victory lap. The first leg ended at 71.66 and it's 53 points to climb. Enjoy the view from the bottom, folks.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T01:01:54.364Z"
   }
  ],
  "batches": [
@@ -2069,7 +2119,8 @@
   "2026-12-20T20:42:28.015Z",
   "2026-12-20T22:01:08.078Z",
   "2026-12-20T22:21:34.074Z",
-  "2026-12-20T23:22:27.771Z"
+  "2026-12-20T23:22:27.771Z",
+  "2026-12-21T01:13:54.364Z"
  ],
  "usage": [
   {
@@ -2374,6 +2425,14 @@
    "input": 4,
    "output": 608,
    "cache_write": 13932,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-21T01:13:54.364Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 764,
+   "cache_write": 14375,
    "cache_read": 0
   }
  ],
