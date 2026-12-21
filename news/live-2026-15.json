@@ -2233,6 +2233,46 @@
    },
    "about": "game",
    "at": "2026-12-21T03:30:10.900Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Lions D/ST takes one back for a touchdown and Jordan is at 101.48. Still 20 down to Randy with Aaron Jones left, but I'll take a respectable loss over the alternative.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T03:27:25.608Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Lions D/ST scoring for JMoney is annoying, but Randy has 121.84 and only the Chiefs D/ST left. Consolation week and I'm sweating anyway. Nothing is safe.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T03:30:25.608Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Lions touchdown trims the gap, but The Terrorists still hold 87% with a 20-point cushion and the Chiefs D/ST to come. Jordan needs the sky to clear quickly.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T03:33:25.608Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Somebody explain to me why I'm cheering for the Lions defense on a Sunday night. It does nothing for Kai, and I still care about every point in this building.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T03:37:25.608Z"
   }
  ],
  "batches": [
@@ -2277,7 +2317,8 @@
   "2026-12-21T01:13:54.364Z",
   "2026-12-21T01:27:28.243Z",
   "2026-12-21T02:18:58.746Z",
-  "2026-12-21T03:31:10.900Z"
+  "2026-12-21T03:31:10.900Z",
+  "2026-12-21T03:40:25.608Z"
  ],
  "usage": [
   {
@@ -2614,6 +2655,14 @@
    "input": 4,
    "output": 759,
    "cache_write": 14556,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-21T03:40:25.608Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 578,
+   "cache_write": 13978,
    "cache_read": 0
   }
  ],
