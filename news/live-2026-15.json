@@ -2273,6 +2273,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-21T03:37:25.608Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "HALFWAY IN THE SEMIFINAL: Team Pillbert 115.18, The Horse is Hea 106.2. Sonny needs to outscore Alan by more than 8.98 in week 16 to get to Buckaroo Bowl IV. Nothing is decided.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T04:17:31.641Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast for week 16: Team Pillbert projected at 141.8, The Horse is Hea at 122.7. Luffy has Alan at 68%. A nine-point gap is a passing shower, but the projections say Sonny needs a clear sky.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T04:15:31.641Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Up nine and I'm not allowed to say anything. Not a word. I'm going to sit here and think about nothing at all until next Sunday.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-21T04:13:31.641Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Nine points is nothing. Sonny just needs one week where nobody on Alan's roster shows up. That's all. Totally normal request.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Up nine and I'm not allowed to say anything. Not a word. I'm going to sit here and think about nothing at all until next Sunday."
+   },
+   "about": "game",
+   "at": "2026-12-21T04:14:31.641Z"
   }
  ],
  "batches": [
@@ -2318,7 +2364,8 @@
   "2026-12-21T01:27:28.243Z",
   "2026-12-21T02:18:58.746Z",
   "2026-12-21T03:31:10.900Z",
-  "2026-12-21T03:40:25.608Z"
+  "2026-12-21T03:40:25.608Z",
+  "2026-12-21T04:18:31.641Z"
  ],
  "usage": [
   {
@@ -2663,6 +2710,14 @@
    "input": 4,
    "output": 578,
    "cache_write": 13978,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-21T04:18:31.641Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 597,
+   "cache_write": 14470,
    "cache_read": 0
   }
  ],
