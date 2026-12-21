@@ -2319,6 +2319,52 @@
    },
    "about": "game",
    "at": "2026-12-21T04:14:31.641Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "St. Brown going from out to questionable with a December 28 target date is great news for a team that's already down four to Brucie's Walker and Kelce. He's done for this round, so this is all about whether he's back for the Bowl. Kai has to get there first.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-21T04:49:40.125Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Questionable for a game that doesn't matter anymore. Cute. Brucie has Walker and Kelce left and Kai needs both of them to disappear.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawgs Den",
+    "handle": "@DawgsDenBFL",
+    "kind": "fan",
+    "text": "St. Brown going from out to questionable with a December 28 target date is great news for a team that's already down four to Brucie's Walker and Kelce. He's done for this round, so this is all about whether he's back for the Bowl. Kai has to get there first."
+   },
+   "about": "game",
+   "at": "2026-12-21T04:52:40.125Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Amon-Ra St. Brown has been upgraded to questionable, and we're looking at a return around December 28. Dawgs fans, keep the faith.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-21T04:55:40.125Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "St. Brown's ribs are clearing, but his 4.9 is already in the books. Dawgs sit at 107.1 against 110.94 with Walker and Kelce still to play, and Luffy has Brucie at 81%. A late-December return only helps if Mekhi survives the week.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-21T04:59:40.125Z"
   }
  ],
  "batches": [
@@ -2365,7 +2411,8 @@
   "2026-12-21T02:18:58.746Z",
   "2026-12-21T03:31:10.900Z",
   "2026-12-21T03:40:25.608Z",
-  "2026-12-21T04:18:31.641Z"
+  "2026-12-21T04:18:31.641Z",
+  "2026-12-21T05:02:40.125Z"
  ],
  "usage": [
   {
@@ -2718,6 +2765,14 @@
    "input": 4,
    "output": 597,
    "cache_write": 14470,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-21T05:02:40.125Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 606,
+   "cache_write": 13942,
    "cache_read": 0
   }
  ],
