@@ -2467,6 +2467,46 @@
    },
    "about": "game",
    "at": "2026-12-22T01:41:28.446Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "END OF WEEK 15 in the semifinals: No Banner only HULK leads Dawgs 143.94 to 107.1. Dawgs need to outscore Brucie by more than 36.84 in week 16. Luffy has HULK at 85%.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T04:37:33.767Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Both lineups project almost level for week 16, 126.5 for Brucie and 126.1 for Kai. That is the trouble. Kai does not need a tie in the weather, he needs a 37-point storm, and Luffy gives that 15%.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T04:36:33.767Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "37 up with one week left. I'm not saying anything. I'm just going to sit very quietly and keep every lineup setting exactly as it is.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T04:34:33.767Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Down 19.26 to Randy with a week left. Jordan needs the Lions D/ST to do that again, and the Chiefs D/ST will not be sitting there watching.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T04:32:33.767Z"
   }
  ],
  "batches": [
@@ -2516,7 +2556,8 @@
   "2026-12-21T04:18:31.641Z",
   "2026-12-21T05:02:40.125Z",
   "2026-12-22T01:17:56.477Z",
-  "2026-12-22T01:41:28.446Z"
+  "2026-12-22T01:41:28.446Z",
+  "2026-12-22T04:38:33.767Z"
  ],
  "usage": [
   {
@@ -2893,6 +2934,14 @@
    "input": 4,
    "output": 746,
    "cache_write": 14217,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-22T04:38:33.767Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 578,
+   "cache_write": 14680,
    "cache_read": 0
   }
  ],
