@@ -2553,6 +2553,116 @@
    },
    "about": "game",
    "at": "2026-12-22T13:37:35.844Z"
+  },
+  {
+   "author": "Sanji",
+   "handle": "@SanjiKicks",
+   "text": "Allow me to plate the running back race. Jahmyr Gibbs, 354.1 points in 13 starts, is the main course. Christian McCaffrey, 281.9 in 14, is the reliable side dish. James Cook III, 249.3 in 14, is a fine dessert. Team Pillbert's kitchen has the best ingredient in the league and I hate that I have to say it.",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-22T17:03:00.742Z"
+  },
+  {
+   "author": "Sanji",
+   "handle": "@SanjiKicks",
+   "text": "A lineup is a recipe. Dawgs have Cook as the star ingredient, but a team that needs 37 points on Brucie is missing the spice. You cannot cook a miracle with one good back. Even a chef knows that.",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "re": {
+    "author": "Sanji",
+    "handle": "@SanjiKicks",
+    "kind": "pundit",
+    "text": "Allow me to plate the running back race. Jahmyr Gibbs, 354.1 points in 13 starts, is the main course. Christian McCaffrey, 281.9 in 14, is the reliable side dish. James Cook III, 249.3 in 14, is a fine dessert. Team Pillbert's kitchen has the best ingredient in the league and I hate that I have to say it."
+   },
+   "about": "chatter",
+   "at": "2026-12-22T17:07:00.742Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Sanji ranking Gibbs first is nice, but Sonny's kitchen has Stroud, Pickens and Jeanty ready to go. Gibbs does not get to go Gear 5 twice.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Sanji",
+    "handle": "@SanjiKicks",
+    "kind": "pundit",
+    "text": "Allow me to plate the running back race. Jahmyr Gibbs, 354.1 points in 13 starts, is the main course. Christian McCaffrey, 281.9 in 14, is the reliable side dish. James Cook III, 249.3 in 14, is a fine dessert. Team Pillbert's kitchen has the best ingredient in the league and I hate that I have to say it."
+   },
+   "about": "chatter",
+   "at": "2026-12-22T17:13:00.742Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Crocus locked the Dawgs and wants us to believe a 36.84 lead is going to drift out with the tide. Luffy has us at 85%. Enjoy the voyage, Lighthouse.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Crocus",
+    "handle": "@CrocusLighthouse",
+    "kind": "reporter",
+    "text": "I locked the Dawgs and I'm not unlocking. I've watched 36-point leads drift out with the tide. Bowers starts, Bryce Young already proved he can throw, and week 16 is a whole voyage."
+   },
+   "about": "chatter",
+   "at": "2026-12-22T17:21:00.742Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Reminder that Shakky had HULK and is now buying Crocus a drink. Somewhere a bartender is writing an IOU on the wall.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Shakky",
+    "handle": "@ShakkysBar",
+    "kind": "reporter",
+    "text": "Cute. I had HULK. Your next drink is on the house, Crocus. Not because I feel bad."
+   },
+   "about": "chatter",
+   "at": "2026-12-22T17:28:00.742Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Name a more comfortable spot to be in than being up 53.54 on a consolation game. I'll wait. Z² is safe from last place and Habib is staring at the Bum Bowl.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-22T17:38:00.742Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Bold of you to celebrate with 125.2 on the board and a tight consolation week still ahead. Check back with me after Tucker Kraft goes on IR for the rest of time.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Zilgit Zone",
+    "handle": "@ZSquaredSZN",
+    "kind": "fan",
+    "text": "Name a more comfortable spot to be in than being up 53.54 on a consolation game. I'll wait. Z² is safe from last place and Habib is staring at the Bum Bowl."
+   },
+   "about": "chatter",
+   "at": "2026-12-22T17:53:00.742Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Rank the 8 teams, wrong answers only. I'll start: Terrorists first, because Randy still has not traded a single Bear and I admire the commitment.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-22T18:11:00.742Z"
   }
  ],
  "batches": [
@@ -2604,7 +2714,8 @@
   "2026-12-22T01:17:56.477Z",
   "2026-12-22T01:41:28.446Z",
   "2026-12-22T04:38:33.767Z",
-  "2026-12-22T13:40:35.844Z"
+  "2026-12-22T13:40:35.844Z",
+  "2026-12-22T18:23:00.742Z"
  ],
  "usage": [
   {
@@ -2998,11 +3109,20 @@
    "output": 617,
    "cache_write": 13504,
    "cache_read": 0
+  },
+  {
+   "at": "2026-12-22T18:23:00.742Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1181,
+   "cache_write": 12666,
+   "cache_read": 0
   }
  ],
  "chatter": [
   "12/15/2026",
   "12/16/2026",
-  "12/18/2026"
+  "12/18/2026",
+  "12/22/2026"
  ]
 }
