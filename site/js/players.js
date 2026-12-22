@@ -129,7 +129,7 @@ function leadersView() {
   let rows = leaderRows(s).filter((r) => !pos || r.p.pos === pos).filter((r) => sk !== "per" || r.n >= 3);
   rows.sort((a, b) => b[sk] - a[sk] || b.ptsS - a.ptsS);
   const all = rows.length, shown = state.lall || pos ? rows : rows.slice(0, 100);
-  const wk = Math.max(0, ...s.played.filter((m) => m.wk <= s.regWeeks).map((m) => m.wk));
+  const wk = lastCounted(s);
   const bar = (key, list, cur) => `<div class="weekbar lbar">${list.map(([v, l]) => `<button data-${key}="${v}" aria-current="${v === cur}">${l}</button>`).join("")}</div>`;
   const c = (k, v) => `<td class="n st${k === sk ? " on" : ""}">${v}</td>`;
   const body = shown.map((r, i) => `<tr><td class="n muted">${i + 1}</td><td><span class="lwho">${pWho(r.p)}${r.aw.map(([k, e]) => `<button class="lmark" data-go="aw-${k}" title="${esc(awInfo(k).nm)}${s.done ? "" : " (leading)"}">${e}</button>`).join("")}</span></td>
@@ -139,7 +139,7 @@ function leadersView() {
   ${bar("lpos", [["", "All"], ...["QB", "RB", "WR", "TE", "K", "D/ST"].map((x) => [x, x])], pos)}
   <div class="filters"><select id="lsort" aria-label="Sort by">${Object.entries(LSORT).map(([k, [l]]) => `<option value="${k}"${k === sk ? " selected" : ""}>Sort: ${l}</option>`).join("")}</select></div>
   <div class="box scroll"><table class="compact ltable"><thead><tr><th class="n">#</th><th>Player</th><th>Team</th><th class="n">Starts</th>${Object.entries(LSORT).map(([k, [, h]]) => `<th class="n st${k === sk ? " on" : ""}">${h}</th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="9" class="muted">Nobody yet.</td></tr>`}</tbody></table></div>
-  <p class="note">${all} player${all === 1 ? "" : "s"}${shown.length < all ? `, showing the top ${shown.length}. <button class="mlink" data-lall="1">Show all</button>` : ""}. Points count only finished games, playoffs and consolation games included, the same weeks as the awards; the team is where he scored the most. ${sk === "per" ? "Per start needs at least 3 starts. " : ""}An award emoji marks ${s.done ? "a winner" : "the current leader"}; tap it for the award.</p>`;
+  <p class="note">${all} player${all === 1 ? "" : "s"}${shown.length < all ? `, showing the top ${shown.length}. <button class="mlink" data-lall="1">Show all</button>` : ""}. Points count only finished weeks, playoffs and consolation games included, the same weeks as the awards; the team is where he scored the most. ${sk === "per" ? "Per start needs at least 3 starts. " : ""}An award emoji marks ${s.done ? "a winner" : "the current leader"}; tap it for the award.</p>`;
 }
 function playersView() {
   const by = (f, n = 5) => [...PL].sort((a, b) => f(b) - f(a)).slice(0, n);
@@ -340,9 +340,10 @@ function seasonNotes(s) {
   // A past season's records were records then, not necessarily now (2023 and 2024 marks kept changing): "at the time"
   const then = y < lastYear ? " at the time" : "";
   const lastWk = Math.max(0, ...s.matchups.filter((m) => m.win !== null && !m.live).map((m) => m.wk));
+  const lastNfl = Math.max(lastWk, lastCounted(s)); // player notes go by NFL week, team notes by matchup
   // A player note is a verb phrase (vp), so his own page can say "He ..." and join several into one sentence; html is the
   // standalone sentence (season page fallback, stories)
-  const add = (o) => { const html = o.html || `${pn(o.p.n)} ${o.vp}.`; out.push({ ...o, html, text: plain(html), fresh: o.wk === lastWk, reach: !!o.reach && !s.done }); };
+  const add = (o) => { const html = o.html || `${pn(o.p.n)} ${o.vp}.`; out.push({ ...o, html, text: plain(html), fresh: o.wk === lastWk || o.wk === lastNfl, reach: !!o.reach && !s.done }); };
   const fin = (p, yy) => p.weeks.filter((w) => w.y === yy && w.start && w.fin).sort((a, b) => a.wk - b.wk);
   const tm = (id, wk) => esc(nameAt(s.byId[id], wk));
   const first = (k) => esc(D.managers[k] ? D.managers[k].first : k);
@@ -367,7 +368,7 @@ function seasonNotes(s) {
       if (n >= 2 && !tie) add({ k: key, lead: true, wk: Math.max(...wks), reach: true, rank: n + (rec && n >= rec.n ? 3 : 0), [key === "karoo" ? "p" : "mgr"]: k,
         ...(key === "karoo" ? {} : { html: `${link(k)} ${past} ${label} with ${count(n)} weeks${firstSeason ? "" : rec && rec.y === y && rec.k === k && n === rec.n ? `, the most in any season${then}` : rec && rec.y !== y && n >= rec.n - 1 ? `, ${n >= rec.n ? "tying" : "one short of"} the record of ${rec.n}` : ""}.` }),
         vp: `${past} ${label} with ${count(n)} weeks${firstSeason ? "" : rec && rec.y === y && rec.k === k && n === rec.n ? `, the most in any season${then}` : rec && rec.y !== y && n >= rec.n - 1 ? `, ${n >= rec.n ? "tying" : "one short of"} the record of ${rec.n}` : ""}` }); }
-    for (const [k, wks] of by) for (const r of runsWk(wks)) if (r.length >= 2) add({ k: key, wk: r[r.length - 1], reach: r[r.length - 1] === lastWk, rank: r.length + 1, [key === "karoo" ? "p" : "mgr"]: k,
+    for (const [k, wks] of by) for (const r of runsWk(wks)) if (r.length >= 2) add({ k: key, wk: r[r.length - 1], reach: r[r.length - 1] === (key === "karoo" ? lastNfl : lastWk), rank: r.length + 1, [key === "karoo" ? "p" : "mgr"]: k,
       ...(key === "karoo" ? {} : { html: `${link(k)} won ${label} ${r.length === 2 ? "back to back" : `${count(r.length)} weeks running`} (weeks ${r[0]}–${r[r.length - 1]}).` }),
       vp: `won ${label} ${r.length === 2 ? "back to back" : `${count(r.length)} weeks running`} (weeks ${r[0]}–${r[r.length - 1]})` }); };
   awardRuns("karoo", `<button class="mlink" data-go="aw-karoo">Karoo's Player of the Week</button>`, karooWeeks(s), (x) => x.p, (q) => pn(q.n));
@@ -556,7 +557,7 @@ function wtPlayerStats(p) {
 function wtPlayerPost(p) {
   const rows = p.weeks.filter((w) => w.fin && isPost(w)).sort((a, b) => a.y - b.y || a.wk - b.wk).map((w) => { const s = S[w.y], mp = s.sp2mp[w.wk] ?? w.wk, m = s.matchups.find((x) => x.wk === mp && (x.h === w.t.id || x.a === w.t.id));
     if (!m || !m.a) return ""; const st = playoffStage(s, m) || { name: "Postseason" }, o = s.byId[m.h === w.t.id ? m.a : m.h], won = m.win === w.t.id;
-    const res = won ? "W" : m.win === 0 ? "T" : "L", mine = m.h === w.t.id;
+    const res = m.win === null ? "" : won ? "W" : m.win === 0 ? "T" : "L", mine = m.h === w.t.id;
     return `<tr class="${st.kind === "bowl" && won ? "G" : ""}"><td>${go_(`${w.y}`, w.y)}</td>`
       + `<td>${st.kind === "bowl" || st.kind === "bum" ? gameLink(st.kind, w.y, st.name) : esc(st.name)}${s.spans(mp).length > 1 ? ` <small class="muted">wk ${w.wk}</small>` : ""}</td>`
       + `<td>${badge(w.t, 1)}${esc(nameAt(w.t, mp))}</td><td>${badge(o, 1)}${esc(nameAt(o, mp))}</td><td class="c">${esc(w.slot)}</td><td class="n ${w.start ? "" : "lo"}">${f1(w.pts)}</td>`

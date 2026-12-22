@@ -81,6 +81,9 @@ const slug = (n) => String(n).toLowerCase().replace(/[.']/g, "").replace(/\s+(jr
 const sameName = (a, b) => slug(a) === slug(b);
 const P = {};
 const player = (n, pos, pro) => { const k = slug(n); const p = P[k] || (P[k] = { k, n, names: [], pos: "", pro: "", weeks: [], ev: [] }); p.n = n; if (!p.names.includes(n)) p.names.push(n); if (pos) p.pos = pos; if (pro) p.pro = pro; return p; };
+// A player's week counts once his matchup is final; in a two-week matchup each NFL week counts as soon as that week is over,
+// not when the matchup is (Sonny saw the awards stuck for the whole semifinal round)
+const weekOver = (m, sp) => m.win !== null || !!(m.leg && (sp < m.leg.sp || (sp === m.leg.sp && m.leg.over)));
 for (const s of D.seasons) {
   for (const wk in s.lineups) {
     const mp = s.sp2mp[wk] ?? +wk;
@@ -89,7 +92,7 @@ for (const s of D.seasons) {
       const gm = s.matchups.find((m) => m.wk === mp && (m.h === +id || m.a === +id) && (m.win !== null || m.live));
       if (!gm) continue;
       const t = s.byId[id];
-      for (const e of s.lineups[wk][id]) player(e.n, e.pos, e.pro).weeks.push({ y: s.year, wk: +wk, t, mgr: mgrAt(t, mp), slot: e.slot, pts: e.pts, proj: e.proj, fin: gm.win !== null, start: e.slot !== "BN" && e.slot !== "IR" });
+      for (const e of s.lineups[wk][id]) player(e.n, e.pos, e.pro).weeks.push({ y: s.year, wk: +wk, t, mgr: mgrAt(t, mp), slot: e.slot, pts: e.pts, proj: e.proj, fin: weekOver(gm, +wk), start: e.slot !== "BN" && e.slot !== "IR" });
     }
   }
   for (const d of s.draft) { const t = s.byId[d.tm]; player(d.n, d.pos, d.pro).ev.push({ y: s.year, wk: 0, o: d.pk, rd: d.rd, rp: d.rp, type: "draft", t, mgr: mgrAt(t, 1), lab: "Draft", txt: `Drafted in round ${d.rd}, pick ${d.pk}${d.keeper ? " (keeper)" : ""}` }); }
@@ -105,6 +108,8 @@ for (const s of D.seasons) {
 }
 const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
 const PL = Object.values(P);
+// The newest NFL week with player points that count (awards, League Leaders)
+const lastCounted = (s) => Math.max(0, ...PL.flatMap((p) => p.weeks.filter((w) => w.y === s.year && w.fin).map((w) => w.wk)));
 for (const p of PL) {
   p.ev.sort((a, b) => a.y - b.y || a.wk - b.wk || a.o - b.o);
   const st = p.weeks.filter((w) => w.start), bn = p.weeks.filter((w) => w.slot === "BN");
