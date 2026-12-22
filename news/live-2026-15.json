@@ -2365,6 +2365,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-21T04:59:40.125Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Chiefs D/ST scores big for The Terrorists in the consolation game. Randy is at 131.84 against Jordan's 108.58, and the Chiefs D/ST has yet to play.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T01:11:56.477Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Chiefs defense gets ten points before it even plays and we're 23 down with Lions D/ST already in the books. The sky has been overcast all night.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-22T01:13:56.477Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Ten points off the Chiefs D/ST and Randy hasn't even used it yet. Fine, I'll say it: this is the happiest I've ever been about a team that won't trade anybody.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-22T01:14:56.477Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Don't celebrate yet. We still have a defense of our own, and a bad Sunday is how every last-place story starts. Check the ladder before you gloat.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Counting or not Counting GV",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Ten points off the Chiefs D/ST and Randy hasn't even used it yet. Fine, I'll say it: this is the happiest I've ever been about a team that won't trade anybody."
+   },
+   "about": "game",
+   "at": "2026-12-22T01:16:56.477Z"
   }
  ],
  "batches": [
@@ -2412,7 +2458,8 @@
   "2026-12-21T03:31:10.900Z",
   "2026-12-21T03:40:25.608Z",
   "2026-12-21T04:18:31.641Z",
-  "2026-12-21T05:02:40.125Z"
+  "2026-12-21T05:02:40.125Z",
+  "2026-12-22T01:17:56.477Z"
  ],
  "usage": [
   {
@@ -2773,6 +2820,14 @@
    "input": 4,
    "output": 606,
    "cache_write": 13942,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-22T01:17:56.477Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 573,
+   "cache_write": 13911,
    "cache_read": 0
   }
  ],
