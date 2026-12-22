@@ -187,7 +187,7 @@ function home() {
   if (o && oi > 0) {
     const ms = s.teams.map((t) => ({ t, d: delta(t.id) })).sort((a, b) => b.d - a.d);
     const mv = (x) => `<li><span>${badge(x.t, 1)} ${esc(x.t.name)}<small class="ctx sub">${oddsReason(s, x.t.id, o.weeks[oi]) || ""}</small></span><span class="num ${x.d > 0 ? "w" : "l"}">${x.d > 0 ? "+" : "−"}${Math.round(Math.abs(x.d))}</span></li>`;
-    movers = `<div class="box rec"><div class="k">Title Odds Movers <span class="muted" style="font-weight:500">· after week ${o.weeks[oi]}</span></div><ol class="swing">${ms.slice(0, 2).filter((x) => x.d > 0.5).map(mv).join("")}${ms.slice(-2).reverse().filter((x) => x.d < -0.5).map(mv).join("")}</ol><button class="morebtn" data-go="odds">See All Odds</button></div>`;
+    movers = `<div class="box rec"><div class="k">Title Odds Movers <span class="muted" style="font-weight:500">· ${s.done ? "after the playoffs" : o.weeks[oi] > s.regWeeks ? `through ${wkLabel(s, o.weeks[oi]).replace("Wk", "week")}` : `after week ${o.weeks[oi]}`}</span></div><ol class="swing">${ms.slice(0, 2).filter((x) => x.d > 0.5).map(mv).join("")}${ms.slice(-2).reverse().filter((x) => x.d < -0.5).map(mv).join("")}</ol><button class="morebtn" data-go="odds">See All Odds</button></div>`;
   }
 
   // Latest moves

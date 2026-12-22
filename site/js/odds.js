@@ -143,7 +143,7 @@ function oddsView() {
   const ys = years.filter((y) => S[y] && S[y].odds).reverse();
   const y = ys.includes(+state.oddsYear) ? +state.oddsYear : ys[0];
   state.oddsYear = y;
-  return `<div class="vhead"><div><div class="eyebrow">Buckaroo Bowl ${roman(y - D.firstYear + 1)}</div><h2>Odds</h2><p>${S[y].done ? `How the ${y} race unfolded.` : `The ${y} race, updated after every finished week.`}</p></div>
+  return `<div class="vhead"><div><div class="eyebrow">Buckaroo Bowl ${roman(y - D.firstYear + 1)}</div><h2>Odds</h2><p>${S[y].done ? `How the ${y} race unfolded.` : S[y].curWeek > S[y].regWeeks ? `The ${y} race, live through the playoffs.` : `The ${y} race, updated after every finished week.`}</p></div>
     <div class="weekbar" style="margin:0">${ys.map((yy) => `<button data-oddsyear="${yy}" aria-current="${yy === y}">${yy}</button>`).join("")}</div></div>${pictureHtml(S[y])}${stretchHtml(S[y])}${luffyCard(S[y])}${oddsTab(S[y])}`;
 }
 

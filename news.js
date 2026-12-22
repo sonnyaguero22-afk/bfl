@@ -36,7 +36,12 @@ const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - 
 const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
 const done = (m) => m.win !== null && !m.live;
 const STATUS = { bye: "on bye", out: "did not play (injured, inactive or out)" };
-const spans = (s, wk) => ((s.periods || {})[wk] || [wk]).map(Number);
+// (ESPN lists a two-week matchup's weeks in any order: 2026's semifinals came as 16, 15, which left the week 15 preview
+// without lineups)
+const spans = (s, wk) => ((s.periods || {})[wk] || [wk]).map(Number).sort((a, b) => a - b);
+// The NFL week a matchup's stories are about: the one on now in a two-week matchup under way (build.js m.leg), else its first
+const legOf = (s, W) => (s.matchups.find((m) => m.wk === W && m.a && m.live && m.leg) || {}).leg;
+const nowSp = (s, W) => (legOf(s, W) || {}).sp || spans(s, W)[0];
 
 // ---------- Facts for each kind of story ----------
 function recordsThrough(s, W) {
@@ -115,15 +120,15 @@ function h2hBefore(a, b, year, wk) {
   return { record: `${mgr(a)} ${w}-${l} ${mgr(b)}`, last_meeting: last };
 }
 const pct = (p) => (p == null ? null : `${Math.round(p * 100)}%`);
-// Starters by team for a week's first scoring period, as names
-const startersAt = (s, W) => Object.fromEntries(Object.entries(s.lineups[spans(s, W)[0]] || {}).map(([id, ps]) => [id, ps.filter((p) => p.slot !== "BN" && p.slot !== "IR").map((p) => p.n)]));
+// Starters by team for the NFL week being played (nowSp), as names
+const startersAt = (s, W) => Object.fromEntries(Object.entries(s.lineups[nowSp(s, W)] || {}).map(([id, ps]) => [id, ps.filter((p) => p.slot !== "BN" && p.slot !== "IR").map((p) => p.n)]));
 // Revenge games (a starter facing a manager he played for before) pile up as the league ages, so the preview gets
 // at most the week's best one, and only a fresh one: he left that manager this season or last, after a real stint
 // (3+ weeks; this season, any), or a long one (a full season's worth) that ended within three years
 function revengeGames(s, W) {
   const out = [];
   for (const m of s.matchups.filter((x) => x.wk === W && x.a)) for (const [id, opp] of [[m.h, m.a], [m.a, m.h]]) { const ok = mgrAt(s.byId[opp], W);
-    for (const p of ((s.lineups[spans(s, W)[0]] || {})[id] || []).filter((q) => q.slot !== "BN" && q.slot !== "IR" && q.pos !== "K" && q.pos !== "D/ST" && (q.proj || 0) >= 8)) {
+    for (const p of ((s.lineups[nowSp(s, W)] || {})[id] || []).filter((q) => q.slot !== "BN" && q.slot !== "IR" && q.pos !== "K" && q.pos !== "D/ST" && (q.proj || 0) >= 8)) {
       const had = stints(p.n).filter((x) => x.k === ok && x.y * 100 + x.wk < s.year * 100 + W), l = had[had.length - 1];
       if (!had.length) continue;
       const ago = s.year - l.y, fresh = ago === 0 || (ago === 1 && had.length >= 3) || (ago <= 3 && had.length >= 14);
@@ -135,7 +140,7 @@ function revengeGames(s, W) {
 // this season, or a regular starter among its top six. A manager who already benched them leaves no hole, so without this the preview
 // never knew Kaushal was without Lamb and Prescott (both Dallas, on bye) in 2026 week 14's elimination game
 function missingThisWeek(s, id, W) {
-  const sps = spans(s, W), now = sps.flatMap((sp) => (s.lineups[sp] || {})[id] || []), seen = {}, starts = {}, wks = {};
+  const sps = legOf(s, W) ? [nowSp(s, W)] : spans(s, W), now = sps.flatMap((sp) => (s.lineups[sp] || {})[id] || []), seen = {}, starts = {}, wks = {};
   for (const w in s.lineups) if (+w < sps[0]) for (const p of (s.lineups[w][id] || [])) { wks[p.n] = (wks[p.n] || 0) + 1; if (p.slot !== "BN" && p.slot !== "IR") { seen[p.n] = (seen[p.n] || 0) + (p.pts || 0); starts[p.n] = (starts[p.n] || 0) + 1; } }
   const rank = Object.keys(seen).sort((a, b) => seen[b] - seen[a]), out = [];
   for (const p of now.filter((q, i) => now.findIndex((x) => x.n === q.n) === i)) {
@@ -157,7 +162,7 @@ function previewFacts(s, W) {
       const holes = new Set((m.holes || []).map((x) => x.n));
       const t = (id) => ({ team: who(s.byId[id], W), record: `${rec[id].w}-${rec[id].l}`, streak: rec[id].streak, last_three: rec[id].seq.slice(-3).join(""), points_for: r1(rec[id].pf),
         last_three_scores: s.matchups.filter((x) => x.wk < W && x.a && done(x) && (x.h === id || x.a === id)).sort((a, b) => a.wk - b.wk).slice(-3).map((x) => (x.h === id ? x.hp : x.ap)),
-        starters: (((s.lineups[spans(s, W)[0]] || {})[id]) || []).filter((p) => p.slot !== "BN" && p.slot !== "IR" && !holes.has(p.n)).map((p) => `${p.n} (${p.pos}, ${p.pro}${p.proj ? `, projected ${r1(p.proj)}` : ""})`),
+        starters: (((s.lineups[nowSp(s, W)] || {})[id]) || []).filter((p) => p.slot !== "BN" && p.slot !== "IR" && !holes.has(p.n)).map((p) => `${p.n} (${p.pos}, ${p.pro}${p.proj ? `, projected ${r1(p.proj)}` : ""})`),
         title_odds: N == null ? null : `${Math.round(oddsAt(s, N, id))}%`, playoff_odds: N == null ? null : `${Math.round(oddsAt(s, N, id, "p"))}%`,
         best_players_missing_this_week: missingThisWeek(s, id, W) });
       return { game: `${who(s.byId[m.h], W)} vs ${who(s.byId[m.a], W)}`, home: t(m.h), away: t(m.a),
@@ -197,16 +202,17 @@ function quotesFor(id, s, W) {
 }
 // The Sunday final word: what changed since the preview (lineups, injuries, the early games' points) and holes still open
 function finalFacts(s, W) {
-  const pv = saved("preview", s.year).find((a) => a.wk === W) || {}, was = pv.starters || {}, now = startersAt(s, W);
+  // In a two-week matchup's second week it follows up on that week's own preview
+  const leg = legOf(s, W), later = leg && leg.at > 1, pv = saved(later ? "second" : "preview", s.year).find((a) => a.wk === W) || {}, was = pv.starters || {}, now = startersAt(s, W);
   return {
-    season: s.year, week: W, preview_title: pv.title, preview_went_up: pv.created ? etLabel(new Date(pv.created)) : undefined,
+    season: s.year, week: later ? leg.sp : W, two_week_matchup: later ? legNote(s, W) : undefined, preview_title: pv.title, preview_went_up: pv.created ? etLabel(new Date(pv.created)) : undefined,
     games: s.matchups.filter((m) => m.wk === W && m.a).map((m) => {
       const then = (pv.chances || []).find((x) => x.h === m.h && x.a === m.a);
       const side = (id) => { const before = was[id] || [], after = now[id] || [];
-        return { team: who(s.byId[id], W), points_so_far: id === m.h ? m.hp : m.ap,
+        return { team: who(s.byId[id], W), points_so_far: id === m.h ? m.hp : m.ap, points_by_week: later ? legSplit(s, m, id) : undefined,
           moved_into_lineup: was[id] ? after.filter((n) => !before.includes(n)) : undefined, moved_out: was[id] ? before.filter((n) => !after.includes(n)) : undefined,
           best_players_missing_this_week: missingThisWeek(s, id, W),
-          already_played: (s.lineups[spans(s, W)[0]] || {})[id]?.filter((p) => p.slot !== "BN" && p.slot !== "IR" && p.pts).map((p) => `${p.n} ${p.pts}`) }; };
+          already_played: (s.lineups[nowSp(s, W)] || {})[id]?.filter((p) => p.slot !== "BN" && p.slot !== "IR" && p.pts).map((p) => `${p.n} ${p.pts}`) }; };
       return { game: `${who(s.byId[m.h], W)} vs ${who(s.byId[m.a], W)}`, home: side(m.h), away: side(m.a),
         home_win_chance_at_preview: then ? pct(then.p) : undefined,
         home_win_chance_now: pct(m.psim),
@@ -216,11 +222,61 @@ function finalFacts(s, W) {
         ones_to_watch: (m.watch || []).map((x) => ({ player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), [`win_chance_if_he_scores_${x.boomAt}_or_more`]: `${x.boom}%`, [`if_under_${x.bustAt}`]: `${x.bust}%` })),
         playoff: (() => { const x = playoffGameFacts(s, m, W); return x && { round: x.round, stakes: x.stakes, seeds: `${x.home.seed || "-"} vs ${x.away.seed || "-"}` }; })() };
     }),
-    playoff_week: playoffWeekFacts(s, W),
+    playoff_week: playoffWeekFacts(s, W), panel_checkins: pv.checkins ? pv.checkins.map((g) => ({ game: g.game, panel: g.panel.map((p) => `${p.panelist}: ${p.pick} (${p.stance})`) })) : undefined,
     moves_since_preview: pv.created ? s.moves.filter((x) => x.date >= Date.parse(pv.created) && s.byId[x.tm]).map((x) => ({ team: who(s.byId[x.tm], W), added: x.add.map((n) => n.split("|")[0]), dropped: x.drop.map((n) => n.split("|")[0]) })) : undefined,
     panel: PANEL.map((p) => ({ name: p.name, role: p.role, style: p.style })),
-    manager_quotes: quotesFor(`final-${s.year}-${W}`, s, W),
+    manager_quotes: quotesFor(`final-${s.year}-${W}${later ? `-${leg.sp}` : ""}`, s, W),
   };
+}
+// ---------- Between the weeks of a two-week matchup ----------
+// The semifinals run over two NFL weeks, one score: ESPN has no result until the second is over, so the recap waits, and
+// week 16 of 2026 would have had no story at all (Sonny: it's the playoffs, we can't leave it dead). The first week gets a
+// Halftime Report, the second its own preview and final word.
+const legNote = (s, W) => { const sps = spans(s, W), leg = legOf(s, W);
+  return `One game over NFL weeks ${sps.join(" and ")}, points added up; the winner is decided only when week ${sps[sps.length - 1]} ends. Week ${leg.sp - 1} is over and nobody has advanced, been eliminated or won yet. Call them week ${sps.join(" and week ")}, never "matchup ${W}"`; };
+const isStarter = (p) => p.slot !== "BN" && p.slot !== "IR";
+const legSplit = (s, m, id) => Object.fromEntries(((m.leg || {}).split || []).slice(0, (m.leg || {}).pre ? m.leg.at - 1 : undefined).map((x, i) => [`week_${spans(s, m.wk)[i]}`, x[id === m.h ? 0 : 1]]));
+// Each game with its first week told in full (starters against their projections, the bench, the Bounty Board), what the
+// team behind needs, and the week to come
+function legFacts(s, W) {
+  const leg = legOf(s, W), was = leg.sp - 1, pv = saved("preview", s.year).find((a) => a.wk === W) || {}, N = s.odds ? s.odds.weeks[s.odds.weeks.length - 1] : null, rec = recordsThrough(s, s.regWeeks);
+  const line = (p) => `${p.n} (${p.pos}, ${p.pro}) ${p.pts}${p.proj ? `, projected ${r1(p.proj)}` : ""}${p.st ? ` (${STATUS[p.st] || p.st})` : ""}`;
+  return {
+    season: s.year, week_just_finished: was, week_to_come: leg.sp, two_week_matchup: legNote(s, W),
+    games: s.matchups.filter((m) => m.wk === W && m.a).map((m) => {
+      const d = r1((m.hp - m.ap) * 10) / 10, lead = d >= 0 ? m.h : m.a, chase = lead === m.h ? m.a : m.h, gap = Math.round(Math.abs(m.hp - m.ap) * 100) / 100;
+      const holes = new Set((m.holes || []).map((x) => x.n)), pre = (s.pregame || {})[`${m.wk}-${m.h}-${m.a}`], p = m.psimFixed ?? m.psim;
+      const side = (id) => { const L = (s.lineups[was] || {})[id] || [], st = L.filter(isStarter).sort((a, b) => b.pts - a.pts), next = ((s.lineups[leg.sp] || {})[id] || []).filter(isStarter);
+        return { team: who(s.byId[id], W), regular_season_record: `${rec[id].w}-${rec[id].l}`, points_so_far: id === m.h ? m.hp : m.ap, points_by_week: legSplit(s, m, id),
+          [`week_${was}_starters`]: st.map(line), [`week_${was}_best_on_the_bench`]: L.filter((q) => q.slot === "BN" && q.pts > 0).sort((a, b) => b.pts - a.pts).slice(0, 2).map(line),
+          [`week_${leg.sp}_starters`]: next.filter((q) => !holes.has(q.n)).map((q) => `${q.n} (${q.pos}, ${q.pro}${q.proj ? `, projected ${r1(q.proj)}` : ""}${q.inj && q.inj !== "ACTIVE" ? `, ${q.inj.toLowerCase().replace(/_/g, " ")}` : ""})`),
+          [`week_${leg.sp}_projected_total`]: r1(next.reduce((x, q) => x + (q.proj || 0), 0)),
+          title_odds_now: m.tier === "WINNERS_BRACKET" && N > s.regWeeks ? `${Math.round(oddsAt(s, N, id))}%` : undefined, last_place_odds_now: m.tier !== "WINNERS_BRACKET" && N > s.regWeeks ? `${Math.round(oddsAt(s, N, id, "l"))}%` : undefined,
+          best_players_missing_this_week: missingThisWeek(s, id, W) }; };
+      return { game: `${who(s.byId[m.h], W)} vs ${who(s.byId[m.a], W)}`, home: side(m.h), away: side(m.a),
+        standing: gap ? `${who(s.byId[lead], W)} leads by ${gap}; ${who(s.byId[chase], W)} has to outscore them by more than ${gap} in week ${leg.sp} to win` : `tied going into week ${leg.sp}`,
+        home_win_chance_before_the_matchup: pre ? pct(pre.p) : undefined, home_win_chance_now: pct(p),
+        [`week_${was}_bounty_board`]: (watchResults(s, m, W) || []).filter((x) => x.nfl_week === was),
+        [`week_${leg.sp}_ones_to_watch`]: (m.watchFixed || m.watch || []).map((x) => ({ player: `${x.n} (${x.pos}, ${x.pro})`, for: who(s.byId[x.id], W), [`win_chance_if_he_scores_${x.boomAt}_or_more_in_week_${leg.sp}`]: `${x.boom}%`, [`if_under_${x.bustAt}`]: `${x.bust}%` })),
+        spots_to_fill: m.holes ? m.holes.map((x) => `${x.n} (${x.pos}) for ${who(s.byId[x.id], W)}: ${x.why}`) : undefined,
+        head_to_head: h2hBefore(mgrAt(s.byId[m.h], W), mgrAt(s.byId[m.a], W), s.year, W),
+        panel_picks_before_the_matchup: ((pv.picks || []).find((g) => g.h === m.h && g.a === m.a) || { panel: [] }).panel.map((x) => `${x.panelist}: ${x.pick} (${x.confidence})`),
+        playoff: playoffGameFacts(s, m, W) };
+    }),
+    playoff_week: playoffWeekFacts(s, W),
+    whats_next: `The two semifinal winners play for ${bowlTitle(s)} in NFL week ${spans(s, W + 1)[0]}; the two ladder losers play the Bum Bowl that week for last place`,
+    missing_stars: (() => { const x = missingStars(s, leg.sp); return x.length ? x : undefined; })(),
+  };
+}
+// The second week's preview: the same facts, the first week told in short, plus the moves made since it ended and the panel
+function secondFacts(s, W) {
+  const f = legFacts(s, W), was = f.week_just_finished, ht = saved("halftime", s.year).find((a) => a.wk === W);
+  for (const g of f.games) for (const x of [g.home, g.away]) { const k = `week_${was}_starters`; x[`week_${was}_best_starters`] = x[k].slice(0, 3); delete x[k]; delete x[`week_${was}_best_on_the_bench`]; }
+  const since = ht ? Date.parse(ht.created) : Infinity;
+  return { ...f, halftime_report_title: ht ? ht.title : undefined,
+    moves_since_halftime: s.moves.filter((x) => x.date >= since && s.byId[x.tm]).map((x) => ({ team: who(s.byId[x.tm], W), added: x.add.map((n) => n.split("|")[0]), dropped: x.drop.map((n) => n.split("|")[0]) })),
+    revenge_games: revengeGames(s, W), on_the_line: seasonNotesFacts(s.year, (x) => x.still_in_play, 5),
+    panel: PANEL.map((p) => ({ name: p.name, role: p.role, style: p.style })), guest: (() => { const g = guestFor(s, W); return g ? { name: g.name, handle: g.handle, epithet: g.epithet, style: g.style } : undefined; })() };
 }
 // Power rankings after week W: each team's record, last result, form, odds movement and what's next
 function rankingsFacts(s, W) {
@@ -517,6 +573,7 @@ function recapFacts(s, W) {
     const p = pregameWin(s, m), th = s.byId[m.h], ta = s.byId[m.a];
     return {
       home: who(th, W), away: who(ta, W), home_score: m.hp, away_score: m.ap,
+      score_by_nfl_week: spans(s, W).length > 1 ? Object.fromEntries(spans(s, W).map((sp) => [`week_${sp}`, [m.h, m.a].map((id) => Math.round(((s.lineups[sp] || {})[id] || []).filter(isStarter).reduce((x, q) => x + (q.pts || 0), 0) * 100) / 100).join(" to ")])) : undefined,
       winner: m.win === m.h ? who(th, W) : m.win === m.a ? who(ta, W) : "tie",
       home_pregame_win_chance: p == null ? null : `${Math.round(p * 100)}%`,
       bracket: m.tier && m.tier !== "NONE" ? m.tier.toLowerCase().replace(/_/g, " ") : "regular season",
@@ -1111,6 +1168,11 @@ const schemas = {
   profile: { type: "object", additionalProperties: false, required: ["headline", "body"], properties: { headline: str, body: { type: "array", items: str } } },
 };
 schemas.regseason = schemas.grades;
+schemas.halftime = schemas.final;
+schemas.second = { type: "object", additionalProperties: false, required: ["title", "dek", "body", "checkins", "social"], properties: { ...ARTICLE, social: SOCIAL,
+  checkins: { type: "array", items: { type: "object", additionalProperties: false, required: ["game", "panel"], properties: { game: str,
+    panel: { type: "array", items: { type: "object", additionalProperties: false, required: ["panelist", "stance", "take"], properties: {
+      panelist: { type: "string", enum: [...PANEL, ...GUESTS].map((p) => p.name) }, stance: { type: "string", enum: ["standing by", "wavering"] }, take: str } } } } } } } };
 schemas.team = { type: "object", additionalProperties: false, required: ["title", "dek", "chapters", "card", "social"], properties: { title: str, dek: str, social: SOCIAL,
   chapters: schemas.bowl.properties.chapters, card: schemas.card.properties.cards.items } };
 
@@ -1135,9 +1197,15 @@ function pending() {
     const first = kicks[0], sunday = kicks.find((k) => { const d = new Date(new Date(k).toLocaleString("en-US", { timeZone: "America/New_York" })); return d.getDay() === 0 && d.getHours() >= 12; });
     const previewDue = first ? now >= first - 2 * 3600e3 : (day === 4 && hr >= 18) || day === 5 || day === 6 || day === 0;
     const before = ms.length && ms.every((m) => m.live && m.psim != null && !m.hp && !m.ap);
+    // A two-week matchup between its weeks: the Halftime Report as soon as ESPN moves on to the second week, that week's
+    // preview two hours before its first game (and its final word on Sunday, below)
+    const leg = legOf(cur, W), between = leg && leg.pre && leg.at > 1 && ms.every((m) => m.live && m.psim != null);
+    if (between && !previewDue && !have.has(`halftime-${cur.year}-${W}`)) todo.push({ id: `halftime-${cur.year}-${W}`, type: "halftime", s: cur, wk: W - 0.3, sp: leg.sp, facts: () => legFacts(cur, W) });
+    if (between && previewDue && !have.has(`second-${cur.year}-${W}`)) todo.push({ id: `second-${cur.year}-${W}`, type: "second", s: cur, wk: W - 0.25, sp: leg.sp, facts: () => secondFacts(cur, W) });
     if (previewDue && before && !have.has(`preview-${cur.year}-${W}`)) todo.push({ id: `preview-${cur.year}-${W}`, type: "preview", s: cur, wk: W - 0.4, facts: () => previewFacts(cur, W) });
     const finalDue = sunday && now >= sunday - 75 * 60e3 && now < sunday;
-    if (finalDue && ms.length && ms.every((m) => m.live) && have.has(`preview-${cur.year}-${W}`) && !have.has(`final-${cur.year}-${W}`)) todo.push({ id: `final-${cur.year}-${W}`, type: "final", s: cur, wk: W - 0.2, facts: () => finalFacts(cur, W) });
+    const later = leg && leg.at > 1, fid = `final-${cur.year}-${W}${later ? `-${leg.sp}` : ""}`;
+    if (finalDue && ms.length && ms.every((m) => m.live) && have.has(`${later ? "second" : "preview"}-${cur.year}-${W}`) && !have.has(fid)) todo.push({ id: fid, type: "final", s: cur, wk: W - 0.2, sp: later ? leg.sp : undefined, facts: () => finalFacts(cur, W) });
   }
   // Power rankings for every finished week; the newest is released Tuesday 9am ET (or on a manual run)
   if (cur) {
@@ -1202,7 +1270,7 @@ async function write(client, job) {
   // Rankings for past weeks mustn't see later stories, so they get none
   const recent = ["profile", "draft", "history", "rankings", "bowl", "class", "card", "team"].includes(job.type) ? [] : recentStories();
   const wk = ["review", "profile", "history", "bowl", "class"].includes(job.type) ? null : ["rankings", "grades", "regseason", "playoffs", "ladder"].includes(job.type) ? Math.floor(job.wk) : Math.ceil(job.wk);
-  const pub = published({ id: job.id, type: job.type, year: job.s.year, wk, at: job.at, place: job.place, n: job.s.teams.length, created: new Date().toISOString() }, job.s.periods);
+  const pub = published({ id: job.id, type: job.type, year: job.s.year, wk, sp: job.sp, at: job.at, place: job.place, n: job.s.teams.length, created: new Date().toISOString() }, job.s.periods);
   const dated = pub ? datedNote(etLabel(pub)) : "";
   // The byline: written in that staffer's voice, lightly (the facts and the story come first)
   const by = STAFF.find((p) => p.name === BYLINE[job.type]);
@@ -1237,14 +1305,18 @@ async function write(client, job) {
   // Bios name teams as written in the facts ("Name (Manager)"); match on the team-name part
   const teamFor = (label) => job.s.teams.find((t) => label === nameAt(t, job.wk) || label.startsWith(nameAt(t, job.wk) + " ("));
   return {
-    id: job.id, type: job.type, year: job.s.year, wk, at: job.at, by: BYLINE[job.type], created: new Date().toISOString(),
+    id: job.id, type: job.type, year: job.s.year, wk, sp: job.sp, at: job.at, by: BYLINE[job.type], created: new Date().toISOString(),
     title: out.title || out.headline, dek: out.dek || "", body: out.body, chapters: out.chapters, social: threadPosts(out.social || []), teams: job.tr ? job.tr.teams : [], mgr: job.mgr,
     trade_watch: out.trade_watch ? out.trade_watch.filter((t) => (facts.trade_watch || []).some((x) => x.id === t.id)) : undefined,
     picks: out.picks ? out.picks.map((g) => { const m = job.s.matchups.find((x) => x.wk === Math.ceil(job.wk) && g.game === `${who(job.s.byId[x.h], x.wk)} vs ${who(job.s.byId[x.a], x.wk)}`);
       return m && { game: g.game, h: m.h, a: m.a, panel: g.panel.map((p) => ({ ...p, id: (teamFor(p.pick) || {}).id })) }; }).filter(Boolean) : undefined,
+    // The check-ins carry each panelist's original pick (from the matchup's preview), not one the writer restates
+    checkins: out.checkins ? out.checkins.map((g) => { const m = job.s.matchups.find((x) => x.wk === wk && g.game === `${who(job.s.byId[x.h], x.wk)} vs ${who(job.s.byId[x.a], x.wk)}`);
+      const old = m && (((saved("preview", job.s.year).find((a) => a.wk === wk) || {}).picks || []).find((x) => x.h === m.h && x.a === m.a) || { panel: [] }).panel;
+      return m && { game: g.game, h: m.h, a: m.a, panel: g.panel.map((p) => { const o = old.find((x) => x.panelist === p.panelist); return o && { ...p, pick: o.pick, id: o.id }; }).filter(Boolean) }; }).filter((g) => g && g.panel.length) : undefined,
     // What the preview saw, so Sunday's final word can say what changed
-    chances: job.type === "preview" ? job.s.matchups.filter((m) => m.wk === Math.ceil(job.wk) && m.a).map((m) => ({ h: m.h, a: m.a, p: m.psimFixed ?? m.psim })) : undefined,
-    starters: job.type === "preview" ? startersAt(job.s, Math.ceil(job.wk)) : undefined,
+    chances: job.type === "preview" || job.type === "second" ? job.s.matchups.filter((m) => m.wk === Math.ceil(job.wk) && m.a).map((m) => ({ h: m.h, a: m.a, p: m.psimFixed ?? m.psim })) : undefined,
+    starters: job.type === "preview" || job.type === "second" ? startersAt(job.s, Math.ceil(job.wk)) : undefined,
     tid: job.tid, place: job.place, n: job.type === "team" ? job.s.teams.length : undefined,
     card: out.card ? { ...out.card, team: who(job.s.byId[job.tid], job.wk), id: job.tid } : undefined,
     panel: out.panel ? out.panel.map((p) => ({ ...p, id: (teamFor(p.champion || p.last_place || "") || {}).id, ru: p.runner_up ? (teamFor(p.runner_up) || {}).id : undefined })) : undefined,

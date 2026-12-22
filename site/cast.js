@@ -17,7 +17,7 @@ const STAFF = [
 ];
 // Whose byline each story type runs under
 const BYLINE = {
-  recap: "Pandaman", rankings: "Duval", preview: "Haredas", final: "Haredas", trade: "Absalom", veto: "Absalom", draft: "Gaimon", grades: "Morgans",
+  recap: "Pandaman", rankings: "Duval", preview: "Haredas", final: "Haredas", halftime: "Pandaman", second: "Haredas", trade: "Absalom", veto: "Absalom", draft: "Gaimon", grades: "Morgans",
   card: "Morgans", review: "Morgans", regseason: "Morgans", team: "Morgans", playoffs: "Haredas", ladder: "Haredas", history: "Morgans",
   profile: "Morgans", bowl: "Morgans", class: "Morgans"
 };

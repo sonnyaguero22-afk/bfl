@@ -566,30 +566,6 @@ for (const s of seasons) {
     if (changed && process.env.GITHUB_ACTIONS === "true") { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(snap)); }
     s.oddsAtWeekEnd = snap;
   }
-  // Odds day by day (history/odds_daily_<year>.json, saved by GitHub): each day's latest title, playoff and last-place odds
-  // (Eastern time), and the day each trade first showed up, so the Odds page shows a trade's effect when it happens.
-  // A new file starts from each finished week's odds on the Tuesday that week ended.
-  if (!s.done && s.odds) {
-    const f = path.join(HISTORY, `odds_daily_${s.year}.json`), now = new Date(), i = s.odds.weeks.length - 1;
-    const etDay = (d) => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-    const vals = (k) => Object.fromEntries(s.teams.map((t) => [t.id, ["c", "p", "l"].map((m) => Math.round(s.odds.t[t.id][m][k] * 10) / 10)]));
-    const tradeKey = (tr) => `${tr.wk}-${[...tr.teams].sort((a, b) => a - b).join("-")}`;
-    let daily = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
-    if (!daily) {
-      // Week N ends the Tuesday after its Monday night game: Labor Day plus 8 days for week 1, a week later for each after
-      const labor = new Date(Date.UTC(s.year, 8, 1)); while (labor.getUTCDay() !== 1) labor.setUTCDate(labor.getUTCDate() + 1);
-      const weekEnd = (N) => { const d = new Date(labor); d.setUTCDate(d.getUTCDate() + (N === 0 ? 1 : 8 + 7 * (N - 1))); return d.toISOString().slice(0, 10); };
-      daily = { days: {}, trades: {} };
-      s.odds.weeks.forEach((N, k) => { if (k < i) daily.days[weekEnd(N)] = { wk: N, weekly: true, teams: vals(k) }; });
-      // Earlier trades are placed the day after the week before them ended; this week's go on today
-      for (const tr of s.trades) daily.trades[tradeKey(tr)] = tr.wk - 1 < s.odds.weeks[i] ? new Date(Date.parse(weekEnd(tr.wk - 1)) + 864e5).toISOString().slice(0, 10) : etDay(now);
-    }
-    const before = JSON.stringify(daily);
-    daily.days[etDay(now)] = { wk: s.odds.weeks[i], t: now.toISOString(), teams: vals(i) };
-    for (const tr of s.trades) if (!daily.trades[tradeKey(tr)]) daily.trades[tradeKey(tr)] = etDay(now);
-    if (JSON.stringify(daily) !== before && process.env.GITHUB_ACTIONS === "true") { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(daily)); }
-    s.oddsDaily = daily;
-  }
 }
 
 // Each NFL team's opponent by week (by abbreviation), from saved schedules or this season's download
@@ -656,6 +632,50 @@ for (const s of seasons) for (const m of s.matchups) {
   delete m._sides; delete m._sp; delete m._later;
   const nm = (id) => s.teams.find((t) => t.id === id).name;
   console.log(`::notice::Week ${m.wk}: ${nm(m.h)} ${Math.round(m.psim * 100)}%${m.espn != null ? ` (ESPN ${Math.round(m.espn * 100)}%)` : ""} vs ${nm(m.a)} | watch ${m.watch.map((x) => `${x.n} for ${nm(x.id)} (${x.boomAt}+: ${x.boom}%, under ${x.bustAt}: ${x.bust}%)`).join("; ")}${m.stacks.length ? ` | stacks ${m.stacks.map((k) => `${k.qb}+${k.rec}`).join(", ")}` : ""}${m.holes ? ` | holes ${m.holes.map((x) => `${x.n} (${nm(x.id)}, ${x.why})`).join(", ")} -> ${nm(m.h)} ${Math.round(m.psimFixed * 100)}% if fixed` : ""}`);
+}
+// The playoffs' odds, one point per NFL week (history/odds_playoffs_<year>.json, saved by GitHub): the newest follows the
+// games live (odds.js postseasonOdds, from the win chances above) and freezes when the next week kicks off. A finished
+// season keeps only the halfway points of its two-week rounds; the season simulation has the rest.
+const { postseasonOdds } = require("./odds");
+for (const s of seasons) {
+  const f = path.join(HISTORY, `odds_playoffs_${s.year}.json`), saved = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}, now = postseasonOdds(s);
+  if (now) {
+    const top = s.teams.filter((t) => now.t[t.id].c > 0).sort((a, b) => now.t[b.id].c - now.t[a.id].c);
+    console.log(`::notice::${s.year} playoff odds at ${now.at}: ${top.map((t) => `${t.name} ${now.t[t.id].c}%`).join(", ")}; last place ${s.teams.filter((t) => now.t[t.id].l > 0).map((t) => `${t.name} ${now.t[t.id].l}%`).join(", ")}`);
+    if (now.at > s.regWeeks && JSON.stringify(saved[now.at]) !== JSON.stringify(now.t)) { saved[now.at] = now.t;
+      if (process.env.GITHUB_ACTIONS === "true") { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(saved)); } }
+  }
+  if (s.odds) { delete s.odds.now;
+    for (const at of Object.keys(saved).map(Number).sort((a, b) => a - b)) {
+      if (s.done ? at % 1 === 0 : !now || at > now.at) continue;
+      let i = s.odds.weeks.findIndex((N) => N >= at); if (i < 0) i = s.odds.weeks.length;
+      s.odds.weeks.splice(i, 0, at);
+      for (const t of s.teams) for (const k of ["c", "p", "l", "str", "far"]) s.odds.t[t.id][k].splice(i, 0, saved[at][t.id][k]);
+    } }
+  // Odds day by day (history/odds_daily_<year>.json, saved by GitHub): each day's latest title, playoff and last-place odds
+  // (Eastern time), and the day each trade first showed up, so the Odds page shows a trade's effect when it happens.
+  // A new file starts from each finished week's odds on the Tuesday that week ended.
+  if (!s.done && s.odds) {
+    const f = path.join(HISTORY, `odds_daily_${s.year}.json`), now = new Date(), i = s.odds.weeks.length - 1;
+    const etDay = (d) => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    const vals = (k) => Object.fromEntries(s.teams.map((t) => [t.id, ["c", "p", "l"].map((m) => Math.round(s.odds.t[t.id][m][k] * 10) / 10)]));
+    const tradeKey = (tr) => `${tr.wk}-${[...tr.teams].sort((a, b) => a - b).join("-")}`;
+    let daily = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+    if (!daily) {
+      // Week N ends the Tuesday after its Monday night game: Labor Day plus 8 days for week 1, a week later for each after
+      const labor = new Date(Date.UTC(s.year, 8, 1)); while (labor.getUTCDay() !== 1) labor.setUTCDate(labor.getUTCDate() + 1);
+      const weekEnd = (N) => { const d = new Date(labor); d.setUTCDate(d.getUTCDate() + (N === 0 ? 1 : 8 + 7 * (N - 1))); return d.toISOString().slice(0, 10); };
+      daily = { days: {}, trades: {} };
+      s.odds.weeks.forEach((N, k) => { if (k < i) daily.days[weekEnd(N)] = { wk: N, weekly: true, teams: vals(k) }; });
+      // Earlier trades are placed the day after the week before them ended; this week's go on today
+      for (const tr of s.trades) daily.trades[tradeKey(tr)] = tr.wk - 1 < s.odds.weeks[i] ? new Date(Date.parse(weekEnd(tr.wk - 1)) + 864e5).toISOString().slice(0, 10) : etDay(now);
+    }
+    const before = JSON.stringify(daily);
+    daily.days[etDay(now)] = { wk: s.odds.weeks[i], t: now.toISOString(), teams: vals(i) };
+    for (const tr of s.trades) if (!daily.trades[tradeKey(tr)]) daily.trades[tradeKey(tr)] = etDay(now);
+    if (JSON.stringify(daily) !== before && process.env.GITHUB_ACTIONS === "true") { fs.mkdirSync(HISTORY, { recursive: true }); fs.writeFileSync(f, JSON.stringify(daily)); }
+    s.oddsDaily = daily;
+  }
 }
 // Pregame win chances and Ones to Watch, frozen at kickoff for the Report Card (history/pregame_<year>.json,
 // saved by GitHub): each game's last ones before any points were scored, as the lineups were set then

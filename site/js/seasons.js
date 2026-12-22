@@ -344,7 +344,8 @@ function rosters(s) {
 
 // ---------- Title odds (computed at build time in odds.js) ----------
 const ODDS_METRIC = { c: "Win the Bowl", p: "Make Playoffs", l: "Finish Last" };
-const wkLabel = (s, N) => (N === 0 ? "Draft" : N <= s.regWeeks ? `Wk ${N}` : N === s.regWeeks + 1 && s.playoffTeams > 2 ? "Semis" : "Final");
+// (a playoff round over two NFL weeks with a point for each, 14.5 and 15, goes by the NFL week instead)
+const wkLabel = (s, N) => (N > s.regWeeks && s.odds && oddsAxis(s).some((x) => x % 1) ? `Wk ${s.spans(Math.ceil(N))[Math.round((N % 1 || 1) * s.spans(Math.ceil(N)).length) - 1]}` : N === 0 ? "Draft" : N <= s.regWeeks ? `Wk ${N}` : N === s.regWeeks + 1 && s.playoffTeams > 2 ? "Semis" : "Final");
 const pct1 = (v) => (v >= 99.95 ? "100%" : v > 0 && v < 0.5 ? "<1%" : `${Math.round(v)}%`);
 // ---------- Game win chances ----------
 const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
@@ -509,6 +510,9 @@ function oddsDailyChart(s, key) {
   const focus = state.oddsFocus;
   let svg = `<svg viewBox="0 0 ${W} ${H}" class="oddschart" role="img" aria-label="${ODDS_METRIC[key]} odds by day">`;
   for (const v of [0, 25, 50, 75, 100]) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 8}" y="${y(v) + 4}" class="ax" text-anchor="end">${v}%</text>`;
+  // The playoffs, shaded from the day the regular season ended
+  const po = s.curWeek > s.regWeeks || s.done ? days.find((d) => D_.days[d].wk >= s.regWeeks) : null;
+  if (po && po < days[days.length - 1]) svg += `<rect x="${x(po)}" y="${T}" width="${x(days[days.length - 1]) - x(po)}" height="${H - T - B}" class="pozone"/><text x="${(x(po) + x(days[days.length - 1])) / 2}" y="${T + 12}" class="ax" text-anchor="middle">Playoffs</text>`;
   // Date labels evenly spaced in time (saved days bunch up lately, so picking them by position piles labels on top of each other)
   const ticks = Math.min(6, Math.max(1, Math.round((t1 - t0) / 864e5)));
   for (let k = 0; k <= ticks; k++) { const d = new Date(t0 + ((t1 - t0) * k) / ticks).toISOString().slice(0, 10); svg += `<text x="${x(d)}" y="${H - 10}" class="ax" text-anchor="${k === 0 ? "start" : k === ticks ? "end" : "middle"}">${md(d)}</text>`; }
@@ -525,20 +529,28 @@ function oddsDailyChart(s, key) {
   }
   return svg + `<line class="hoverline" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/></svg>`;
 }
+// The chart's weeks: every point so far, plus (once a season's playoffs are on) the playoff weeks still to come, so the
+// shaded playoffs run all the way to the Bowl
+function oddsAxis(s) {
+  const o = s.odds, last = o.weeks[o.weeks.length - 1]; if (s.done || !(s.curWeek > s.regWeeks)) return o.weeks;
+  const out = [...o.weeks];
+  for (let mp = s.regWeeks + 1; mp <= bowlWeek(s); mp++) { const k = s.spans(mp).length; for (let j = 1; j <= k; j++) if (mp - 1 + j / k > last) out.push(mp - 1 + j / k); }
+  return out;
+}
 function oddsChart(s, key) {
-  const o = s.odds, { W, H, L, R, T, B } = OC;
-  const n = o.weeks.length, x = (i) => L + (n === 1 ? 0 : (i * (W - L - R)) / (n - 1)), y = (v) => T + ((100 - v) * (H - T - B)) / 100;
+  const o = s.odds, { W, H, L, R, T, B } = OC, ax = oddsAxis(s);
+  const done = o.weeks.length, n = ax.length, x = (i) => L + (n === 1 ? 0 : (i * (W - L - R)) / (n - 1)), y = (v) => T + ((100 - v) * (H - T - B)) / 100;
   const focus = state.oddsFocus;
   let svg = `<svg viewBox="0 0 ${W} ${H}" class="oddschart" role="img" aria-label="${ODDS_METRIC[key]} odds by week">`;
   for (const v of [0, 25, 50, 75, 100]) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 8}" y="${y(v) + 4}" class="ax" text-anchor="end">${v}%</text>`;
-  if (s.regWeeks < o.weeks[n - 1]) svg += `<rect x="${x(s.regWeeks)}" y="${T}" width="${x(n - 1) - x(s.regWeeks)}" height="${H - T - B}" class="pozone"/><text x="${(x(s.regWeeks) + x(n - 1)) / 2}" y="${T + 12}" class="ax" text-anchor="middle">Playoffs</text>`;
+  if (s.regWeeks < ax[n - 1]) svg += `<rect x="${x(s.regWeeks)}" y="${T}" width="${x(n - 1) - x(s.regWeeks)}" height="${H - T - B}" class="pozone"/><text x="${(x(s.regWeeks) + x(n - 1)) / 2}" y="${T + 12}" class="ax" text-anchor="middle">Playoffs</text>`;
   const step = n > 12 ? 2 : 1;
-  o.weeks.forEach((N, i) => { if (i % step === 0 || i === n - 1) svg += `<text x="${x(i)}" y="${H - 10}" class="ax" text-anchor="middle">${wkLabel(s, N).replace("Wk ", "")}</text>`; });
+  ax.forEach((N, i) => { if (i % step === 0 || i === n - 1 || (N > s.regWeeks && ax.some((w) => w % 1))) svg += `<text x="${x(i)}" y="${H - 10}" class="ax" text-anchor="middle">${wkLabel(s, N).replace("Wk ", "")}</text>`; });
   const order = [...s.teams].sort((a, b) => (a.id === focus) - (b.id === focus));
   for (const t of order) {
     const v = o.t[t.id][key], pts = v.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(" ");
     const dim = focus && focus !== t.id;
-    svg += `<g style="--h:${hue[t.mgr]}" class="ln${dim ? " dim" : ""}${focus === t.id ? " on" : ""}"><polyline points="${pts}"/><circle cx="${x(n - 1)}" cy="${y(v[n - 1])}" r="4"/></g>`;
+    svg += `<g style="--h:${hue[t.mgr]}" class="ln${dim ? " dim" : ""}${focus === t.id ? " on" : ""}"><polyline points="${pts}"/><circle cx="${x(done - 1)}" cy="${y(v[done - 1])}" r="4"/></g>`;
   }
   return svg + `<line class="hoverline" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/></svg>`;
 }
@@ -560,7 +572,7 @@ function oddsTab(s) {
   for (const t of s.teams) { const v = o.t[t.id].c; for (let i = 1; i < n; i++) if (o.weeks[i] <= s.regWeeks) swings.push({ t, N: o.weeks[i], from: v[i - 1], to: v[i], d: v[i] - v[i - 1] }); }
   const sw = (list, up) => list.map((x) => `<li><span>${badge(x.t, 1)} <b>${esc(x.t.name)}</b> <span class="muted">· after week ${x.N}</span><small class="ctx sub">${oddsReason(s, x.t.id, x.N) || "No game or moves recorded"}</small></span><span class="num ${up ? "w" : "l"}">${pct1(x.from)} → ${pct1(x.to)}</span></li>`).join("");
   const ups = [...swings].sort((a, b) => b.d - a.d).slice(0, 8).filter((x) => x.d > 0), downs = [...swings].sort((a, b) => a.d - b.d).slice(0, 8).filter((x) => x.d < 0);
-  return `<div class="vhead" style="margin-bottom:12px"><div><h3 style="margin:0">${{ c: "Chances to Win the Buckaroo Bowl", p: "Chances to Make the Playoffs", l: "Chances to Finish Last" }[key]}, ${byDay ? "Day by Day" : "Week by Week"}</h3><p>${s.done ? "How the race looked at every point of the season." : byDay ? "Updated every day with lineup moves, pickups and trades, not just after games." : `Updated after every finished week. ${s.curWeek > s.regWeeks ? `This round counts` : `Week ${s.curWeek} counts`} once its games are final.`} Click a team to highlight it.</p></div>${pills}</div>
+  return `<div class="vhead" style="margin-bottom:12px"><div><h3 style="margin:0">${{ c: "Chances to Win the Buckaroo Bowl", p: "Chances to Make the Playoffs", l: "Chances to Finish Last" }[key]}, ${byDay ? "Day by Day" : "Week by Week"}</h3><p>${s.done ? "How the race looked at every point of the season." : byDay ? "Updated every day with lineup moves, pickups and trades, not just after games." : s.curWeek > s.regWeeks ? "Live through the playoffs: every score and lineup move counts as it happens." : `Updated after every finished week. Week ${s.curWeek} counts once its games are final.`} Click a team to highlight it.</p></div>${pills}</div>
   ${byDay ? `<div class="box oddswrap" data-y="${s.year}" data-key="${key}" data-span="day" style="padding:10px 8px 4px">${oddsDailyChart(s, key)}<div class="oddstip" hidden></div></div><p class="note">Each day's latest odds, updated with every lineup move, pickup and trade; ⇄ marks the day a trade went through (hover it for the details). Before ${new Date(Object.keys(s.oddsDaily.days).sort().find((d) => !s.oddsDaily.days[d].weekly) + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}, points are each week's final odds.</p>` : `<div class="box oddswrap" data-y="${s.year}" data-key="${key}" style="padding:10px 8px 4px">${oddsChart(s, key)}<div class="oddstip" hidden></div></div>`}
   <section style="margin-top:16px">${legend}</section>
   <section><h3>Biggest Swings in Title Odds</h3><div class="recs">

@@ -8,8 +8,8 @@ const LIVE = ALL_NEWS.filter((a) => a.type === "live");
 const HISTORY = ALL_NEWS.find((a) => a.type === "history");
 const PROFILE = {};
 for (const a of ALL_NEWS) if (a.type === "profile" && a.mgr && !PROFILE[a.mgr]) PROFILE[a.mgr] = a;
-const NEWS_TYPE = { regseason: "Regular Season Review", playoffs: "Playoff Preview", ladder: "Bum Bowl Preview", team: "Season in Review", card: "Report Card", veto: "Buster Call", grades: "Report Card", recap: "Weekly Recap", trade: "Trade", review: "Season in Review", draft: "Draft", preview: "Week Preview", final: "Final Word" };
-const newsWhen = (a) => (a.type === "regseason" ? `${a.year} · After Week ${(S[a.year] || {}).regWeeks || a.wk}` : a.type === "playoffs" || a.type === "ladder" ? `${a.year} · Postseason` : a.type === "team" ? `${a.year} · ${esc(((S[a.year] || {}).byId || {})[a.tid] ? S[a.year].byId[a.tid].name : "Team")}` : a.type === "card" ? `${a.year} · ${a.year >= 2026 ? "Report Cards" : "Postseason Report Card"}` : a.type === "grades" ? `${a.year} · ${a.stage === "final" ? "Final Grades" : "Regular Season Grades"}` : a.type === "review" ? `${a.year} Season` : a.type === "draft" ? `${a.year} Draft · The Reverie` : a.type === "preview" ? `${a.year} · Week ${a.wk} Preview` : a.type === "final" ? `${a.year} · Week ${a.wk} Final Word` : a.type === "trade" ? `${a.year} · Before Week ${a.wk}` : a.type === "veto" ? `${a.year} · Week ${a.wk} · Breaking` : a.wk == null ? `${a.year}` : `${a.year} · Week ${a.wk}`);
+const NEWS_TYPE = { regseason: "Regular Season Review", playoffs: "Playoff Preview", ladder: "Bum Bowl Preview", team: "Season in Review", card: "Report Card", veto: "Buster Call", grades: "Report Card", recap: "Weekly Recap", trade: "Trade", review: "Season in Review", draft: "Draft", preview: "Week Preview", final: "Final Word", halftime: "Halftime Report", second: "Week Preview" };
+const newsWhen = (a) => (a.type === "regseason" ? `${a.year} · After Week ${(S[a.year] || {}).regWeeks || a.wk}` : a.type === "playoffs" || a.type === "ladder" ? `${a.year} · Postseason` : a.type === "team" ? `${a.year} · ${esc(((S[a.year] || {}).byId || {})[a.tid] ? S[a.year].byId[a.tid].name : "Team")}` : a.type === "card" ? `${a.year} · ${a.year >= 2026 ? "Report Cards" : "Postseason Report Card"}` : a.type === "grades" ? `${a.year} · ${a.stage === "final" ? "Final Grades" : "Regular Season Grades"}` : a.type === "review" ? `${a.year} Season` : a.type === "draft" ? `${a.year} Draft · The Reverie` : a.type === "preview" ? `${a.year} · Week ${a.wk} Preview` : a.type === "final" ? `${a.year} · Week ${a.sp || a.wk} Final Word` : a.type === "halftime" ? `${a.year} · After Week ${(a.sp || a.wk + 1) - 1}` : a.type === "second" ? `${a.year} · Week ${a.sp || a.wk} Preview` : a.type === "trade" ? `${a.year} · Before Week ${a.wk}` : a.type === "veto" ? `${a.year} · Week ${a.wk} · Breaking` : a.wk == null ? `${a.year}` : `${a.year} · Week ${a.wk}`);
 const newsCard = (a, big, paper) => `<button class="box newscard${big ? " big" : ""}${paper ? " paper" : ""}" data-go="news-${a.id}">${paper ? `<span class="masthead" aria-hidden="true"><span>World Economy News</span><small>Morgans, publisher · ${esc(stamp(a.created || D.built).split(",").slice(0, 2).join(","))}</small></span>` : ""}<span class="pill${a.type === "trade" ? " gold" : a.type === "veto" ? " l" : ""}">${NEWS_TYPE[a.type]}</span><b>${esc(a.title)}</b><span class="dek">${esc(a.dek)}</span><small class="muted">${bylineOf(a) ? `${esc(bylineOf(a).name)} · ` : ""}${newsWhen(a)}</small></button>`;
 const hasLogo = (t) => t && t.logo && !/\/images\/default|\/default[^/]*$/.test(t.logo);
 const teamAva = (t, cls = "") => (hasLogo(t) ? `<span class="tava ${cls}"><img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nologo')">${badge(t)}</span>` : badge(t));
@@ -178,7 +178,7 @@ function whoToFollow() {
 const newsHead = (which) => `<div class="vhead"><div><div class="eyebrow">Around the League</div><h2>${which === "social" ? "Social" : "News"}</h2><p>${which === "news" ? "From GLSN, the Grand Line Sports Network: AI-written stories after every week, trade and season." : "What the (made-up) fans, pundits and insiders are saying. Tap a post's source to read the story behind it."}</p></div></div>`;
 // News filter chips: each story type falls under one (Power Rankings has its own tab)
 const NEWS_KINDS = [["", "All"], ["recap", "Recaps"], ["preview", "Previews"], ["trade", "Trades"], ["grades", "Report Cards"], ["season", "Season"]];
-const newsKind = (a) => ({ final: "preview", veto: "trade", card: "grades", team: "grades", regseason: "season", playoffs: "preview", ladder: "preview", review: "season", draft: "season" })[a.type] || a.type;
+const newsKind = (a) => ({ final: "preview", second: "preview", halftime: "recap", veto: "trade", card: "grades", team: "grades", regseason: "season", playoffs: "preview", ladder: "preview", review: "season", draft: "season" })[a.type] || a.type;
 function newsView() {
   const head = newsHead("news");
   if (!NEWS.length) return head + newsEmpty;
@@ -214,7 +214,18 @@ function panelHtml(a) {
   return `<section><h3>${lad ? "Who Finishes Last" : "The Panel's Picks"}</h3><div class="box scroll"><table class="compact"><thead><tr><th>Panelist</th><th>${lad ? "Last place" : "Champion"}</th>${lad ? "" : "<th class=\"ibm-hide\">Runner-up</th>"}</tr></thead><tbody>
     ${a.panel.map((p) => `<tr><td><b>${esc(p.panelist)}</b></td><td>${tm(p.id, lad ? p.last_place : p.champion)}</td>${lad ? "" : `<td class="ibm-hide">${tm(p.ru, p.runner_up)}</td>`}</tr><tr><td colspan="${lad ? 2 : 3}" class="muted" style="padding-top:0">${esc(p.take)}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
+// The second week of a two-week matchup: each panelist stands by the pick made before the first week or wavers (only the
+// original pick counts in Panel Standings)
+function checkinHtml(a) {
+  if (!a.checkins || !a.checkins.length) return "";
+  const s = S[a.year];
+  return `<section><h3>The Panel Checks In</h3><div class="pgrid">${a.checkins.map((g) => { const m = s && s.matchups.find((x) => x.wk === a.wk && x.h === g.h && x.a === g.a), fin = m && m.win && !m.live;
+    return `<div class="box pgame"><div class="k">${esc(g.game)}${fin ? ` <span class="muted">· Final: ${esc(s.byId[m.win].name)} won</span>` : ""}</div>${g.panel.map((p) => { const t = s && s.byId[p.id];
+      return `<div class="ppick">${letterAva(p.panelist, (STAFF_BY[p.panelist] || {}).handle || "")}<div><div class="phead"><b>${esc(p.panelist)}</b> <span class="pill${p.stance === "wavering" ? " live" : " gold"}">${p.stance === "wavering" ? "Wavering" : "Standing by"}</span> ${t ? badge(t, 1) : ""} <b>${esc(p.pick)}</b></div><p>${esc(p.take)}</p></div></div>`; }).join("")}</div>`; }).join("")}</div>
+    <p class="note">The picks were made before Week ${s ? s.spans(a.wk)[0] : ""} and are the ones that count in the Panel Standings.</p></section>`;
+}
 function picksHtml(a) {
+  if (a.type === "second") return checkinHtml(a);
   if (a.type !== "preview" || !a.picks || !a.picks.length) return "";
   const s = S[a.year], res = (g) => s && s.matchups.find((x) => x.wk === a.wk && x.h === g.h && x.a === g.a);
   const games = a.picks.map((g) => { const m = res(g), fin = m && m.win !== null && !m.live;

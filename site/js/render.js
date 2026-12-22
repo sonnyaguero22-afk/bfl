@@ -89,9 +89,9 @@ function oddsHover(e) {
   if (wrap.dataset.span === "day") return oddsDayHover(e, wrap);
   const s = S[+wrap.dataset.y], key = wrap.dataset.key, o = s && s.odds;
   if (!o) return;
-  const svg = wrap.querySelector("svg"), r = svg.getBoundingClientRect(), n = o.weeks.length;
+  const svg = wrap.querySelector("svg"), r = svg.getBoundingClientRect(), ax = oddsAxis(s), n = ax.length;
   const vx = ((e.clientX - r.left) * OC.W) / r.width;
-  const i = Math.max(0, Math.min(n - 1, Math.round(((vx - OC.L) / (OC.W - OC.L - OC.R)) * (n - 1))));
+  const i = Math.max(0, Math.min(o.weeks.length - 1, Math.round(((vx - OC.L) / (OC.W - OC.L - OC.R)) * (n - 1))));
   const x = OC.L + (n === 1 ? 0 : (i * (OC.W - OC.L - OC.R)) / (n - 1));
   const line = svg.querySelector(".hoverline");
   line.setAttribute("x1", x); line.setAttribute("x2", x); line.style.display = "";

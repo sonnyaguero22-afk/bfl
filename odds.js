@@ -280,13 +280,13 @@ function seasonOdds(s) {
       const r1mp = s.regWeeks + 1, r2mp = s.regWeeks + 2;
       // Last place is settled by the losers' ladder among the non-playoff teams, as ESPN does it:
       // 2 teams: the final-round game's loser. 3 teams: the loser of the top two (the worst seed
-      // sits out). 4 teams: the two first-round losers meet and that loser is last.
+      // sits out). 4 teams: 5 plays 6 and 7 plays 8 (ESPN's pairings, seen in 2026), the losers meet and that loser is last.
       const bottom = seeds.slice(po), lastMp = po >= 3 ? r2mp : r1mp;
       const loser = (mp, a, b) => (playRound(mp, a, b) === a ? b : a);
       let lastTeam = seeds[seeds.length - 1];
       if (bottom.length === 2) lastTeam = loser(lastMp, bottom[0], bottom[1]);
       else if (bottom.length === 3) lastTeam = loser(r1mp, bottom[0], bottom[1]);
-      else if (bottom.length === 4) lastTeam = loser(lastMp, loser(r1mp, bottom[0], bottom[3]), loser(r1mp, bottom[1], bottom[2]));
+      else if (bottom.length === 4) lastTeam = loser(lastMp, loser(r1mp, bottom[0], bottom[1]), loser(r1mp, bottom[2], bottom[3]));
       cnt[lastTeam].l++;
       let champ;
       if (po >= 4) { const w1 = playRound(r1mp, field[0], field[3]), w2 = playRound(r1mp, field[1], field[2]); champ = playRound(r2mp, w1, w2); }
@@ -318,7 +318,56 @@ function seasonOdds(s) {
     }
     for (const id of ids) { out[id].c.push(r1((cnt[id].c / SIMS) * 100)); out[id].p.push(r1((cnt[id].p / SIMS) * 100)); out[id].l.push(r1((cnt[id].l / SIMS) * 100)); }
   }
-  return { weeks, t: out, sims: SIMS, sd: r1(sd), farSd: r1(sd * FAR_SPREAD), picture };
+  // Once the playoffs are on: each team's strength from its newest lineup, for the round after this one (postseasonOdds)
+  let now;
+  if (!s.done && lastDone >= s.regWeeks) {
+    const sp = Math.max(...Object.keys(s.lineups).map(Number)), last = weeks.length - 1;
+    now = Object.fromEntries(ids.map((id) => { const L = ((s.lineups[sp] || {})[id] || []).filter(isStart), live = L.filter((p) => p.proj > 0.5);
+      if (live.length < 5) return [id, out[id].far[last]];
+      const b = scoresOf(id), pj = (live.reduce((a, p) => a + p.proj, 0) / live.length) * Math.max(L.length, fullLineup) * calib;
+      return [id, r1((1 - PROJ_WEIGHT) * b + PROJ_WEIGHT * pj)]; }));
+  }
+  return { weeks, t: out, sims: SIMS, sd: r1(sd), farSd: r1(sd * FAR_SPREAD), picture, now };
+
+  // A team's points per game over the regular season, recent weeks counting more, pulled toward the league average
+  function scoresOf(id) {
+    let w = PRIOR_GAMES, p = PRIOR_GAMES * leagueAvg;
+    for (const m of reg.filter((m) => done(m) && (m.h === id || m.a === id))) { const wt = DECAY ** (s.regWeeks - m.wk); w += wt; p += wt * (m.h === id ? m.hp : m.ap); }
+    return p / w;
+  }
 }
 
-module.exports = { seasonOdds, _scenarios: scenarios };
+// Title and last-place odds once the playoffs are under way, for a season in progress: this round's games at their live
+// win chances (players.js; 100% once final), then the round after from each team's newest lineup. The season simulation
+// above stops at the regular season, so 2026's odds sat still through week 15 of the semifinals. Two winners' bracket games
+// and two ladder games, then the Bowl and the Bum Bowl (8 teams, 4 in the playoffs); null for any other shape.
+// at: where this stands on the odds' week scale (o.weeks): 15 is the semifinals over, 14.5 halfway through their two weeks.
+const Phi = (z) => { const x = z / Math.SQRT2, t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return 0.5 * (1 + (x >= 0 ? y : -y)); };
+function postseasonOdds(s) {
+  const o = s.odds; if (s.done || !o || !o.now) return null;
+  const r1mp = s.regWeeks + 1, r2mp = s.regWeeks + 2, over = (m) => m.win !== null && !m.live, spans = (mp) => ((s.periods || {})[mp] || [mp]).length;
+  const at = (mp, tier) => s.matchups.filter((m) => m.wk === mp && m.a && m.tier === tier);
+  const top = at(r1mp, "WINNERS_BRACKET"), low = at(r1mp, "LOSERS_CONSOLATION_LADDER");
+  if (top.length !== 2 || low.length !== 2) return null;
+  const beats = (a, b, mp) => Phi(((o.now[a] - o.now[b]) * Math.sqrt(spans(mp))) / ((o.farSd || 40) * Math.SQRT2));
+  // The home team's chance: decided, simulated live, or (no simulation this run) its lead plus what's left on paper
+  const home = (m) => { if (over(m)) return m.win === m.h ? 1 : m.win === m.a ? 0 : 0.5;
+    if (m.psim != null) return m.psim;
+    const n = spans(m.wk), left = m.leg ? n - (m.leg.pre ? m.leg.at - 1 : m.leg.at) : n;
+    return left ? Phi((m.hp - m.ap + (o.now[m.h] - o.now[m.a]) * left) / ((o.sd || 25) * Math.sqrt(2 * left))) : m.hp > m.ap ? 1 : 0; };
+  // Each team's chance to come out of its game (as the winner, or as the loser on the ladder), then to do it again
+  const twice = (games, tier, lose) => {
+    const out = {}, through = games.map((m) => { const p = home(m); return lose ? { [m.h]: 1 - p, [m.a]: p } : { [m.h]: p, [m.a]: 1 - p }; });
+    for (const [i, j] of [[0, 1], [1, 0]]) for (const a in through[i]) { out[a] = 0;
+      for (const b in through[j]) { const g = at(r2mp, tier).find((m) => [m.h, m.a].includes(+a) && [m.h, m.a].includes(+b));
+        const win = g ? (g.h === +a ? home(g) : 1 - home(g)) : beats(a, b, r2mp);
+        out[a] += through[i][a] * through[j][b] * (lose ? 1 - win : win); } }
+    return out; };
+  const c = twice(top, "WINNERS_BRACKET", false), l = twice(low, "LOSERS_CONSOLATION_LADDER", true);
+  // How far along: the matchup being played, by the NFL weeks of it that have started
+  const mp = at(r2mp, "WINNERS_BRACKET").length ? r2mp : r1mp, ms = s.matchups.filter((m) => m.wk === mp && m.a), n = spans(mp);
+  const begun = ms.every(over) ? n : Math.max(...ms.map((m) => (over(m) ? n : m.leg ? (m.leg.pre ? m.leg.at - 1 : m.leg.at) : m.hp || m.ap ? 1 : 0)));
+  return { at: mp - 1 + begun / n, t: Object.fromEntries(s.teams.map((t) => [t.id, { c: r1((c[t.id] || 0) * 100), p: t.id in c ? 100 : 0, l: r1((l[t.id] || 0) * 100), str: o.now[t.id], far: o.now[t.id] }])) };
+}
+
+module.exports = { seasonOdds, postseasonOdds, _scenarios: scenarios };

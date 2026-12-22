@@ -2,7 +2,7 @@
 // Loads news.js's source with its internal functions exported; run with -r ./tools/freeze.js
 const fs = require("fs"), path = require("path"), Module = require("module");
 const file = path.join(__dirname, "..", "news.js");
-const names = ["pending", "recapFacts", "previewFacts", "finalFacts", "rankingsFacts", "tradeFacts", "vetoFacts", "gradesFacts", "cardFacts", "regseasonFacts",
+const names = ["pending", "recapFacts", "previewFacts", "finalFacts", "legOf", "legFacts", "secondFacts", "rankingsFacts", "tradeFacts", "vetoFacts", "gradesFacts", "cardFacts", "regseasonFacts",
   "playoffsFacts", "ladderFacts", "teamFacts", "reviewFacts", "gameFacts", "draftFacts", "careerFacts", "historyFacts", "leagueBackground"];
 const src = fs.readFileSync(file, "utf8") + `\nmodule.exports.__x = { ${names.map((n) => `${n}: typeof ${n} === "function" ? ${n} : undefined`).join(", ")} };`;
 const m = new Module(file, module); m.filename = file; m.paths = Module._nodeModulePaths(path.dirname(file)); m._compile(src, file);
@@ -19,6 +19,7 @@ for (const s of D.seasons) {
     if (W <= s.regWeeks && ms.every(done)) put(`rankings ${y}-${W}`, () => X.rankingsFacts(s, W));
     put(`preview ${y}-${W}`, () => X.previewFacts(s, W));
     put(`final ${y}-${W}`, () => X.finalFacts(s, W));
+    if (X.legOf(s, W) && X.legOf(s, W).at > 1) { put(`halftime ${y}-${W}`, () => X.legFacts(s, W)); put(`second ${y}-${W}`, () => X.secondFacts(s, W)); }
   }
   (s.trades || []).forEach((tr, i) => put(`trade ${y}-${i}`, () => X.tradeFacts(s, tr)));
   (s.vetoed || []).forEach((v, i) => put(`veto ${y}-${i}`, () => X.vetoFacts(s, v)));

@@ -27,7 +27,11 @@ function natural(a, periods = {}) {
     case "recap": return eastern(y, thursday(y, last(a.wk)) + 5, 0, 25 + j(40));     // Tuesday, just after Monday night
     case "rankings": return eastern(y, thursday(y, last(a.wk)) + 5, 9, j(25));       // Tuesday morning
     case "preview": return eastern(y, thursday(y, first(a.wk)), 18, 5 + j(20));      // two hours before Thursday night's game
-    case "final": return eastern(y, thursday(y, first(a.wk)) + 3, 11, 40 + j(15));   // Sunday, after inactives, before the 1pm games
+    case "final": return eastern(y, thursday(y, a.sp || first(a.wk)) + 3, 11, 40 + j(15));   // Sunday, after inactives, before the 1pm games
+    // Between the weeks of a two-week matchup: the halftime report the Tuesday morning after the first, and the second
+    // week's preview two hours before its first game
+    case "halftime": return eastern(y, thursday(y, first(a.wk)) + 5, 9, j(30));
+    case "second": return eastern(y, thursday(y, last(a.wk)), 18, 5 + j(20));
     case "trade": return eastern(y, thursday(y, first(a.wk)) - 1, 13, j(180));      // midweek before the trade's first game
     case "draft": return eastern(y, openerDay(y) - 4, 20, j(60));                    // the Sunday before opening night
     case "grades": return eastern(y, thursday(y, last(Math.floor(a.wk))) + 6, 10, j(30)); // Wednesday morning after the week ends
@@ -58,7 +62,7 @@ function postTime(a, pub, p, i, periods) {
   // Preview posts look ahead to games, so they all go up before the week's first kickoff (Thursday 8:15pm ET,
   // about two hours after the preview's natural time): a fan hyping a stack that already played reads wrong
   // (later posts squeezed, in order, into the last few minutes before it)
-  if (a.type === "preview") { const nat = natural(a, periods), lim = Math.max(nat ? (nat - pub) / 60e3 + 105 : 0, 10), squeeze = Math.min(30, lim / 3);
+  if (a.type === "preview" || a.type === "second") { const nat = natural(a, periods), lim = Math.max(nat ? (nat - pub) / 60e3 + 105 : 0, 10), squeeze = Math.min(30, lim / 3);
     if (off > lim) return new Date(pub.getTime() + (lim - (squeeze * lim) / off) * 60e3); }
   return t;
 }

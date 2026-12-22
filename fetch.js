@@ -39,6 +39,7 @@ async function get(url, file, headers = {}) {
   const now = new Date();
   const current = now.getUTCMonth() >= 7 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
   const seasons = process.argv.slice(2).map((a) => (a === "current" ? current : +a));
+  const nowWeek = {}; // each season's NFL week by ESPN's fantasy clock
   for (const y of seasons) {
     const lg = `${BASE}/seasons/${y}/segments/0/leagues/${LEAGUE}`;
     const st = await get(`${lg}?view=mTeam&view=mRoster&view=mMatchupScore&view=mSettings&view=mStandings&view=mDraftDetail&view=mNav&view=mBoxscore`, `league_${y}.json`);
@@ -49,6 +50,7 @@ async function get(url, file, headers = {}) {
     }
     const L = JSON.parse(fs.readFileSync(path.join(DATA, `league_${y}.json`), "utf8"));
     const last = L.status.latestScoringPeriod || L.status.finalScoringPeriod;
+    nowWeek[y] = L.status.latestScoringPeriod;
     await get(`${BASE}/seasons/${y}/players?scoringPeriodId=0&view=players_wl`, `players_${y}.json`, { "x-fantasy-filter": '{"filterActive":null}' });
     // NFL bye weeks, to tell a player on bye from one who didn't play
     await get(`${BASE}/seasons/${y}?view=proTeamSchedules_wl`, `proteams_${y}.json`);
@@ -132,7 +134,14 @@ async function get(url, file, headers = {}) {
   if (process.argv.slice(2).includes("current")) {
     try {
       const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard");
-      if (res.ok) { fs.writeFileSync(path.join(DATA, "nfl_scoreboard.json"), await res.text()); console.log("NFL scoreboard saved"); }
+      if (res.ok) { let text = await res.text();
+        // Fantasy moves on to the next NFL week on Tuesday morning, the scoreboard not until Wednesday; in between, ask for
+        // the fantasy week's games, or the build has no clock: in 2026's two-week semifinals Luffy's chances went missing
+        const sb = JSON.parse(text), wk = nowWeek[current];
+        if (wk && sb.season && sb.season.type === 2 && sb.season.year === current && sb.week && sb.week.number !== wk && wk <= 18) {
+          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${current}&seasontype=2&week=${wk}`);
+          if (r.ok) { const t = await r.text(), x = JSON.parse(t); if ((x.events || []).length && x.week && x.week.number === wk) { text = t; console.log(`NFL scoreboard is on week ${sb.week.number}; using week ${wk}'s`); } } }
+        fs.writeFileSync(path.join(DATA, "nfl_scoreboard.json"), text); console.log("NFL scoreboard saved"); }
     } catch (err) { console.log(`NFL scoreboard unavailable (${err.message})`); }
     // ESPN's NFL injury report: expected return dates and a line on each injury, which the fantasy views leave out
     try {
