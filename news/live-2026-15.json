@@ -2411,6 +2411,62 @@
    },
    "about": "game",
    "at": "2026-12-22T01:16:56.477Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Kenneth Walker III just ran one in for Brucie and Kai now needs Travis Kelce to score for him and Walker to go home. That's a lot of asking for a team in a win-or-go-home game.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-12-22T01:40:28.446Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Walker scores and the gap is 14 now. Everything has to go right from here, and Walker and Kelce are still on the field. This is fine. I'm fine.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-22T01:39:28.446Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Walker's touchdown moves the forecast. Dawgs are down to roughly 107 against 121.64 and Luffy has No Banner only HULK at 84%. A clear sky for Brucie, with a thin chance of Kelce-shaped showers for Kai.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T01:38:28.446Z"
+  },
+  {
+   "author": "Usopp",
+   "handle": "@CaptainUsopp",
+   "text": "Fairbairn leads the kicker race with 140.0 in 13 starts, with Cam Little at 115.0 and Aubrey at 114.0. I told Kaushal in a dream that kickers decide everything. Nobody listened. Kickers are the long shot nobody respects.",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T01:36:28.446Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Dre told us to hold the funeral earlier. Walker just brought the flowers.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "qt": {
+    "author": "Hulk Smash Report",
+    "handle": "@HulkSmashReport",
+    "kind": "fan",
+    "text": "Questionable for a game that doesn't matter anymore. Cute. Brucie has Walker and Kelce left and Kai needs both of them to disappear."
+   },
+   "about": "game",
+   "at": "2026-12-22T01:41:28.446Z"
   }
  ],
  "batches": [
@@ -2459,7 +2515,8 @@
   "2026-12-21T03:40:25.608Z",
   "2026-12-21T04:18:31.641Z",
   "2026-12-21T05:02:40.125Z",
-  "2026-12-22T01:17:56.477Z"
+  "2026-12-22T01:17:56.477Z",
+  "2026-12-22T01:41:28.446Z"
  ],
  "usage": [
   {
@@ -2828,6 +2885,14 @@
    "input": 4,
    "output": 573,
    "cache_write": 13911,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-22T01:41:28.446Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 746,
+   "cache_write": 14217,
    "cache_read": 0
   }
  ],
