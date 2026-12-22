@@ -2507,6 +2507,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-22T04:32:33.767Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Bucky Irving is back to questionable for December 27. That's a nice story for a team that needs 37 points on Brucie and whose season ends before that date. Great timing, Bucky.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-22T13:29:35.844Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Trevor Lawrence is questionable for the 27th. That would matter if The Terrorists had any playoff odds left. 3-11 and 0%, and the best quarterback news we have is a guy who could have helped in November.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-22T13:31:35.844Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Irving moving to questionable looks like a sunny break, but the forecast is cloudy. December 27 is after Kai's semifinal ends, and Luffy still has the Dawgs at 15% to climb that 37-point hill. The best weather report can't help a team that needs a miracle.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-22T13:34:35.844Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Irving questionable for the 27th? Cute. Kai is the one who needs good news and he's down 37. Brucie's lineup is fine, thanks, and I'm still sitting very quietly.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Bucky Irving is back to questionable for December 27. That's a nice story for a team that needs 37 points on Brucie and whose season ends before that date. Great timing, Bucky."
+   },
+   "about": "game",
+   "at": "2026-12-22T13:37:35.844Z"
   }
  ],
  "batches": [
@@ -2557,7 +2603,8 @@
   "2026-12-21T05:02:40.125Z",
   "2026-12-22T01:17:56.477Z",
   "2026-12-22T01:41:28.446Z",
-  "2026-12-22T04:38:33.767Z"
+  "2026-12-22T04:38:33.767Z",
+  "2026-12-22T13:40:35.844Z"
  ],
  "usage": [
   {
@@ -2942,6 +2989,14 @@
    "input": 4,
    "output": 578,
    "cache_write": 14680,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-22T13:40:35.844Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 617,
+   "cache_write": 13504,
    "cache_read": 0
   }
  ],
