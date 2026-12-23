@@ -2871,6 +2871,52 @@
    },
    "about": "chatter",
    "at": "2026-12-23T19:31:21.644Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Saquon Barkley on IR with a neck injury and the Eagles say mid-February. Our 7th-best scorer is gone for a season already at 6-8 with no playoff odds. Honestly the timing is the only merciful part.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-23T21:30:08.671Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Barkley goes to IR, Kraft is already there, and Z² is sitting on 125.2 in the bank. Two injured guys, one rookie manager, zero panic. Habib can keep the sympathy.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-23T21:33:08.671Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Barkley is done and Zoe still has 125.2 on the board. Meanwhile we have 71.66 and a healthy roster. Somebody explain that injury report to me.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Zilgit Zone",
+    "handle": "@ZSquaredSZN",
+    "kind": "fan",
+    "text": "Barkley goes to IR, Kraft is already there, and Z² is sitting on 125.2 in the bank. Two injured guys, one rookie manager, zero panic. Habib can keep the sympathy."
+   },
+   "about": "game",
+   "at": "2026-12-23T21:36:08.671Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Barkley on IR changes nothing for Ghostu-Spider SZN this week, since the consolation game is already well in hand. The cloud forms next season, when two top-ten scorers return from injury in February and the forecast has to be rebuilt.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-23T21:38:08.671Z"
   }
  ],
  "batches": [
@@ -2926,7 +2972,8 @@
   "2026-12-22T18:23:00.742Z",
   "2026-12-23T09:38:20.705Z",
   "2026-12-23T17:39:34.298Z",
-  "2026-12-23T19:39:21.644Z"
+  "2026-12-23T19:39:21.644Z",
+  "2026-12-23T21:39:08.671Z"
  ],
  "usage": [
   {
@@ -3351,6 +3398,14 @@
    "input": 4,
    "output": 1254,
    "cache_write": 12328,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-23T21:39:08.671Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 610,
+   "cache_write": 13709,
    "cache_read": 0
   }
  ],
