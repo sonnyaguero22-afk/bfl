@@ -2663,6 +2663,52 @@
    "team": "",
    "about": "chatter",
    "at": "2026-12-22T18:11:00.742Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Sonny picks up the Texans D/ST and sends the 49ers D/ST to Impel Down at 4:30 in the morning, down 9 in a semifinal. That is either a genius swap or a man refreshing the waiver page in a panic. Probably both.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-23T08:34:03.775Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Kyren Williams, 177.7 points this season, dropped for Emanuel Wilson in a semifinal. I need someone to explain this to me slowly because Sonny is the commissioner and he can't Buster Call himself.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-23T08:46:03.775Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Sonny cut a 177-point running back for a 35-point one the night before the biggest game of his year. Fine by me. Please keep cooking, chef.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Pillbert Pessimist",
+    "handle": "@SonnyHatesLosing",
+    "kind": "fan",
+    "text": "Kyren Williams, 177.7 points this season, dropped for Emanuel Wilson in a semifinal. I need someone to explain this to me slowly because Sonny is the commissioner and he can't Buster Call himself."
+   },
+   "about": "move",
+   "at": "2026-12-23T08:58:03.775Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny was alone in the room when he made these two waiver moves. Texans D/ST in, Emanuel Wilson in, Kyren Williams out. I was there. He never saw me, and he looked nervous.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-23T09:10:03.775Z"
   }
  ],
  "batches": [
@@ -2715,7 +2761,8 @@
   "2026-12-22T01:41:28.446Z",
   "2026-12-22T04:38:33.767Z",
   "2026-12-22T13:40:35.844Z",
-  "2026-12-22T18:23:00.742Z"
+  "2026-12-22T18:23:00.742Z",
+  "2026-12-23T09:38:20.705Z"
  ],
  "usage": [
   {
@@ -3116,6 +3163,14 @@
    "input": 4,
    "output": 1181,
    "cache_write": 12666,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-23T09:38:20.705Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 633,
+   "cache_write": 13519,
    "cache_read": 0
   }
  ],
