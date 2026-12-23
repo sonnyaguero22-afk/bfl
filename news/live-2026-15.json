@@ -2709,6 +2709,52 @@
    "team": "",
    "about": "move",
    "at": "2026-12-23T09:10:03.775Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Bucky Irving didn't practice and is doubtful, which hurts Kai on a Wednesday in a semifinal. Then I remember Irving isn't even in the lineup. Cook, Taylor and Chase still have to do this against 143.94. Panic is reserved for the games we can actually affect.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-23T17:28:34.298Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Irving being doubtful is a bench problem for Kai. Meanwhile we're up 36.84 with Allen, McCaffrey and Walker all still to play. Luffy has us at 88% and I'm choosing to believe him.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Bucky Irving didn't practice and is doubtful, which hurts Kai on a Wednesday in a semifinal. Then I remember Irving isn't even in the lineup. Cook, Taylor and Chase still have to do this against 143.94. Panic is reserved for the games we can actually affect."
+   },
+   "about": "game",
+   "at": "2026-12-23T17:31:34.298Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Irving's practice report is a nothing story for us. The real injury news is whether St. Brown plays. Can we not be 36 down AND sweating a questionable tag?",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-23T17:34:34.298Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast for the Dawgs: Irving's doubtful tag changes little, since he isn't starting. The storm is the 88% Luffy gives No Banner only HULK, and that front does not move over one backup running back.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-23T17:37:34.298Z"
   }
  ],
  "batches": [
@@ -2762,7 +2808,8 @@
   "2026-12-22T04:38:33.767Z",
   "2026-12-22T13:40:35.844Z",
   "2026-12-22T18:23:00.742Z",
-  "2026-12-23T09:38:20.705Z"
+  "2026-12-23T09:38:20.705Z",
+  "2026-12-23T17:39:34.298Z"
  ],
  "usage": [
   {
@@ -3171,6 +3218,14 @@
    "input": 4,
    "output": 633,
    "cache_write": 13519,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-23T17:39:34.298Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 639,
+   "cache_write": 13434,
    "cache_read": 0
   }
  ],
