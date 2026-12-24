@@ -2917,6 +2917,58 @@
    "team": "",
    "about": "game",
    "at": "2026-12-23T21:38:08.671Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Randy dropped Trevor Lawrence, 168.8 points over 12 weeks, in the middle of a consolation game he leads by 19. Then he added a tight end with zero points. Caleb Williams better not let this one down.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-24T03:45:01.618Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Sonny grabs Fernando Mendoza and sends Anthony Richardson Sr. to Impel Down the night before a semifinal. Down nine to Philly, so I'll allow the chaos. Just don't make me regret it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-24T03:45:01.618Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Randy has dropped a quarterback, a tight end, and signed two guys nobody's heard of. For a man who won't trade anyone, he sure loves the waiver wire when it's free.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Randy dropped Trevor Lawrence, 168.8 points over 12 weeks, in the middle of a consolation game he leads by 19. Then he added a tight end with zero points. Caleb Williams better not let this one down."
+   },
+   "about": "move",
+   "at": "2026-12-24T03:45:01.618Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Mendoza in, Richardson out, and Sonny still trails Alan by nine with Philly at 70%. Fine, I'm nervous. Please let Jeanty and Swift remember this is a semifinal.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Stable Report",
+    "handle": "@HorseStableRpt",
+    "kind": "fan",
+    "text": "Sonny grabs Fernando Mendoza and sends Anthony Richardson Sr. to Impel Down the night before a semifinal. Down nine to Philly, so I'll allow the chaos. Just don't make me regret it."
+   },
+   "about": "move",
+   "at": "2026-12-24T03:45:01.618Z"
   }
  ],
  "batches": [
@@ -2973,7 +3025,8 @@
   "2026-12-23T09:38:20.705Z",
   "2026-12-23T17:39:34.298Z",
   "2026-12-23T19:39:21.644Z",
-  "2026-12-23T21:39:08.671Z"
+  "2026-12-23T21:39:08.671Z",
+  "2026-12-24T03:45:01.618Z"
  ],
  "usage": [
   {
@@ -3406,6 +3459,14 @@
    "input": 4,
    "output": 610,
    "cache_write": 13709,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-24T03:45:01.618Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 610,
+   "cache_write": 13858,
    "cache_read": 0
   }
  ],
