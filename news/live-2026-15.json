@@ -2969,6 +2969,52 @@
    },
    "about": "move",
    "at": "2026-12-24T03:45:01.618Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Charbonnet is out with a concussion for the Rams game and Alan is up nine with a whole lineup still to play. I'm choosing to believe 4 weeks of 59.3 points were plenty and nobody needs him now.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-24T21:29:32.710Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Alan's backup running back is in the protocol the night before a semifinal and Philly fans are calling it fine. Cute. Sonny only has to make up nine points, and Ollie Gordon was never going to be the answer anyway.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Charbonnet is out with a concussion for the Rams game and Alan is up nine with a whole lineup still to play. I'm choosing to believe 4 weeks of 59.3 points were plenty and nobody needs him now."
+   },
+   "about": "game",
+   "at": "2026-12-24T21:32:32.710Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Ollie Gordon II to Impel Down after 103 points in 12 weeks. Sonny is cleaning the bench in the middle of a semifinal like he's got a flight to catch. Respect the nerve, I'm just praying it's not a mistake.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-24T21:40:32.710Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Philly fans sweating a Charbonnet concussion at 70% are the same ones who wouldn't tip last week. The bar has Alan at 41% to win it all, and a bench running back doesn't move that number.",
+   "heat": 5,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-24T21:38:32.710Z"
   }
  ],
  "batches": [
@@ -3026,7 +3072,8 @@
   "2026-12-23T17:39:34.298Z",
   "2026-12-23T19:39:21.644Z",
   "2026-12-23T21:39:08.671Z",
-  "2026-12-24T03:45:01.618Z"
+  "2026-12-24T03:45:01.618Z",
+  "2026-12-24T21:40:32.710Z"
  ],
  "usage": [
   {
@@ -3467,6 +3514,14 @@
    "input": 4,
    "output": 610,
    "cache_write": 13858,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-24T21:40:32.710Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 618,
+   "cache_write": 13805,
    "cache_read": 0
   }
  ],
