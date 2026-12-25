@@ -3117,6 +3117,52 @@
    "team": "Dawgs",
    "about": "game",
    "at": "2026-12-25T18:05:12.240Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Caleb Williams throws a touchdown and The Terrorists are up 136 on JMoney's 108 before Henry even plays. Chicago quarterback finally pays off for somebody, and it's Randy.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T18:16:42.831Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Caleb in the end zone and Jordan is still waiting on Burrow, Wilson and the Lions D/ST. Down 28 with nobody played. Band kid needs a halftime show.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T18:19:42.831Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Randy's whole team gets a Caleb touchdown and we say congrats. Jordan is down 28 and I'm not even mad, I'm just watching the Lions D/ST like it owes me money.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Caleb in the end zone and Jordan is still waiting on Burrow, Wilson and the Lions D/ST. Down 28 with nobody played. Band kid needs a halftime show."
+   },
+   "about": "game",
+   "at": "2026-12-25T18:22:42.831Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Caleb Williams' touchdown keeps The Terrorists at 93% over Counting or not Counting GV. Jordan has a full lineup left, but the front is wide. A consolation game, yet nobody wants last place.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T18:25:42.831Z"
   }
  ],
  "batches": [
@@ -3177,7 +3223,8 @@
   "2026-12-24T03:45:01.618Z",
   "2026-12-24T21:40:32.710Z",
   "2026-12-25T01:16:53.966Z",
-  "2026-12-25T18:06:12.240Z"
+  "2026-12-25T18:06:12.240Z",
+  "2026-12-25T18:29:42.831Z"
  ],
  "usage": [
   {
@@ -3642,6 +3689,14 @@
    "input": 4,
    "output": 712,
    "cache_write": 13668,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T18:29:42.831Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 590,
+   "cache_write": 13620,
    "cache_read": 0
   }
  ],
