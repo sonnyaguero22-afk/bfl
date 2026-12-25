@@ -3061,6 +3061,62 @@
    },
    "about": "game",
    "at": "2026-12-25T01:14:53.966Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Packers defense is on the board with ten and Mekhi is back within 27 of Brucie with Chase, McBride, Bowers and Taylor all still to come. Not dead, not even close.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-25T17:55:12.240Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Ten from a Packers D/ST and the Dawgs fans are already printing playoff shirts. We have Golden at zero and a whole lineup still to play, but sure, enjoy the moment.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawgs Den",
+    "handle": "@DawgsDenBFL",
+    "kind": "fan",
+    "text": "Packers defense is on the board with ten and Mekhi is back within 27 of Brucie with Chase, McBride, Bowers and Taylor all still to come. Not dead, not even close."
+   },
+   "about": "game",
+   "at": "2026-12-25T17:58:12.240Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Packers D/ST just pushed Dawgs to 10 from that slot, but No Banner only HULK still holds 82% with seven starters left. A front can narrow without moving. Keep an umbrella handy anyway.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T18:00:12.240Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Packers D/ST gets ten for Mekhi and I'm just sitting here thinking about Kraft on IR. Green Bay always scores for someone else.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-25T18:03:12.240Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Packers D/ST on the board with 10. The semifinal is on, the rest of the roster is coming. 🐾",
+   "heat": 1,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-25T18:05:12.240Z"
   }
  ],
  "batches": [
@@ -3120,7 +3176,8 @@
   "2026-12-23T21:39:08.671Z",
   "2026-12-24T03:45:01.618Z",
   "2026-12-24T21:40:32.710Z",
-  "2026-12-25T01:16:53.966Z"
+  "2026-12-25T01:16:53.966Z",
+  "2026-12-25T18:06:12.240Z"
  ],
  "usage": [
   {
@@ -3577,6 +3634,14 @@
    "input": 4,
    "output": 607,
    "cache_write": 13708,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T18:06:12.240Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 712,
+   "cache_write": 13668,
    "cache_read": 0
   }
  ],
