@@ -3259,6 +3259,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-25T19:46:38.158Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Tate's return goes from December 27 to January 3 and Habib is already down 59 to Zoe. Season is over, the ankle is just making it official.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:58:53.394Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Tate out another week for Habibsters. I would say I feel bad but Z² has 135 on the board and Bijan hasn't even played yet.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "Tate's return goes from December 27 to January 3 and Habib is already down 59 to Zoe. Season is over, the ankle is just making it official."
+   },
+   "about": "game",
+   "at": "2026-12-25T20:01:53.394Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Carnell Tate's setback changes nothing in the sky this week. Habibsters sit at 5% against Ghostu-Spider SZN and Tate was never coming back in time to matter. A forecast of lingering clouds into January.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T20:05:53.394Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Two starts, 33 points, and now he's out again. Tate was the one good waiver find we made all year, so naturally the universe took him back.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T20:09:53.394Z"
   }
  ],
  "batches": [
@@ -3322,7 +3368,8 @@
   "2026-12-25T18:06:12.240Z",
   "2026-12-25T18:29:42.831Z",
   "2026-12-25T19:11:10.255Z",
-  "2026-12-25T19:48:38.158Z"
+  "2026-12-25T19:48:38.158Z",
+  "2026-12-25T20:11:53.394Z"
  ],
  "usage": [
   {
@@ -3811,6 +3858,14 @@
    "input": 4,
    "output": 616,
    "cache_write": 13926,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T20:11:53.394Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 531,
+   "cache_write": 13847,
    "cache_read": 0
   }
  ],
