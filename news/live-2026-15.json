@@ -3163,6 +3163,62 @@
    "team": "",
    "about": "game",
    "at": "2026-12-25T18:25:42.831Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Golden catches one in Green Bay and Brucie is at 154 with Allen, McCaffrey and Walker still on deck. Dre, I'd start the shirt printing for a different year.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:00:10.255Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Jordan Love finds the end zone and Z² is at 134 against a Habibsters team sitting on 75. Bijan, Tetairoa and the rest haven't even started. Breathing again.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:03:10.255Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Jordan Love touchdown for Zoe. Of course it is. Habib is down 58 with CeeDee, Breece and the Bucs D still to play and the Packers keep scoring for everybody but us.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:05:10.255Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Caleb Williams turning it over trims nothing yet. The Terrorists still lead by 27 with Henry, Higgins and Williams left, and Randy holds 89%. A cloud, not a storm. Jordan needs a full-lineup surge.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:08:10.255Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Caleb gives it away and I have never felt so seen. Randy's lead is still 27, JMoney, so this is your moment. Please score some points before Henry plays.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Caleb Williams turning it over trims nothing yet. The Terrorists still lead by 27 with Henry, Higgins and Williams left, and Randy holds 89%. A cloud, not a storm. Jordan needs a full-lineup surge."
+   },
+   "about": "game",
+   "at": "2026-12-25T19:10:10.255Z"
   }
  ],
  "batches": [
@@ -3224,7 +3280,8 @@
   "2026-12-24T21:40:32.710Z",
   "2026-12-25T01:16:53.966Z",
   "2026-12-25T18:06:12.240Z",
-  "2026-12-25T18:29:42.831Z"
+  "2026-12-25T18:29:42.831Z",
+  "2026-12-25T19:11:10.255Z"
  ],
  "usage": [
   {
@@ -3697,6 +3754,14 @@
    "input": 4,
    "output": 590,
    "cache_write": 13620,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T19:11:10.255Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 730,
+   "cache_write": 13802,
    "cache_read": 0
   }
  ],
