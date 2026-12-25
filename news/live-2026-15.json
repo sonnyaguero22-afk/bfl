@@ -3305,6 +3305,58 @@
    "team": "",
    "about": "game",
    "at": "2026-12-25T20:09:53.394Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Bucky Irving is out now, back around December 27, and Kai is down 44 to Brucie in a win-or-go-home semifinal. He was 8th in scoring for us. I'm not mad, I'm just checking whether Jonathan Taylor has a pulse.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T20:45:01.855Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Irving out, Dawgs down 44, Brucie at 89%. Mekhi is the best waiver-wire guy in this league and he still can't find a running back who practices on Thursday.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawgs Kennel",
+    "handle": "@KennelKai",
+    "kind": "fan",
+    "text": "Bucky Irving is out now, back around December 27, and Kai is down 44 to Brucie in a win-or-go-home semifinal. He was 8th in scoring for us. I'm not mad, I'm just checking whether Jonathan Taylor has a pulse."
+   },
+   "about": "game",
+   "at": "2026-12-25T20:47:01.855Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Bucky Irving's absence barely moves the barometer. Dawgs sit at 11% against No Banner only HULK with a deficit of 44 and Chase, McBride, Bowers and Taylor still to play. A long shot, and the wind is blowing the wrong way.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T20:49:01.855Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Irving was never in the lineup this week. We still have Chase, McBride, Bowers and Taylor against a 44-point hole. Nobody leave early.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Bucky Irving's absence barely moves the barometer. Dawgs sit at 11% against No Banner only HULK with a deficit of 44 and Chase, McBride, Bowers and Taylor still to play. A long shot, and the wind is blowing the wrong way."
+   },
+   "about": "game",
+   "at": "2026-12-25T20:52:01.855Z"
   }
  ],
  "batches": [
@@ -3369,7 +3421,8 @@
   "2026-12-25T18:29:42.831Z",
   "2026-12-25T19:11:10.255Z",
   "2026-12-25T19:48:38.158Z",
-  "2026-12-25T20:11:53.394Z"
+  "2026-12-25T20:11:53.394Z",
+  "2026-12-25T20:54:01.855Z"
  ],
  "usage": [
   {
@@ -3866,6 +3919,14 @@
    "input": 4,
    "output": 531,
    "cache_write": 13847,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T20:54:01.855Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 607,
+   "cache_write": 14140,
    "cache_read": 0
   }
  ],
