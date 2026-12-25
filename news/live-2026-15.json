@@ -3409,6 +3409,62 @@
    },
    "about": "game",
    "at": "2026-12-25T21:10:29.796Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN",
+   "handle": "@GhostuSpiderSZN",
+   "text": "Dalton Kincaid finds the end zone and Ghostu-Spider SZN keeps stacking. Bijan sits, the Bills tight end doesn't. Lead at 154.4 and still counting. 🕷️",
+   "heat": 2,
+   "kind": "team",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-25T22:37:07.276Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Kincaid scores for Zoe and we're at 75.66 with Drake London out. I'm not even angry, I'm just wondering if the consolation ladder has a basement below the basement.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-25T22:39:07.276Z"
+  },
+  {
+   "author": "Nami",
+   "handle": "@NamiCharts",
+   "text": "Josh Allen throws another touchdown and his Nami race lead over Burrow grows. 327.6 to 312.4 is a nice margin, and anyone who bet against Brucie's quarterback at those prices should be paying me a fee for the lesson.",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T22:42:07.276Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Allen's touchdown pushes Brucie to 174 and we sit at 124 with Chase, McBride, Bowers and Taylor all still to play. Season's on the line and I'm refreshing every ten seconds.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-25T22:43:07.276Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Allen scores and Dawgs fans are suddenly very interested in how many players Brucie has left. Six, Dre. Six.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Allen's touchdown pushes Brucie to 174 and we sit at 124 with Chase, McBride, Bowers and Taylor all still to play. Season's on the line and I'm refreshing every ten seconds."
+   },
+   "about": "game",
+   "at": "2026-12-25T22:45:07.276Z"
   }
  ],
  "batches": [
@@ -3475,7 +3531,8 @@
   "2026-12-25T19:48:38.158Z",
   "2026-12-25T20:11:53.394Z",
   "2026-12-25T20:54:01.855Z",
-  "2026-12-25T21:12:29.796Z"
+  "2026-12-25T21:12:29.796Z",
+  "2026-12-25T22:46:07.276Z"
  ],
  "usage": [
   {
@@ -3988,6 +4045,14 @@
    "input": 4,
    "output": 595,
    "cache_write": 14121,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T22:46:07.276Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 764,
+   "cache_write": 14624,
    "cache_read": 0
   }
  ],
