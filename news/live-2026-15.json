@@ -3015,6 +3015,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-24T21:38:32.710Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Sonny is in front. 116.2 to 115.18 with Philly's entire lineup still unplayed. One point is nothing, but I'll take it and stop refreshing for about four seconds.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T01:07:53.966Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Texans D/ST already has 10 before kickoff and I'm supposed to believe that is fine? Mendoza and the Texans defense are carrying this thing and Alan has not even started Jefferson yet.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T01:10:53.966Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A one-point lead sounds small, but the Texans D/ST is already holding 10 for The Horse is Hea. Team Pillbert still has the edge at 60%, though the front is narrower than it looks. Patience, the Thursday sky is not yet clear.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T01:12:53.966Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Sonny leads by one and we are celebrating? Philly has Gibbs, Jefferson and Jacobs sitting there. Come back at me when anyone on Sonny's team has actually played.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "Sonny is in front. 116.2 to 115.18 with Philly's entire lineup still unplayed. One point is nothing, but I'll take it and stop refreshing for about four seconds."
+   },
+   "about": "game",
+   "at": "2026-12-25T01:14:53.966Z"
   }
  ],
  "batches": [
@@ -3073,7 +3119,8 @@
   "2026-12-23T19:39:21.644Z",
   "2026-12-23T21:39:08.671Z",
   "2026-12-24T03:45:01.618Z",
-  "2026-12-24T21:40:32.710Z"
+  "2026-12-24T21:40:32.710Z",
+  "2026-12-25T01:16:53.966Z"
  ],
  "usage": [
   {
@@ -3522,6 +3569,14 @@
    "input": 4,
    "output": 618,
    "cache_write": 13805,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T01:16:53.966Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 607,
+   "cache_write": 13708,
    "cache_read": 0
   }
  ],
