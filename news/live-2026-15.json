@@ -3219,6 +3219,46 @@
    },
    "about": "game",
    "at": "2026-12-25T19:10:10.255Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Jordan Love gives it away and Z² still has 134 in the bank. I will allow exactly one nervous laugh, Habibsters, and then we go back to Bijan.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:37:38.158Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Love finally throws one to the wrong team and it changes nothing. Habib is down 58 with CeeDee, Breece and the Bucs D left. Moral victory, please.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:40:38.158Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Jordan Love's turnover barely stirs the sky. Habibsters stay at 4% against Ghostu-Spider SZN with a deficit near 59 and CeeDee, Breece and the Bucs D to come. A small gust, nothing more.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:43:38.158Z"
+  },
+  {
+   "author": "Franky",
+   "handle": "@FrankySuper",
+   "text": "SUPER! Kittle is the keel of The Horse is Hea, 151.5 points in 12 starts, and the Franky race is still his to lose. McBride at 133.0 and Likely at 121.7 are strong hulls too, but a ship needs its tight end built right. A well-built tight end holds the whole roster together!",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T19:46:38.158Z"
   }
  ],
  "batches": [
@@ -3281,7 +3321,8 @@
   "2026-12-25T01:16:53.966Z",
   "2026-12-25T18:06:12.240Z",
   "2026-12-25T18:29:42.831Z",
-  "2026-12-25T19:11:10.255Z"
+  "2026-12-25T19:11:10.255Z",
+  "2026-12-25T19:48:38.158Z"
  ],
  "usage": [
   {
@@ -3762,6 +3803,14 @@
    "input": 4,
    "output": 730,
    "cache_write": 13802,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T19:48:38.158Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 616,
+   "cache_write": 13926,
    "cache_read": 0
   }
  ],
