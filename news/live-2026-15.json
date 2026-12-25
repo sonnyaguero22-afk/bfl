@@ -3357,6 +3357,58 @@
    },
    "about": "game",
    "at": "2026-12-25T20:52:01.855Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Caleb Williams finishes with 7.4 and The Terrorists are still up 30 on JMoney with Henry, Jameson Williams and Higgins to come. I'll take the Seastoned and the cushion, thanks.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T21:01:29.796Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Caleb needed 13 and got 7.4. JMoney, Burrow and Wilson have the whole afternoon, so please don't call this a win yet, Brenda.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Bear Down Brenda",
+    "handle": "@BearDownBrenda",
+    "kind": "fan",
+    "text": "Caleb Williams finishes with 7.4 and The Terrorists are still up 30 on JMoney with Henry, Jameson Williams and Higgins to come. I'll take the Seastoned and the cushion, thanks."
+   },
+   "about": "game",
+   "at": "2026-12-25T21:04:29.796Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Caleb Williams went Seastoned and The Terrorists dropped from 81% to 79% against Counting or not Counting GV. A light drizzle, since the lead is 30 and Jordan has nine starters left to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-25T21:07:29.796Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Randy's quarterback gets Seastoned in a game that decides who dodges last place, and we're calling a 30-point lead safe? Jordan has Burrow, Wilson and Shakir still to go. Bold.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Caleb Williams went Seastoned and The Terrorists dropped from 81% to 79% against Counting or not Counting GV. A light drizzle, since the lead is 30 and Jordan has nine starters left to play."
+   },
+   "about": "game",
+   "at": "2026-12-25T21:10:29.796Z"
   }
  ],
  "batches": [
@@ -3422,7 +3474,8 @@
   "2026-12-25T19:11:10.255Z",
   "2026-12-25T19:48:38.158Z",
   "2026-12-25T20:11:53.394Z",
-  "2026-12-25T20:54:01.855Z"
+  "2026-12-25T20:54:01.855Z",
+  "2026-12-25T21:12:29.796Z"
  ],
  "usage": [
   {
@@ -3927,6 +3980,14 @@
    "input": 4,
    "output": 607,
    "cache_write": 14140,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-25T21:12:29.796Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 595,
+   "cache_write": 14121,
    "cache_read": 0
   }
  ],
