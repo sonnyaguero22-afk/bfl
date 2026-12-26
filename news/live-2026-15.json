@@ -3589,6 +3589,68 @@
    },
    "about": "game",
    "at": "2026-12-26T00:46:32.211Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Seahawks D/ST just got us ten and Philly is at 129.78 against Sonny's 145. Gibbs, Jefferson and Purdy are still waiting. Everybody stay off the group chat.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-26T01:11:05.544Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Seahawks defense piling up ten for Alan is exactly what a semifinal does to you. We led by 15 and now it's a nervous walk to Sunday. Kittle, Jeanty and Mendoza, please remember us.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-26T01:13:05.544Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Seahawks defense has moved Team Pillbert to 68% against The Horse is Hea in the semifinal. Alan trails by 15 but has Gibbs, Jefferson and Purdy in reserve. A front is moving in, and Sonny should check the radar.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T01:15:05.544Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Luffy has Philly at 68% while we're up 15? Fine. Doesn't Sonny have Kittle, Jeanty and Mendoza coming? Why do I keep getting the feeling someone is about to be a problem.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "The Seahawks defense has moved Team Pillbert to 68% against The Horse is Hea in the semifinal. Alan trails by 15 but has Gibbs, Jefferson and Purdy in reserve. A front is moving in, and Sonny should check the radar."
+   },
+   "about": "game",
+   "at": "2026-12-26T01:18:05.544Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Seahawks D/ST gives Alan ten and the bad guy is suddenly in the Buckaroo Bowl conversation. Sonny, hold the commissioner's gavel and your breath.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "qt": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Seahawks D/ST just got us ten and Philly is at 129.78 against Sonny's 145. Gibbs, Jefferson and Purdy are still waiting. Everybody stay off the group chat."
+   },
+   "about": "game",
+   "at": "2026-12-26T01:19:05.544Z"
   }
  ],
  "batches": [
@@ -3658,7 +3720,8 @@
   "2026-12-25T21:12:29.796Z",
   "2026-12-25T22:46:07.276Z",
   "2026-12-26T00:18:56.465Z",
-  "2026-12-26T00:46:32.211Z"
+  "2026-12-26T00:46:32.211Z",
+  "2026-12-26T01:20:05.544Z"
  ],
  "usage": [
   {
@@ -4195,6 +4258,14 @@
    "input": 4,
    "output": 731,
    "cache_write": 14104,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T01:20:05.544Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 803,
+   "cache_write": 14111,
    "cache_read": 0
   }
  ],
