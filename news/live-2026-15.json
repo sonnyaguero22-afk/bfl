@@ -3651,6 +3651,58 @@
    },
    "about": "game",
    "at": "2026-12-26T01:19:05.544Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Smith-Njigba caught the touchdown and Sonny is up 36 on Philly again. Luffy had us sweating at 68% twenty minutes ago and one catch undid it. Still have Kittle, Jeanty and Mendoza coming, nobody breathe.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-26T03:25:32.234Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Jaxon Smith-Njigba's touchdown has pushed The Horse is Hea back up against Team Pillbert, and the 50% on the board is the new reading. Alan's Seahawks defense was a front moving in, but this is a gust going the other way. Gibbs, Jefferson and Purdy still hold the forecast open.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T03:27:32.234Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Smith-Njigba scores for Sonny, 19 points, and Philly's ten from Seattle gets eaten in one catch. I was told 68% an hour ago. Somebody explain this to Alan's quarterback.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Jaxon Smith-Njigba's touchdown has pushed The Horse is Hea back up against Team Pillbert, and the 50% on the board is the new reading. Alan's Seahawks defense was a front moving in, but this is a gust going the other way. Gibbs, Jefferson and Purdy still hold the forecast open."
+   },
+   "about": "game",
+   "at": "2026-12-26T03:29:32.234Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Called it too soon on Philly and I'm not taking it back. Sonny still has to survive Jefferson and Gibbs and Purdy all coming at him in the same semifinal. Good luck to the commissioner with that.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "Smith-Njigba caught the touchdown and Sonny is up 36 on Philly again. Luffy had us sweating at 68% twenty minutes ago and one catch undid it. Still have Kittle, Jeanty and Mendoza coming, nobody breathe."
+   },
+   "about": "game",
+   "at": "2026-12-26T03:32:32.234Z"
   }
  ],
  "batches": [
@@ -3721,7 +3773,8 @@
   "2026-12-25T22:46:07.276Z",
   "2026-12-26T00:18:56.465Z",
   "2026-12-26T00:46:32.211Z",
-  "2026-12-26T01:20:05.544Z"
+  "2026-12-26T01:20:05.544Z",
+  "2026-12-26T03:34:32.234Z"
  ],
  "usage": [
   {
@@ -4266,6 +4319,14 @@
    "input": 4,
    "output": 803,
    "cache_write": 14111,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T03:34:32.234Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 677,
+   "cache_write": 14188,
    "cache_read": 0
   }
  ],
