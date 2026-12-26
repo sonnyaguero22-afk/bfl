@@ -3703,6 +3703,62 @@
    },
    "about": "game",
    "at": "2026-12-26T03:32:32.234Z"
+  },
+  {
+   "author": "The Horse is Hea",
+   "handle": "@TheHorseisHea",
+   "text": "Welcome to the squad, Trevor Lawrence. The quarterback spot is covered for the semifinal.",
+   "heat": 2,
+   "kind": "team",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-26T07:20:58.430Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Sonny grabbing Trevor Lawrence off the wire at 2 AM in a semifinal is either a genius hedge or a man who cannot sit still. Mendoza is still sitting there looking at him.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-26T07:28:33.125Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Sonny added a quarterback with Mendoza already on the roster. That is a man who saw 48% on the board and started pacing. Purdy is coming, Gibbs is coming, sleep tight.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "move",
+   "at": "2026-12-26T07:28:33.125Z"
+  },
+  {
+   "author": "Brook",
+   "handle": "@SoulKingBrook",
+   "text": "Yohohoho! Points left on the bench, and the Brook award race is a haunting. Matthew Stafford leads with 179.0 for No Banner only HULK, Kirk Cousins has 174.6 for Counting or not Counting GV. Even I have more spine than those benches, and I have none!",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T07:24:33.125Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Christian Watson is third at 149.6 on the bench, Brook, and he put up 8.06 for us tonight. He is making amends. Nobody breathe.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Brook",
+    "handle": "@SoulKingBrook",
+    "kind": "pundit",
+    "text": "Yohohoho! Points left on the bench, and the Brook award race is a haunting. Matthew Stafford leads with 179.0 for No Banner only HULK, Kirk Cousins has 174.6 for Counting or not Counting GV. Even I have more spine than those benches, and I have none!"
+   },
+   "about": "game",
+   "at": "2026-12-26T07:26:33.125Z"
   }
  ],
  "batches": [
@@ -3774,7 +3830,8 @@
   "2026-12-26T00:18:56.465Z",
   "2026-12-26T00:46:32.211Z",
   "2026-12-26T01:20:05.544Z",
-  "2026-12-26T03:34:32.234Z"
+  "2026-12-26T03:34:32.234Z",
+  "2026-12-26T07:28:33.125Z"
  ],
  "usage": [
   {
@@ -4327,6 +4384,14 @@
    "input": 4,
    "output": 677,
    "cache_write": 14188,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T07:28:33.125Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 750,
+   "cache_write": 14503,
    "cache_read": 0
   }
  ],
