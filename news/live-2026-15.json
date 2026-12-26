@@ -3533,6 +3533,62 @@
    },
    "about": "game",
    "at": "2026-12-26T00:17:56.465Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Josh Allen throws another touchdown pass and No Banner only HULK now leads Dawgs 191.68 to 131.7 in the semifinal. Luffy has it at 96% with six starters still to play.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T00:45:32.211Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Allen is at 26 and the Broncos D is still on the field. Brucie's team has Christian McCaffrey and Kenneth Walker III in the tank too. Dawgs fans can bring their Chase and Bowers hopes, we brought a quarterback.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T00:44:32.211Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Down sixty with Chase, McBride, Bowers, Taylor and Amon-Ra still to go. Not saying we need all five to score forty. Saying we need all five to score forty.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T00:45:32.211Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "I set the line on this one at my bar and it was not close. Allen throws another touchdown and Dawgs now need a miracle, and I don't take miracle bets. Bar's open if Mekhi wants to try.",
+   "heat": 5,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T00:46:32.211Z"
+  },
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "Quote-tweeting this one for the record. Mekhi has beaten worse odds, usually in the waiver wire. Check back after Chase plays.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Shakky",
+    "handle": "@ShakkysBar",
+    "kind": "reporter",
+    "text": "I set the line on this one at my bar and it was not close. Allen throws another touchdown and Dawgs now need a miracle, and I don't take miracle bets. Bar's open if Mekhi wants to try."
+   },
+   "about": "game",
+   "at": "2026-12-26T00:46:32.211Z"
   }
  ],
  "batches": [
@@ -3601,7 +3657,8 @@
   "2026-12-25T20:54:01.855Z",
   "2026-12-25T21:12:29.796Z",
   "2026-12-25T22:46:07.276Z",
-  "2026-12-26T00:18:56.465Z"
+  "2026-12-26T00:18:56.465Z",
+  "2026-12-26T00:46:32.211Z"
  ],
  "usage": [
   {
@@ -4130,6 +4187,14 @@
    "input": 4,
    "output": 718,
    "cache_write": 14211,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T00:46:32.211Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 731,
+   "cache_write": 14104,
    "cache_read": 0
   }
  ],
