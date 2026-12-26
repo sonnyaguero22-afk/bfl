@@ -3759,6 +3759,52 @@
    },
    "about": "game",
    "at": "2026-12-26T07:26:33.125Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Burrow throws a touchdown for JMoney and my stomach drops. The Terrorists lead by 12 and Henry, Williams and Pollard are all still to come, but I don't trust a single thing in the consolation ladder.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T21:38:17.490Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Burrow finally shows up and Jordan is within 12 of Randy. Shakir already did his part, now Wilson, Jones and Lions D/ST get to finish it. Nobody touch anything.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T21:37:17.490Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Burrow's touchdown nudges Counting or not Counting GV to a 52% reading against The Terrorists, which is a front changing direction. Randy still has Henry and Pollard to come, so the sky stays unsettled.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T21:36:17.490Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Haredas has JMoney at 52% and I need someone to check on Randy. A Burrow touchdown in the loser's ladder and the whole forecast tilts. Last place is a long walk.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Burrow's touchdown nudges Counting or not Counting GV to a 52% reading against The Terrorists, which is a front changing direction. Randy still has Henry and Pollard to come, so the sky stays unsettled."
+   },
+   "about": "game",
+   "at": "2026-12-26T21:39:17.490Z"
   }
  ],
  "batches": [
@@ -3831,7 +3877,8 @@
   "2026-12-26T00:46:32.211Z",
   "2026-12-26T01:20:05.544Z",
   "2026-12-26T03:34:32.234Z",
-  "2026-12-26T07:28:33.125Z"
+  "2026-12-26T07:28:33.125Z",
+  "2026-12-26T21:39:17.490Z"
  ],
  "usage": [
   {
@@ -4392,6 +4439,14 @@
    "input": 4,
    "output": 750,
    "cache_write": 14503,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T21:39:17.490Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 598,
+   "cache_write": 14339,
    "cache_read": 0
   }
  ],
