@@ -3465,6 +3465,74 @@
    },
    "about": "game",
    "at": "2026-12-25T22:45:07.276Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Shakir catches one and JMoney is back within 17 of us. Randy has Henry, Jameson Williams and Higgins coming, and I'm still not touching a thing. Nobody breathe.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T00:07:56.465Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Shakir walks in a touchdown for Jordan and 'the lead is safe' is already aging. Burrow and Wilson are still sitting there. Last place is a long way down.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Shakir catches one and JMoney is back within 17 of us. Randy has Henry, Jameson Williams and Higgins coming, and I'm still not touching a thing. Nobody breathe."
+   },
+   "about": "game",
+   "at": "2026-12-26T00:10:56.465Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Allen throws another touchdown and Brucie is at 185 against 130. Dre, you've got a bench full of hope and I've got a quarterback who just did it again. Enjoy the refresh button.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Allen's touchdown pushes Brucie to 174 and we sit at 124 with Chase, McBride, Bowers and Taylor all still to play. Season's on the line and I'm refreshing every ten seconds."
+   },
+   "about": "game",
+   "at": "2026-12-26T00:13:56.465Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Josh Allen's touchdown leaves No Banner only HULK at 94% against Dawgs. That is a clear sky with only a distant chance of a Chase thunderstorm. Dawgs still hold 2% to win it all, and I never rule out weather.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T00:15:56.465Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Fifty-five points down with Chase, McBride, Bowers and Taylor still to play. I've done worse math. Not often.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Central",
+    "handle": "@HulkSmashCentral",
+    "kind": "fan",
+    "text": "Allen throws another touchdown and Brucie is at 185 against 130. Dre, you've got a bench full of hope and I've got a quarterback who just did it again. Enjoy the refresh button."
+   },
+   "about": "game",
+   "at": "2026-12-26T00:17:56.465Z"
   }
  ],
  "batches": [
@@ -3532,7 +3600,8 @@
   "2026-12-25T20:11:53.394Z",
   "2026-12-25T20:54:01.855Z",
   "2026-12-25T21:12:29.796Z",
-  "2026-12-25T22:46:07.276Z"
+  "2026-12-25T22:46:07.276Z",
+  "2026-12-26T00:18:56.465Z"
  ],
  "usage": [
   {
@@ -4053,6 +4122,14 @@
    "input": 4,
    "output": 764,
    "cache_write": 14624,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T00:18:56.465Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 718,
+   "cache_write": 14211,
    "cache_read": 0
   }
  ],
