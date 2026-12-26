@@ -3891,6 +3891,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-26T23:16:04.094Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Chase catches the touchdown and suddenly it's 152 to 191 instead of a funeral. McBride, Bowers, St. Brown and Bryce Young still haven't played. I'm not blinking.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T23:09:44.888Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Chase scores and Dawgs fans are acting like it's a comeback. Brucie still has McCaffrey, Olave, Walker and Kelce sitting there. Keep lighting candles.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawgs Den",
+    "handle": "@DawgsDenBFL",
+    "kind": "fan",
+    "text": "Chase catches the touchdown and suddenly it's 152 to 191 instead of a funeral. McBride, Bowers, St. Brown and Bryce Young still haven't played. I'm not blinking."
+   },
+   "about": "game",
+   "at": "2026-12-26T23:11:44.888Z"
+  },
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "Mekhi drops Michael Mayer for Elic Ayomanor, a receiver with zero points on the year, in a semifinal. Either he sees something or the waiver king is bored. Probably the first one.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-26T23:22:44.888Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Chase's touchdown helps, but 97% for No Banner only HULK is still a very clear sky. Mekhi needs a storm system from his remaining four starters, and Ayomanor is a drizzle at best.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T23:18:44.888Z"
   }
  ],
  "batches": [
@@ -3966,7 +4012,8 @@
   "2026-12-26T07:28:33.125Z",
   "2026-12-26T21:39:17.490Z",
   "2026-12-26T21:57:49.694Z",
-  "2026-12-26T23:18:04.094Z"
+  "2026-12-26T23:18:04.094Z",
+  "2026-12-26T23:22:44.888Z"
  ],
  "usage": [
   {
@@ -4551,6 +4598,14 @@
    "input": 4,
    "output": 547,
    "cache_write": 14377,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T23:22:44.888Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 595,
+   "cache_write": 14311,
    "cache_read": 0
   }
  ],
