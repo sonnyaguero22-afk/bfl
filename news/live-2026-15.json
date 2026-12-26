@@ -3851,6 +3851,46 @@
    "team": "Dawgs",
    "about": "game",
    "at": "2026-12-26T21:56:49.694Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Jordan is in front. Burrow's touchdown flipped it, and Randy still has Henry, Williams and Pollard coming. The loser's ladder has never felt this long.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T23:09:04.094Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "We led by 12 a minute ago and now we're down 4. This is exactly why I don't watch the ladder. Henry, please.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T23:11:04.094Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Tee Higgins at 0 against Joe Burrow's touchdown, in the same game. JMoney is getting paid by the Bengals twice and Randy is getting paid in nothing.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T23:14:04.094Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Burrow's touchdown moves the lead to Counting or not Counting GV, and the reading is now 66% for Jordan. Randy's Henry and Pollard are the only clearing on the radar.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T23:16:04.094Z"
   }
  ],
  "batches": [
@@ -3925,7 +3965,8 @@
   "2026-12-26T03:34:32.234Z",
   "2026-12-26T07:28:33.125Z",
   "2026-12-26T21:39:17.490Z",
-  "2026-12-26T21:57:49.694Z"
+  "2026-12-26T21:57:49.694Z",
+  "2026-12-26T23:18:04.094Z"
  ],
  "usage": [
   {
@@ -4502,6 +4543,14 @@
    "input": 4,
    "output": 569,
    "cache_write": 14288,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T23:18:04.094Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 547,
+   "cache_write": 14377,
    "cache_read": 0
   }
  ],
