@@ -3805,6 +3805,52 @@
    },
    "about": "game",
    "at": "2026-12-26T21:39:17.490Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Jonathan Taylor punches it in for the touchdown. Down 52 to Brucie with Chase, McBride, Bowers and Bryce Young still to go. Not saying it's over, but I'm lighting a candle anyway.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T21:51:49.694Z"
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Taylor scores and the Dawgs are still 96% to go home. Cute. Allen already did his job, and McCaffrey, Olave and Walker haven't even played yet.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Dawgs Den",
+    "handle": "@DawgsDenBFL",
+    "kind": "fan",
+    "text": "Jonathan Taylor punches it in for the touchdown. Down 52 to Brucie with Chase, McBride, Bowers and Bryce Young still to go. Not saying it's over, but I'm lighting a candle anyway."
+   },
+   "about": "game",
+   "at": "2026-12-26T21:53:49.694Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Taylor's touchdown lifts Dawgs only a little, and 96% for No Banner only HULK still reads as a clear sky. Mekhi needs a full storm system from Chase, McBride and Bowers to change it.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-26T21:55:49.694Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Jonathan Taylor, touchdown. That's 8.1 and counting. Still plenty of football left for the Dawgs.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-26T21:56:49.694Z"
   }
  ],
  "batches": [
@@ -3878,7 +3924,8 @@
   "2026-12-26T01:20:05.544Z",
   "2026-12-26T03:34:32.234Z",
   "2026-12-26T07:28:33.125Z",
-  "2026-12-26T21:39:17.490Z"
+  "2026-12-26T21:39:17.490Z",
+  "2026-12-26T21:57:49.694Z"
  ],
  "usage": [
   {
@@ -4447,6 +4494,14 @@
    "input": 4,
    "output": 598,
    "cache_write": 14339,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-26T21:57:49.694Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 569,
+   "cache_write": 14288,
    "cache_read": 0
   }
  ],
