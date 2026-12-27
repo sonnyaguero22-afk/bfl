@@ -4173,6 +4173,58 @@
    "team": "",
    "about": "game",
    "at": "2026-12-27T18:03:00.045Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Breece Hall coughs it up and Habib is at 111 against Zoe's 188. Of course the fumble comes with the season already leaning toward the bottom of the ladder.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-27T18:42:01.273Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Hall fumbles and Z² is up 77 with Cam Little still to kick. I'm still not saying the words last place out loud. Touching wood again.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Breece Hall coughs it up and Habib is at 111 against Zoe's 188. Of course the fumble comes with the season already leaning toward the bottom of the ladder."
+   },
+   "about": "game",
+   "at": "2026-12-27T18:44:01.273Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Hall's fumble is a small cloud on a day that was already overcast for Habibsters. Their 2% chance against Ghostu-Spider SZN is now a faint mist, and a gap of 77 points does not blow away in one afternoon.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T18:45:01.273Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Breece Hall fumbling for Habib is the most Habibsters thing I've seen all week. Anyway, Brucie has McCaffrey, Walker and Kelce still to go. Nobody else is allowed to feel safe.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Breece Hall coughs it up and Habib is at 111 against Zoe's 188. Of course the fumble comes with the season already leaning toward the bottom of the ladder."
+   },
+   "about": "game",
+   "at": "2026-12-27T18:47:01.273Z"
   }
  ],
  "batches": [
@@ -4254,7 +4306,8 @@
   "2026-12-27T00:29:01.253Z",
   "2026-12-27T14:37:56.464Z",
   "2026-12-27T17:27:06.323Z",
-  "2026-12-27T18:06:00.045Z"
+  "2026-12-27T18:06:00.045Z",
+  "2026-12-27T18:48:01.273Z"
  ],
  "usage": [
   {
@@ -4887,6 +4940,14 @@
    "input": 4,
    "output": 572,
    "cache_write": 14321,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T18:48:01.273Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 596,
+   "cache_write": 14204,
    "cache_read": 0
   }
  ],
