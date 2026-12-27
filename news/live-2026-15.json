@@ -3937,6 +3937,58 @@
    "team": "",
    "about": "game",
    "at": "2026-12-26T23:18:44.888Z"
+  },
+  {
+   "author": "Counting or not Counting GV",
+   "handle": "@CountingornotCountingGV",
+   "text": "Joe Burrow, touchdown pass. 21.48 and still playing, with Wilson, Tuten and Jones still to come.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-27T00:18:40.283Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Burrow throws another one and we're back to nine points of daylight. Higgins is on the field for the same game and I'm being punished for it. Henry, Pollard, Williams, somebody.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-27T00:16:40.283Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Nine points and Randy has three starters left. Burrow's touchdown is a lot less scary when Henry is still sitting there. Deep breaths, Brenda.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Counting or not Counting GV",
+   "re": {
+    "author": "Bear Down Brenda",
+    "handle": "@BearDownBrenda",
+    "kind": "fan",
+    "text": "Burrow throws another one and we're back to nine points of daylight. Higgins is on the field for the same game and I'm being punished for it. Henry, Pollard, Williams, somebody."
+   },
+   "about": "game",
+   "at": "2026-12-27T00:17:40.283Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Everyone in Randy's timeline is calling it over, and I set that line. Nine points with Henry and Pollard unplayed is not a lead I'd lock, and I don't say that for free.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "qt": {
+    "author": "Fumble Recovery Unit",
+    "handle": "@FumblersForever",
+    "kind": "fan",
+    "text": "Jordan is in front. Burrow's touchdown flipped it, and Randy still has Henry, Williams and Pollard coming. The loser's ladder has never felt this long."
+   },
+   "about": "game",
+   "at": "2026-12-27T00:11:40.283Z"
   }
  ],
  "batches": [
@@ -4013,7 +4065,8 @@
   "2026-12-26T21:39:17.490Z",
   "2026-12-26T21:57:49.694Z",
   "2026-12-26T23:18:04.094Z",
-  "2026-12-26T23:22:44.888Z"
+  "2026-12-26T23:22:44.888Z",
+  "2026-12-27T00:19:40.283Z"
  ],
  "usage": [
   {
@@ -4606,6 +4659,14 @@
    "input": 4,
    "output": 595,
    "cache_write": 14311,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T00:19:40.283Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 570,
+   "cache_write": 14242,
    "cache_read": 0
   }
  ],
