@@ -4419,6 +4419,46 @@
    },
    "about": "game",
    "at": "2026-12-27T20:57:10.530Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Chiefs D/ST gets ten points in one go and The Terrorists are still 40 down. Randy's defense finally shows up and it's the one week it can't save us. Still taking it, though.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:17:41.672Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Ten from the Chiefs defense and we're still stuck at 172 against 212. Nice of it to wait until the game was over. Jordan can go ahead and exhale.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:20:41.672Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Chiefs defense just added ten, and The Terrorists are at 172 against 212 for Jordan. Luffy still gives Randy 1%, which is a few clouds in a very large desert. Jordan still has Tuten, Strange and the Lions D to play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:23:41.672Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Randy's defense catches fire for ten while Habib is at 140 against Zoe's 212. Meanwhile some of us would take a Chiefs D/ST in our consolation game right about now. Do not talk to me about the Bum Bowl.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:27:41.672Z"
   }
  ],
  "batches": [
@@ -4505,7 +4545,8 @@
   "2026-12-27T19:06:31.094Z",
   "2026-12-27T19:57:50.320Z",
   "2026-12-27T20:11:22.305Z",
-  "2026-12-27T20:58:10.530Z"
+  "2026-12-27T20:58:10.530Z",
+  "2026-12-27T21:30:41.672Z"
  ],
  "usage": [
   {
@@ -5178,6 +5219,14 @@
    "input": 4,
    "output": 693,
    "cache_write": 14367,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T21:30:41.672Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 603,
+   "cache_write": 14239,
    "cache_read": 0
   }
  ],
