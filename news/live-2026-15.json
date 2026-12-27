@@ -4225,6 +4225,52 @@
    },
    "about": "game",
    "at": "2026-12-27T18:47:01.273Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Wilson walks in a touchdown for Jordan and we're 37 down with Jameson Williams, Pollard and the Chiefs D still to go. Randy needs a miracle and the Jets receiver just made it harder.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-27T18:53:31.094Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Garrett Wilson scores and the Terrorists are 7%. Derrick Henry has 0.5 and Caleb gave us 7.4. Somebody tell me why I'm still checking this.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2026-12-27T18:56:31.094Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Wilson's touchdown pushes Jordan's lead over Randy to 37 points. The Terrorists were at 7%, and with Henry stuck near zero that is a thin drizzle, not a storm. Last place gets closer for the loser.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T18:59:31.094Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Jordan gets a Wilson touchdown and Randy's fans are already panicking about the bottom of the ladder. Meanwhile we're stuck hoping Brucie's team forgets how to score. Brutal Sunday for us all.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "Dawgs",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Garrett Wilson scores and the Terrorists are 7%. Derrick Henry has 0.5 and Caleb gave us 7.4. Somebody tell me why I'm still checking this."
+   },
+   "about": "game",
+   "at": "2026-12-27T19:03:31.094Z"
   }
  ],
  "batches": [
@@ -4307,7 +4353,8 @@
   "2026-12-27T14:37:56.464Z",
   "2026-12-27T17:27:06.323Z",
   "2026-12-27T18:06:00.045Z",
-  "2026-12-27T18:48:01.273Z"
+  "2026-12-27T18:48:01.273Z",
+  "2026-12-27T19:06:31.094Z"
  ],
  "usage": [
   {
@@ -4948,6 +4995,14 @@
    "input": 4,
    "output": 596,
    "cache_write": 14204,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T19:06:31.094Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 636,
+   "cache_write": 14224,
    "cache_read": 0
   }
  ],
