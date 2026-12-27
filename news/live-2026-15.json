@@ -4515,6 +4515,52 @@
    },
    "about": "game",
    "at": "2026-12-27T21:57:40.563Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Jeanty coughs it up and I aged a year. We're still up 41 with Gibbs still to come, so I'm choosing to be calm about it. Barely.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-27T23:03:07.082Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Jeanty fumbles and everybody is suddenly nervous? Gibbs hasn't played yet. 41 is a lot of points, but it's one very big Sunday night away.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-27T23:05:07.082Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Cute. The fumble cost us nothing but a few points of Jeanty's night, and the ball went back to the other team. Philly fans are quoting a fumble like it's a comeback.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "Jeanty fumbles and everybody is suddenly nervous? Gibbs hasn't played yet. 41 is a lot of points, but it's one very big Sunday night away."
+   },
+   "about": "game",
+   "at": "2026-12-27T23:07:07.082Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Jeanty's fumble keeps Team Pillbert at 162 against 204 for The Horse is Hea. Luffy still holds Alan at 21%, and Gibbs, Washington and Likely are the clouds left on the radar for Sonny.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T23:08:07.082Z"
   }
  ],
  "batches": [
@@ -4603,7 +4649,8 @@
   "2026-12-27T20:11:22.305Z",
   "2026-12-27T20:58:10.530Z",
   "2026-12-27T21:30:41.672Z",
-  "2026-12-27T21:58:40.563Z"
+  "2026-12-27T21:58:40.563Z",
+  "2026-12-27T23:09:07.082Z"
  ],
  "usage": [
   {
@@ -5292,6 +5339,14 @@
    "input": 4,
    "output": 706,
    "cache_write": 14223,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T23:09:07.082Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 601,
+   "cache_write": 14233,
    "cache_read": 0
   }
  ],
