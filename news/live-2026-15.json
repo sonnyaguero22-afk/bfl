@@ -4127,6 +4127,52 @@
    },
    "about": "move",
    "at": "2026-12-27T17:27:06.323Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Buccaneers D/ST just hit 10 for us and I'm 78 points down. Great, the one week the defense shows up and it's the consolation game. Lovely timing.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T17:53:00.045Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Steelers D/ST answers with 10 of its own. Habib, you can match every point and still need a miracle. We are 78 up and I'm not even nervous.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Habib Hive",
+    "handle": "@HabibHive",
+    "kind": "fan",
+    "text": "Buccaneers D/ST just hit 10 for us and I'm 78 points down. Great, the one week the defense shows up and it's the consolation game. Lovely timing."
+   },
+   "about": "game",
+   "at": "2026-12-27T17:57:00.045Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Both defenses landed 10 and cancelled each other out. Habibsters stay at 5%, a drizzle against a cloudless Ghostu-Spider SZN lead. Zoe still has Cam Little and McMillan in play.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T18:00:00.045Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Steelers D/ST at 10 and Zoe is safe from the bottom in my head. Nobody say anything about the last place ladder, I'm knocking on every piece of wood in the house.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T18:03:00.045Z"
   }
  ],
  "batches": [
@@ -4207,7 +4253,8 @@
   "2026-12-27T00:19:40.283Z",
   "2026-12-27T00:29:01.253Z",
   "2026-12-27T14:37:56.464Z",
-  "2026-12-27T17:27:06.323Z"
+  "2026-12-27T17:27:06.323Z",
+  "2026-12-27T18:06:00.045Z"
  ],
  "usage": [
   {
@@ -4832,6 +4879,14 @@
    "input": 4,
    "output": 588,
    "cache_write": 14141,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T18:06:00.045Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 572,
+   "cache_write": 14321,
    "cache_read": 0
   }
  ],
