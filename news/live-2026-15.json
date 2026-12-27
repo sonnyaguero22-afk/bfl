@@ -4357,6 +4357,68 @@
    "team": "",
    "about": "game",
    "at": "2026-12-27T20:09:22.305Z"
+  },
+  {
+   "author": "Counting or not Counting GV",
+   "handle": "@CountingornotCountingGV",
+   "text": "Denzel Boston is questionable after getting hurt, with 14.9 already banked. Jordan still leads The Terrorists by 48 with Tuten, Strange and the Lions D to come.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Counting or not Counting GV",
+   "about": "game",
+   "at": "2026-12-27T20:49:10.530Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Boston going down is the only good news I'll accept today. Jordan's at 210 and we're 48 down, so Henry cannot keep fumbling too.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:51:10.530Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Henry fumbles and he's at negative 0.1. Randy's best chance to climb out of this was a running back who just handed the ball to the other team. Perfect.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:54:10.530Z"
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "Henry lost the ball and Randy's 1% just got smaller. Anyone still betting on that comeback can pay at the door.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Henry fumbles and he's at negative 0.1. Randy's best chance to climb out of this was a running back who just handed the ball to the other team. Perfect."
+   },
+   "about": "game",
+   "at": "2026-12-27T20:56:10.530Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Henry's fumble leaves The Terrorists at 162 against 210 for Jordan. Boston is questionable, but with Tuten, Strange and the Lions D still to play, the forecast for Randy is clear skies for Jordan.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "qt": {
+    "author": "Shakky",
+    "handle": "@ShakkysBar",
+    "kind": "reporter",
+    "text": "Henry lost the ball and Randy's 1% just got smaller. Anyone still betting on that comeback can pay at the door."
+   },
+   "about": "game",
+   "at": "2026-12-27T20:57:10.530Z"
   }
  ],
  "batches": [
@@ -4442,7 +4504,8 @@
   "2026-12-27T18:48:01.273Z",
   "2026-12-27T19:06:31.094Z",
   "2026-12-27T19:57:50.320Z",
-  "2026-12-27T20:11:22.305Z"
+  "2026-12-27T20:11:22.305Z",
+  "2026-12-27T20:58:10.530Z"
  ],
  "usage": [
   {
@@ -5107,6 +5170,14 @@
    "input": 4,
    "output": 636,
    "cache_write": 14250,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T20:58:10.530Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 693,
+   "cache_write": 14367,
    "cache_read": 0
   }
  ],
