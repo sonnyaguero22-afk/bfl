@@ -3989,6 +3989,52 @@
    },
    "about": "game",
    "at": "2026-12-27T00:11:40.283Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Tyler Warren catches a touchdown and Habib is at 93 against Zoe's 171. Great, a lovely moral victory for the Bum Bowl bracket. Lamb, Hall, Ward and McConkey, please save us.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T00:20:01.253Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Warren's touchdown is cute. Zoe is at 171 with Bijan out and still has McMillan, Hampton and the Steelers to play. Habib is not catching that with a tight end.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "Tyler Warren catches a touchdown and Habib is at 93 against Zoe's 171. Great, a lovely moral victory for the Bum Bowl bracket. Lamb, Hall, Ward and McConkey, please save us."
+   },
+   "about": "game",
+   "at": "2026-12-27T00:23:01.253Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Warren's touchdown lifts Habibsters to 4%, which is a faint breeze in a very still sky. Ghostu-Spider SZN needs only a ordinary afternoon from five unplayed starters to stay dry.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T00:25:01.253Z"
+  },
+  {
+   "author": "Habibsters",
+   "handle": "@Habibsters",
+   "text": "Tyler Warren finds the end zone for the Habibsters. 17.8 and still playing, with Lamb, Hall, Ward, McConkey and Tucker still to come. 🏈",
+   "heat": 1,
+   "kind": "team",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-27T00:27:01.253Z"
   }
  ],
  "batches": [
@@ -4066,7 +4112,8 @@
   "2026-12-26T21:57:49.694Z",
   "2026-12-26T23:18:04.094Z",
   "2026-12-26T23:22:44.888Z",
-  "2026-12-27T00:19:40.283Z"
+  "2026-12-27T00:19:40.283Z",
+  "2026-12-27T00:29:01.253Z"
  ],
  "usage": [
   {
@@ -4667,6 +4714,14 @@
    "input": 4,
    "output": 570,
    "cache_write": 14242,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T00:29:01.253Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 597,
+   "cache_write": 14246,
    "cache_read": 0
   }
  ],
