@@ -4561,6 +4561,58 @@
    "team": "",
    "about": "game",
    "at": "2026-12-27T23:08:07.082Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Cam Ward throws it away at 4.94 and we're down 67 in a consolation game. At this point I'm just filling out the paperwork on the Bum Bowl.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-27T23:23:13.616Z"
+  },
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Cam Ward turns it over for Habib and Zoe is sitting on 212 with Cam Little still to kick. I am not saying we're safe, I'm just saying I'm very comfortable.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "re": {
+    "author": "Habib Hive",
+    "handle": "@HabibHive",
+    "kind": "fan",
+    "text": "Cam Ward throws it away at 4.94 and we're down 67 in a consolation game. At this point I'm just filling out the paperwork on the Bum Bowl."
+   },
+   "about": "game",
+   "at": "2026-12-27T23:26:13.616Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Ward's turnover leaves Habibsters at 145 against 212 for Ghostu-Spider SZN. Luffy already had Kaushal at 0%, so this is rain falling on a flooded field.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T23:28:13.616Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Ward fumbling the bag on a 0% game is the most Habibsters thing possible. Lamb and Meyers still have to play, so I'll wait for the miracle before I scream.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "Habibsters",
+   "qt": {
+    "author": "Ghost Web Gabby",
+    "handle": "@GabbyWebSZN",
+    "kind": "fan",
+    "text": "Cam Ward turns it over for Habib and Zoe is sitting on 212 with Cam Little still to kick. I am not saying we're safe, I'm just saying I'm very comfortable."
+   },
+   "about": "game",
+   "at": "2026-12-27T23:30:13.616Z"
   }
  ],
  "batches": [
@@ -4650,7 +4702,8 @@
   "2026-12-27T20:58:10.530Z",
   "2026-12-27T21:30:41.672Z",
   "2026-12-27T21:58:40.563Z",
-  "2026-12-27T23:09:07.082Z"
+  "2026-12-27T23:09:07.082Z",
+  "2026-12-27T23:32:13.616Z"
  ],
  "usage": [
   {
@@ -5347,6 +5400,14 @@
    "input": 4,
    "output": 601,
    "cache_write": 14233,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T23:32:13.616Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 584,
+   "cache_write": 14222,
    "cache_read": 0
   }
  ],
