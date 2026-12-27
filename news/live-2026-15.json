@@ -4317,6 +4317,46 @@
    },
    "about": "game",
    "at": "2026-12-27T19:55:50.320Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Olave catches a touchdown and Brucie is at 206 with McCaffrey, Walker, Kelce and Aubrey all still to play. Dawgs fans, I'm not saying pack it up, but check the number again.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:02:22.305Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Olave's touchdown is 7 more points for a team that's already 40 ahead and has four starters left. Mekhi needs Bowers, St. Brown and a McBride rally just to make this look like a game. Please, anyone, help.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:04:22.305Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Olave's touchdown takes Brucie's side to 206 against 166 for the Dawgs. Luffy already had No Banner only HULK at 100%, so this is a roof being added to a house that is already standing. Mekhi needs a storm of historic size and the forecast shows none.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:06:22.305Z"
+  },
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "Olave scores, Bucky Irving is gone until February, and the Dawgs are staring at the exit. Meanwhile Brucie still has CMC and Walker waiting. Nothing about this feels fair.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:09:22.305Z"
   }
  ],
  "batches": [
@@ -4401,7 +4441,8 @@
   "2026-12-27T18:06:00.045Z",
   "2026-12-27T18:48:01.273Z",
   "2026-12-27T19:06:31.094Z",
-  "2026-12-27T19:57:50.320Z"
+  "2026-12-27T19:57:50.320Z",
+  "2026-12-27T20:11:22.305Z"
  ],
  "usage": [
   {
@@ -5058,6 +5099,14 @@
    "input": 4,
    "output": 596,
    "cache_write": 14256,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T20:11:22.305Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 636,
+   "cache_write": 14250,
    "cache_read": 0
   }
  ],
