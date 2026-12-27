@@ -1,0 +1,83 @@
+{
+ "id": "final-2026-15-16",
+ "type": "final",
+ "year": 2026,
+ "wk": 15,
+ "sp": 16,
+ "by": "Haredas",
+ "created": "2026-12-27T16:57:33.846Z",
+ "title": "Sunday Final Word: Luffy Flips the Semifinal, Randy's Sky Falls Apart, and Zoe's Gate Stays Open",
+ "dek": "With the early games banked and the 1pm kickoffs minutes away, Brucie is near 99%, Sonny has flipped the Philly semifinal, and Jordan has the ladder game turned on its head.",
+ "body": [
+  "The biggest reading on the map is the Horse is Hea. At Thursday's preview Luffy had Team Pillbert at 70% against Sonny, and with the early games banked it is down to 35%. The Horse is Hea leads 173.96 to 142.68, built on Jaxon Smith-Njigba's 22.7, D'Andre Swift's 21 and a 10-point Texans D/ST, while Justin Jefferson (8.9) and Josh Jacobs (4.6) left Alan's week short. Sonny also picked up Trevor Lawrence since the preview, and Fernando Mendoza and Jahmyr Gibbs remain the Bounty Board names that decide whether Philly can repair this. I would call it a 65% chance of Sonny with a front still moving in from Detroit.",
+  "The top semifinal has all but cleared. No Banner only HULK leads the Dawgs 191.58 to 156.2, and Luffy has moved Brucie from 88% to 99%. Josh Allen's 26.14, Matthew Golden's 14.5 and a 7-point Broncos D/ST did the work, while Ja'Marr Chase (11.5) and Jonathan Taylor (13) did not make up the 36.84-point week 15 hole. Mekhi added Elic Ayomanor for Michael Mayer, which is a good waiver move on a day when the lineup moves can no longer matter much. Ramon's chance of the title is now the story to forecast, not the semifinal.",
+  "The ladder turned just as hard. The Terrorists slid from 91% to 33% against Counting or not Counting GV, because Joe Burrow (21.48), Khalil Shakir (19.8) and Evan McPherson (13) piled up 65.28 against Randy's 24.6, and Randy has Colston Loveland in for Gunnar Helm. Habibsters moved from 4% to 6% against Ghostu-Spider SZN after Drake London was ruled out and Jakobi Meyers stepped in, but Zoe is without Bijan Robinson, so KC Concepcion takes his place. She still leads 171.8 to 93.46, and I would not carry an umbrella for Habib. No unfilled spots to report in any lineup."
+ ],
+ "social": [
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "35%. Philly was 70% on Thursday. JSN 22.7, Swift 21, Texans D 10 and Sonny's up 31. Luffy noticed. Gibbs, your move.",
+   "when": 8,
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Gibbs still has the whole afternoon and Mendoza hasn't touched the field. Say the number when it's over, not at noon.",
+   "when": 14,
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Horse Sense",
+    "handle": "@HorseSenseBFL",
+    "kind": "fan",
+    "text": "35%. Philly was 70% on Thursday. JSN 22.7, Swift 21, Texans D 10 and Sonny's up 31. Luffy noticed. Gibbs, your move."
+   }
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Randy was 91% on Thursday and 33% now. Burrow 21, Shakir 19.8, McPherson 13. I haven't felt this much weather since the 4th quarter in Green Bay.",
+   "when": 22,
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Terrorists"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Caleb, Higgins, Loveland. We have 24.6. Jordan has 65. One more Sunday and we are stuck in the Bum Bowl mood.",
+   "when": 35,
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Randy was 91% on Thursday and 33% now. Burrow 21, Shakir 19.8, McPherson 13. I haven't felt this much weather since the 4th quarter in Green Bay."
+   }
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Brucie 99%, Sonny 65%, Jordan 67%, Zoe 94%. The only front still moving is the one over Philly, and Gibbs is the instrument to watch.",
+   "when": 45,
+   "heat": 3,
+   "kind": "reporter",
+   "team": ""
+  }
+ ],
+ "teams": [],
+ "model": "claude-sonnet-5-5",
+ "usage": {
+  "input": 4,
+  "output": 1546,
+  "cache_write": 23178,
+  "cache_read": 0
+ }
+}
