@@ -4459,6 +4459,62 @@
    "team": "",
    "about": "game",
    "at": "2026-12-27T21:27:41.672Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Purdy turns it over and Alan is at 0.8 from his quarterback. Down 34 with Gibbs, Washington and Likely left. I know the Horse fans are nervous, but this is the most relaxed I've felt all day.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:49:40.563Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Purdy gives it away and Luffy has Philly at 21%. Sonny can enjoy this one, but I'm not touching the Gibbs timeline until he's done.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:51:40.563Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Purdy's turnover leaves Team Pillbert at 160 against 194 for The Horse is Hea. Luffy has Alan at 21%, and Gibbs is the one big cloud still on the radar.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:53:40.563Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Purdy gives it back and now it's all on Gibbs. Down 34 is not the end of the season, so nobody write the obituary yet.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:55:40.563Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Gibbs needs a monster to save Alan from himself, and quarterback Purdy just gave him a turnover and a 0.8. Respectfully, I'll take the 34.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Purdy gives it back and now it's all on Gibbs. Down 34 is not the end of the season, so nobody write the obituary yet."
+   },
+   "about": "game",
+   "at": "2026-12-27T21:57:40.563Z"
   }
  ],
  "batches": [
@@ -4546,7 +4602,8 @@
   "2026-12-27T19:57:50.320Z",
   "2026-12-27T20:11:22.305Z",
   "2026-12-27T20:58:10.530Z",
-  "2026-12-27T21:30:41.672Z"
+  "2026-12-27T21:30:41.672Z",
+  "2026-12-27T21:58:40.563Z"
  ],
  "usage": [
   {
@@ -5227,6 +5284,14 @@
    "input": 4,
    "output": 603,
    "cache_write": 14239,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T21:58:40.563Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 706,
+   "cache_write": 14223,
    "cache_read": 0
   }
  ],
