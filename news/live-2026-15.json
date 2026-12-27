@@ -4035,6 +4035,52 @@
    "team": "Habibsters",
    "about": "game",
    "at": "2026-12-27T00:27:01.253Z"
+  },
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "Bucky Irving is done for the season, back around February 15, and the Dawgs are 156 against 191 in a semifinal. A fine time to find out the Ayomanor pickup was never going to be the fix.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-27T14:26:56.464Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Irving is out until February and Brucie is at 191 with Walker, McCaffrey and Olave still to play. Dre, I'm sending a thoughts-and-prayers casserole to the Dawgs bench.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Dawg Pound Dispatch",
+    "handle": "@DawgPoundDispatch",
+    "kind": "fan",
+    "text": "Bucky Irving is done for the season, back around February 15, and the Dawgs are 156 against 191 in a semifinal. A fine time to find out the Ayomanor pickup was never going to be the fix."
+   },
+   "about": "game",
+   "at": "2026-12-27T14:28:56.464Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "Irving was 8th in scoring for us in four starts and the 27th was supposed to be his comeback. Now it's February. Kai has to find a miracle in Bowers, McBride and Bryce Young.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2026-12-27T14:30:56.464Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Irving's setback barely moves the sky, because he was not in Dawgs' lineup anyway. The 99% for No Banner only HULK was already a closed umbrella. A fresh gut punch for the bench, not the forecast.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T14:33:56.464Z"
   }
  ],
  "batches": [
@@ -4113,7 +4159,8 @@
   "2026-12-26T23:18:04.094Z",
   "2026-12-26T23:22:44.888Z",
   "2026-12-27T00:19:40.283Z",
-  "2026-12-27T00:29:01.253Z"
+  "2026-12-27T00:29:01.253Z",
+  "2026-12-27T14:37:56.464Z"
  ],
  "usage": [
   {
@@ -4722,6 +4769,14 @@
    "input": 4,
    "output": 597,
    "cache_write": 14246,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T14:37:56.464Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 622,
+   "cache_write": 14278,
    "cache_read": 0
   }
  ],
