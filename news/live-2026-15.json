@@ -4081,6 +4081,52 @@
    "team": "",
    "about": "game",
    "at": "2026-12-27T14:33:56.464Z"
+  },
+  {
+   "author": "The Horse is Hea",
+   "handle": "@TheHorseisHea",
+   "text": "Welcome to the squad, Travis Etienne Jr. 🐴 Signed off the free agent list with the semifinal still in play.",
+   "heat": 2,
+   "kind": "team",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-27T17:27:06.323Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Sonny is up 31 with Kittle, Jeanty, Javonte and Mendoza still to play, and he's out there breaking Etienne out of Impel Down anyway. Of course he is. Ask Philly how comfortable that feels.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "move",
+   "at": "2026-12-27T17:27:06.323Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Etienne is a bench add at best. Gibbs, Purdy and Hubbard all still have a whole afternoon, and we're 31 down, not 3. Let Sonny waste his time.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "move",
+   "at": "2026-12-27T17:27:06.323Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Sonny grabs Etienne off the wire and Alan's fans are suddenly experts on bench depth. Maybe look at your 142 first.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Pillbert Pessimist",
+    "handle": "@SonnyHatesLosing",
+    "kind": "fan",
+    "text": "Etienne is a bench add at best. Gibbs, Purdy and Hubbard all still have a whole afternoon, and we're 31 down, not 3. Let Sonny waste his time."
+   },
+   "about": "move",
+   "at": "2026-12-27T17:27:06.323Z"
   }
  ],
  "batches": [
@@ -4160,7 +4206,8 @@
   "2026-12-26T23:22:44.888Z",
   "2026-12-27T00:19:40.283Z",
   "2026-12-27T00:29:01.253Z",
-  "2026-12-27T14:37:56.464Z"
+  "2026-12-27T14:37:56.464Z",
+  "2026-12-27T17:27:06.323Z"
  ],
  "usage": [
   {
@@ -4777,6 +4824,14 @@
    "input": 4,
    "output": 622,
    "cache_write": 14278,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-27T17:27:06.323Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 588,
+   "cache_write": 14141,
    "cache_read": 0
   }
  ],
