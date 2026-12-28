@@ -3,7 +3,7 @@
 // happened (a touchdown, a big play, a turnover, an injury, a lead change, a big swing, a Bounty Board pick's Gear 5 or Seastoned game, a
 // final), and when anyone picks up or drops a player (waivers or free agency, any day of the week),
 // asks Claude for a few posts reacting to it, saved to news/live-<year>-<week>.json.
-// At most 2 batches (calls) an hour and 20 a day.
+// At most 2 batches (calls) an hour and 20 a day; plays that hit a cap wait for the next run.
 // Runs in GitHub Actions after build.js; quiet updates make no API call.
 // Usage: node live.js            (post if anything happened)
 //        node live.js --dry-run  (print the events; no API calls, nothing saved)
@@ -19,6 +19,9 @@ const MAX_BATCHES_PER_DAY = 20;    // keeps a wild Sunday's cost predictable
 const MAX_BATCHES_PER_HOUR = 2;    // spreads them out, so night games get posts too
 const BIG_PLAY = 8;                // points a starter gains between updates to count as a big play
 const BIG_SWING = 0.2;             // change in win chance between updates worth reacting to
+const DECIDED = 0.05;              // a win chance this close to 0% or 100% is a game that's over in all but name
+const HOLD_HOURS = 3;              // how long plays that hit the hourly cap wait for a free slot before they're old news
+const DECIDER_HOURS = 6;           // how long before the last kickoff a playoff matchup it decides gets its buildup
 const DRY = process.argv.includes("--dry-run");
 
 // The season in progress, or one whose last week just ended: the Buckaroo Bowl's final makes ESPN call the season over,
@@ -82,6 +85,8 @@ const now = {
   seed: Object.fromEntries(cur.teams.map((t) => [t.id, t.seed || null])),
   // Games down to a Showdown (one NFL game left, both sides in it), so each one is announced once
   showdowns: games.filter((m) => m.showdown).map((m) => `${m.h}-${m.a}`),
+  // Playoff matchups that tonight's last kickoff decides (below), so each buildup is posted once
+  deciders: [],
   // The Four Emperors (the top four Laboon ratings, from the site's own code), so a crown changing hands is news
   emperors: (() => { try { return JSON.parse(require("./sitecode").run("JSON.stringify(emperors().map((e) => e.k))")); } catch { return null; } })(),
   // Each team's name and abbreviation, so a rename is news (it's then saved to history/names_<year>.json for the recap)
@@ -230,6 +235,24 @@ const sdHow = (m) => { const out = [];
 const sdNew = [];
 if (before && before.wk === W) for (const m of games) if (m.showdown && !(before.showdowns || []).includes(`${m.h}-${m.a}`)) {
   events.push(`SHOWDOWN: ${sdLine(m)}.${sdStakes(m)}${sdHow(m)}`); sdNew.push(`${m.h}-${m.a}`); }
+// A Decider: a playoff matchup still open with only the NFL week's last kickoff left, hours away. A Showdown needs players on
+// both sides and a coin flip; this one is for the rest (Sonny, December 2026: done at 217, up 54.08 on Alan with Gibbs and
+// Likely left Monday night for a trip to the Bowl, and the timeline had nothing to say about it)
+const deciderNew = [];
+if (before && before.wk === W && !cur.done) { const t = Date.now(), next = (cur.kicks || []).map((k) => new Date(k).getTime()).filter((k) => k > t), told = before.deciders || [];
+  const lastWeek = (m) => !m.leg || m.leg.at === m.leg.of;
+  for (const m of games) { const k = `${m.h}-${m.a}`, st = stageOf(cur, m) || {};
+    if (!["playoff", "bowl", "bum"].includes(st.kind) || m.win != null || m.showdown || !lastWeek(m)) continue;
+    if (told.includes(k)) { now.deciders.push(k); continue; }
+    if (next.length !== 1 || next[0] - t > DECIDER_HOURS * 3600e3 || m.psim == null || Math.min(m.psim, 1 - m.psim) < DECIDED) continue;
+    const left = (id) => starters(id).filter((p) => p.g === "pre"), on = [m.h, m.a].some((id) => starters(id).some((p) => p.g === "on"));
+    if (on || !(left(m.h).length + left(m.a).length)) continue;
+    const best = (n) => Math.max(0, ...Object.entries(cur.lineups).filter(([w]) => +w < SP).flatMap(([, L]) => Object.values(L).flat()).filter((p) => p.n === n).map((p) => p.pts || 0));
+    const ps = (id) => left(id).map((p) => `${p.n} (${p.pos}, ${p.pro}, projected ${p.proj}, season high ${best(p.n)})`).join(" and ") || "nobody, every starter is done";
+    const d = Math.round((m.hp - m.ap) * 100) / 100, lead = d >= 0 ? m.h : m.a, chase = lead === m.h ? m.a : m.h;
+    const at = new Date(next[0]).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "long", hour: "numeric", minute: "2-digit" });
+    events.push(`DECIDER: ${st.name} (${st.stakes}), and the week's last NFL kickoff, ${at} ET, decides it: ${team(lead)} leads ${team(chase)} ${Math.max(m.hp, m.ap)} to ${Math.min(m.hp, m.ap)}. Left for ${team(chase)}: ${ps(chase)}. Left for ${team(lead)}: ${ps(lead)}. ${team(chase)} needs to outscore ${team(lead)} by more than ${Math.abs(d)} the rest of the way; Luffy has ${team(lead)} at ${pct(lead === m.h ? m.psim : 1 - m.psim)}. Nothing is decided yet (${team(m.h)} vs ${team(m.a)})`);
+    now.deciders.push(k); deciderNew.push(k); } }
 // The end of a two-week matchup's first week (the semifinals and the ladder, NFL weeks 15 and 16): where it stands, what
 // the team behind needs in the week left and Luffy's read on it, the storyline before the second week starts (Sonny, 2026:
 // Zoe done for the week and Kaushal 50 back with a week to play)
@@ -284,9 +307,32 @@ if (before && before.rinj) {
   }
 }
 // Most important first, and at most 10 per update: finals, lead changes, touchdowns, injuries, swings, the Bounty Board's Gear 5s and Seastoneds, the biggest plays, turnovers, then moves
-const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "END OF WEEK", "SHOWDOWN", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "SCRATCHED", "BIG PLAY", "TURNOVER", "ODDS", "NAME CHANGE", "MOVE"];
+const ORDER = ["CHAMPION", "PLAYOFF FINAL", "BUM BOWL FINAL", "FINAL", "LADDER FINAL", "END OF WEEK", "SHOWDOWN", "DECIDER", "EMPEROR", "CLINCHED", "ELIMINATED", "STANDINGS", "LEAD CHANGE", "TOUCHDOWN", "INJURY", "BENCHED", "SWING", "GEAR 5", "SEASTONED", "SCRATCHED", "BIG PLAY", "TURNOVER", "ODDS", "NAME CHANGE", "MOVE"];
 const gain = (e) => +((e.match(/\+([\d.]+)/) || [])[1] || 0);
-events.sort((a, b) => ORDER.findIndex((k) => a.startsWith(k)) - ORDER.findIndex((k) => b.startsWith(k)) || gain(b) - gain(a)).splice(10);
+// Plays an earlier run had to skip for the hourly cap wait for this one, marked with when they happened (they used to be
+// lost: Jeanty's touchdown in the 2026 semifinal never made the timeline). A lead change or swing that has moved again and a
+// game that has gone final since are left out
+const label = (m) => `(${team(m.h)} vs ${team(m.a)}`, gameOf = (e) => games.find((m) => e.includes(label(m)));
+const heldAt = {}, clockOf = (t) => new Date(t).toLocaleString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+if (before && before.wk === W && (before.sp ?? before.wk) === SP) for (const { e, at, move } of before.held || []) { const m = gameOf(e), kind = /^(LEAD CHANGE|SWING)/.exec(e);
+  if (Date.now() - at > HOLD_HOURS * 3600e3 || events.includes(e) || (m && m.win != null && !/FINAL/.test(e)) || (kind && events.some((x) => x.startsWith(kind[0]) && gameOf(x) === m))) continue;
+  events.push(e); heldAt[e] = at; if (move) moveAt[e] = move; }
+// In the playoffs a play counts for what it can change: first the title games still open, then everything else, then the
+// games already decided (Sonny, December 2026: the ladder's settled games got 39 posts one semifinal Sunday, his 16)
+const PLAY = /^(LEAD CHANGE|TOUCHDOWN|INJURY:|SWING|GEAR 5|SEASTONED|SCRATCHED|BIG PLAY|TURNOVER)/;
+const postseason = games.some((m) => ["playoff", "bowl"].includes((stageOf(cur, m) || {}).kind));
+const settled = (g) => g && g.p != null && Math.min(g.p, 1 - g.p) < DECIDED;
+const tier = (e) => { const m = postseason && PLAY.test(e) && gameOf(e); if (!m) return 1;
+  // Decided before the play and still decided after it, so a play that reopens a game counts
+  const k = `${m.h}-${m.a}`; if (settled(now.games[k]) && settled((before.games || {})[k] || now.games[k])) return 2;
+  return ["playoff", "bowl"].includes((stageOf(cur, m) || {}).kind) ? 0 : 1; };
+// Headlines (finals, clinches, a Decider) stay on top; the plays under them go by tier, then by kind and size
+const head = ORDER.indexOf("LEAD CHANGE"), rank = (e) => ORDER.findIndex((k) => e.startsWith(k));
+events.sort((a, b) => (rank(a) >= head) - (rank(b) >= head) || (rank(a) >= head ? tier(a) - tier(b) : 0) || rank(a) - rank(b) || gain(b) - gain(a)).splice(10);
+// With a title game still open, a settled game's small plays don't make the cut, only its touchdowns and injuries
+const openTitle = games.some((m) => m.win == null && ["playoff", "bowl"].includes((stageOf(cur, m) || {}).kind) && !settled(now.games[`${m.h}-${m.a}`]));
+if (openTitle) for (let i = events.length - 1; i >= 0; i--) if (tier(events[i]) === 2 && !/^(TOUCHDOWN|INJURY)/.test(events[i])) events.splice(i, 1);
+const minor = openTitle && events.length > 0 && events.every((e) => tier(e) === 2);
 // Between games the timeline doesn't go quiet: once a day on a day without NFL games, at an hour picked by the date
 // (11am to 8pm ET), a batch of chatter: replies and quote tweets to the last day's posts, hot takes, engagement bait,
 // the way Twitter fills the dead days (Sonny wanted threads and real-Twitter randomness between game days)
@@ -313,8 +359,10 @@ if (DRY) process.exit(0);
 
 const feed = fs.existsSync(FEED) ? JSON.parse(fs.readFileSync(FEED, "utf8")) : { id: `live-${cur.year}-${W}`, type: "live", year: cur.year, wk: W, created: new Date().toISOString(), title: `Week ${W} Live`, dek: "", body: [], social: [], batches: [] };
 const today = new Date().toLocaleDateString("en-US", { timeZone: "America/New_York" });
-// Skipped for a cap or a missing key: a new Showdown waits for the next run instead of going unannounced
-const skip = (why) => { console.log(why); now.showdowns = now.showdowns.filter((k) => !sdNew.includes(k)); save(); process.exit(0); };
+// Skipped for a cap or a missing key: a new Showdown or Decider waits for the next run instead of going unannounced, and so
+// do the plays (held; a rename is found again by itself)
+const skip = (why) => { console.log(why); now.showdowns = now.showdowns.filter((k) => !sdNew.includes(k)); now.deciders = now.deciders.filter((k) => !deciderNew.includes(k));
+  now.held = events.filter((e) => !/^(SHOWDOWN|DECIDER|NAME CHANGE)/.test(e)).map((e) => ({ e, at: heldAt[e] || Date.now(), move: moveAt[e] })); save(); process.exit(0); };
 if (cameo) { const hs = new Set(Object.values(NAMESAKES).map((x) => x.handle));
   if (feed.social.filter((p) => hs.has(p.handle) && new Date(p.at).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= 2) cameo = null; }
 // The Straw Hats drop in now and then, like legends with verified accounts: an ad read for a parody sponsor from their
@@ -331,7 +379,7 @@ const strawAsk = prompts.strawAsk({ straw });
 // A champion, a team knocked out, last place decided or a team's new name is posted whatever the caps say: it happens once and can't wait
 const decided = events.some((e) => /^(CHAMPION|PLAYOFF FINAL|BUM BOWL FINAL|END OF WEEK|NAME CHANGE)/.test(e));
 if (!decided && feed.batches.filter((b) => new Date(b).toLocaleDateString("en-US", { timeZone: "America/New_York" }) === today).length >= MAX_BATCHES_PER_DAY) skip("Daily cap on live posts reached; skipping.");
-if (!decided && feed.batches.filter((b) => Date.now() - new Date(b).getTime() < 3600e3).length >= MAX_BATCHES_PER_HOUR) skip("Hourly cap on live posts reached; skipping.");
+if (!decided && feed.batches.filter((b) => Date.now() - new Date(b).getTime() < 3600e3).length >= (minor ? 1 : MAX_BATCHES_PER_HOUR)) skip(minor ? "Only settled games' plays and a batch went up within the hour; keeping the slot for the open title games." : "Hourly cap on live posts reached; skipping.");
 if (!process.env.ANTHROPIC_API_KEY || !LORE) skip("No API key or lore; skipping live posts.");
 
 const POSTS = { type: "object", additionalProperties: false, required: ["posts"], properties: { posts: { type: "array", items: { ...SOCIAL.items,
@@ -356,7 +404,8 @@ const poW = playoffWeekFacts(cur, W), has = (k) => events.some((e) => e.startsWi
 const wiAsk = prompts.wiAsk({ poW, wiGames, team, has });
 const poAsk = prompts.poAsk({ poW, has, wiAsk });
 const sdNow = prompts.sdNow({ sdOn, sdLine });
-const ask = prompts.ask({ W, clock, events, scoreboard, sdAsk, poAsk, sdNow, lineups, missingStars, cur, strawAsk, cameo, recent });
+const deciderAsk = prompts.deciderAsk({ has, openTitle, titles: games.filter((m) => m.win == null && ["playoff", "bowl"].includes((stageOf(cur, m) || {}).kind) && !settled(now.games[`${m.h}-${m.a}`])).map((m) => `${team(m.h)} vs ${team(m.a)}`) });
+const ask = prompts.ask({ W, clock, events: events.map((e) => (heldAt[e] ? `${e} [happened around ${clockOf(heldAt[e])} ET, his points may have moved since]` : e)), deciderAsk, scoreboard, sdAsk, poAsk, sdNow, lineups, missingStars, cur, strawAsk, cameo, recent });
 
 // Between-games chatter: no events, just the timeline being the timeline
 const standing = cur.teams.map((t) => { const P = cur.odds && cur.odds.picture, st = P && (P.status || {})[t.id]; return `${team(t.id)} ${t.w}-${t.l}${t.t ? `-${t.t}` : ""}${t.seed ? `, seed ${t.seed}` : ""}${st ? `, ${st}` : ""}`; });
