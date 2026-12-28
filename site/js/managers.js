@@ -186,11 +186,12 @@ function wtMgrDraft(k) {
 function wtMgrTrades(k) {
   const rows = D.seasons.flatMap((s) => s.trades.filter((tr) => tr.teams.some((id) => mgrAt(s.byId[id], tr.wk) === k)).map((tr) => { const me = s.byId[tr.teams.find((id) => mgrAt(s.byId[id], tr.wk) === k)], o = s.byId[tr.teams.find((id) => id !== me.id)];
     const ls = (id) => (tr.got[id] || []).map((x) => { const [n, pos] = x.split("|"); return `${posTag(pos)}${pn(n)}`; }).join("<br>");
-    const after = (id, owner) => sum((tr.got[id] || []).map((x) => P[slug(x.split("|")[0])]).filter(Boolean).flatMap((p) => p.weeks.filter((w) => w.y === s.year && w.start && w.fin && w.t.id === owner.id && w.wk >= tr.wk)), (w) => w.pts);
+    // Each side's haul, what those players brought back in later trades included (assetWorth)
+    const after = (id, owner) => sum((tr.got[id] || []).map((x) => PL.find((q) => sameName(q.n, x.split("|")[0]))).filter(Boolean), (p) => { const i = p.ev.filter((e) => e.y === s.year).findIndex((e) => e.type === "trade" && e.t.id === owner.id && Math.ceil(e.wk) === tr.wk); return i < 0 ? 0 : assetWorth(s, p, i).pts; });
     const mine = after(me.id, me), theirs = after(o.id, o);
     return `<tr><td>${go_(`${s.year}-trades`, s.year)}</td><td class="c">${tr.wk}</td><td>${mgrL(mgrAt(o, tr.wk))}</td><td class="wrap">${ls(me.id)}</td><td class="wrap">${ls(o.id)}</td><td class="n ${mine > theirs ? "W" : mine < theirs ? "L" : ""}">${sgn(mine - theirs, 1)}</td></tr>`; })).join("");
   return wt(`<tr><th>Year</th><th>Week</th><th>With</th><th>Received</th><th>Sent</th><th title="Points as starters from the trade on: what he got for him minus what he sent for them">Net pts</th></tr>`, rows,
-    { note: "Net points: what he received scored as his starters from the trade on, minus what he sent scored for the other side, that season." });
+    { note: "Net points: what he received scored as his starters from the trade on, minus what he sent scored for the other side, that season; a player traded on counts what he brought back, so the same points can show on two trades." });
 }
 // Career records and highs, like a coach's records section
 function wtMgrRecords(k) {

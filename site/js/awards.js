@@ -9,8 +9,8 @@ const AWARDS = [
   ["usopp", "🎯", "Usopp", "Best K", "Most points as a starter at kicker; the sniper"],
   ["jinbe", "🌊", "Jinbe", "Best D/ST", "Most points as a starter at D/ST; the wall"],
   ["robin", "📜", "Robin", "Best Pickup", "Most points as a starter for the team that picked him up, before he left it; buried treasure"],
-  ["sunny", "☀️", "Thousand Sunny", "Best Trade Acquisition", "Most points as a starter for the team that traded for him"],
-  ["merry", "🐑", "Going Merry", "Best Late-Round Pick", "Most points from a pick in round 8 or later (no kickers or defenses) for the team that drafted him: his own as a starter while he stayed, plus what his trade return scored for that team"],
+  ["sunny", "☀️", "Thousand Sunny", "Best Trade Acquisition", "Most points for the team that traded for him: his own as a starter, plus what he brought back if it traded him on"],
+  ["merry", "🐑", "Going Merry", "Best Late-Round Pick", "Most points from a pick in round 8 or later (no kickers or defenses) for the team that drafted him: his own as a starter while he stayed, plus what his trade return scored for that team, trades down the line included"],
   ["chopper", "🩺", "Chopper", "Comeback Player", "Biggest jump in points per start from the first half of the season to the second (3+ starts in each)"],
   ["brook", "🎻", "Brook", "Bench King", "Most points left on the bench"],
   ["buggy", "🤡", "Buggy", "Biggest Bust", "A top-three-round pick who finished furthest below where he was drafted (all points while rostered)"],
@@ -28,6 +28,25 @@ function karooWeeks(s) {
   for (const mp of [...new Set(all.map((x) => x.mp))].sort((a, b) => a - b)) { const ws = all.filter((x) => x.mp === mp), hi = Math.max(...ws.map((x) => x.pts)); out.push(...ws.filter((x) => x.pts === hi)); }
   return (KAROO[s.year] = out);
 }
+// What getting a player was worth to a team: his points as its starter until he left and, if it traded him, what the return
+// did for it, and so on down the line (Sonny, December 2026: Bucky Irving became Nabers and Kyren Williams, then Nabers
+// became Swift, so Swift's points trace back to Bucky). A return is split evenly among the players sent for it. i is the
+// event he arrived with; skip(player, team) leaves out one whose points already count elsewhere. The awards that didn't
+// follow trades before this (all but Going Merry) do from 2026 on (noFlips), so no award already handed out changes hands
+const FLIPS_FROM = 2026, noFlips = (s) => (s.year < FLIPS_FROM ? () => true : null);
+function assetWorth(s, p, i, skip) {
+  const ev = p.ev.filter((e) => e.y === s.year), e = ev[i], mp = (w) => s.sp2mp?.[w.wk] ?? w.wk;
+  const end = ev.slice(i + 1).find((f) => f.type !== "add" || f.t.id !== e.t.id), from = Math.ceil(e.wk), to = end ? end.wk : 99;
+  const ws = p.weeks.filter((w) => w.y === s.year && w.fin && w.start && w.t.id === e.t.id && mp(w) >= from && mp(w) < to), own = sum(ws, (w) => w.pts);
+  let ret = 0, got = [];
+  if (end && end.type === "trade" && end.from && end.from.id === e.t.id) { const wk = Math.ceil(end.wk), has = (tr, id, n) => (tr.got[id] || []).some((g) => sameName(g.split("|")[0], n));
+    const tr = s.trades.find((x) => x.wk === wk && x.teams.includes(e.t.id) && has(x, end.t.id, p.n)), n = tr ? (tr.got[end.t.id] || []).length || 1 : 1;
+    for (const g of tr ? tr.got[e.t.id] || [] : []) { const q = PL.find((z) => sameName(z.n, g.split("|")[0])); if (!q || (skip && skip(q, e.t))) continue;
+      const qe = q.ev.filter((f) => f.y === s.year), k = qe.findIndex((f) => f.type === "trade" && f.t.id === e.t.id && Math.ceil(f.wk) === wk); if (k < 0) continue;
+      const v = assetWorth(s, q, k, skip); ret += (v.own + v.ret) / n; got.push(...(v.own > 0 ? [q.n] : []), ...v.got); } }
+  return { own, ret, got: [...new Set(got)], n: ws.length, pts: own + ret, from };
+}
+const viaTrade = (x) => (x.ret ? ` (${f1(x.own)} his own, ${f1(x.ret)} from what he was traded for: ${andList(x.got)})` : "");
 const AW = {};
 function seasonAwards(s) {
   if (AW[s.year]) return AW[s.year];
@@ -47,30 +66,18 @@ function seasonAwards(s) {
   // The One Piece: the champion's top starter in the Bowl
   const champ = s.done && s.teams.find((t) => t.final === 1);
   if (champ) { const sps = s.spans(bowlWeek(s)); best("onepiece", rows.map((x) => ({ ...x, t: champ, bw: x.ws.filter((w) => w.start && w.t.id === champ.id && sps.includes(w.wk)) })).filter((x) => x.bw.length), (x) => sum(x.bw, (w) => w.pts), (x) => `${f1(sum(x.bw, (w) => w.pts))} pts in the Bowl`); }
-  // Robin and Thousand Sunny: points as a starter for the team that got him, until his next move
+  // Robin and Thousand Sunny: what he was worth to the team that got him, trades down the line included (assetWorth)
   const stint = (type) => rows.flatMap((x) => { const ev = x.p.ev.filter((e) => e.y === y); return ev.map((e, i) => { if (e.type !== type) return null;
     if (type === "add" && ev.slice(0, i).some((f) => f.type === "draft" && f.t.id === e.t.id)) return null; // his own draft pick back, not a pickup
-    const end = ev.slice(i + 1).find((f) => f.type !== "add" || f.t.id !== e.t.id), from = Math.ceil(e.wk), to = end ? end.wk : 99;
-    const ws = x.ws.filter((w) => w.start && w.t.id === e.t.id && (s.sp2mp?.[w.wk] ?? w.wk) >= from && (s.sp2mp?.[w.wk] ?? w.wk) < to);
-    return { p: x.p, t: e.t, pts: sum(ws, (w) => w.pts), n: ws.length, wk: from }; }).filter(Boolean); });
-  best("robin", stint("add"), (x) => x.pts, (x) => `${f1(x.pts)} pts in ${x.n} starts after a week ${x.wk} pickup`);
-  best("sunny", stint("trade"), (x) => x.pts, (x) => `${f1(x.pts)} pts in ${x.n} starts after the week ${x.wk} trade`);
-  // Going Merry: a pick from round 8 on, for the team that drafted him: his starts while he stayed, plus what he turned into
-  // if that team traded him (the return's points for it until they left, split among the players it sent)
-  const stayPts = (n, t, from) => { const q = PL.find((z) => sameName(z.n, n)); if (!q) return 0; const ev = q.ev.filter((e) => e.y === y);
-    const k = ev.findIndex((e) => e.t === t && Math.ceil(e.wk) >= from - 0.5); if (k < 0) return 0;
-    const end = ev.slice(k + 1).find((f) => f.type !== "add" || f.t !== t), to = end ? end.wk : 99;
-    return sum(q.weeks.filter((w) => w.y === y && w.fin && w.start && w.t === t && (s.sp2mp?.[w.wk] ?? w.wk) >= from && (s.sp2mp?.[w.wk] ?? w.wk) < to), (w) => w.pts); };
-  best("merry", rows.filter((x) => x.p.pos !== "K" && x.p.pos !== "D/ST").flatMap((x) => { const ev = x.p.ev.filter((e) => e.y === y); return ev.map((e, i) => {
-    if (e.type !== "draft" || !(e.rd >= 8)) return null;
-    const end = ev.slice(i + 1).find((f) => f.type !== "add" || f.t.id !== e.t.id), to = end ? end.wk : 99;
-    const ws = x.ws.filter((w) => w.start && w.t.id === e.t.id && (s.sp2mp?.[w.wk] ?? w.wk) < to), own = sum(ws, (w) => w.pts);
-    let ret = 0, got = [];
-    if (end && end.type === "trade") { const wk = Math.ceil(end.wk), tr = s.trades.find((t) => t.wk === wk && (t.got[end.t.id] || []).some((g) => sameName(g.split("|")[0], x.p.n)));
-      // The Thousand Sunny winner's points already won an award, so they don't count again here
-      if (tr) { got = (tr.got[e.t.id] || []).map((g) => g.split("|")[0]).filter((g) => !(out.sunny && sameName(out.sunny.p.n, g) && out.sunny.t === e.t)); ret = sum(got, (g) => stayPts(g, e.t, wk)) / ((tr.got[end.t.id] || []).length || 1); } }
-    return { p: x.p, t: e.t, rd: e.rd, own, ret, got, n: ws.length }; }).filter(Boolean); }),
-    (x) => x.own + x.ret, (x) => `${f1(x.own + x.ret)} pts from a round ${x.rd} pick${x.ret ? ` (${f1(x.own)} his own, ${f1(x.ret)} from ${andList(x.got)}, whom he was traded for)` : ` in ${x.n} starts`}`);
+    return { p: x.p, t: e.t, wk: Math.ceil(e.wk), ...assetWorth(s, x.p, i, noFlips(s)) }; }).filter(Boolean); });
+  best("robin", stint("add"), (x) => x.pts, (x) => `${f1(x.pts)} pts${x.ret ? "" : ` in ${x.n} starts`} after a week ${x.wk} pickup${viaTrade(x)}`);
+  best("sunny", stint("trade"), (x) => x.pts, (x) => `${f1(x.pts)} pts${x.ret ? "" : ` in ${x.n} starts`} after the week ${x.wk} trade${viaTrade(x)}`);
+  // Going Merry: a pick from round 8 on, for the team that drafted him, the same way. The Thousand Sunny winner's points
+  // already won an award, so they don't count again here
+  const sunnyOut = (q, tm) => !!out.sunny && out.sunny.p === q && out.sunny.t === tm;
+  best("merry", rows.filter((x) => x.p.pos !== "K" && x.p.pos !== "D/ST").flatMap((x) => x.p.ev.filter((e) => e.y === y).map((e, i) =>
+    (e.type === "draft" && e.rd >= 8 ? { p: x.p, t: e.t, rd: e.rd, ...assetWorth(s, x.p, i, sunnyOut) } : null)).filter(Boolean)),
+    (x) => x.pts, (x) => `${f1(x.pts)} pts from a round ${x.rd} pick${x.ret ? viaTrade(x) : ` in ${x.n} starts`}`);
   // Foxy: what a dropped player scored as a starter for other teams from the week of the drop on, charged to the team that dropped him
   best("foxy", rows.flatMap((x) => x.p.ev.filter((e) => e.y === y && e.type === "drop").map((e) => { const ws = x.ws.filter((w) => w.start && w.t.id !== e.t.id && w.wk >= e.wk);
     return ws.length ? { p: x.p, t: e.t, pts: sum(ws, (w) => w.pts), n: ws.length, wk: e.wk } : null; }).filter(Boolean)),
@@ -103,8 +110,8 @@ const ordinal = (k) => k + (["th", "st", "nd", "rd"][(k % 100 - 20) % 10] || ["t
 const awardsOf = (p) => D.seasons.filter((s) => s.done).flatMap((s) => { const a = seasonAwards(s); return AWARDS.filter(([k]) => a[k] && a[k].p === p).map(([k, e, nm]) => ({ k, e, nm, y: s.year })); });
 // ---------- Manager awards: things a title doesn't measure, one per season ----------
 const MGR_AWARDS = [
-  ["vegapunk", "🧪", "Vegapunk", "Best Draft", "Most points as a starter from the players he drafted, while they were still his"],
-  ["wapol", "🍽️", "Wapol", "Waiver King", "Most points as a starter from players he picked up, after the pickup; he'll eat anything"],
+  ["vegapunk", "🧪", "Vegapunk", "Best Draft", "Most points from his draft picks: as his starters, plus what they brought back in trades"],
+  ["wapol", "🍽️", "Wapol", "Waiver King", "Most points from players he picked up: as his starters, plus what they brought back in trades; he'll eat anything"],
   ["doflamingo", "🦩", "Doflamingo", "Trade Shark", "Biggest points edge from trades: what he got scored for him minus what he gave up scored for them, from the trade on"],
   ["blackbeard", "🏴‍☠️", "Blackbeard", "Luckiest", "Most regular-season wins while scoring below that week's median (a tie goes to whoever was further below)"],
   ["bonclay", "🦢", "Bon Clay", "Unluckiest", "Most regular-season losses while scoring above that week's median (a tie goes to whoever was further above)"],
@@ -132,7 +139,7 @@ function seasonMgrAwards(s) {
   const top = (key, o, stat, tb = {}) => { const r = Object.keys(o).filter((x) => o[x] > 0).sort((a, b) => o[b] - o[a] || (tb[b] || 0) - (tb[a] || 0)), k = r[0]; if (k) out[key] = { ks: [k], stat: stat(o[k], k), top5: r.slice(0, 5).map((m) => ({ k: m, stat: stat(o[m], m), sc: `${key === "doflamingo" || key === "marco" ? "+" : ""}${Number.isInteger(o[m]) ? o[m] : f1(o[m])}` })) }; };
   const mpOf = (w) => s.sp2mp?.[w.wk] ?? w.wk;
   // Drafted, picked up and traded-for players: points as a starter for that team while they stayed
-  const draft = {}, waiver = {}, trade = {};
+  const draft = {}, waiver = {}, trade = {}, flip = {};
   for (const p of PL) {
     const ev = p.ev.filter((e) => e.y === y), ws = p.weeks.filter((w) => w.y === y && w.fin && w.start);
     ev.forEach((e, i) => {
@@ -140,12 +147,14 @@ function seasonMgrAwards(s) {
       const pts = sum(ws.filter((w) => w.t.id === e.t.id && mpOf(w) >= from && mpOf(w) < to), (w) => w.pts);
       // A manager who drops his own draft pick and picks him back up still has his draft pick, not a waiver find
       const ownPick = e.type === "add" && ev.slice(0, i).some((f) => f.type === "draft" && f.t.id === e.t.id);
-      if (e.type === "draft" || ownPick) add(draft, e.mgr, pts); else if (e.type === "add") add(waiver, e.mgr, pts);
-      else if (e.type === "trade") { add(trade, e.mgr, pts); if (e.from) add(trade, mgrAt(e.from, from), -pts); } // each side gains what its new players scored and loses what the other side's did
+      // Picks and pickups count what they brought back in trades too; trades themselves already count each player once
+      if (e.type !== "trade" && e.type !== "drop") { const v = assetWorth(s, p, i, noFlips(s)), mine = e.type === "draft" || ownPick; add(mine ? draft : waiver, e.mgr, v.pts); add(flip, `${mine ? "d" : "w"}|${e.mgr}`, v.ret); }
+      if (e.type === "trade") { add(trade, e.mgr, pts); if (e.from) add(trade, mgrAt(e.from, from), -pts); } // each side gains what its new players scored and loses what the other side's did
     });
   }
-  top("vegapunk", draft, (v) => `${f1(v)} pts from his picks`);
-  top("wapol", waiver, (v) => `${f1(v)} pts from pickups`);
+  const flipped = (d, k) => (flip[`${d}|${k}`] ? `, ${f1(flip[`${d}|${k}`])} of them through trades` : "");
+  top("vegapunk", draft, (v, k) => `${f1(v)} pts from his picks${flipped("d", k)}`);
+  top("wapol", waiver, (v, k) => `${f1(v)} pts from pickups${flipped("w", k)}`);
   if (s.trades.length) top("doflamingo", trade, (v) => `+${f1(v)} pts on his trades`);
   // Luck: wins below the week's median, losses above it (regular season)
   const lucky = {}, unlucky = {}, blunder = {}, luckBy = {}, unluckBy = {}, blunderBy = {};
@@ -233,15 +242,15 @@ const AW_DEF = {
   zoro: "the wide receiver who scores the most points as a starter", franky: "the tight end who scores the most points as a starter",
   usopp: "the kicker who scores the most points as a starter", jinbe: "the defense that scores the most points as a starter",
   robin: "the player who scores the most for the team that picked him up off the wire",
-  sunny: "the player who scores the most for the team that traded for him",
-  merry: "the late-round pick (round 8 or later, not a kicker or defense) worth the most to the team that drafted him: his own points as a starter while he stayed, plus what his trade return scored for that team if it traded him",
+  sunny: "the player worth the most to the team that traded for him: his own points as a starter, plus what he brought back if it traded him on",
+  merry: "the late-round pick (round 8 or later, not a kicker or defense) worth the most to the team that drafted him: his own points as a starter while he stayed, plus what his trade return scored for that team if it traded him, trades down the line included",
   chopper: "the player with the biggest jump in points per start from the first half of the season to the second",
   brook: "the player who scores the most points while sitting on a bench",
   buggy: "the early-round pick who finishes furthest below where he was drafted",
   ace: "the starter whose zero hurt the most: the highest-projected player to score nothing (or less) in a loss",
   foxy: "the player who scores the most for other teams after being dropped; the award is charged to the team that dropped him",
   karoo: "the player named Karoo's Player of the Week, the league's top-scoring starter in a week, the most times",
-  vegapunk: "the manager whose draft picks score the most for him", wapol: "the manager who gets the most out of the waiver wire",
+  vegapunk: "the manager whose draft picks bring him the most points, as his starters and through what he traded them for", wapol: "the manager who gets the most out of the waiver wire, pickups he flipped in trades included",
   doflamingo: "the manager who comes out furthest ahead on trades",
   blackbeard: "the manager who wins the most games he had no business winning, with a score below that week's median",
   bonclay: "the manager who loses the most games he should have won, with a score above that week's median",
