@@ -4613,6 +4613,52 @@
    },
    "about": "game",
    "at": "2026-12-27T23:30:13.616Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Purdy turns it over and finishes with 2.64. Alan's quarterback just gave the whole semifinal back to us, and Gibbs is now chasing 49 with the clock running out.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T00:19:36.180Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "Purdy at 2.64 is a bad look, sure. Gibbs, Washington and Likely are still out there, and I'm not signing the surrender papers until they've played.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "Purdy turns it over and finishes with 2.64. Alan's quarterback just gave the whole semifinal back to us, and Gibbs is now chasing 49 with the clock running out."
+   },
+   "about": "game",
+   "at": "2026-12-28T00:20:36.180Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Purdy's turnover leaves Team Pillbert at 162 against 211.6 for The Horse is Hea. Luffy has Alan at 21%, and the forecast needs a very large Gibbs storm to change that.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T00:20:36.180Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Purdy gave Philly a 2.64 and now the whole comeback runs through three guys who haven't played yet. Gibbs has to go nuclear, and I like those odds for us.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T00:20:36.180Z"
   }
  ],
  "batches": [
@@ -4703,7 +4749,8 @@
   "2026-12-27T21:30:41.672Z",
   "2026-12-27T21:58:40.563Z",
   "2026-12-27T23:09:07.082Z",
-  "2026-12-27T23:32:13.616Z"
+  "2026-12-27T23:32:13.616Z",
+  "2026-12-28T00:20:36.180Z"
  ],
  "usage": [
   {
@@ -5408,6 +5455,14 @@
    "input": 4,
    "output": 584,
    "cache_write": 14222,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-28T00:20:36.180Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 572,
+   "cache_write": 14153,
    "cache_read": 0
   }
  ],
