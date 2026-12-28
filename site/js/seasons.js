@@ -122,23 +122,28 @@ function standings(s) {
 }
 
 const SLOTS = ["QB", "RB", "WR", "TE", "FLEX", "D/ST", "K", "BN", "IR"];
+// Each week is two blocks, starters and bench, that share a grid row with the other team's, so a longer bench never knocks the two sides out of line
 function lineupCol(s, wk, id, m) {
   const sps = s.spans(wk);
-  if (sps.length === 1) return `<b>${esc(s.byId[id].name)}</b>` + lineupWeek(s, sps[0], id, m);
-  return `<b>${esc(s.byId[id].name)}</b>` + sps.map((sp) => `<div class="bnhead" style="border:0;margin-top:10px"><span>NFL week ${sp}</span></div>${lineupWeek(s, sp, id, m)}`).join("");
+  return `<div style="grid-row:span ${1 + 2 * sps.length}"><b>${esc(s.byId[id].name)}</b>${sps.map((sp) => { const [st, bn] = lineupWeek(s, sp, id, m);
+    return `<div>${sps.length > 1 ? `<div class="bnhead" style="border:0;margin-top:10px"><span>NFL week ${sp}</span></div>` : ""}${st}</div><div>${bn}</div>`; }).join("")}</div>`;
 }
 // m: the game, so its Bounty Board picks show in gold (their lines are listed above the lineups)
 function lineupWeek(s, wk, id, m) {
   const L = (s.lineups[wk] || {})[id];
-  if (!L) return `<div class="muted">No lineup data for this week.</div>`;
-  const sorted = [...L].sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot) || b.pts - a.pts);
+  if (!L) return [`<div class="muted">No lineup data for this week.</div>`, ""];
+  // A spot the other team filled and this one left open shows as Empty, so the slots still match up
+  const other = m ? (s.lineups[wk] || {})[m.h === id ? m.a : m.h] || [] : [], count = (l, k) => l.filter((p) => p.slot === k).length;
+  const holes = SLOTS.slice(0, 7).flatMap((k) => Array.from({ length: Math.max(0, count(other, k) - count(L, k)) }, () => ({ slot: k, empty: true, pts: -Infinity })));
+  const sorted = [...L, ...holes].sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot) || b.pts - a.pts);
   const start = sorted.filter((p) => p.slot !== "BN" && p.slot !== "IR"), bench = sorted.filter((p) => p.slot === "BN" || p.slot === "IR");
   // This game's Bounty Board picks stand out in gold
   const gw = m && gameWatch(s, m, wk), picks = new Map(gw ? gw.watch.filter((x) => x.id === id).map((x) => [x.n, x]) : []);
-  const row = (p) => { const x = picks.get(p.n);
+  const row = (p) => { if (p.empty) return `<div class="pl"><span class="slot">${esc(p.slot)}</span><span class="nm muted">Empty</span><span class="p">${f1(0)}</span></div>`;
+    const x = picks.get(p.n);
     return `<div class="pl${p.slot === "BN" || p.slot === "IR" ? " bn" : ""}${x ? " watchp" : ""}"><span class="slot">${esc(p.slot)}</span><span class="nm">${pn(p.n)} <small>${esc(p.pos)} · ${esc(p.pro)}${p.st ? ` · <b>${p.st === "bye" ? "BYE" : "OUT"}</b>` : p.inj ? ` · <b class="inj">${injTag(p.inj)}</b>` : ""}</small></span><span class="p">${f1(p.pts)}</span></div>`; };
   const bpts = bench.filter((p) => p.slot === "BN").reduce((a, p) => a + p.pts, 0);
-  return `${start.map(row).join("")}<div class="bnhead"><span>Bench</span><span class="num">${f1(bpts)} pts left on bench</span></div>${bench.map(row).join("")}`;
+  return [start.map(row).join(""), `<div class="bnhead"><span>Bench</span><span class="num">${f1(bpts)} pts left on bench</span></div>${bench.map(row).join("")}`];
 }
 // Playoff rounds by name. The Buckaroo Bowl is the winners-bracket game in the last round
 // (two rounds with 3 or 4 playoff teams, one with 2).
@@ -243,7 +248,7 @@ function gameBar(s, m) {
 function gameTabBody(s, m, wk) {
   const t = state.gameTab || "stats";
   if (t === "lineups") { const w = watchHtml(s, m);
-    return `${w ? `<div class="box owbox">${w}</div>` : ""}<div class="box lineups">${["h", "a"].map((k) => `<div>${lineupCol(s, wk, m[k], m)}</div>`).join("")}</div>`; }
+    return `${w ? `<div class="box owbox">${w}</div>` : ""}<div class="box lineups">${["h", "a"].map((k) => lineupCol(s, wk, m[k], m)).join("")}</div>`; }
   const c = wpChart(s, m);
   return `${c ? `<div class="wpwrap">${c}</div>` : ""}${teamStats(s, m)}`; // the graph first: it's what you want during a live game
 }

@@ -151,14 +151,14 @@ a.mlink:hover b, button.mlink:hover b, button.mlink:hover { text-decoration: und
 .weekbar button.po { border-color: var(--brass); }
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
 .game { padding: 0; overflow: hidden; }
-.game.open { grid-column: 1 / -1; overflow: visible; } /* visible, so the score bar can stay pinned while you scroll */
+.game.open { grid-column: 1 / -1; overflow: visible; margin-bottom: 18px; } /* visible, so the score bar can stay pinned while you scroll */
 .game > button { display: block; width: 100%; background: none; border: 0; padding: 12px 14px; cursor: pointer; text-align: left; }
 .game > button:hover { background: var(--sunk); }
 .side { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; }
 .side .pts { font-family: var(--f-mono); font-size: 20px; font-weight: 600; }
 .side.lost { opacity: .6; }
 .lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); font-size: 13px; }
-.lineups > div { padding: 10px 12px; min-width: 0; }
+.lineups > div { padding: 10px 12px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; align-items: start; }
 .lineups > div + div { border-left: 1px solid var(--line); }
 .pl { display: grid; grid-template-columns: 38px 1fr auto; gap: 6px; padding: 3px 0; align-items: baseline; }
 .pl .slot { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); }
@@ -241,7 +241,7 @@ ul.txl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px;
 footer { color: var(--muted); font-size: 12px; padding-block: 0 40px; }
 
 @media (max-width: 560px) {
-  .lineups { grid-template-columns: 1fr; }
+  .lineups { grid-template-columns: minmax(0, 1fr); }
   .lineups > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .trade { grid-template-columns: 1fr; }
   .trade .arrow { transform: rotate(90deg); justify-self: start; }
