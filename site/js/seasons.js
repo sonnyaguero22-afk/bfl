@@ -172,6 +172,8 @@ function playoffStage(s, m) {
   if (m.tier !== "LOSERS_CONSOLATION_LADDER") return null;
   const bum = s.done ? ((g) => !!g && g.wk === m.wk && g.h === m.h && g.a === m.a)(bumGame(s)) : m.wk === bw && !!m.a && lostLadder(m.h) && lostLadder(m.a);
   if (bum) return { kind: "bum", name: "Bum Bowl", stakes: "Loser finishes last · ฿25M fine to the Marines", after: fin ? `${L} finish last` : null };
+  // Four teams on the ladder: its two winners play for the best place left (5th in an 8-team league)
+  if (!s.done && m.wk === bw && s.teams.length === s.playoffTeams + 4) return { kind: "place", name: `${s.playoffTeams + 1}th Place`, stakes: `For ${s.playoffTeams + 1}th place · last place is off the table`, after: fin ? `${W} finish ${s.playoffTeams + 1}th` : null };
   if (s.done || m.wk === bw) return { kind: "place", name: "Consolation", stakes: s.done ? "Consolation ladder" : "For final placing · last place is off the table", after: null };
   return { kind: "ladder", name: "Consolation", stakes: "Winner is safe from last place · loser drops toward the Bum Bowl", after: fin ? `${W} safe from last · ${L} drop toward the Bum Bowl` : null };
 }

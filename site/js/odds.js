@@ -116,28 +116,60 @@ function bracketHtml(s) {
     return `<div class="bteam${won ? " won" : done ? " lostb" : ""}"><span class="sd num">${seed(id)}</span>${badge(t, 1)}<div><b>${mark}${esc(nameAt(t, m.wk))}</b><small class="muted">${mgrName(mgrAt(t, m.wk))}</small></div><span class="bp num">${m.live || done ? f2(pts) : ""}</span></div>`; };
   const game = (m, big) => [m.h, m.a].sort((x, y) => seed(x) - seed(y)).map((id) => side(m, id, big)).join("");
   const byeCard = (b) => `<div class="bgame bye"><div class="bteam won"><span class="sd num">${seed(b.h)}</span>${badge(s.byId[b.h], 1)}<div><b>${esc(s.byId[b.h].name)}</b><small class="muted">${mgrName(s.byId[b.h].mgr)}</small></div><span></span></div><div class="bteam tbd"><span class="sd"></span><div><small class="muted">First-round bye</small></div></div></div>`;
+  // The last round before ESPN sets it: a first-round game sends its winner and loser on the moment it's over, and until
+  // then whoever's ahead holds the spot, dashed, as it stands (Sonny: Kaushal belonged in the Bum Bowl once Zoe beat him)
+  const over = (m) => !!m.win && !m.live, r1Of = (tier) => s.matchups.filter((m) => m.wk === bw - 1 && m.a && m.tier === tier).sort((x, y) => Math.min(seed(x.h), seed(x.a)) - Math.min(seed(y.h), seed(y.a)));
+  const out = (m, lose) => { const sure = over(m), w = sure ? m.win : m.hp === m.ap ? null : m.hp > m.ap ? m.h : m.a; return { m, sure, lose, id: w && (lose ? (w === m.h ? m.a : m.h) : w) }; };
+  const slot = (e) => { const t = e.id && s.byId[e.id], who = (id) => D.managers[mgrAt(s.byId[id], bw)].first;
+    if (!t) return `<div class="bteam tbd"><span class="sd"></span><div><small class="muted">${e.lose ? "Loser" : "Winner"} of ${esc(who(e.m.h))} vs ${esc(who(e.m.a))}</small></div></div>`;
+    return `<div class="bteam${e.sure ? "" : " asis"}"><span class="sd num">${seed(t.id)}</span>${badge(t, 1)}<div><b>${esc(nameAt(t, bw))}</b><small class="muted">${mgrName(mgrAt(t, bw))}${e.sure ? "" : " · as it stands"}</small></div><span></span></div>`; };
+  const nextUp = (es) => [...es].sort((a, b) => b.sure - a.sure || (a.id ? seed(a.id) : 99) - (b.id ? seed(b.id) : 99)).map(slot).join("");
   // One bracket: its first round (byes first, then games in seed order) and its final in a titled card
   const tree = (tier, title, cls) => {
-    const fin = s.matchups.find((m) => m.wk === bw && m.tier === tier), r1 = s.matchups.filter((m) => m.wk === bw - 1 && m.tier === tier);
+    const fins = s.matchups.filter((m) => m.wk === bw && m.tier === tier), isBum = (m) => (playoffStage(s, m) || {}).kind === "bum";
+    const fin = fins.find(isBum) || fins[0], r1 = s.matchups.filter((m) => m.wk === bw - 1 && m.tier === tier);
     const byes = s.byes.filter((x) => x.wk === bw - 1 && x.tier === tier);
     if (!fin && !r1.length) return "";
     const big = tier === "WINNERS_BRACKET" ? "bowl" : "bum";
     // The Bum Bowl is whichever consolation game decided last place (its loser finished last); until then, the final
     const loserOf = (m) => (m.win === m.h ? m.a : m.h);
-    const bum = big === "bum" ? (s.done ? [...r1, fin].find((m) => m && m.win && s.byId[loserOf(m)].final === n) : fin) : null;
+    const bum = big === "bum" ? (s.done ? [...r1, ...fins].find((m) => m && m.win && s.byId[loserOf(m)].final === n) : fin) : null;
     const bumCard = (m) => `<div class="bgame bumbox"><div class="bowlhead"><span>🗑️ Bum Bowl</span></div>${game(m, "bum")}</div>`;
     const first = byes.map(byeCard).join("") + [...r1].sort((x, y) => Math.min(seed(x.h), seed(x.a)) - Math.min(seed(y.h), seed(y.a))).map((m) => (m === bum ? bumCard(m) : `<div class="bgame">${game(m)}</div>`)).join("");
-    const placeOf = (m) => (s.done && m.win ? `${ord(Math.min(s.byId[m.h].final, s.byId[m.a].final))} Place` : "Consolation Final");
+    const placeOf = (m) => (s.done && m.win ? `${ord(Math.min(s.byId[m.h].final, s.byId[m.a].final))} Place` : s.playoffTeams + 4 === n ? `${ord(s.playoffTeams + 1)} Place` : "Consolation Final");
+    const k = (l) => `<div class="k">${l}${two(bw) ? " · two-week total" : ""}</div>`;
     const third = big === "bowl" ? s.matchups.find((m) => m.wk === bw && m.tier === "WINNERS_CONSOLATION_LADDER") : null;
+    const box = (c, head, inner) => `<div class="bgame ${c}"><div class="bowlhead"><span>${head}</span></div>${inner}</div>`;
+    const o1 = r1Of(tier), ups = big === "bowl" ? [...byes.map((b) => ({ id: b.h, sure: true })), ...o1.map((m) => out(m))] : o1.map((m) => out(m)), downs = o1.map((m) => out(m, true));
+    let last;
+    if (big === "bowl") last = k("Final") + (fin ? box(cls, title, game(fin, big)) : ups.length === 2 ? box(cls, title, nextUp(ups)) : `<div class="bgame"><div class="bteam tbd"><span class="sd"></span><div><small class="muted">Winners of the first round</small></div></div></div>`)
+      + (third ? `<div class="k" style="margin-top:6px">3rd Place</div><div class="bgame">${game(third)}</div>` : !fin && downs.length === 2 ? `<div class="k" style="margin-top:6px">3rd Place</div><div class="bgame">${nextUp(downs)}</div>` : "");
+    else if (fins.length) last = [...fins].sort((x, y) => (x === bum) - (y === bum)).map((m) => (m === bum ? k(s.done ? "Final" : "Last Place") + bumCard(m) : `${k(placeOf(m))}<div class="bgame">${game(m)}</div>`)).join("");
+    else if (o1.length === 2) last = `${k(`${ord(s.playoffTeams + 1)} Place`)}<div class="bgame">${nextUp(ups)}</div>${k("Last Place")}${box("bumbox", title, nextUp(downs))}`;
+    else last = `${k("Final")}<div class="bgame"><div class="bteam tbd"><span class="sd"></span><div><small class="muted">Set after the first round</small></div></div></div>`;
     return `<div class="bracket">${first ? `<div class="bcol"><div class="k">${tier === "WINNERS_BRACKET" ? (s.playoffTeams >= 4 ? "Semifinals" : "Round 1") : "Consolation, Round 1"}${two(bw - 1) ? " · two-week total" : ""}</div>${first}</div>` : ""}
-      <div class="bcol bfinal"><div class="k">${big === "bum" && fin && fin !== bum ? placeOf(fin) : "Final"}${fin && two(bw) ? " · two-week total" : ""}</div>${fin ? (big === "bum" ? (fin === bum ? bumCard(fin) : `<div class="bgame">${game(fin)}</div>`) : `<div class="bgame ${cls}"><div class="bowlhead"><span>${title}</span></div>${game(fin, big)}</div>`) : `<div class="bgame"><div class="bteam tbd"><span class="sd"></span><div><small class="muted">Winners of the first round</small></div></div></div>`}
-      ${third ? `<div class="k" style="margin-top:6px">3rd Place</div><div class="bgame">${game(third)}</div>` : ""}</div></div>`;
+      <div class="bcol bfinal">${last}</div></div>`;
   };
   const top = tree("WINNERS_BRACKET", `🏆 Buckaroo Bowl ${roman(s.year - D.firstYear + 1)}`, "bowlgame bowlbox"), bottom = tree("LOSERS_CONSOLATION_LADDER", "🗑️ Bum Bowl", "bumbox");
   if (!top && !bottom) return `<p class="muted">The playoffs haven't started.</p>`;
-  const finish = s.done ? `<div class="finals"><div class="k">Final Standings</div>${[...s.teams].sort((a, b) => a.final - b.final).map((t) => `<div class="fin${t.final === 1 ? " champ" : ""}"><span class="num">${ord(t.final)}</span>${badge(t, 1)}<span><b>${t.final === 1 ? "🏆 " : t.final === n ? "🗑️ " : ""}${esc(t.name)}</b><small class="muted">${mgrName(t.mgr)}</small></span></div>`).join("")}</div>` : `<div class="finals"><div class="k">Final Standings</div><small class="muted">Set once the Buckaroo Bowl and the Bum Bowl are final.</small></div>`;
+  // Before the season is done: where everyone would finish on the scores right now. A range until a team's last game starts
+  const asItStands = () => {
+    const rows = [], last = s.matchups.filter((m) => m.wk === bw && m.a), seeded = (xs) => xs.sort((a, b) => seed(a.id) - seed(b.id));
+    const pair = (at, es, what) => { if (es.length !== 2 || es.some((e) => !e.id)) return;
+      seeded(es).forEach((e) => rows.push({ at, id: e.id, sure: e.sure, lab: `${at}–${at + 1}`, txt: e.sure ? what : `${e.lose ? "Trails" : "Leads"} by ${f1(Math.abs(e.m.hp - e.m.ap))}` })); };
+    const lead = (at, m, what) => { if (!m) return; const on = over(m) || m.hp || m.ap;
+      if (!on) return pair(at, [m.h, m.a].map((id) => ({ id, sure: true })), what);
+      const w = over(m) ? m.win : m.hp >= m.ap ? m.h : m.a; [w, w === m.h ? m.a : m.h].forEach((id, i) => rows.push({ at: at + i, id, sure: over(m), lab: ord(at + i), txt: over(m) ? "Final" : `${i ? "Trails" : "Leads"} by ${f1(Math.abs(m.hp - m.ap))}` })); };
+    const w1 = r1Of("WINNERS_BRACKET"), l1 = r1Of("LOSERS_CONSOLATION_LADDER");
+    if (w1.length !== 2 || l1.length !== 2) return "";
+    const P = s.playoffTeams + 1, kindOf = (k) => last.find((m) => (playoffStage(s, m) || {}).kind === k), low = last.filter((m) => m.tier === "LOSERS_CONSOLATION_LADDER");
+    if (last.length) { lead(1, kindOf("bowl"), "In the Buckaroo Bowl"); lead(3, last.find((m) => m.tier === "WINNERS_CONSOLATION_LADDER"), "In the 3rd place game"); lead(P, low.find((m) => m !== kindOf("bum")), `In the ${ord(P)} place game`); lead(P + 2, kindOf("bum"), "In the Bum Bowl"); }
+    else { pair(1, w1.map((m) => out(m)), "In the Buckaroo Bowl"); pair(3, w1.map((m) => out(m, true)), "In the 3rd place game"); pair(P, l1.map((m) => out(m)), `In the ${ord(P)} place game`); pair(P + 2, l1.map((m) => out(m, true)), "In the Bum Bowl"); }
+    if (rows.length !== n) return "";
+    return `<div class="finals"><div class="k">As It Stands</div>${rows.map((x) => { const t = s.byId[x.id]; return `<div class="fin${x.sure ? "" : " asis"}"><span class="num">${x.lab}</span>${badge(t, 1)}<span><b>${esc(t.name)}</b><small class="muted">${mgrName(t.mgr)} · ${x.txt}</small></span></div>`; }).join("")}<small class="muted">${rows.every((x) => x.sure) ? "" : "Faded teams' games aren't over yet. "}Final once the Buckaroo Bowl and the Bum Bowl are.</small></div>`; };
+  const finish = s.done ? `<div class="finals"><div class="k">Final Standings</div>${[...s.teams].sort((a, b) => a.final - b.final).map((t) => `<div class="fin${t.final === 1 ? " champ" : ""}"><span class="num">${ord(t.final)}</span>${badge(t, 1)}<span><b>${t.final === 1 ? "🏆 " : t.final === n ? "🗑️ " : ""}${esc(t.name)}</b><small class="muted">${mgrName(t.mgr)}</small></span></div>`).join("")}</div>` : asItStands() || `<div class="finals"><div class="k">Final Standings</div><small class="muted">Set once the Buckaroo Bowl and the Bum Bowl are final.</small></div>`;
   return `<section style="margin:0 0 28px"><div class="playoffs"><div class="trees">${top}${bottom ? `<div class="treegap"></div>${bottom}` : ""}</div>${finish}</div>
-    <p class="note">Seeds are regular-season finish. ${two(bw) || two(bw - 1) ? "Playoff rounds that season were two-week totals. " : ""}The 🗑️ Bum Bowl is the consolation game that decided last place.</p></section>`;
+    <p class="note">Seeds are regular-season finish. ${two(bw) || two(bw - 1) ? `${two(bw) ? "Playoff rounds" : "First-round games"} ${s.done ? "that season were" : "are"} two-week totals. ` : ""}The 🗑️ Bum Bowl is the consolation game that ${s.done ? "decided" : "decides"} last place.</p></section>`;
 }
 function oddsView() {
   const ys = years.filter((y) => S[y] && S[y].odds).reverse();

@@ -480,6 +480,7 @@ table.compact .team { min-width: 0; }
 .bowlbox .bteam { background: transparent; border-color: var(--gold-soft); }
 .bowlbox .bteam.in { border-color: var(--ink); }
 .bteam.tbd { border-style: dashed; background: transparent; grid-template-columns: 18px minmax(0, 1fr); }
+.bteam.asis { border-style: dashed; opacity: .62; } .fin.asis { opacity: .62; }
 .bteam small { display: block; font-size: 11.5px; line-height: 1.35; }
 .bteam .sd { font-weight: 800; color: var(--muted); text-align: center; }
 .bteam .bp { font-weight: 700; font-size: 13px; }
