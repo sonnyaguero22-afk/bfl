@@ -4751,6 +4751,52 @@
    },
    "about": "game",
    "at": "2026-12-28T01:52:27.111Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: Ghostu-Spider SZN beat Habibsters 230.3 to 171.86 on the consolation ladder. Zoe is safe from last place, and Kaushal drops toward the Bum Bowl.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T04:36:12.218Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Cam Little just kicked us out of the Bum Bowl conversation. Barkley and Kraft on IR and Bijan out and we still put up 230. Z² is not going anywhere.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-28T04:36:12.218Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Tucker goes for 20 and Warren for 17 and it still lands 58 short. Now we get to hear about the Bum Bowl for a week.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-28T04:34:12.218Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "Habibsters headed for the Bum Bowl a year after a title run. Lamb finished with 9.2 and Habib's only hope now is a wildly good bench.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Ghostu-Spider SZN Fan Club",
+    "handle": "@GhostuSpiderFans",
+    "kind": "fan",
+    "text": "Cam Little just kicked us out of the Bum Bowl conversation. Barkley and Kraft on IR and Bijan out and we still put up 230. Z² is not going anywhere."
+   },
+   "about": "game",
+   "at": "2026-12-28T04:37:12.218Z"
   }
  ],
  "batches": [
@@ -4844,7 +4890,8 @@
   "2026-12-27T23:32:13.616Z",
   "2026-12-28T00:20:36.180Z",
   "2026-12-28T01:35:56.749Z",
-  "2026-12-28T01:54:27.111Z"
+  "2026-12-28T01:54:27.111Z",
+  "2026-12-28T04:37:12.218Z"
  ],
  "usage": [
   {
@@ -5573,6 +5620,14 @@
    "input": 4,
    "output": 537,
    "cache_write": 14217,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-28T04:37:12.218Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 590,
+   "cache_write": 14188,
    "cache_read": 0
   }
  ],
