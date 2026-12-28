@@ -4659,6 +4659,46 @@
    "team": "",
    "about": "game",
    "at": "2026-12-28T00:20:36.180Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Bhayshul Tuten punches in a touchdown for Counting or not Counting GV, who now lead The Terrorists 220.76 to 194.84 in a consolation game with the Bum Bowl looming.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T01:34:56.749Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "Tuten walks into the end zone and Jordan is up 26. Jameson Williams is the last guy we have left and I'm already drafting the excuses.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T01:34:56.749Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Randy has Derrick Henry at 0.4 and a backup running back just scored on us. JMoney is not even supposed to know who Tuten is and he's scoring touchdowns on us anyway.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T01:35:56.749Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Tuten's touchdown pushes Counting or not Counting GV to 220.76 against 194.84 for The Terrorists. Luffy already had Randy at 0%, so this is a drizzle on a field that was already underwater.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T01:35:56.749Z"
   }
  ],
  "batches": [
@@ -4750,7 +4790,8 @@
   "2026-12-27T21:58:40.563Z",
   "2026-12-27T23:09:07.082Z",
   "2026-12-27T23:32:13.616Z",
-  "2026-12-28T00:20:36.180Z"
+  "2026-12-28T00:20:36.180Z",
+  "2026-12-28T01:35:56.749Z"
  ],
  "usage": [
   {
@@ -5463,6 +5504,14 @@
    "input": 4,
    "output": 572,
    "cache_write": 14153,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-28T01:35:56.749Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 574,
+   "cache_write": 14219,
    "cache_read": 0
   }
  ],
