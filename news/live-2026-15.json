@@ -5569,6 +5569,62 @@
    },
    "about": "game",
    "at": "2026-12-28T04:37:12.218Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 DECIDER: Semifinal comes down to Monday Night. The Horse is Hea leads Team Pillbert 217 to 162.92 with every Horse starter done. Team Pillbert has Jahmyr Gibbs and Isaiah Likely left and needs to outscore them by more than 54.08. Luffy has The Horse is Hea at 87%.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T19:29:01.931Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "up 54 and i can't even enjoy it. Gibbs has a season high of 45.7 and I've looked at that number 40 times today. nothing is safe until the clock runs out Monday night",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-28T19:27:01.931Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "54 points. gibbs. likely. that's it that's the tweet. i've convinced myself. i'm so cooked",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-28T19:25:01.931Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Forecast for Monday night: Luffy has The Horse is Hea at 87%. Gibbs projects at 24.34 and Likely at 11.16, so Team Pillbert needs both to blow past their projections by a wide margin. A storm is possible, but I would not pack an umbrella.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T19:23:01.931Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "javonte 5.4 and parker washington 0.9 IN THE SAME GAME. the Horse is Hea fans are scared of Gibbs but Philly started a 0.9 receiver in a semifinal 💀💀",
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "54 points. gibbs. likely. that's it that's the tweet. i've convinced myself. i'm so cooked"
+   },
+   "about": "game",
+   "at": "2026-12-28T19:26:01.931Z"
   }
  ],
  "batches": [
@@ -5663,7 +5719,8 @@
   "2026-12-28T00:20:36.180Z",
   "2026-12-28T01:35:56.749Z",
   "2026-12-28T01:54:27.111Z",
-  "2026-12-28T04:37:12.218Z"
+  "2026-12-28T04:37:12.218Z",
+  "2026-12-28T19:30:01.931Z"
  ],
  "usage": [
   {
@@ -6400,6 +6457,14 @@
    "input": 4,
    "output": 590,
    "cache_write": 14188,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-28T19:30:01.931Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 806,
+   "cache_write": 15397,
    "cache_read": 0
   }
  ],
