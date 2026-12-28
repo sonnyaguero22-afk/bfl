@@ -4667,6 +4667,16 @@
    "at": "2026-12-27T23:03:07.082Z"
   },
   {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "NO. NO NO NO. HOLD ONTO IT. BOTH HANDS. IT IS ONE BALL. YOU HAVE ONE JOB AND IT'S THE BALL.",
+   "heat": 9,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T23:04:20.000Z"
+  },
+  {
    "author": "Pillbert Til I Die",
    "handle": "@PhillyPhaithful",
    "text": "Jeanty fumbles and everybody is suddenly nervous? Gibbs hasn't played yet. 41 is a lot of points, but it's one very big Sunday night away.",
@@ -4675,6 +4685,22 @@
    "team": "Team Pillbert",
    "about": "game",
    "at": "2026-12-27T23:05:07.082Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "we are up 41 and I just yelled at a couch",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "NO. NO NO NO. HOLD ONTO IT. BOTH HANDS. IT IS ONE BALL. YOU HAVE ONE JOB AND IT'S THE BALL."
+   },
+   "about": "game",
+   "at": "2026-12-27T23:05:40.000Z"
   },
   {
    "author": "Horse Stable Report",
@@ -4827,6 +4853,48 @@
    "at": "2026-12-28T00:20:36.180Z"
   },
   {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "THREE TURNOVERS. THREE. 2.64 POINTS. IN A SEMIFINAL. I'VE HAD SANDWICHES WITH MORE POCKET PRESENCE. I'M DONE. I'M DELETING THE APP.",
+   "heat": 9,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T00:22:00.000Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Safe travels.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pessimist",
+    "handle": "@SonnyHatesLosing",
+    "kind": "fan",
+    "text": "THREE TURNOVERS. THREE. 2.64 POINTS. IN A SEMIFINAL. I'VE HAD SANDWICHES WITH MORE POCKET PRESENCE. I'M DONE. I'M DELETING THE APP."
+   },
+   "about": "game",
+   "at": "2026-12-28T00:24:10.000Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "ok I redownloaded it. what's the score",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pessimist",
+    "handle": "@SonnyHatesLosing",
+    "kind": "fan",
+    "text": "THREE TURNOVERS. THREE. 2.64 POINTS. IN A SEMIFINAL. I'VE HAD SANDWICHES WITH MORE POCKET PRESENCE. I'M DONE. I'M DELETING THE APP."
+   },
+   "about": "game",
+   "at": "2026-12-28T00:41:00.000Z"
+  },
+  {
    "author": "GLSN",
    "handle": "@GLSN",
    "text": "🚨 Bhayshul Tuten punches in a touchdown for Counting or not Counting GV, who now lead The Terrorists 220.76 to 194.84 in a consolation game with the Bum Bowl looming.",
@@ -4845,6 +4913,16 @@
    "team": "",
    "about": "game",
    "at": "2026-12-28T01:34:56.749Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "230 POINTS. THEY HUNG 230 ON US. WE HAVE TWO BANNERS IN THE RAFTERS AND WE'RE GOING TO THE BUM BOWL. I need everyone to stop talking to me, including the people who aren't talking to me.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T04:37:30.000Z"
   },
   {
    "author": "GLSN",
@@ -4913,6 +4991,32 @@
    "team": "",
    "about": "game",
    "at": "2026-12-28T04:52:00.000Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "PURDY 2.64. JACOBS 4.6. PARKER WASHINGTON ZERO POINT NINE. I have been defending this team since August. I've lost my voice, my evening and an argument with a man named Horse Hea Hank. RUN GIBBS 40 TIMES. I DON'T CARE. 40.",
+   "heat": 9,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T04:56:00.000Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "You lost several arguments, actually.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "PURDY 2.64. JACOBS 4.6. PARKER WASHINGTON ZERO POINT NINE. I have been defending this team since August. I've lost my voice, my evening and an argument with a man named Horse Hea Hank. RUN GIBBS 40 TIMES. I DON'T CARE. 40."
+   },
+   "about": "game",
+   "at": "2026-12-28T04:58:20.000Z"
   },
   {
    "author": "Windy City Fumble",
