@@ -23,7 +23,7 @@ const KAROO = {};
 function karooWeeks(s) {
   if (KAROO[s.year]) return KAROO[s.year];
   const by = {};
-  for (const p of PL) for (const w of p.weeks) if (w.y === s.year && w.fin && w.start) { const mp = w.wk, k = `${mp}|${p.k}`; (by[k] = by[k] || { mp, p, t: w.t, pts: 0 }).pts += w.pts; }
+  for (const p of PL) for (const w of p.weeks) if (w.y === s.year && w.full && w.start) { const mp = w.wk, k = `${mp}|${p.k}`; (by[k] = by[k] || { mp, p, t: w.t, pts: 0 }).pts += w.pts; }
   const all = Object.values(by), out = [];
   for (const mp of [...new Set(all.map((x) => x.mp))].sort((a, b) => a - b)) { const ws = all.filter((x) => x.mp === mp), hi = Math.max(...ws.map((x) => x.pts)); out.push(...ws.filter((x) => x.pts === hi)); }
   return (KAROO[s.year] = out);
@@ -120,6 +120,7 @@ function mowWeeks(s) {
   if (MOW[s.year]) return MOW[s.year];
   const by = {};
   for (const m of s.played) { if (!m.a || (m.tier && m.tier !== "NONE") || s.spans(m.wk).length !== 1) continue;
+    if (!weekFull(s, m.wk)) continue; // not before every game that week is final
     for (const [id, p] of [[m.h, m.hp], [m.a, m.ap]]) (by[m.wk] = by[m.wk] || []).push({ wk: m.wk, k: mgrAt(s.byId[id], m.wk), t: s.byId[id], p }); }
   const out = []; for (const wk of Object.keys(by).map(Number).sort((a, b) => a - b)) { const hi = Math.max(...by[wk].map((x) => x.p)); out.push(...by[wk].filter((x) => x.p === hi)); }
   return (MOW[s.year] = out);
@@ -191,7 +192,7 @@ function awardsView(kind) {
     cards = AWARDS.filter(([k]) => a[k]).map(([k, e, nm, cat, why]) => { const x = a[k];
       return `<div class="box award${k === "ace" || k === "buggy" || k === "foxy" ? " shame" : k === "king" || k === "onepiece" ? " top" : ""}" title="${esc(why)}"><span class="awtro">${trophy(k, 1)}</span><div class="k">${e} ${awLink(k)} <span class="muted">· ${cat}</span></div><div class="who">${posTag(x.p.pos)}${pn(x.p.n)}</div><small class="muted">${k === "foxy" ? "Dropped by " : ""}${badge(x.t, 1)} ${esc(x.t.name)} · ${mgrName(x.t.mgr)}</small><small>${x.stat}</small>${topFive(x.top5, (r) => `${posTag(r.p.pos)}${pn(r.p.n)}`, (r) => `${esc(r.t.name)} · `)}</div>`; }).join(""); }
   const list = mgr ? MGR_AWARDS : AWARDS;
-  return `<div class="vhead"><div><div class="eyebrow">${s.done ? `Buckaroo Bowl ${roman(y - D.firstYear + 1)} · ${y}` : `${y} · through week ${lastCounted(s)}`}</div><h2>${mgr ? "Manager" : "Player"} Awards</h2><p>${mgr ? "The things a title doesn't measure, named for the Strawhats' friends and foes." : "The season's best (and worst) players, named for the Strawhats and friends."} ${s.done ? "" : `The season isn't over, so these are the leaders so far. ${mgr ? "Points count" : "Numbers count"} once a week's games are final${mgr ? "; luck, blunders, Laboon and weekly honors wait for the whole matchup" : ", in two-week playoff rounds too"}.`}</p></div>${bar}</div>
+  return `<div class="vhead"><div><div class="eyebrow">${s.done ? `Buckaroo Bowl ${roman(y - D.firstYear + 1)} · ${y}` : `${y} · ${throughWeek(s)}`}</div><h2>${mgr ? "Manager" : "Player"} Awards</h2><p>${mgr ? "The things a title doesn't measure, named for the Strawhats' friends and foes." : "The season's best (and worst) players, named for the Strawhats and friends."} ${s.done ? "" : `The season isn't over, so these are the leaders so far. ${mgr ? "Points count" : "Numbers count"} once a week's games are final${mgr ? "; luck, blunders, Laboon and weekly honors wait for the whole matchup" : ", in two-week playoff rounds too"}.`}</p></div>${bar}</div>
   <div class="awgrid">${cards || `<p class="muted">Nothing to award yet.</p>`}</div>
   <section><h3>How They're Decided</h3><div class="box rec"><ol class="swing">${list.map(([k, e, nm, cat, why]) => `<li><span>${e} <b>${awLink(k)}</b> <span class="muted">· ${cat}</span><small class="ctx sub">${esc(why)}</small></span></li>`).join("")}</ol></div>
   <p class="note">${mgr ? "Luck and blunders count regular-season weeks (blunders count playoffs too). Every award has one winner; a tie on a count goes to the bigger margin." : "Points count only in weeks a lineup played a game, playoffs and consolation games included. The team shown is the one that has him now (or had him last that season); for Foxy, it's the team that dropped him."}</p>${mgr ? "" : `<p class="note">Every game's ${OW.bounty[0]} ${owLink("bounty", "Bounty Board")}, presented by ${owLink("baratie", "the Baratie")} ${OW.baratie[0]}, is graded too: ${OW.gear5[0]} ${owLink("gear5")} and ${OW.seastone[0]} ${owLink("seastone")}.</p>`}</section>`;
@@ -939,7 +940,8 @@ function awardView() {
     if (n > 1) return `In ${yl}, ${short(r)} won it ${n === 2 ? "again" : `for the ${nth(n)} time`}${a.mgr ? "" : `, this time for ${ownTeamFull(r.w.t, r.s.regWeeks, ref)}`} (${why(r)}).`;
     return `In ${yl}, it went to ${who(r)} (${why(r)}).`; });
   const now = rows.find((r) => !r.s.done);
-  if (now) { const wk = Math.max(0, ...now.s.played.filter((m) => m.wk <= now.s.regWeeks).map((m) => m.wk)); hist.push(`Through week ${wk} of ${now.s.year}, the leader is ${who(now)} (${why(now)}).`); }
+  // Manager awards are for the regular season; player awards run through the playoffs, up to the games just finished
+  if (now) { const thru = a.mgr ? `through week ${Math.max(0, ...now.s.played.filter((m) => m.wk <= now.s.regWeeks).map((m) => m.wk))}` : throughWeek(now.s); hist.push(`In ${now.s.year}, ${thru}, the leader is ${who(now)} (${why(now)}).`); }
   const history = hist.length ? `<h3 class="wikisub">History</h3><p>${hist.join(" ")}${multi.length ? ` ${andList(multi.map((x) => `${a.mgr ? mgrName(whoKey(x.r)) : esc(x.r.w.p.n)} has won it ${x.n === 2 ? "twice" : `${x.n} times`}`))}, the most of anyone.` : ""}</p>` : "";
   const criteria = `<h3 class="wikisub">Criteria</h3><p>${esc(a.why)}.${a.mgr ? " There is always exactly one winner." : " Points count only in weeks a lineup played a game, playoffs and consolation games included."}</p>`;
   const teamTd = (r) => `<td><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${badge(r.w.t, 1)} ${esc(r.w.t.name)} `

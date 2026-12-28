@@ -129,12 +129,11 @@ function leadersView() {
   let rows = leaderRows(s).filter((r) => !pos || r.p.pos === pos).filter((r) => sk !== "per" || r.n >= 3);
   rows.sort((a, b) => b[sk] - a[sk] || b.ptsS - a.ptsS);
   const all = rows.length, shown = state.lall || pos ? rows : rows.slice(0, 100);
-  const wk = lastCounted(s);
   const bar = (key, list, cur) => `<div class="weekbar lbar">${list.map(([v, l]) => `<button data-${key}="${v}" aria-current="${v === cur}">${l}</button>`).join("")}</div>`;
   const c = (k, v) => `<td class="n st${k === sk ? " on" : ""}">${v}</td>`;
   const body = shown.map((r, i) => `<tr><td class="n muted">${i + 1}</td><td><span class="lwho">${pWho(r.p)}${r.aw.map(([k, e]) => `<button class="lmark" data-go="aw-${k}" title="${esc(awInfo(k).nm)}${s.done ? "" : " (leading)"}">${e}</button>`).join("")}</span></td>
     <td><span class="lteam">${badge(r.t, 1)}<span class="muted">${mgrName(mgrAt(r.t, r.wk))}</span></span></td><td class="n">${r.n}</td>${c("ptsS", f1(r.ptsS))}${c("per", r.n ? f1(r.per) : "–")}${c("best", r.n ? f1(r.best) : "–")}${c("ptsB", f1(r.ptsB))}${c("tot", f1(r.tot))}</tr>`).join("");
-  return `<div class="vhead"><div><div class="eyebrow">${s.done ? `${y} season` : `${y} · through week ${wk}`}</div><h2>League Leaders</h2><p>Every player's ${y} season in the BFL, by what he scored for the teams that had him.</p></div></div>
+  return `<div class="vhead"><div><div class="eyebrow">${s.done ? `${y} season` : `${y} · ${throughWeek(s)}`}</div><h2>League Leaders</h2><p>Every player's ${y} season in the BFL, by what he scored for the teams that had him.</p></div></div>
   ${bar("ly", ys.map((yy) => [yy, yy]), y)}
   ${bar("lpos", [["", "All"], ...["QB", "RB", "WR", "TE", "K", "D/ST"].map((x) => [x, x])], pos)}
   <div class="filters"><select id="lsort" aria-label="Sort by">${Object.entries(LSORT).map(([k, [l]]) => `<option value="${k}"${k === sk ? " selected" : ""}>Sort: ${l}</option>`).join("")}</select></div>
