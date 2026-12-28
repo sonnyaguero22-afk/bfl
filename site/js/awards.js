@@ -940,8 +940,9 @@ function awardView() {
     if (n > 1) return `In ${yl}, ${short(r)} won it ${n === 2 ? "again" : `for the ${nth(n)} time`}${a.mgr ? "" : `, this time for ${ownTeamFull(r.w.t, r.s.regWeeks, ref)}`} (${why(r)}).`;
     return `In ${yl}, it went to ${who(r)} (${why(r)}).`; });
   const now = rows.find((r) => !r.s.done);
-  // Awards on players' points run through the playoffs, up to the games just finished; the other manager awards go by results
-  if (now) { const thru = a.mgr && !["vegapunk", "wapol", "doflamingo"].includes(a.k) ? `through week ${Math.max(0, ...now.s.played.filter((m) => m.wk <= now.s.regWeeks).map((m) => m.wk))}` : throughWeek(now.s); hist.push(`In ${now.s.year}, ${thru}, the leader is ${who(now)} (${why(now)}).`); }
+  // Luck and weekly honors are regular season only, blunders and Laboon go by finished matchups, playoffs included; the
+  // rest go by players' points, up to the games just finished
+  if (now) { const thru = ["bellamy", "marco"].includes(a.k) ? "counting every finished matchup" : ["blackbeard", "bonclay", "rayleigh"].includes(a.k) ? `through week ${Math.max(0, ...now.s.played.filter((m) => m.wk <= now.s.regWeeks).map((m) => m.wk))}` : throughWeek(now.s); hist.push(`In ${now.s.year}, ${thru}, the leader is ${who(now)} (${why(now)}).`); }
   const history = hist.length ? `<h3 class="wikisub">History</h3><p>${hist.join(" ")}${multi.length ? ` ${andList(multi.map((x) => `${a.mgr ? mgrName(whoKey(x.r)) : esc(x.r.w.p.n)} has won it ${x.n === 2 ? "twice" : `${x.n} times`}`))}, the most of anyone.` : ""}</p>` : "";
   const criteria = `<h3 class="wikisub">Criteria</h3><p>${esc(a.why)}.${a.mgr ? " There is always exactly one winner." : " Points count only in weeks a lineup played a game, playoffs and consolation games included."}</p>`;
   const teamTd = (r) => `<td><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${badge(r.w.t, 1)} ${esc(r.w.t.name)} `
