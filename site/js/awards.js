@@ -8,6 +8,7 @@ const AWARDS = [
   ["franky", "🔧", "Franky", "Best TE", "Most points as a starter at tight end; built like a tank"],
   ["usopp", "🎯", "Usopp", "Best K", "Most points as a starter at kicker; the sniper"],
   ["jinbe", "🌊", "Jinbe", "Best D/ST", "Most points as a starter at D/ST; the wall"],
+  ["shanks", "🌅", "Shanks", "Rookie of the Year", "Most points as a starter by an NFL rookie, any position, playoffs included; a bet on the new era"],
   ["robin", "📜", "Robin", "Best Pickup", "Most points as a starter for the team that picked him up, before he left it; buried treasure"],
   ["sunny", "☀️", "Thousand Sunny", "Best Trade Acquisition", "Most points for the team that traded for him: his own as a starter, plus what he brought back if it traded him on"],
   ["merry", "🐑", "Going Merry", "Best Late-Round Pick", "Most points from a pick in round 8 or later (no kickers or defenses) for the team that drafted him: his own as a starter while he stayed, plus what his trade return scored for that team, trades down the line included"],
@@ -47,6 +48,8 @@ function assetWorth(s, p, i, skip) {
   return { own, ret, got: [...new Set(got)], n: ws.length, pts: own + ret, from };
 }
 const viaTrade = (x) => (x.ret ? ` (${f1(x.own)} his own, ${f1(x.ret)} from what he was traded for: ${andList(x.got)})` : "");
+// The year a player came into the NFL (archive/rookies.json, from ESPN: his draft year, or his first season if undrafted)
+const rookieYear = (p) => [p.n, ...(p.names || [])].map((n) => (D.rookies || {})[n]).find(Boolean);
 const AW = {};
 function seasonAwards(s) {
   if (AW[s.year]) return AW[s.year];
@@ -62,6 +65,8 @@ function seasonAwards(s) {
   best("king", rows, (x) => stPts(x.ws), (x) => `${f1(stPts(x.ws))} pts in ${x.ws.filter((w) => w.start).length} starts`);
   for (const [key, pos] of [["nami", "QB"], ["sanji", "RB"], ["zoro", "WR"], ["franky", "TE"], ["usopp", "K"], ["jinbe", "D/ST"]])
     best(key, rows.filter((x) => x.p.pos === pos), (x) => stPts(x.ws), (x) => `${f1(stPts(x.ws))} pts in ${x.ws.filter((w) => w.start).length} starts`);
+  // Shanks: the best of that year's NFL rookies
+  best("shanks", rows.filter((x) => rookieYear(x.p) === y), (x) => stPts(x.ws), (x) => `${f1(stPts(x.ws))} pts in ${x.ws.filter((w) => w.start).length} starts as a rookie`);
   best("brook", rows, (x) => sum(x.ws.filter((w) => w.slot === "BN"), (w) => w.pts), (x) => `${f1(sum(x.ws.filter((w) => w.slot === "BN"), (w) => w.pts))} pts on the bench`);
   // The One Piece: the champion's top starter in the Bowl
   const champ = s.done && s.teams.find((t) => t.final === 1);
@@ -217,6 +222,7 @@ const AW_NAMED = {
   franky: "Named for the Strawhats' cyborg shipwright, built like a tank.",
   usopp: "Named for the Strawhats' sniper, deadly accurate from long range.",
   jinbe: "Named for the Strawhats' helmsman, a Fish-Man Karate master and the crew's wall.",
+  shanks: "Named for Red-Haired Shanks, who gave up an arm to save a boy named Luffy, handed him the straw hat and called it a bet on the new era.",
   robin: "Named for the Strawhats' archaeologist, who digs up what history buried.",
   sunny: "Named for the Thousand Sunny, the ship Franky built to replace the Going Merry: the upgrade you trade for.",
   merry: "Named for the Going Merry, the Strawhats' first ship: small, humble, never built for the Grand Line, and it carried its crew further than anyone thought it could. The late-round pick that does the same.",
@@ -241,6 +247,7 @@ const AW_DEF = {
   nami: "the quarterback who scores the most points as a starter", sanji: "the running back who scores the most points as a starter",
   zoro: "the wide receiver who scores the most points as a starter", franky: "the tight end who scores the most points as a starter",
   usopp: "the kicker who scores the most points as a starter", jinbe: "the defense that scores the most points as a starter",
+  shanks: "the NFL rookie who scores the most points as a starter, playoffs included",
   robin: "the player who scores the most for the team that picked him up off the wire",
   sunny: "the player worth the most to the team that traded for him: his own points as a starter, plus what he brought back if it traded him on",
   merry: "the late-round pick (round 8 or later, not a kicker or defense) worth the most to the team that drafted him: his own points as a starter while he stayed, plus what his trade return scored for that team if it traded him, trades down the line included",
@@ -283,7 +290,7 @@ const trPed = (id, name, sub) => `
   <rect x="34" y="306" width="172" height="3" fill="#0b0b0d"/>
   <rect x="66" y="270" width="108" height="30" rx="3" fill="url(#p${id})" stroke="#00000055"/>
   ${name ? `<text x="120" y="284" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="12" fill="#3b2608" letter-spacing=".5"${name.length > 13 ? TR_FIT : ""}>${name}</text>
-  <text x="120" y="295" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#3b2608" letter-spacing="1.2"${sub.length > 16 ? TR_FIT : ""}>${sub.toUpperCase()}</text>` : ""}`;
+  <text x="120" y="295" text-anchor="middle" font-family="Georgia, serif" font-size="${sub.length > 16 ? f1(7.5 * 16 / sub.length) : 7.5}" fill="#3b2608" letter-spacing="${sub.length > 16 ? 0.8 : 1.2}"${sub.length > 16 ? TR_FIT : ""}>${sub.toUpperCase()}</text>` : ""}`;
 const trShine = (d) => `<path d="${d}" fill="#fff" opacity=".35"/>`;
 const trCup = (id) => `
   <path d="M86 150c-26 0-30-40-6-42h10M154 150c26 0 30-40 6-42h-10" fill="none" stroke="url(#g${id})" stroke-width="7"/>
@@ -361,6 +368,21 @@ const TROPHY = {
     <path d="M90 170q30-14 60 0" stroke="#4fb3ff" stroke-width="5" fill="none" opacity=".7"/>
     <path d="M112 200h16v12h-16z" fill="url(#v${i})"/><path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>
     ${trShine("M82 70h6v54q0 30 12 48-18-14-18-48z")}` },
+  // Shanks: his saber planted in the ground, the black cape hung off one side of the guard, and the sun of a new era rising
+  // behind them
+  shanks: { art: (i) => `
+    ${[...Array(11)].map((_, k) => { const a = -Math.PI * k / 10; return `<path d="M${120 + 66 * Math.cos(a)} ${200 + 66 * Math.sin(a)}L${120 + (k % 2 ? 80 : 92) * Math.cos(a)} ${200 + (k % 2 ? 80 : 92) * Math.sin(a)}" stroke="#ffd04a" stroke-width="4" stroke-linecap="round" opacity=".6"/>`; }).join("")}
+    <path d="M62 206v-6a58 58 0 0 1 116 0v6z" fill="#ff9a3c"/><path d="M74 206v-6a46 46 0 0 1 92 0v6z" fill="#ffc94f"/>
+    <path d="M115 84h10v112l-5 14-5-14z" fill="#e8ecf2" stroke="#7d8793" stroke-width="1.2"/><path d="M120 86v116" stroke="#fff" stroke-width="1.8"/>
+    <path d="M70 82q24 10 48 9 6 30-2 56-6 24 2 44-10-4-16 5-8-7-17 5-8-8-20 4-9-3-17 6 12-32 12-66 0-32 10-63z" fill="#1d1d24" stroke="#5a626d" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M80 92q-2 50-12 98M94 95q2 50-8 100M108 97q4 46-6 92" stroke="#4b525c" stroke-width="1.5" fill="none"/>
+    <path d="M70 82q24 10 48 9v9q-26 1-51-8z" fill="#a3213a"/>
+    <path d="M70 78q50 14 100 0l2 6q-52 16-104 0z" fill="url(#g${i})" stroke="#4b525c" stroke-width="1.2"/><circle cx="68" cy="80" r="5.5" fill="url(#g${i})" stroke="#4b525c"/><circle cx="172" cy="80" r="5.5" fill="url(#g${i})" stroke="#4b525c"/>
+    <path d="M126 80q32-8 20-38-5-9-20-9" fill="none" stroke="url(#g${i})" stroke-width="5" stroke-linecap="round"/>
+    <rect x="114" y="38" width="12" height="44" rx="3" fill="#5b2a1a" stroke="#3a1a10" stroke-width="1"/>${[0, 1, 2, 3, 4].map((k) => `<path d="M114 ${44 + 8 * k}l12 4" stroke="url(#g${i})" stroke-width="1.8"/>`).join("")}
+    <circle cx="120" cy="33" r="7" fill="url(#g${i})" stroke="#4b525c" stroke-width="1"/>
+    <path d="M56 214q8-14 26-9 10-9 28-5 20-6 34 4 24-4 40 10z" fill="url(#v${i})" stroke="#4b525c" stroke-width="1.2"/>
+    <path d="M66 213h108l8 25H58z" fill="url(#g${i})"/>` },
   robin: { art: (i) => `
     <path d="M70 92q26-12 50 4 24-16 50-4v74q-26-10-50 4-24-14-50-4z" fill="url(#g${i})" stroke="#6e4a12" stroke-width="1.5"/>
     <path d="M78 96q20-8 38 4v62q-18-10-38-4zM162 96q-20-8-38 4v62q18-10 38-4z" fill="#fbf1d6"/>

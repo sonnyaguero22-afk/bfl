@@ -554,7 +554,7 @@ function awardRaces(y) {
 const hashOf = (k) => { let x = 2166136261; for (const c of k) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; return x; };
 function namesakeCameo(s, W) {
   if (hashOf(`cameo-${s.year}-${W}`) % 3 !== 0) return undefined;
-  const races = awardRaces(s.year), keys = Object.keys(NAMESAKES).filter((k) => (races[k] || []).length);
+  const races = awardRaces(s.year), keys = Object.keys(NAMESAKES).filter((k) => k !== "shanks" && (races[k] || []).length); // Shanks stays a special guest
   if (!keys.length) return undefined;
   const k = keys[hashOf(`pick-${s.year}-${W}`) % keys.length], c = NAMESAKES[k];
   return { character: c.name, handle: c.handle, style: c.style, award: NAMESAKE_AWARD[k], race_so_far: races[k] };

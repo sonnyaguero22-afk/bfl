@@ -74,7 +74,7 @@ async function build(y) {
 
   const byKey = (list, keys) => keys.map((k) => list.find((x) => x.k === k)).filter(Boolean);
   const mgrGood = f.mgr.filter((x) => !SHAME.includes(x.k)), shame = [...byKey(f.ply, SHAME), ...byKey(f.mgr, SHAME)];
-  const plyOrder = ["karoo", "robin", "sunny", "merry", "chopper", "brook", "jinbe", "usopp", "franky", "zoro", "sanji", "nami"];
+  const plyOrder = ["karoo", "robin", "sunny", "merry", "chopper", "brook", "shanks", "jinbe", "usopp", "franky", "zoro", "sanji", "nami"];
 
   section("The Manager Awards", "Drafting, dealing, the wire and the luck");
   for (const aw of mgrGood) await award(aw);

@@ -278,6 +278,7 @@ function seasonStory(p, y, ref = refMaker()) {
   } else if (ws.length) out.push(`${He} spent the season on the bench and never started a game that counted.`);
   moves();
   // Other awards
+  if (has("shanks")) out.push(`No rookie scored more: ${he} won the ${awLink("shanks")} award as the league's Rookie of the Year.`);
   if (has("robin")) out.push(`The pickup paid off: ${he} won the ${awLink("robin")} award as the season's best pickup.`);
   if (has("sunny")) out.push(`The trade paid off: ${he} won the ${awLink("sunny")} award as the season's best trade acquisition.`);
   if (has("merry")) out.push(`The late pick paid off: ${he} won the ${awLink("merry")} award as the season's best late-round pick (${esc(has("merry").a.stat)}).`);

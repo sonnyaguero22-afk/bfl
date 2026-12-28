@@ -61,6 +61,9 @@ jobs:
           ESPN_SWID: ${{ secrets.ESPN_SWID }}
       - name: Build the site
         run: node build.js
+      - name: Look up new players' rookie years
+        run: node rookies.js
+        continue-on-error: true
       - name: Write league news
         run: node news.js
         env:

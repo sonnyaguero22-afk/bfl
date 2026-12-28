@@ -829,7 +829,10 @@ const decks = (() => { const dir = path.join(__dirname, "archive", "decks"); if 
   return fs.readdirSync(dir).filter((f) => /^awards-\d{4}\.pptx$/.test(f)).map((f) => { fs.copyFileSync(path.join(dir, f), path.join(__dirname, "public", "decks", f)); return +f.match(/\d{4}/)[0]; }); })();
 // Account bios the fans and pundits wrote for themselves (news.js, history/bios.json)
 const fanBios = fs.existsSync(path.join(HISTORY, "bios.json")) ? JSON.parse(fs.readFileSync(path.join(HISTORY, "bios.json"), "utf8")) : {};
-const dataJs = "window.LEAGUE = " + JSON.stringify({ league: "Buckaroo Football League", firstYear: 2023, built: new Date().toISOString(), managers: orderedManagers, seasons, locations, news, nflStatus, decks, fanBios, espnIds: ESPN_ID }) + ";\n";
+// The year each player came into the NFL, for the Shanks award (rookies.js, archive/rookies.json); only years the league has played
+const rookies = (() => { const f = path.join(__dirname, "archive", "rookies.json"); if (!fs.existsSync(f)) return {};
+  return Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(f, "utf8"))).filter(([, y]) => y >= 2023)); })();
+const dataJs = "window.LEAGUE = " + JSON.stringify({ league: "Buckaroo Football League", firstYear: 2023, built: new Date().toISOString(), managers: orderedManagers, seasons, locations, news, nflStatus, decks, fanBios, espnIds: ESPN_ID, rookies }) + ";\n";
 fs.mkdirSync(path.join(__dirname, "site"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "site", "data.js"), dataJs);
 // public/ is the standalone website: site/index.html is a page body, so give it a full document shell
