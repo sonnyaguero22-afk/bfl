@@ -4699,6 +4699,58 @@
    "team": "",
    "about": "game",
    "at": "2026-12-28T01:35:56.749Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Meyers walks in a touchdown and we're at 159. Zoe is at 214 with only Cam Little left, so this is the most respectful way to lose by 55.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T01:45:27.111Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Nice touchdown, Habib. Genuinely. Now do it 55 more points' worth with one Cam Little kick left on our side.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "Meyers walks in a touchdown and we're at 159. Zoe is at 214 with only Cam Little left, so this is the most respectful way to lose by 55."
+   },
+   "about": "game",
+   "at": "2026-12-28T01:47:27.111Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Meyers' touchdown lifts Habibsters to 159.76 against 214.3 for Ghostu-Spider SZN. Luffy still has Kaushal at 0%, and Lamb would need a lightning storm to change that.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T01:49:27.111Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Meyers scores and Lamb sits at 1.3. Of course the touchdown shows up once the game is already buried.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Meyers' touchdown lifts Habibsters to 159.76 against 214.3 for Ghostu-Spider SZN. Luffy still has Kaushal at 0%, and Lamb would need a lightning storm to change that."
+   },
+   "about": "game",
+   "at": "2026-12-28T01:52:27.111Z"
   }
  ],
  "batches": [
@@ -4791,7 +4843,8 @@
   "2026-12-27T23:09:07.082Z",
   "2026-12-27T23:32:13.616Z",
   "2026-12-28T00:20:36.180Z",
-  "2026-12-28T01:35:56.749Z"
+  "2026-12-28T01:35:56.749Z",
+  "2026-12-28T01:54:27.111Z"
  ],
  "usage": [
   {
@@ -5512,6 +5565,14 @@
    "input": 4,
    "output": 574,
    "cache_write": 14219,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-28T01:54:27.111Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 537,
+   "cache_write": 14217,
    "cache_read": 0
   }
  ],
