@@ -286,6 +286,7 @@ function seasonStory(p, y, ref = refMaker()) {
   const bn = ws.filter((w) => w.slot === "BN"), bpts = sum(bn, (w) => w.pts);
   if (has("brook")) out.push(`No one left more points on a bench that season: ${f1(bpts)} over ${bn.length} weeks, which earned ${him} the ${awLink("brook")} award.`);
   else if (bpts >= 30) out.push(`Another ${f1(bpts)} points came on the bench across ${count(bn.length)} weeks.`);
+  if (has("kuro")) { const x = has("kuro").a.x; out.push(`His week ${x.w.wk} was the season's costliest miss: ${f1(x.w.pts)} points on ${aNum(f1(x.w.proj))} ${f1(x.w.proj)} projection in ${aNum(f1(x.margin))} ${f1(x.margin)}-point loss, which made ${him} the ${awLink("kuro")}.`); }
   if (has("buggy")) out.push(`Drafted ${ordinal(has("buggy").a.x.pk)} overall but ${ordinal(has("buggy").a.x.r)} in points, ${he} was named the season's ${awLink("buggy")}, its biggest bust.`);
   // His streaks, award runs, lines beaten and records in reach that season (seasonNotes; game records and milestones passed are told above)
   // Skip what his paragraph already tells: Karoo weeks (but not a record race), the Bounty Board tally, milestones passed
@@ -493,7 +494,7 @@ function wikiHtml(p, best) {
     : st === "f" ? `a free-agent ${posN}${nfl ? `, last with the ${esc(nfl)}` : ""}`
     : `${art(posN)} ${posN}${nowTeam || nfl ? ` for the ${esc(nowTeam || nfl)}` : ""}`;
   const grouped = Object.values(aw.reduce((o, a) => { (o[a.k] = o[a.k] || { ...a, ys: [] }).ys.push(a.y); return o; }, {}));
-  const SHAME = { ace: "the league's most costly donut", buggy: "the season's biggest bust" };
+  const SHAME = { ace: "the league's most costly donut", buggy: "the season's biggest bust", kuro: "the season's costliest miss" };
   const won = grouped.filter((a) => !SHAME[a.k]).map((a) => `${theAw(a.k)} award (${yrs(a.ys)})`);
   const honors = [...rings.map((r) => `won <button class="mlink" data-go="bowl-${r.y}">Buckaroo Bowl ${roman(r.n)}</button> with the ${esc(r.team)}`), ...(won.length ? [`took home ${andList(won)}`] : [])];
   const it = p.pos === "D/ST", He = it ? "It" : "He";

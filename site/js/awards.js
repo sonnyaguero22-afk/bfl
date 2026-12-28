@@ -16,6 +16,7 @@ const AWARDS = [
   ["brook", "🎻", "Brook", "Bench King", "Most points left on the bench"],
   ["buggy", "🤡", "Buggy", "Biggest Bust", "A top-three-round pick who finished furthest below where he was drafted (all points while rostered)"],
   ["ace", "🍩", "Ace", "Most Costly Donut", "The biggest zero (or worse) from a starter in a loss, ranked by how much he was projected for; D/ST doesn't count"],
+  ["kuro", "🐾", "Kuro", "Costliest Miss", "The starter whose miss cost a loss his projection would have won, ranked by how far it swung the win chance; donuts are Ace's, and D/ST doesn't count"],
   ["foxy", "🦊", "Foxy", "Worst Drop", "Most points as a starter for other teams after a team dropped him; it's charged to the team that let him go"],
   ["karoo", "🦆", "Karoo", "Player of the Week", "Most weeks as the league's top-scoring starter (Karoo's Player of the Week); a tie on weeks goes to more points in them"],
 ];
@@ -59,7 +60,7 @@ function seasonAwards(s) {
   // A player's points count wherever he scored them; the credit goes to the team that has him now (or had him last that season)
   const holder = (p) => { const ws = p.weeks.filter((w) => w.y === y); return ws.length ? ws.reduce((a, b) => (b.wk > a.wk ? b : a)).t : null; };
   // The winner plus the top five (one entry per player), like MVP voting; sc is the number each was ranked by
-  const SC = { chopper: (v) => `+${f1(v)} per start`, buggy: (v) => `${v} spots`, karoo: (v) => `${Math.floor(v)}×` };
+  const SC = { kuro: (v) => `${Math.round(v)}% swing`, chopper: (v) => `+${f1(v)} per start`, buggy: (v) => `${v} spots`, karoo: (v) => `${Math.floor(v)}×` };
   const best = (key, list, val, stat) => { const seen = new Set(), ranked = list.filter((x) => val(x) != null && val(x) > 0).sort((a, b) => val(b) - val(a)).filter((x) => !seen.has(x.p) && seen.add(x.p)), top = ranked[0];
     if (top) out[key] = { p: top.p, t: top.t || holder(top.p), stat: stat(top), x: top, v: val(top), top5: ranked.slice(0, 5).map((x) => ({ p: x.p, t: x.t || holder(x.p), stat: stat(x), sc: (SC[key] || f1)(val(x)) })) }; };
   best("king", rows, (x) => stPts(x.ws), (x) => `${f1(stPts(x.ws))} pts in ${x.ws.filter((w) => w.start).length} starts`);
@@ -108,8 +109,19 @@ function seasonAwards(s) {
   const seenD = new Set(), aceList = donuts.sort((a, b) => b.cost - a.cost).filter((x) => !seenD.has(x.p) && seenD.add(x.p)), ace = aceList[0];
   const aceStat = (x) => `Week ${x.w.wk}: ${f1(x.w.pts)} on a ${f1(x.w.proj || 0)} projection, ${x.lost ? `in ${aNum(f1(x.margin))} ${f1(x.margin)}-point loss${x.flip ? " (his projection would have won it)" : ""}` : x.open ? "in a game still being played" : "in a win"}`;
   if (ace) out.ace = { p: ace.p, t: ace.t, x: ace, stat: `${aceStat(ace)} · ${donuts.length} donuts started league-wide`, top5: aceList.slice(0, 5).map((x) => ({ p: x.p, t: x.t, stat: aceStat(x), sc: `${f1(x.w.proj || 0)} proj` })) };
+  // Kuro: a starter who scored, but so far under his projection that it cost his team a game hitting it would have won.
+  // Ranked by the win chance he took away: with his projection in the lineup against with what he really scored
+  const proj = (sps, id) => sum(sps.flatMap((sp) => ((s.lineups[sp] || {})[id] || []).filter((q) => q.slot !== "BN" && q.slot !== "IR")), (q) => q.proj || 0);
+  best("kuro", rows.filter((x) => x.p.pos !== "D/ST").flatMap((x) => x.ws.filter((w) => w.start && w.pts > 0 && w.proj > w.pts).map((w) => {
+    const mp = s.sp2mp?.[w.wk] ?? w.wk, m = s.matchups.find((g) => g.wk === mp && (g.h === w.t.id || g.a === w.t.id));
+    if (!m || !m.a || m.win === null || m.win === 0 || m.win === w.t.id) return null;
+    const margin = Math.abs(m.hp - m.ap), miss = w.proj - w.pts; if (miss <= margin) return null;
+    const sps = s.spans(mp), edge = proj(sps, w.t.id) - proj(sps, m.h === w.t.id ? m.a : m.h), sd = KURO_SD * Math.sqrt(sps.length);
+    return { p: x.p, t: w.t, w, margin, swing: 100 * (Phi(edge / sd) - Phi((edge - miss) / sd)) }; }).filter(Boolean)),
+    (x) => x.swing, (x) => `Week ${x.w.wk}: ${f1(x.w.pts)} on ${aNum(f1(x.w.proj))} ${f1(x.w.proj)} projection, in ${aNum(f1(x.margin))} ${f1(x.margin)}-point loss; the miss cost ${Math.round(x.swing)}% of the win chance`);
   return (AW[y] = out);
 }
+const KURO_SD = 31; // how far a one-week margin strays from the two lineups' projections (odds.js)
 const ordinal = (k) => k + (["th", "st", "nd", "rd"][(k % 100 - 20) % 10] || ["th", "st", "nd", "rd"][k % 100] || "th");
 // A player's awards from finished seasons
 const awardsOf = (p) => D.seasons.filter((s) => s.done).flatMap((s) => { const a = seasonAwards(s); return AWARDS.filter(([k]) => a[k] && a[k].p === p).map(([k, e, nm]) => ({ k, e, nm, y: s.year })); });
@@ -204,7 +216,7 @@ function awardsView(kind) {
     cards = MGR_AWARDS.filter(([k]) => ma[k]).map(([k, e, nm, cat, why]) => `<div class="box award${k === "bellamy" ? " shame" : ""}" title="${esc(why)}"><span class="awtro">${trophy(k, 1)}</span><div class="k">${e} ${awLink(k)} <span class="muted">· ${cat}</span></div><div class="who">${ma[k].ks.map((m) => `${mbadge(m, 1)} <button class="mlink" data-go="mgr-${m}">${mgrName(m)}</button>`).join(" ")}</div><small>${ma[k].stat}</small>${topFive(ma[k].top5, (r) => `${mbadge(r.k, 1)} <button class="mlink" data-go="mgr-${r.k}">${mgrName(r.k)}</button>`)}</div>`).join(""); }
   else { const a = seasonAwards(s);
     cards = AWARDS.filter(([k]) => a[k]).map(([k, e, nm, cat, why]) => { const x = a[k];
-      return `<div class="box award${k === "ace" || k === "buggy" || k === "foxy" ? " shame" : k === "king" || k === "onepiece" ? " top" : ""}" title="${esc(why)}"><span class="awtro">${trophy(k, 1)}</span><div class="k">${e} ${awLink(k)} <span class="muted">· ${cat}</span></div><div class="who">${posTag(x.p.pos)}${pn(x.p.n)}</div><small class="muted">${k === "foxy" ? "Dropped by " : ""}${badge(x.t, 1)} ${esc(x.t.name)} · ${mgrName(x.t.mgr)}</small><small>${x.stat}</small>${topFive(x.top5, (r) => `${posTag(r.p.pos)}${pn(r.p.n)}`, (r) => `${esc(r.t.name)} · `)}</div>`; }).join(""); }
+      return `<div class="box award${k === "ace" || k === "buggy" || k === "foxy" || k === "kuro" ? " shame" : k === "king" || k === "onepiece" ? " top" : ""}" title="${esc(why)}"><span class="awtro">${trophy(k, 1)}</span><div class="k">${e} ${awLink(k)} <span class="muted">· ${cat}</span></div><div class="who">${posTag(x.p.pos)}${pn(x.p.n)}</div><small class="muted">${k === "foxy" ? "Dropped by " : ""}${badge(x.t, 1)} ${esc(x.t.name)} · ${mgrName(x.t.mgr)}</small><small>${x.stat}</small>${topFive(x.top5, (r) => `${posTag(r.p.pos)}${pn(r.p.n)}`, (r) => `${esc(r.t.name)} · `)}</div>`; }).join(""); }
   const list = mgr ? MGR_AWARDS : AWARDS;
   return `<div class="vhead"><div><div class="eyebrow">${s.done ? `Buckaroo Bowl ${roman(y - D.firstYear + 1)} · ${y}` : `${y} · ${throughWeek(s)}`}</div><h2>${mgr ? "Manager" : "Player"} Awards</h2><p>${mgr ? "The things a title doesn't measure, named for the Strawhats' friends and foes." : "The season's best (and worst) players, named for the Strawhats and friends."} ${s.done ? "" : `The season isn't over, so these are the leaders so far. ${mgr ? "Points count" : "Numbers count"} as soon as a player's game is over${mgr ? "; luck, blunders, Laboon and weekly honors wait for the whole matchup" : "; Player of the Week waits for the whole week"}.`}</p></div>${bar}</div>
   <div class="awgrid">${cards || `<p class="muted">Nothing to award yet.</p>`}</div>
@@ -230,6 +242,7 @@ const AW_NAMED = {
   brook: "Named for the Strawhats' musician, a skeleton who waited decades on his own, like points left on a bench.",
   buggy: "Named for Buggy the Clown, who keeps rising in rank without ever quite earning it.",
   ace: "Named for Portgas D. Ace. Around the league, a zero is a donut, and a donut is an Ace.",
+  kuro: "Named for Captain Kuro, who spent three years on the perfect plan and watched it fall apart at the very end. A projection is only a plan.",
   foxy: "Named for Foxy the Silver Fox, whose Davy Back Fights let him walk off with another crew's members: the player you sent to Impel Down (the waiver wire) whom someone else broke out.",
   karoo: "Named for Karoo, Princess Vivi's loyal super spot-billed duck, the fastest runner in the Alabasta desert, who shows up when it counts.",
   vegapunk: "Named for Dr. Vegapunk, the world's greatest scientist, who plans everything years ahead.",
@@ -255,6 +268,7 @@ const AW_DEF = {
   brook: "the player who scores the most points while sitting on a bench",
   buggy: "the early-round pick who finishes furthest below where he was drafted",
   ace: "the starter whose zero hurt the most: the highest-projected player to score nothing (or less) in a loss",
+  kuro: "the starter whose miss cost the most: he scored, but so far under his projection that his team lost a game hitting it would have won, ranked by how far the miss swung the win chance",
   foxy: "the player who scores the most for other teams after being dropped; the award is charged to the team that dropped him",
   karoo: "the player named Karoo's Player of the Week, the league's top-scoring starter in a week, the most times",
   vegapunk: "the manager whose draft picks bring him the most points, as his starters and through what he traded them for", wapol: "the manager who gets the most out of the waiver wire, pickups he flipped in trades included",
@@ -504,6 +518,17 @@ const TROPHY = {
     <path d="M120 200V70M120 70l-16 20M120 70l16 20" stroke="url(#v${i})" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M110 120q10-36 10-60 4 24 14 40-6-6-12 0 6 12 0 22z" fill="#cfe9ff" opacity=".8"/>
     <path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>` },
+  // Kuro: the cat-claw glove, its five sword blades up, and his round glasses with a cracked lens
+  kuro: { metal: "bronze", art: (i) => `
+    ${[[-34, 88, 146], [-17, 102, 138], [0, 118, 134], [17, 134, 138]].map(([a, x, y]) => `<g transform="rotate(${a * 0.6} ${x} ${y})"><path d="M${x - 5} ${y}V${y - 82}q1-14 9-22 2 12 1 22V${y}z" fill="#e8ecf2" stroke="#7d8793" stroke-width="1.2"/><path d="M${x} ${y - 4}V${y - 84}" stroke="#fff" stroke-width="1.5"/></g>`).join("")}
+    <g transform="rotate(52 154 164)"><path d="M149 164V100q1-12 9-19 2 11 1 19v64z" fill="#e8ecf2" stroke="#7d8793" stroke-width="1.2"/><path d="M154 160V100" stroke="#fff" stroke-width="1.5"/></g>
+    <path d="M78 150q-2-14 9-15 10 0 12 10 1-15 12-16 11 0 13 13 3-13 13-12 11 2 10 17l-1 10q8-10 17-4 7 7-1 16l-20 22q-4 5-4 21H92q0-14-6-24-8-16-8-38z" fill="#26262e" stroke="#5a626d" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M99 145l2 16M124 142v18M146 148l-3 14" stroke="#5a626d" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M86 204h58v10H86z" fill="url(#g${i})" stroke="#4a2a10" stroke-width="1"/>
+    <path d="M90 212h60l6 26H84z" fill="url(#g${i})"/>
+    <g transform="rotate(-5 120 184)"><path d="M112 184q8-7 16 0M85 180l-9-5M155 180l9-5" stroke="#d9dee6" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      ${[98, 142].map((x) => `<circle cx="${x}" cy="184" r="14" fill="#cfe9ff" fill-opacity=".45" stroke="#d9dee6" stroke-width="3.2"/>`).join("")}
+      <path d="M140 171l3 9-5 5 6 5-3 8M143 180l10-3M138 185l-9 2M144 190l8 4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M90 180q3-6 9-7" stroke="#fff" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round"/></g>` },
   // Foxy: a football carried off by a big silver-fox tail, with the Davy Back Fight's victory ribbon
   foxy: { metal: "bronze", art: (i) => `
     <path d="M128 200c34-6 58-30 60-66 2-30-14-58-40-74-16-10-34-12-48-6 20 2 36 12 44 28-14-8-30-8-40-2 22 4 38 18 42 38-12-8-28-8-38-2 20 6 34 22 34 42 0 18-6 32-14 42z" fill="url(#g${i})" stroke="#4a2a10" stroke-width="1.5" stroke-linejoin="round"/>

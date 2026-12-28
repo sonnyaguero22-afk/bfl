@@ -34,7 +34,7 @@ const png = async (svg, width) => "image/jpeg;base64," + (await sharp(Buffer.fro
 
 // Colors: the site's near-black with its gold
 const C = { bg: "0B0B0D", card: "17171B", ink: "F4F4F6", muted: "9A9AA6", gold: "F2C94C", red: "FF6B5F" };
-const SHAME = ["buggy", "ace", "foxy", "bellamy"];
+const SHAME = ["buggy", "ace", "kuro", "foxy", "bellamy"];
 
 async function build(y) {
   const f = factsFor(y);
