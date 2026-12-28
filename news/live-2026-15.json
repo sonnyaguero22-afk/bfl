@@ -4175,6 +4175,32 @@
    "at": "2026-12-27T18:03:00.045Z"
   },
   {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "Three minutes in and Chuba Hubbard fumbles at the Steelers' 3. We needed a touchdown and got a negative number. I had a feeling about today and the feeling was this.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T18:11:20.000Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "The 3-yard line! Defense wins championships, and apparently so does T.J. Watt.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pessimist",
+    "handle": "@SonnyHatesLosing",
+    "kind": "fan",
+    "text": "Three minutes in and Chuba Hubbard fumbles at the Steelers' 3. We needed a touchdown and got a negative number. I had a feeling about today and the feeling was this."
+   },
+   "about": "game",
+   "at": "2026-12-27T18:13:05.000Z"
+  },
+  {
    "author": "Habib Nation",
    "handle": "@HabibNationGA",
    "text": "Breece Hall coughs it up and Habib is at 111 against Zoe's 188. Of course the fumble comes with the season already leaning toward the bottom of the ladder.",
@@ -4245,6 +4271,16 @@
    "team": "The Terrorists",
    "about": "game",
    "at": "2026-12-27T18:56:31.094Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "HUBBARD. TOUCHDOWN. Forgiven for everything he did before 2 o'clock. 24 back with Gibbs still to come Monday, keep talking, Horse fans.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T18:59:30.000Z"
   },
   {
    "author": "Haredas",
@@ -4359,6 +4395,58 @@
    "at": "2026-12-27T20:09:22.305Z"
   },
   {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "HUBBARD IS GONE. 59 YARDS. HE'S GOING TO SCO",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:15:10.000Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "never mind",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "HUBBARD IS GONE. 59 YARDS. HE'S GOING TO SCO"
+   },
+   "about": "game",
+   "at": "2026-12-27T20:16:25.000Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "59 yards down the field and he fumbles it at the 3, into the end zone, for a touchback. Alan's season in one carry. Hang it in a museum.",
+   "heat": 9,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "HUBBARD IS GONE. 59 YARDS. HE'S GOING TO SCO"
+   },
+   "about": "game",
+   "at": "2026-12-27T20:18:40.000Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "The sickest part is the run was worth more than the fumble cost, so we actually gained points on it. I'm furious and we're closer than we were five minutes ago.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T20:22:00.000Z"
+  },
+  {
    "author": "Counting or not Counting GV",
    "handle": "@CountingornotCountingGV",
    "text": "Denzel Boston is questionable after getting hurt, with 14.9 already banked. Jordan still leads The Terrorists by 48 with Tuten, Strange and the Lions D to come.",
@@ -4461,6 +4549,16 @@
    "at": "2026-12-27T21:27:41.672Z"
   },
   {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "JEANTY. TOUCHDOWN. 7 yards straight up the middle and the Horse is up 32. I am standing on furniture.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-27T21:49:15.000Z"
+  },
+  {
    "author": "Pillbert Pessimist",
    "handle": "@SonnyHatesLosing",
    "text": "Purdy turns it over and Alan is at 0.8 from his quarterback. Down 34 with Gibbs, Washington and Likely left. I know the Horse fans are nervous, but this is the most relaxed I've felt all day.",
@@ -4469,6 +4567,16 @@
    "team": "",
    "about": "game",
    "at": "2026-12-27T21:49:40.563Z"
+  },
+  {
+   "author": "The Horse is Hea",
+   "handle": "@TheHorseisHea",
+   "text": "Ashton Jeanty finds the end zone. 194.74 on the board and still running. 🐴",
+   "heat": 2,
+   "kind": "team",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-27T21:50:20.000Z"
   },
   {
    "author": "Horse Sense",
@@ -4481,6 +4589,22 @@
    "at": "2026-12-27T21:51:40.563Z"
   },
   {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Pulse, you typed half the word touchdown today. This is what the other half looks like.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "JEANTY. TOUCHDOWN. 7 yards straight up the middle and the Horse is up 32. I am standing on furniture."
+   },
+   "about": "game",
+   "at": "2026-12-27T21:52:10.000Z"
+  },
+  {
    "author": "Haredas",
    "handle": "@HaredasForecast",
    "text": "Purdy's turnover leaves Team Pillbert at 160 against 194 for The Horse is Hea. Luffy has Alan at 21%, and Gibbs is the one big cloud still on the radar.",
@@ -4489,6 +4613,22 @@
    "team": "",
    "about": "game",
    "at": "2026-12-27T21:53:40.563Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "I'm muting this account until Monday.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Stable Report",
+    "handle": "@HorseStableRpt",
+    "kind": "fan",
+    "text": "Pulse, you typed half the word touchdown today. This is what the other half looks like."
+   },
+   "about": "game",
+   "at": "2026-12-27T21:54:30.000Z"
   },
   {
    "author": "Pillbert Pulse",
@@ -4615,6 +4755,32 @@
    "at": "2026-12-27T23:30:13.616Z"
   },
   {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Final on Ashton Jeanty: 101 on the ground, 56 through the air, a touchdown and 22.7 points. One fumble, and I've already forgotten it. That's what a semifinal running back looks like.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T00:03:00.000Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "157 yards of Jeanty. I watched every one of them. I'd like them back.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Sense",
+    "handle": "@HorseSenseBFL",
+    "kind": "fan",
+    "text": "Final on Ashton Jeanty: 101 on the ground, 56 through the air, a touchdown and 22.7 points. One fumble, and I've already forgotten it. That's what a semifinal running back looks like."
+   },
+   "about": "game",
+   "at": "2026-12-28T00:06:30.000Z"
+  },
+  {
    "author": "Horse Hea Hank",
    "handle": "@HorseHeaHank",
    "text": "Purdy turns it over and finishes with 2.64. Alan's quarterback just gave the whole semifinal back to us, and Gibbs is now chasing 49 with the clock running out.",
@@ -4679,6 +4845,74 @@
    "team": "",
    "about": "game",
    "at": "2026-12-28T01:34:56.749Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 The Horse is Hea is done for the semifinal at 217. Team Pillbert has 162.92 with Jahmyr Gibbs and Isaiah Likely left Monday night. Alan needs more than 54.08 for a trip to Buckaroo Bowl IV.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T04:38:20.000Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Up 54 with nobody left to play. All we can do now is sit there Monday and watch Gibbs touch the ball. I won't be sleeping, eating or speaking.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "GLSN",
+    "handle": "@GLSN",
+    "kind": "network",
+    "text": "🚨 The Horse is Hea is done for the semifinal at 217. Team Pillbert has 162.92 with Jahmyr Gibbs and Isaiah Likely left Monday night. Alan needs more than 54.08 for a trip to Buckaroo Bowl IV."
+   },
+   "about": "game",
+   "at": "2026-12-28T04:41:00.000Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "54 from two guys. Gibbs has had 45.7 in a game this year. Likely has had 26.9. I'm not saying it's happening, I'm saying I did the math and it's 72.",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "GLSN",
+    "handle": "@GLSN",
+    "kind": "network",
+    "text": "🚨 The Horse is Hea is done for the semifinal at 217. Team Pillbert has 162.92 with Jahmyr Gibbs and Isaiah Likely left Monday night. Alan needs more than 54.08 for a trip to Buckaroo Bowl IV."
+   },
+   "about": "game",
+   "at": "2026-12-28T04:44:30.000Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "Man added up two different season highs and called it a plan. See you Monday.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "54 from two guys. Gibbs has had 45.7 in a game this year. Likely has had 26.9. I'm not saying it's happening, I'm saying I did the math and it's 72."
+   },
+   "about": "game",
+   "at": "2026-12-28T04:47:10.000Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Luffy closes Sunday with The Horse is Hea at 87%. That leaves a 13% chance of a Gibbs storm Monday night, and I've cancelled picnics for less.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-28T04:52:00.000Z"
   },
   {
    "author": "Windy City Fumble",
