@@ -35,7 +35,7 @@ function buzz(p) {
   if (heat >= 8) full *= 6 + 14 * r2; // the occasional post that takes off
   const age = p.at ? Math.max(0, (Date.now() - new Date(p.at).getTime()) / 3600e3) : 48;
   const likes = Math.round(full * (1 - Math.exp(-age / (heat >= 8 ? 4 : 1.5))));
-  return { likes, reposts: Math.round(likes * (0.08 + 0.1 * r2)), replies: Math.round(likes * (heat >= 7 ? 0.25 : 0.06) * (0.5 + r)), viral: likes >= 3000 };
+  return { likes, reposts: Math.round(likes * (0.08 + 0.1 * r2)), replies: Math.round(likes * (heat >= 7 ? 0.25 : 0.06) * (0.5 + r)) };
 }
 const kfmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n));
 // A post: avatar, name with any fan and verified marks, handle, time, what it replies to, the text, a quoted post,
@@ -48,9 +48,8 @@ const postHtml = (p, a, src = a) => {
   const head = `<div class="phead">${name}${OFFICIAL[p.kind] ? ` <span class="pill gold">${OFFICIAL[p.kind]}</span>` : ""}${p.at ? ` <span class="muted">· ${stamp(p.at)}</span>` : ""}</div>`;
   const replyTo = p.re ? `<div class="replyto">Replying to <button class="mlink" data-go="u-${hkey(p.re.handle)}">${esc(atHandle(p.re.handle))}</button></div>` : "";
   const body = `<p>${esc(p.text)}</p>${p.qt ? qtCard(p.qt) : ""}`;
-  const b = buzz(p), ratio = ratioed(p, b);
-  const counts = `<div class="buzz">${b.viral ? `<span class="pill gold">🔥 Viral</span>` : ""}${ratio ? `<span class="pill l" title="More likes than the post it answered">📉 Ratio</span>` : ""}`
-    + `<span>💬 ${kfmt(b.replies)}</span><span>🔁 ${kfmt(b.reposts)}</span><span>♥ ${kfmt(b.likes)}</span></div>`;
+  const b = buzz(p);
+  const counts = `<div class="buzz"><span>💬 ${kfmt(b.replies)}</span><span>🔁 ${kfmt(b.reposts)}</span><span>♥ ${kfmt(b.likes)}</span></div>`;
   const T = threads(), thread = T.parent.has(p) || T.kids.has(p) ? `<button class="mlink postsrc" data-go="th-${postId(p)}">💬 View thread</button>` : "";
   return `<div class="post"><button class="pava" ${u} aria-label="${esc(p.author)}'s profile">${tm ? teamAva(tm) : letterAva(p.author, p.handle)}</button>`
     + `<div class="pbody">${head}${replyTo}${body}${counts}${thread}${a && sharesStory(p, a) ? linkCard(a) : ""}</div></div>`;
@@ -59,13 +58,11 @@ const postHtml = (p, a, src = a) => {
 // or a GLSN writer posting his piece (his byline, or a "📰 New from" / "read" share); everyone else just reacts
 const sharesStory = (p, a) => a.type !== "live" && NEWS.some((x) => x.id === a.id) && (p.kind === "network" || (p.kind === "reporter" && (((bylineOf(a) || {}).name === p.author) || /📰|new from|\bread\b|story|column|piece/i.test(p.text))));
 const linkCard = (a) => `<button class="linkcard" data-go="news-${a.id}"><small>GLSN · ${esc(NEWS_TYPE[a.type] || "Story")}</small><b>${esc(a.title)}</b>${a.dek ? `<span>${esc(a.dek)}</span>` : ""}</button>`;
-// Replies and quote tweets (news.js keeps a snapshot of the post answered): the quoted post as a card, and a reply
-// that out-likes the post it answered is a ratio, the timeline's oldest scoreboard
+// Replies and quote tweets (news.js keeps a snapshot of the post answered): the quoted post as a card
 const atHandle = (h) => (h.startsWith("@") ? h : "@" + h);
 const qtCard = (q) => `<button class="qt" data-go="u-${hkey(q.handle)}"><span class="qth"><b>${esc(q.author)}</b> <span class="muted">${esc(atHandle(q.handle))}</span></span><span class="qtx">${esc(q.text)}</span></button>`;
 let PIDX = null;
 const postIdx = () => PIDX || (PIDX = new Map(allPosts().map((x) => [hkey(x.p.handle) + "|" + x.p.text, x.p])));
-const ratioed = (p, b) => { if (!p.re || hkey(p.re.handle) === hkey(p.handle)) return false; const o = postIdx().get(hkey(p.re.handle) + "|" + p.re.text); return !!o && b.likes > buzz(o).likes; };
 const allPosts = () => [...NEWS, ...LIVE].flatMap((a) => (a.social || []).filter(posted).map((p) => ({ p, a }))).sort((x, y) => (y.p.at || "").localeCompare(x.p.at || ""));
 const newsEmpty = `<div class="box lockcard"><h3>No Stories Yet</h3><p>League news is written automatically after every finished week, every trade and every season. Stories start appearing with the first update after the news writer is switched on.</p></div>`;
 const aiNote = `<p class="note">Written by Claude, an AI, from the league's data. It can get things wrong; the scores and stats elsewhere on the site are the source of truth.</p>`;
