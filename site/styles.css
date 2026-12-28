@@ -985,9 +985,9 @@ h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 
 /* Bum Bowl shame banners: toilet paper strips, smaller than the champions' banners and hung low */
 .shamerow { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; margin: 8px 0 18px; padding: 0 6px; }
-.shame { display: block; width: 132px; height: auto; filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
-.wikimain .shame { width: 104px; }
-@media (max-width: 520px) { .shamerow { gap: 12px; } .shame { width: 96px; } .wikimain .shame { width: 92px; } }
+svg.shame { display: block; width: 132px; height: auto; filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
+.wikimain svg.shame { width: 104px; }
+@media (max-width: 520px) { .shamerow { gap: 12px; } svg.shame { width: 96px; } .wikimain svg.shame { width: 92px; } }
 
 /* Manager badges are the crews' Jolly Rogers: the emblem on black inside a ring of the team's color */
 .badge.crew { background: #141418; box-shadow: inset 0 0 0 2px hsl(var(--h) 62% 48%); padding: 0; }
