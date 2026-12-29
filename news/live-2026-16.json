@@ -1,0 +1,71 @@
+{
+ "id": "live-2026-16",
+ "type": "live",
+ "year": 2026,
+ "wk": 16,
+ "created": "2026-12-29T14:03:04.098Z",
+ "title": "Week 16 Live",
+ "dek": "",
+ "body": [],
+ "social": [
+  {
+   "author": "Ghost Web Gabby",
+   "handle": "@GabbyWebSZN",
+   "text": "Bijan is questionable and day-to-day, with a better update coming Wednesday. Zoe's season-leading scorer has a real shot at playing in the 5th place game, and that's all the good news I needed this morning. 🕷️",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2026-12-29T13:52:11.408Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Drake London, Carnell Tate and now Bijan all listed questionable. Bless his heart, Zoe is getting her top scorer back for the one game that matters least, and y'all are acting like it's the Buckaroo Bowl.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "re": {
+    "author": "Ghost Web Gabby",
+    "handle": "@GabbyWebSZN",
+    "kind": "fan",
+    "text": "Bijan is questionable and day-to-day, with a better update coming Wednesday. Zoe's season-leading scorer has a real shot at playing in the 5th place game, and that's all the good news I needed this morning. 🕷️"
+   },
+   "about": "game",
+   "at": "2026-12-29T13:55:11.408Z"
+  },
+  {
+   "author": "Bucking the Trend",
+   "handle": "@HabibsHopeful",
+   "text": "london and tate both back to questionable the same morning. please let one thing go right in the bum bowl. just one. i'm asking the app, the kicker, anyone",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2026-12-29T13:57:11.408Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Charbonnet is questionable and Macdonald says he's optimistic. Alan's lineup is in fine shape for the 3rd place game. Name a better situation. I'll wait.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-29T14:00:11.408Z"
+  }
+ ],
+ "batches": [
+  "2026-12-29T14:03:11.408Z"
+ ],
+ "usage": [
+  {
+   "at": "2026-12-29T14:03:11.408Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 641,
+   "cache_write": 20409,
+   "cache_read": 0
+  }
+ ]
+}
