@@ -53,10 +53,57 @@
    "team": "Team Pillbert",
    "about": "game",
    "at": "2026-12-29T14:00:11.408Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Chase Brown dropped after 153.2 points on the year, and anyone who thinks that's a panic move has never watched Sonny build a title team. Jeanty, Swift and Williams are the backfield. The depth chart is fine.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-29T16:00:26.421Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "SONNY CUT CHASE BROWN THE MORNING OF THE BUCKAROO BOWL! 💚 McCaffrey, Walker and Olave are all ready to go. Take it up with the scoreboard!",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-29T16:00:26.421Z"
+  },
+  {
+   "author": "Horse Stable Report",
+   "handle": "@HorseStableRpt",
+   "text": "Roster: Chase Brown dropped, was never in the lineup. Bench: one spot cleaner. Mood: steady. Hulk Squad, you are shouting about a man who wasn't starting.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Squad",
+    "handle": "@GammaRayGang",
+    "kind": "fan",
+    "text": "SONNY CUT CHASE BROWN THE MORNING OF THE BUCKAROO BOWL! 💚 McCaffrey, Walker and Olave are all ready to go. Take it up with the scoreboard!"
+   },
+   "about": "move",
+   "at": "2026-12-29T16:00:26.421Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "sonny drops a 153-point running back on title morning. feels like a guy rearranging the furniture right before the movers show up. i don't trust a quiet move.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-29T16:00:26.421Z"
   }
  ],
  "batches": [
-  "2026-12-29T14:03:11.408Z"
+  "2026-12-29T14:03:11.408Z",
+  "2026-12-29T16:00:26.421Z"
  ],
  "usage": [
   {
@@ -65,6 +112,14 @@
    "input": 4,
    "output": 641,
    "cache_write": 20409,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-29T16:00:26.421Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 616,
+   "cache_write": 20116,
    "cache_read": 0
   }
  ]
