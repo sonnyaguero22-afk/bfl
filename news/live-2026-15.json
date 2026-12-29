@@ -5717,6 +5717,52 @@
    },
    "about": "game",
    "at": "2026-12-29T02:33:05.843Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "GIBBS FUMBLED. HE FUMBLED. i'm not even going to type anything else i'm just going to sit here with my hands on my face",
+   "heat": 5,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-29T03:24:17.341Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "nope. nope nope nope. of course he coughs it up right when i started believing. 19.6 and a lost fumble. this is the most Team Pillbert thing ever and i hate it here",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-29T03:26:17.341Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The Gibbs fumble matters. Team Pillbert trails by 30.78 with only Gibbs and Likely left, and Luffy had them at 8% before the ball hit the turf. The clouds are clearing for The Horse is Hea. The sky is not entirely blue yet.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T03:28:17.341Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "touching the dog again. he fumbled. the dog knows. the dog did this",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "GIBBS FUMBLED. HE FUMBLED. i'm not even going to type anything else i'm just going to sit here with my hands on my face"
+   },
+   "about": "game",
+   "at": "2026-12-29T03:31:17.341Z"
   }
  ],
  "batches": [
@@ -5814,7 +5860,8 @@
   "2026-12-28T04:37:12.218Z",
   "2026-12-28T19:30:01.931Z",
   "2026-12-29T02:23:27.064Z",
-  "2026-12-29T02:33:05.843Z"
+  "2026-12-29T02:33:05.843Z",
+  "2026-12-29T03:33:17.341Z"
  ],
  "usage": [
   {
@@ -6575,6 +6622,14 @@
    "input": 4,
    "output": 543,
    "cache_write": 14786,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-29T03:33:17.341Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 563,
+   "cache_write": 14613,
    "cache_read": 0
   }
  ],
