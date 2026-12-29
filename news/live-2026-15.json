@@ -5763,6 +5763,52 @@
    },
    "about": "game",
    "at": "2026-12-29T03:31:17.341Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "LIKELY. ISAIAH LIKELY. 14.2 and he's still out there. 20 to go. gibbs fumbled and i don't care, i'm still doing the math",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T03:30:00.763Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "oh my god Likely again. we were SO close to being fine. sonny's lead is 20 and i'm not breathing",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T03:32:00.763Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Isaiah Likely's touchdown narrows it. Team Pillbert trails by 20.28 with Gibbs and Likely still on the field. Luffy has them at 1%, so the clouds are thick but not a storm yet. Keep the umbrella nearby.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T03:34:00.763Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "it's 20 points. TWENTY. Likely just scored and Gibbs fumbled earlier and i still don't trust this. who's even left for sonny. nobody. that's the problem for me",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Isaiah Likely's touchdown narrows it. Team Pillbert trails by 20.28 with Gibbs and Likely still on the field. Luffy has them at 1%, so the clouds are thick but not a storm yet. Keep the umbrella nearby."
+   },
+   "about": "game",
+   "at": "2026-12-29T03:36:00.763Z"
   }
  ],
  "batches": [
@@ -5861,7 +5907,8 @@
   "2026-12-28T19:30:01.931Z",
   "2026-12-29T02:23:27.064Z",
   "2026-12-29T02:33:05.843Z",
-  "2026-12-29T03:33:17.341Z"
+  "2026-12-29T03:33:17.341Z",
+  "2026-12-29T03:38:00.763Z"
  ],
  "usage": [
   {
@@ -6630,6 +6677,14 @@
    "input": 4,
    "output": 563,
    "cache_write": 14613,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-29T03:38:00.763Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 574,
+   "cache_write": 14587,
    "cache_read": 0
   }
  ],
