@@ -5809,6 +5809,62 @@
    },
    "about": "game",
    "at": "2026-12-29T03:36:00.763Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: The Horse is Hea 217, Team Pillbert 204.42. Sonny is headed to Buckaroo Bowl IV, and No Banner only HULK beat Dawgs 253.18 to 200.08 in the other semifinal. The Bowl is set: Ramon vs Sonny.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T04:26:30.079Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "BUCKAROO BOWL IV. i aged ten years in the last 20 minutes and i would do it again. Likely scored and i still lived. we're going to the bowl",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T04:25:30.079Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "12.6 points. that's what it took. Purdy 2.64 and Parker Washington 0.9 in the lineup and we lose by 12. i'm not mad i'm just never watching football again",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T04:24:30.079Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Josh Allen 26 and we hung 253 on Dawgs. Bowl IV, Brucie vs Sonny. everybody who rooted against us can go sit down",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T04:23:30.079Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "Purdy 2.64 in a semifinal and Gibbs coughs it up. you lost to the dog. the dog did this",
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "BUCKAROO BOWL IV. i aged ten years in the last 20 minutes and i would do it again. Likely scored and i still lived. we're going to the bowl"
+   },
+   "about": "game",
+   "at": "2026-12-29T04:26:30.079Z"
   }
  ],
  "batches": [
@@ -5908,7 +5964,8 @@
   "2026-12-29T02:23:27.064Z",
   "2026-12-29T02:33:05.843Z",
   "2026-12-29T03:33:17.341Z",
-  "2026-12-29T03:38:00.763Z"
+  "2026-12-29T03:38:00.763Z",
+  "2026-12-29T04:27:30.079Z"
  ],
  "usage": [
   {
@@ -6685,6 +6742,14 @@
    "input": 4,
    "output": 574,
    "cache_write": 14587,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-29T04:27:30.079Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 719,
+   "cache_write": 14989,
    "cache_read": 0
   }
  ],
