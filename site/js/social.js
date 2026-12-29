@@ -8,8 +8,8 @@ const LIVE = ALL_NEWS.filter((a) => a.type === "live");
 const HISTORY = ALL_NEWS.find((a) => a.type === "history");
 const PROFILE = {};
 for (const a of ALL_NEWS) if (a.type === "profile" && a.mgr && !PROFILE[a.mgr]) PROFILE[a.mgr] = a;
-const NEWS_TYPE = { regseason: "Regular Season Review", playoffs: "Playoff Preview", ladder: "Bum Bowl Preview", team: "Season in Review", card: "Report Card", veto: "Buster Call", grades: "Report Card", recap: "Weekly Recap", trade: "Trade", review: "Season in Review", draft: "Draft", preview: "Week Preview", final: "Final Word", halftime: "Halftime Report", second: "Week Preview" };
-const newsWhen = (a) => (a.type === "regseason" ? `${a.year} · After Week ${(S[a.year] || {}).regWeeks || a.wk}` : a.type === "playoffs" || a.type === "ladder" ? `${a.year} · Postseason` : a.type === "team" ? `${a.year} · ${esc(((S[a.year] || {}).byId || {})[a.tid] ? S[a.year].byId[a.tid].name : "Team")}` : a.type === "card" ? `${a.year} · ${a.year >= 2026 ? "Report Cards" : "Postseason Report Card"}` : a.type === "grades" ? `${a.year} · ${a.stage === "final" ? "Final Grades" : "Regular Season Grades"}` : a.type === "review" ? `${a.year} Season` : a.type === "draft" ? `${a.year} Draft · The Reverie` : a.type === "preview" ? `${a.year} · Week ${a.wk} Preview` : a.type === "final" ? `${a.year} · Week ${a.sp || a.wk} Final Word` : a.type === "halftime" ? `${a.year} · After Week ${(a.sp || a.wk + 1) - 1}` : a.type === "second" ? `${a.year} · Week ${a.sp || a.wk} Preview` : a.type === "trade" ? `${a.year} · Before Week ${a.wk}` : a.type === "veto" ? `${a.year} · Week ${a.wk} · Breaking` : a.wk == null ? `${a.year}` : `${a.year} · Week ${a.wk}`);
+const NEWS_TYPE = { regseason: "Regular Season Review", playoffs: "Playoff Preview", ladder: "Bum Bowl Preview", team: "Season in Review", card: "Report Card", veto: "Buster Call", grades: "Report Card", recap: "Weekly Recap", trade: "Trade", review: "Season in Review", draft: "Draft", preview: "Week Preview", final: "Final Word", halftime: "Halftime Report", tape: "Tale of the Tape", media: "Bowl Media Day", second: "Week Preview" };
+const newsWhen = (a) => (a.type === "regseason" ? `${a.year} · After Week ${(S[a.year] || {}).regWeeks || a.wk}` : a.type === "playoffs" || a.type === "ladder" ? `${a.year} · Postseason` : a.type === "team" ? `${a.year} · ${esc(((S[a.year] || {}).byId || {})[a.tid] ? S[a.year].byId[a.tid].name : "Team")}` : a.type === "card" ? `${a.year} · ${a.year >= 2026 ? "Report Cards" : "Postseason Report Card"}` : a.type === "grades" ? `${a.year} · ${a.stage === "final" ? "Final Grades" : "Regular Season Grades"}` : a.type === "review" ? `${a.year} Season` : a.type === "draft" ? `${a.year} Draft · The Reverie` : a.type === "preview" ? `${a.year} · Week ${a.wk} Preview` : a.type === "final" ? `${a.year} · Week ${a.sp || a.wk} Final Word` : a.type === "halftime" ? `${a.year} · After Week ${(a.sp || a.wk + 1) - 1}` : a.type === "tape" || a.type === "media" ? `${a.year} · ${bowlName(a.year)}` : a.type === "second" ? `${a.year} · Week ${a.sp || a.wk} Preview` : a.type === "trade" ? `${a.year} · Before Week ${a.wk}` : a.type === "veto" ? `${a.year} · Week ${a.wk} · Breaking` : a.wk == null ? `${a.year}` : `${a.year} · Week ${a.wk}`);
 const newsCard = (a, big, paper) => `<button class="box newscard${big ? " big" : ""}${paper ? " paper" : ""}" data-go="news-${a.id}">${paper ? `<span class="masthead" aria-hidden="true"><span>World Economy News</span><small>Morgans, publisher · ${esc(stamp(a.created || D.built).split(",").slice(0, 2).join(","))}</small></span>` : ""}<span class="pill${a.type === "trade" ? " gold" : a.type === "veto" ? " l" : ""}">${NEWS_TYPE[a.type]}</span><b>${esc(a.title)}</b><span class="dek">${esc(a.dek)}</span><small class="muted">${bylineOf(a) ? `${esc(bylineOf(a).name)} · ` : ""}${newsWhen(a)}</small></button>`;
 const hasLogo = (t) => t && t.logo && !/\/images\/default|\/default[^/]*$/.test(t.logo);
 const teamAva = (t, cls = "") => (hasLogo(t) ? `<span class="tava ${cls}"><img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nologo')">${badge(t)}</span>` : badge(t));
@@ -192,7 +192,7 @@ function whoToFollow() {
 const newsHead = (which) => `<div class="vhead"><div><div class="eyebrow">Around the League</div><h2>${which === "social" ? "Social" : "News"}</h2><p>${which === "news" ? "From GLSN, the Grand Line Sports Network: AI-written stories after every week, trade and season." : "What the (made-up) fans, pundits and insiders are saying."}</p></div></div>`;
 // News filter chips: each story type falls under one (Power Rankings has its own tab)
 const NEWS_KINDS = [["", "All"], ["recap", "Recaps"], ["preview", "Previews"], ["trade", "Trades"], ["grades", "Report Cards"], ["season", "Season"]];
-const newsKind = (a) => ({ final: "preview", second: "preview", halftime: "recap", veto: "trade", card: "grades", team: "grades", regseason: "season", playoffs: "preview", ladder: "preview", review: "season", draft: "season" })[a.type] || a.type;
+const newsKind = (a) => ({ final: "preview", second: "preview", halftime: "recap", tape: "preview", media: "preview", veto: "trade", card: "grades", team: "grades", regseason: "season", playoffs: "preview", ladder: "preview", review: "season", draft: "season" })[a.type] || a.type;
 function newsView() {
   const head = newsHead("news");
   if (!NEWS.length) return head + newsEmpty;
@@ -271,18 +271,26 @@ function rankingsView() {
   if (!S[year]) return head("Around the League") + `<div class="box lockcard"><h3>Season Not Loaded</h3><p>The ${year} season's data isn't available right now.</p></div>`;
   const s = S[year], prev = list.find((a) => a.wk === sel.wk - 1), was = {};
   for (const x of (prev && prev.power_rankings) || []) was[x.id] = x.rank;
+  const edition = (a) => (a.wk <= s.regWeeks ? "" : a.wk > s.regWeeks + 1 ? "Final" : "Bowl Week"); // the playoffs' two editions
   const recThrough = (id) => { let w = 0, l = 0, t = 0; for (const m of s.matchups) if (m.wk <= sel.wk && m.wk <= s.regWeeks && m.win !== null && !m.live && (m.h === id || m.a === id)) m.win === id ? w++ : m.win === 0 ? t++ : l++; return `${w}-${l}${t ? "-" + t : ""}`; };
   const line = (id) => { const m = s.matchups.find((x) => x.wk === sel.wk && (x.h === id || x.a === id)), nx = [...s.matchups, ...(s.future || [])].find((x) => x.wk === sel.wk + 1 && x.a && (x.h === id || x.a === id));
     const last = m && m.a ? `${m.win === id ? "W" : m.win === 0 ? "T" : "L"} ${f2(m.h === id ? m.hp : m.ap)}–${f2(m.h === id ? m.ap : m.hp)} vs ${esc(s.byId[m.h === id ? m.a : m.h].name)}` : "Bye";
-    return `Week ${sel.wk}: ${last}${nx ? ` · Next: vs ${esc(s.byId[nx.h === id ? nx.a : nx.h].name)}` : ""}`; };
-  const pills = `<div class="weekbar" style="margin:0 0 18px">${[...list].reverse().map((a) => `<button data-rankwk="${a.wk}" aria-current="${a === sel}">Wk ${a.wk}</button>`).join("")}</div>`;
-  return head(`${year} · After Week ${sel.wk}`) + pills + `<article class="article" style="max-width:none"><h2 class="headline" style="margin-top:0">${esc(sel.title)}</h2><p class="dek big">${esc(sel.dek)}</p><div class="artbody">${sel.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div></article>
+    return `${(m && sel.wk > s.regWeeks && (playoffStage(s, m) || {}).name) || `Week ${sel.wk}`}: ${last}${nx ? ` · Next: vs ${esc(s.byId[nx.h === id ? nx.a : nx.h].name)}` : ""}`; };
+  const pills = `<div class="weekbar" style="margin:0 0 18px">${[...list].reverse().map((a) => `<button data-rankwk="${a.wk}" aria-current="${a === sel}">${edition(a) || `Wk ${a.wk}`}</button>`).join("")}</div>`;
+  return head(`${year} · ${edition(sel) || `After Week ${sel.wk}`}`) + pills + `<article class="article" style="max-width:none"><h2 class="headline" style="margin-top:0">${esc(sel.title)}</h2><p class="dek big">${esc(sel.dek)}</p><div class="artbody">${sel.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div></article>
     <div class="ranks">${[...sel.power_rankings].sort((a, b) => a.rank - b.rank).map((x) => { const t = s.byId[x.id], d = was[x.id] ? was[x.id] - x.rank : null;
       const mv = d == null ? `<span class="rmove new">New</span>` : d > 0 ? `<span class="rmove up" title="Up ${d} from last week">▲ ${d}</span>` : d < 0 ? `<span class="rmove down" title="Down ${-d} from last week">▼ ${-d}</span>` : `<span class="rmove same" title="Same as last week">–</span>`;
       return `<div class="box rankrow"><span class="rkcol"><span class="rk num">${x.rank}</span>${prev ? mv : ""}</span><div><div class="rhead">${t ? badge(t) : ""}<span><b>${esc(t ? nameAt(t, sel.wk) : x.team)}</b><small class="muted">${t ? mgrName(mgrAt(t, sel.wk)) + " · " : ""}${t ? recThrough(t.id) : ""}</small></span></div>
         <small class="muted">${t ? line(t.id) : ""}${was[x.id] ? ` · Last week: ${was[x.id]}` : ""}</small><p>${esc(x.blurb)}</p></div></div>`; }).join("")}</div>${aiNote}`;
 }
 // Recaps carry quick takes on earlier trades; a trade's page collects every take on it since
+// The Bowl's Tale of the Tape: the finalists side by side, the label between them; Media Day's exchange, word for word
+function tapeHtml(a) {
+  const s = S[a.year]; if (!a.tape || !s) return "";
+  const t = [a.tape.h, a.tape.a].map((id) => s.byId[id]);
+  return wt(`<tr><th>${tmCell(t[0], a.wk)}</th><th></th><th>${tmCell(t[1], a.wk)}</th></tr>`, a.tape.rows.map(([k, x, y]) => `<tr><td>${esc(x)}</td><th scope="row">${esc(k)}</th><td>${esc(y)}</td></tr>`).join(""), { cls: "tape", note: "Lineups and projections as they stood when this was written." });
+}
+const quotesHtml = (a) => (a.quotes && a.quotes.length ? `<section><h3>The Transcript</h3><div class="box rec">${a.quotes.map((q) => `<p class="mq"><small class="muted">Asked ${esc(q.asked)}</small><br><b>${esc(q.manager)}:</b> “${esc(q.said)}”</p>`).join("")}</div></section>` : "");
 // The week's awards, in recaps
 const awardsHtml = (a) => a.type === "recap" && a.awards && a.awards.length ? `<section><h3>Week ${a.wk} Awards</h3><div class="awards">${a.awards.map((x) => `<div class="box award"><div class="k">🏆 ${esc(x.award)}</div><b>${esc(x.winner)}</b><p>${esc(x.blurb)}</p></div>`).join("")}</div></section>` : "";
 function tradeWatchHtml(a) {
@@ -330,8 +338,9 @@ function articleView() {
   const i = NEWS.indexOf(a), newer = NEWS[i - 1], older = NEWS[i + 1];
   return `<article class="article"><button class="pill" data-go="news" style="border:0;cursor:pointer">← All News</button>
     <div class="eyebrow" style="margin-top:18px">${NEWS_TYPE[a.type]} · ${newsWhen(a)}${a.published ? ` · <span style="text-transform:none;letter-spacing:0">${stamp(a.published)}</span>` : ""}</div><h2 class="headline">${esc(a.title)}</h2><p class="dek big">${esc(a.dek)}</p>${bylineOf(a) ? `<p class="byline muted">${letterAva(bylineOf(a).name, bylineOf(a).handle)} <span>${byHtml(a)}</span></p>` : ""}
+    ${tapeHtml(a)}
     <div class="artbody">${a.chapters ? a.chapters.map((c) => `<h3>${esc(c.heading)}</h3>${c.body.map((p) => `<p>${esc(p)}</p>`).join("")}`).join("") : a.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-    ${gradesHtml(a)}${cardHtml(a)}
+    ${quotesHtml(a)}${gradesHtml(a)}${cardHtml(a)}
     ${panelHtml(a)}${picksHtml(a)}
     ${awardsHtml(a)}
     ${tradeWatchHtml(a)}

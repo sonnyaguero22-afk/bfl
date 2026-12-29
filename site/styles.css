@@ -1002,3 +1002,6 @@ svg.shame { display: block; width: 132px; height: auto; filter: drop-shadow(0 4p
 .trendbox { max-width: 640px; margin-bottom: 14px; }
 .trend { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .trend b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* The Bowl's Tale of the Tape: the label runs down the middle */
+table.wt.tape { width: 100%; table-layout: fixed; } table.wt.tape td, table.wt.tape th { text-align: center; white-space: normal; overflow-wrap: anywhere; }
+table.wt.tape th[scope="row"], table.wt.tape thead th:nth-child(2) { width: 24%; } .mq { margin: 0 0 14px; } .mq:last-child { margin: 0; }

@@ -9,7 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
-const { published, natural, etLabel } = require("./when");
+const { published, natural, etLabel, eastern, thursday } = require("./when");
 // The prompt text (the system prompt, the asks, the playoff and storyline notes) lives in prompts/news.js
 const { system, STORYLINE_VOICE, PLAYOFF_ASK, asks, bylineNote, datedNote, avoidNote, biosAsk } = require("./prompts/news");
 
@@ -31,6 +31,7 @@ const eraAt = (t, wk) => { let e = (t.eras || [])[0] || null; for (const x of t.
 const mgrAt = (t, wk) => (eraAt(t, wk) || t).mgr;
 const nameAt = (t, wk) => (eraAt(t, wk) || t).name;
 const who = (t, wk) => `${nameAt(t, wk)} (${mgr(mgrAt(t, wk))})`;
+const ordinal = (n) => `${n}${["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th"}`;
 const r1 = (n) => Math.round(n * 10) / 10;
 const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
 const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
@@ -278,11 +279,51 @@ function secondFacts(s, W) {
     revenge_games: revengeGames(s, W), on_the_line: seasonNotesFacts(s.year, (x) => x.still_in_play, 5),
     panel: PANEL.map((p) => ({ name: p.name, role: p.role, style: p.style })), guest: (() => { const g = guestFor(s, W); return g ? { name: g.name, handle: g.handle, epithet: g.epithet, style: g.style } : undefined; })() };
 }
+// The Buckaroo Bowl's game, for the stories that build up to it on championship week
+const bowlGame = (s) => s.matchups.find((m) => m.a && m.wk > s.regWeeks && (stageOf(s, m) || {}).kind === "bowl");
+// This season's meetings between two teams, and each finalist's facts for the Bowl buildup
+const seasonSeries = (s, m) => s.matchups.filter((x) => x.wk < m.wk && x.a && done(x) && [x.h, x.a].includes(m.h) && [x.h, x.a].includes(m.a))
+  .map((x) => ({ wk: x.wk, win: x.win, h: x.h === m.h ? x.hp : x.ap, a: x.h === m.h ? x.ap : x.hp }));
+const GROUPS = ["QB", "RB", "WR", "TE", "K", "D/ST"];
+// Tale of the Tape: the two finalists side by side. rows are the numbers the site shows in the table, straight from here
+function tapeFacts(s, W) {
+  const m = bowlGame(s), sp = nowSp(s, W), rec = recordsThrough(s, s.regWeeks), byPf = [...s.teams].sort((a, b) => rec[b.id].pf - rec[a.id].pf).map((t) => t.id);
+  const past = Object.keys(s.lineups).map(Number).filter((w) => w < sp), series = seasonSeries(s, m);
+  const lineup = (id) => ((s.lineups[sp] || {})[id] || []).filter(isStarter);
+  // What each position scored a week as starters, and where that ranks in the league
+  const perWeek = (id, g) => past.reduce((x, w) => x + ((s.lineups[w] || {})[id] || []).filter((p) => isStarter(p) && p.pos === g).reduce((y, p) => y + (p.pts || 0), 0), 0) / past.length;
+  const rank = (id, g) => 1 + s.teams.filter((t) => perWeek(t.id, g) > perWeek(id, g)).length;
+  const starts = (id, n) => past.flatMap((w) => ((s.lineups[w] || {})[id] || []).filter((p) => p.n === n && isStarter(p)));
+  const side = (id) => { const t = s.byId[id], h = postseasonHistory(mgrAt(t, W), s.year, m.wk), wins = series.filter((x) => x.win === id).length;
+    const games = s.matchups.filter((x) => x.wk <= s.regWeeks && done(x) && [x.h, x.a].includes(id)).map((x) => (x.h === id ? x.hp : x.ap));
+    return { id, h, wins, rec: `${rec[id].w}-${rec[id].l}${rec[id].t ? `-${rec[id].t}` : ""}`, high: Math.max(...games), games, proj: r1(lineup(id).reduce((x, p) => x + (p.proj || 0), 0)) }; };
+  const A = side(m.h), B = side(m.a), p = m.psimFixed ?? m.psim, two = (f) => [f(A), f(B)], last = (n) => n.replace(/ (Jr\.|Sr\.|I{2,3}|IV)$/, "").split(" ").slice(1).join(" ") || n;
+  const rows = [["Record", ...two((x) => x.rec)], ["Seed", ...two((x) => String(s.byId[x.id].seed || "–"))],
+    ["Points a week", ...two((x) => `${(rec[x.id].pf / x.games.length).toFixed(1)} (${ordinal(byPf.indexOf(x.id) + 1)})`)], ["Season high", ...two((x) => x.high.toFixed(2))],
+    ["Season series", ...two((x) => String(x.wins))], ["Buckaroo Bowl titles", ...two((x) => String(x.h.n_titles))], ["Playoff record", ...two((x) => x.h.playoff_record)],
+    ...GROUPS.map((g) => [g, ...two((x) => { const ps = lineup(x.id).filter((q) => q.pos === g); return ps.length ? `${ps.map((q) => (g === "D/ST" ? q.n.replace(" D/ST", "") : last(q.n))).join(", ")} (${r1(ps.reduce((y, q) => y + (q.proj || 0), 0))})` : "–"; })]),
+    ["Projected", ...two((x) => x.proj.toFixed(1))], ...(p == null ? [] : [["Luffy", pct(p), pct(1 - p)]])];
+  const team = (x) => ({ team: who(s.byId[x.id], W), record: x.rec, seed: s.byId[x.id].seed, points_rank: byPf.indexOf(x.id) + 1,
+    starters: lineup(x.id).map((q) => { const st = starts(x.id, q.n); return `${q.n} (${q.pos}, ${q.pro}), projected ${r1(q.proj || 0)}${st.length ? `, ${r1(st.reduce((y, z) => y + z.pts, 0))} points in ${st.length} starts for this team, best ${Math.max(...st.map((z) => z.pts))}` : ", no starts for this team yet"}${q.inj && q.inj !== "ACTIVE" ? `, ${q.inj.toLowerCase().replace(/_/g, " ")}` : ""}`; }),
+    points_a_week_by_position: Object.fromEntries(GROUPS.map((g) => [g, `${r1(perWeek(x.id, g))} (${ordinal(rank(x.id, g))} in the league)`])), best_players_missing_this_week: missingThisWeek(s, x.id, W) });
+  return { season: s.year, week: sp, lineups_note: "lineups as set right now; the game starts Thursday and either manager can still change his", bowl: bowlTitle(s), home: team(A), away: team(B), tape: rows,
+    season_series: series.map((x) => `week ${x.wk}: ${who(s.byId[x.win], x.wk)} won ${Math.max(x.h, x.a)} to ${Math.min(x.h, x.a)}`), all_time: h2hBefore(mgrAt(s.byId[m.h], W), mgrAt(s.byId[m.a], W), s.year, W),
+    home_win_chance: pct(p), playoff: playoffGameFacts(s, m, W), playoff_week: playoffWeekFacts(s, W), on_the_line: seasonNotesFacts(s.year, () => true, 8) };
+}
+// Bowl Media Day: only what the managers really said (QUOTES), with the game's background
+function mediaFacts(s, W) {
+  const m = bowlGame(s), p = m.psimFixed ?? m.psim;
+  return { season: s.year, week: nowSp(s, W), bowl: bowlTitle(s), game: `${who(s.byId[m.h], W)} vs ${who(s.byId[m.a], W)}`, home_win_chance: pct(p), manager_quotes: quotesFor(`media-${s.year}-${W}`, s, W),
+    season_series: seasonSeries(s, m).map((x) => `week ${x.wk}: ${who(s.byId[x.win], x.wk)} won ${Math.max(x.h, x.a)} to ${Math.min(x.h, x.a)}`),
+    playoff: playoffGameFacts(s, m, W), playoff_week: playoffWeekFacts(s, W) };
+}
 // Power rankings after week W: each team's record, last result, form, odds movement and what's next
 function rankingsFacts(s, W) {
   const rec = recordsThrough(s, W), prev = (saved("rankings", s.year).filter((a) => a.wk === W - 1)[0] || {}).power_rankings || [];
-  const byPf = [...s.teams].sort((a, b) => rec[b.id].pf - rec[a.id].pf).map((t) => t.id);
+  const byPf = [...s.teams].sort((a, b) => rec[b.id].pf - rec[a.id].pf).map((t) => t.id), post = W > s.regWeeks, fin = s.done && !s.matchups.some((m) => m.wk > W);
   return {
+    edition: !post ? undefined : fin ? `the final power rankings of the season, after ${bowlTitle(s)}` : `Bowl week edition: the semifinals are over and all ${s.teams.length} teams have one game left`,
+    playoff_week: post ? playoffWeekFacts(s, fin ? W : W + 1) : undefined,
     season: s.year, week: W, regular_season_weeks: s.regWeeks,
     teams: s.teams.map((t) => {
       const m = s.matchups.find((x) => x.wk === W && (x.h === t.id || x.a === t.id));
@@ -295,11 +336,12 @@ function rankingsFacts(s, W) {
       return {
         team: who(t, W), record: `${rec[t.id].w}-${rec[t.id].l}${rec[t.id].t ? "-" + rec[t.id].t : ""}`, streak: rec[t.id].streak,
         points_for: r1(rec[t.id].pf), points_for_rank: byPf.indexOf(t.id) + 1,
+        round: post && m ? (stageOf(s, m) || {}).name : undefined, final_place: fin ? t.final : undefined,
         this_week: mine ? `${m.win === t.id ? "won" : m.win === 0 ? "tied" : "lost"} ${mine[0]} to ${mine[1]} vs ${who(s.byId[mine[2]], W)}` : "bye",
         top_scorer_this_week: top ? `${top.n} (${top.pos}) ${top.pts}` : undefined,
-        title_odds: odds("c", W), title_odds_last_week: odds("c", W - 1), playoff_odds: odds("p", W), playoff_odds_last_week: odds("p", W - 1),
+        title_odds: odds("c", W), title_odds_last_week: odds("c", W - 1), playoff_odds: post ? undefined : odds("p", W), playoff_odds_last_week: post ? undefined : odds("p", W - 1),
         last_week_rank: (prev.find((x) => x.id === t.id) || {}).rank,
-        next: nx ? `vs ${who(s.byId[nx.h === t.id ? nx.a : nx.h], W + 1)}` : W >= s.regWeeks ? "playoffs" : "bye",
+        next: nx ? `${(W >= s.regWeeks && (stageOf(s, nx) || {}).name) ? `${stageOf(s, nx).name}, ` : ""}vs ${who(s.byId[nx.h === t.id ? nx.a : nx.h], W + 1)}` : s.done ? undefined : W >= s.regWeeks ? "playoffs" : "bye",
       };
     }),
     playoff_picture: pictureFacts(s, W),
@@ -1169,7 +1211,7 @@ const schemas = {
   profile: { type: "object", additionalProperties: false, required: ["headline", "body"], properties: { headline: str, body: { type: "array", items: str } } },
 };
 schemas.regseason = schemas.grades;
-schemas.halftime = schemas.final;
+schemas.halftime = schemas.tape = schemas.media = schemas.final;
 schemas.second = { type: "object", additionalProperties: false, required: ["title", "dek", "body", "checkins", "social"], properties: { ...ARTICLE, social: SOCIAL,
   checkins: { type: "array", items: { type: "object", additionalProperties: false, required: ["game", "panel"], properties: { game: str,
     panel: { type: "array", items: { type: "object", additionalProperties: false, required: ["panelist", "stance", "take"], properties: {
@@ -1208,13 +1250,24 @@ function pending() {
     const later = leg && leg.at > 1, fid = `final-${cur.year}-${W}${later ? `-${leg.sp}` : ""}`;
     if (finalDue && ms.length && ms.every((m) => m.live) && have.has(`${later ? "second" : "preview"}-${cur.year}-${W}`) && !have.has(fid)) todo.push({ id: fid, type: "final", s: cur, wk: W - 0.2, sp: later ? leg.sp : undefined, facts: () => finalFacts(cur, W) });
   }
-  // Power rankings for every finished week; the newest is released Tuesday 9am ET (or on a manual run)
-  if (cur) {
+  // Bowl week's own stories: the Tale of the Tape the morning before the first game, and Media Day that afternoon once
+  // the managers' quotes are in (both finalists', or whoever answered by 4:30pm)
+  if (cur && bowlGame(cur) && bowlGame(cur).wk === cur.curWeek) {
+    const W = cur.curWeek, m = bowlGame(cur), now = Date.now(), first = Date.parse((cur.kicks || [])[0]), at = (id, type) => natural({ id, type, year: cur.year, wk: W }, cur.periods).getTime();
+    const early = first && now < first && m.live && m.psim != null, tid = `tape-${cur.year}-${W}`, mid = `media-${cur.year}-${W}`;
+    if (early && now >= at(tid, "tape") && now < first - 2 * 3600e3 && !have.has(tid)) todo.push({ id: tid, type: "tape", s: cur, wk: W - 0.45, facts: () => tapeFacts(cur, W) });
+    const spoke = new Set((QUOTES[mid] || []).map((q) => q.manager)), both = [m.h, m.a].every((id) => spoke.has(mgr(mgrAt(cur.byId[id], W))));
+    if (early && spoke.size && now >= (both ? at(mid, "media") : eastern(cur.year, thursday(cur.year, spans(cur, W)[0]), 16, 30).getTime()) && !have.has(mid)) todo.push({ id: mid, type: "media", s: cur, wk: W - 0.42, facts: () => mediaFacts(cur, W) });
+  }
+  // Power rankings for every finished week; the newest is released Tuesday 9am ET (or on a manual run). The playoffs get a
+  // Bowl week edition after the semifinals and the final rankings after the Bowl (2026 on)
+  const rk = cur || ((z) => (z && z.year >= 2026 ? z : null))(D.seasons.filter((x) => x.done).slice(-1)[0]);
+  if (rk) {
     const et = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })), day = et.getDay(), hr = et.getHours();
-    const finished = [...new Set(cur.matchups.map((m) => m.wk))].filter((w) => w <= cur.regWeeks && cur.matchups.filter((m) => m.wk === w).every(done)).sort((a, b) => a - b);
+    const finished = [...new Set(rk.matchups.map((m) => m.wk))].filter((w) => rk.matchups.filter((m) => m.wk === w).every(done)).sort((a, b) => a - b);
     const newest = finished[finished.length - 1];
     const released = !(day === 1 || (day === 2 && hr < 9)) || (process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && process.env.CHAINED !== "true");
-    for (const W of finished) if (!have.has(`rankings-${cur.year}-${W}`) && (W < newest || released)) todo.push({ id: `rankings-${cur.year}-${W}`, type: "rankings", s: cur, wk: W + 0.5, facts: () => rankingsFacts(cur, W) });
+    for (const W of finished) if (!have.has(`rankings-${rk.year}-${W}`) && (W < newest || released)) todo.push({ id: `rankings-${rk.year}-${W}`, type: "rankings", s: rk, wk: W + 0.5, facts: () => rankingsFacts(rk, W) });
   }
   if (cur && cur.draft && cur.draft.length && !have.has(`draft-${cur.year}`)) todo.push({ id: `draft-${cur.year}`, type: "draft", s: cur, wk: 0, facts: () => draftFacts(cur) });
   // Recaps for every finished week, the Buckaroo Bowl's included once the season is done (2026 on)
@@ -1308,6 +1361,7 @@ async function write(client, job) {
   return {
     id: job.id, type: job.type, year: job.s.year, wk, sp: job.sp, at: job.at, by: BYLINE[job.type], created: new Date().toISOString(),
     title: out.title || out.headline, dek: out.dek || "", body: out.body, chapters: out.chapters, social: threadPosts(out.social || []), teams: job.tr ? job.tr.teams : [], mgr: job.mgr,
+    tape: job.type === "tape" ? { h: bowlGame(job.s).h, a: bowlGame(job.s).a, rows: facts.tape } : undefined, quotes: job.type === "media" ? facts.manager_quotes.map((q) => ({ manager: q.manager, asked: q.asked, said: q.said })) : undefined,
     trade_watch: out.trade_watch ? out.trade_watch.filter((t) => (facts.trade_watch || []).some((x) => x.id === t.id)) : undefined,
     picks: out.picks ? out.picks.map((g) => { const m = job.s.matchups.find((x) => x.wk === Math.ceil(job.wk) && g.game === `${who(job.s.byId[x.h], x.wk)} vs ${who(job.s.byId[x.a], x.wk)}`);
       return m && { game: g.game, h: m.h, a: m.a, panel: g.panel.map((p) => ({ ...p, id: (teamFor(p.pick) || {}).id })) }; }).filter(Boolean) : undefined,

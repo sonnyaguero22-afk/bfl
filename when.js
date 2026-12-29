@@ -28,6 +28,9 @@ function natural(a, periods = {}) {
     case "rankings": return eastern(y, thursday(y, last(a.wk)) + 5, 9, j(25));       // Tuesday morning
     case "preview": return eastern(y, thursday(y, first(a.wk)), 18, 5 + j(20));      // two hours before Thursday night's game
     case "final": return eastern(y, thursday(y, a.sp || first(a.wk)) + 3, 11, 40 + j(15));   // Sunday, after inactives, before the 1pm games
+    // Bowl week: the Tale of the Tape on Wednesday morning, Media Day on Thursday afternoon before the first game
+    case "tape": return eastern(y, thursday(y, first(a.wk)) - 1, 10, j(25));
+    case "media": return eastern(y, thursday(y, first(a.wk)), 13, 30 + j(20));
     // Between the weeks of a two-week matchup: the halftime report the Tuesday morning after the first, and the second
     // week's preview two hours before its first game
     case "halftime": return eastern(y, thursday(y, first(a.wk)) + 5, 9, j(30));
@@ -69,4 +72,4 @@ function postTime(a, pub, p, i, periods) {
 // "Tue, Oct 27, 9:14 AM ET" for the writer
 const etLabel = (d) => d.toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
 
-module.exports = { natural, published, postTime, etLabel };
+module.exports = { eastern, thursday, natural, published, postTime, etLabel };
