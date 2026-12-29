@@ -5671,6 +5671,52 @@
    },
    "about": "game",
    "at": "2026-12-29T02:20:27.064Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "GIBBS AGAIN. 19.2 and the night is STILL going. 31 to go. i said i can do math and i'm DOING IT",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T02:31:05.843Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "two touchdowns. ok. i'm not saying anything. i'm touching wood. i'm touching the desk. i'm touching the dog",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T02:30:05.843Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Second Gibbs touchdown, and the gap is now 31.18 with Gibbs at 19.2 and Likely at 3.7. Team Pillbert is still 8% by Luffy. The clouds are gathering, but this is not yet a storm.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T02:32:05.843Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "replying to myself 20 min after deleting the app: Gibbs has a whole half left and Likely is out there. i hate this. i hate hope",
+   "heat": 9,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "GIBBS AGAIN. 19.2 and the night is STILL going. 31 to go. i said i can do math and i'm DOING IT"
+   },
+   "about": "game",
+   "at": "2026-12-29T02:33:05.843Z"
   }
  ],
  "batches": [
@@ -5767,7 +5813,8 @@
   "2026-12-28T01:54:27.111Z",
   "2026-12-28T04:37:12.218Z",
   "2026-12-28T19:30:01.931Z",
-  "2026-12-29T02:23:27.064Z"
+  "2026-12-29T02:23:27.064Z",
+  "2026-12-29T02:33:05.843Z"
  ],
  "usage": [
   {
@@ -6520,6 +6567,14 @@
    "input": 4,
    "output": 570,
    "cache_write": 14682,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-29T02:33:05.843Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 543,
+   "cache_write": 14786,
    "cache_read": 0
   }
  ],
