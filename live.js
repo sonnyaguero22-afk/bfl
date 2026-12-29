@@ -12,10 +12,11 @@ const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
 // The prompt text (the asks for game-day batches and chatter) lives in prompts/live.js
 const prompts = require("./prompts/live");
-const { S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, D, playoffWeekFacts, postseasonHistory, mgrAt, trackNote, STRAWHATS } = require("./news");
+const { REGULARS, S, SYSTEM, SOCIAL, LORE, NEWS, who, nameAt, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, threadPosts, stageOf, D, playoffWeekFacts, postseasonHistory, mgrAt, trackNote, STRAWHATS } = require("./news");
 
 const MODEL = "claude-sonnet-5-5"; // short posts, many times a game day; the articles stay on Opus
 const MAX_BATCHES_PER_DAY = 20;    // keeps a wild Sunday's cost predictable
+const CRASH_DAY = 2, CRASH_REST = 4 * 864e5; // crashouts a day, and how long a fan who had one rests
 const MAX_BATCHES_PER_HOUR = 2;    // spreads them out, so night games get posts too
 const BIG_PLAY = 8;                // points a starter gains between updates to count as a big play
 const BIG_SWING = 0.2;             // change in win chance between updates worth reacting to
@@ -405,7 +406,12 @@ const wiAsk = prompts.wiAsk({ poW, wiGames, team, has });
 const poAsk = prompts.poAsk({ poW, has, wiAsk });
 const sdNow = prompts.sdNow({ sdOn, sdLine });
 const deciderAsk = prompts.deciderAsk({ has, openTitle, titles: games.filter((m) => m.win == null && ["playoff", "bowl"].includes((stageOf(cur, m) || {}).kind) && !settled(now.games[`${m.h}-${m.a}`])).map((m) => `${team(m.h)} vs ${team(m.a)}`) });
-const ask = prompts.ask({ W, clock, events: events.map((e) => (heldAt[e] ? `${e} [happened around ${clockOf(heldAt[e])} ET, his points may have moved since]` : e)), deciderAsk, scoreboard, sdAsk, poAsk, sdNow, lineups, missingStars, cur, strawAsk, cameo, recent });
+// Crashouts stay special: one a batch and two a day, more when a season ends or a title's won, and a fan who had one sits
+// the next few days out (unless his team's season is what just ended)
+const crashBig = has("CHAMPION") || has("PLAYOFF FINAL") || has("BUM BOWL FINAL"), crashedToday = feed.social.filter((p) => p.crashout && etDay(p.at) === todayET).length;
+const crashAsk = prompts.crashAsk({ big: crashBig, room: crashBig ? 3 : Math.min(1, CRASH_DAY - crashedToday),
+  spent: crashBig ? [] : REGULARS.filter((r) => Date.now() - r.crashed < CRASH_REST).map((r) => r.author) });
+const ask = prompts.ask({ crashAsk, W, clock, events: events.map((e) => (heldAt[e] ? `${e} [happened around ${clockOf(heldAt[e])} ET, his points may have moved since]` : e)), deciderAsk, scoreboard, sdAsk, poAsk, sdNow, lineups, missingStars, cur, strawAsk, cameo, recent });
 
 // Between-games chatter: no events, just the timeline being the timeline
 const standing = cur.teams.map((t) => { const P = cur.odds && cur.odds.picture, st = P && (P.status || {})[t.id]; return `${team(t.id)} ${t.w}-${t.l}${t.t ? `-${t.t}` : ""}${t.seed ? `, seed ${t.seed}` : ""}${st ? `, ${st}` : ""}`; });

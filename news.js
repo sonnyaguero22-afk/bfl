@@ -1111,19 +1111,20 @@ const REGULARS = require("./fans").fanRegulars(NEWS);
 let FAN_TEAM = {};
 try { const { run } = require("./sitecode"), ft = (FAN_TEAM = JSON.parse(run("JSON.stringify(Object.fromEntries(Object.values(accounts()).filter((u) => u.kind === 'fan').map((u) => [u.k, (fanOf(u) || {}).name || ''])))")));
   for (const r of REGULARS) r.team = ft[r.handle.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_]/g, "")] || ""; } catch (e) { console.log(`::warning::Fan bases unavailable: ${e.message}`); }
+{ const z = D.seasons[D.seasons.length - 1]; for (const r of REGULARS) { const tm = r.voice.of && z.teams.find((x) => mgrAt(x, 99) === r.voice.of); if (tm) r.team = tm.name; } }
 const SYSTEM = system({ GLSN, STAFF, PANEL, GUESTS, REGULARS, leagueBackground, LORE });
 
 // ---------- Output shapes ----------
 const str = { type: "string" };
-const SOCIAL = { type: "array", items: { type: "object", additionalProperties: false, required: ["author", "handle", "text", "kind", "team", "when", "heat", "reply_to", "quote_of"], properties: { author: str, handle: str, text: str, when: { type: "integer" }, heat: { type: "integer" },
-  reply_to: { type: "integer" }, quote_of: { type: "integer" },
+const SOCIAL = { type: "array", items: { type: "object", additionalProperties: false, required: ["author", "handle", "text", "kind", "team", "when", "heat", "reply_to", "quote_of", "crashout"], properties: { author: str, handle: str, text: str, when: { type: "integer" }, heat: { type: "integer" },
+  reply_to: { type: "integer" }, quote_of: { type: "integer" }, crashout: { type: "boolean" },
   kind: { type: "string", enum: ["fan", "pundit", "reporter", "network", "team", "league"] }, team: str } } };
 const ARTICLE = { title: str, dek: str, body: { type: "array", items: str } };
 // Replies and quote tweets: the writer points reply_to or quote_of at another post by its number (this list from 1; in
 // live updates, 101 and up for the recent posts it was shown), stored as a snapshot of that post (re, qt), so the feed
 // shows "Replying to" and the quoted card whatever happens later; a reply never goes up before the post it answers
 function threadPosts(posts, recent = [], live = false) {
-  const snap = (x) => ({ author: x.author, handle: x.handle, kind: x.kind, text: x.text }), out = posts.map(({ reply_to, quote_of, ...q }) => ({ ...q }));
+  const snap = (x) => ({ author: x.author, handle: x.handle, kind: x.kind, text: x.text }), out = posts.map(({ reply_to, quote_of, crashout, ...q }) => ({ ...q, ...(crashout && q.kind === "fan" ? { crashout: true } : {}) }));
   posts.forEach((p, i) => { for (const [key, f] of [["reply_to", "re"], ["quote_of", "qt"]]) {
     const n = p[key] || 0, j = n - 1, tgt = n >= 101 ? recent[n - 101] : j >= 0 && j < posts.length && j !== i ? posts[j] : null;
     if (!tgt || !tgt.text || (f === "qt" && out[i].re)) continue; // a post is a reply or a quote, not both
@@ -1415,4 +1416,4 @@ if (require.main === module) (async () => {
   try { await writeBios(client); } catch (err) { console.log(`::warning::Bios: ${err.message}`); }
 })();
 
-module.exports = { STRAWHATS, trackNote, fieldStorylines, gameStorylines, threadPosts, stageOf, playoffGameFacts, playoffWeekFacts, bowlTitle, postseasonHistory, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, D, S, SYSTEM, SOCIAL, PANEL, STAFF, GLSN, GUESTS, guestFor, LORE, NEWS, who, mgrAt, nameAt };
+module.exports = { REGULARS, STRAWHATS, trackNote, fieldStorylines, gameStorylines, threadPosts, stageOf, playoffGameFacts, playoffWeekFacts, bowlTitle, postseasonHistory, QUOTES, quoteTeam, missingStars, NAMESAKES, NAMESAKE_AWARD, awardRaces, D, S, SYSTEM, SOCIAL, PANEL, STAFF, GLSN, GUESTS, guestFor, LORE, NEWS, who, mgrAt, nameAt };

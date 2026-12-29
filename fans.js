@@ -3,6 +3,7 @@
 // or the same handle, is one account: its first name and its most-used handle) and news.js and live.js get the regulars to write as.
 const fs = require("fs");
 const path = require("path");
+const { voiceOf } = require("./fanvoices");
 
 const hkey = (h) => String(h || "").replace(/^@/, "").toLowerCase();
 const nkey = (n) => String(n || "").trim().toLowerCase();
@@ -33,11 +34,16 @@ function mergeFans(articles) {
   return accts;
 }
 
-// The regulars: the fans who've posted most, with a line of theirs so the voice carries over
+// The regulars: the fans who've posted most, each with who he is (fanvoices.js), his last three posts so he builds on what
+// he's said, and when he last crashed out (crashout on a post), which a fan doesn't do twice in a few days
 function fanRegulars(dir, n = 30) {
   if (!fs.existsSync(dir)) return [];
   const articles = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { return null; } }).filter(Boolean);
-  return mergeFans(articles).filter((a) => a.n >= 2).sort((a, b) => b.n - a.n).slice(0, n);
+  const top = mergeFans(articles).filter((a) => a.n >= 2).sort((a, b) => b.n - a.n).slice(0, n), by = new Map(top.map((a) => [a.handle, []]));
+  for (const a of articles) for (const p of a.social || []) if (p.kind === "fan" && by.has(p.handle)) by.get(p.handle).push({ text: p.text, crashout: p.crashout, at: p.at ? Date.parse(p.at) : Date.parse(a.created || 0) + (p.when || 0) * 60e3 });
+  for (const a of top) { const ps = by.get(a.handle).sort((x, y) => x.at - y.at), cr = ps.filter((p) => p.crashout).pop();
+    a.voice = voiceOf(a.handle); a.lately = ps.filter((p) => !p.crashout).slice(-3).map((p) => p.text); a.crashed = cr ? cr.at : 0; }
+  return top;
 }
 
 module.exports = { mergeFans, fanRegulars };
