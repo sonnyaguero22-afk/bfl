@@ -1,0 +1,73 @@
+{
+ "id": "rankings-2026-15",
+ "type": "rankings",
+ "year": 2026,
+ "wk": 15,
+ "by": "Duval",
+ "created": "2026-12-29T15:40:25.890Z",
+ "title": "Power Rankings, Bowl Week: Brucie and Sonny Walk the Final Runway, Habib and Randy Head for the Bum Bowl",
+ "dek": "The rankings come back for one last week of pageantry, with two crowns still on the table and one ฿25M fine waiting for whoever loses the Bum Bowl.",
+ "body": [
+  "Power rankings were supposed to end with the regular season, but the semifinals demanded an encore. Two two-week semifinals settled the final: No Banner only HULK flattened Dawgs by 53, and The Horse is Hea outlasted Team Pillbert by 12.58 to set up Buckaroo Bowl IV, Brucie against Sonny. Luffy has the HULK at 55% and the Horse at 45%, a coin flip with a slight lean after both teams more than doubled their odds in one round. Down the ladder, the two-time champion Habibsters and the record-breaking-for-the-wrong-reasons Terrorists meet in the Bum Bowl, and the Marines collect ฿25M from the loser.",
+  "Every one of the eight has exactly one game left: the Bowl, the 3rd place game, the 5th place game or the Bum Bowl. So this edition ranks the whole year and how each team looks walking into its last game, not only who survived the weekend. I have judged many contestants in my day, and rarely has a final round looked this glamorous at the top and this tragic at the bottom."
+ ],
+ "social": [],
+ "teams": [],
+ "power_rankings": [
+  {
+   "rank": 1,
+   "team": "No Banner only HULK",
+   "blurb": "Josh Allen dropped 32.54 and the HULK put 253.18 on Dawgs over two weeks, the biggest semifinal number by a mile and a 53-point statement. At 12-2 with a league-best 1,868.2 points, Brucie's team has won seven straight, one short of the league record of 8, and a Bowl win would tie it. Stays No. 1 because nothing about this roster has blinked since September. The Bowl pays ฿300M, the straw-hat trophy and, for a first-time champion, a spot in Laugh Tale.",
+   "id": 7
+  },
+  {
+   "rank": 2,
+   "team": "The Horse is Hea",
+   "blurb": "Sonny's team took down the No. 2 seed 217 to 204.42, with Jaxon Smith-Njigba leading the way at 22.7, two weeks after his 38.6 became the season's biggest Gear 5. Luffy had the Horse at 8% a week ago; it's 45% now, which is the kind of glow-up I respect. Up two spots from No. 4 because beating Philly's juggernaut is a better résumé line than any regular-season win. The defending champion goes for back-to-back in Buckaroo Bowl IV against the HULK.",
+   "id": 1
+  },
+  {
+   "rank": 3,
+   "team": "Team Pillbert",
+   "blurb": "Jahmyr Gibbs did his part with 28.7, extending his run to six straight 20-point starts, and his 376.5 points are now the most ever by a running back in this league, past Christian McCaffrey's 357.8 from 2023. It still came up 12.58 short of the Horse, and a team that had a 49% title chance a week ago is playing for bronze. Drops one spot from No. 2, but at 10-4 with the league's second-most points and three straight Rayleigh's Manager of the Week awards for Alan earlier this month, it stays above everyone who didn't make the final. Next: the 3rd place game against Dawgs.",
+   "id": 4
+  },
+  {
+   "rank": 4,
+   "team": "Dawgs",
+   "blurb": "Bryce Young threw for 30.5 and Kai's team still lost 253.18 to 200.08, because 200 just isn't enough when the other side brings Josh Allen and seven straight wins. Slides from No. 3 to No. 4 after the most lopsided semifinal of the weekend. Still, a 7-7 team that crashed the final four a year after finishing last has nothing to hang its head about. One more shot at dignity in the 3rd place game against Team Pillbert.",
+   "id": 5
+  },
+  {
+   "rank": 5,
+   "team": "Ghostu-Spider SZN",
+   "blurb": "Tetairoa McMillan went for 31.6 and Zoe's team buried the two-time champs 230.3 to 171.86, a 58-point win that sent Habib to the Bum Bowl and kept Z² out of it. Moves up from No. 6, past a Habibsters team with more points, because head-to-head in a must-win game is the evidence that counts this week. For a rookie season at 6-8, finishing in the 5th place game instead of the bottom bracket is a real win. Next: Counting or not Counting GV for fifth.",
+   "id": 8
+  },
+  {
+   "rank": 6,
+   "team": "Habibsters",
+   "blurb": "Sean Tucker's 21.3 led the way, but 171.86 over two weeks was 58 short of Zoe's team and the two-time champions are headed to the Bum Bowl. The 6-8 Habibsters still rank fourth in points, which says this season was more bad luck than bad roster, but losers of three straight don't get the benefit of the doubt. Drops one spot from No. 5. Next: The Terrorists, with last place and a ฿25M Marines fine on the line.",
+   "id": 6
+  },
+  {
+   "rank": 7,
+   "team": "Counting or not Counting GV",
+   "blurb": "Khalil Shakir caught 22.5 and JMoney's team beat Randy 236.86 to 207.84, a two-week win that kept them out of the Bum Bowl. Still the league's lowest scorer at 1,278.5 points and 3-11, but moves up from No. 8 by winning the one game that mattered most this month. Next: the 5th place game against Ghostu-Spider SZN.",
+   "id": 3
+  },
+  {
+   "rank": 8,
+   "team": "The Terrorists",
+   "blurb": "Caleb Williams went for 32.04 and it didn't matter: Randy's team lost 236.86 to 207.84 to Jordan and slides from No. 7 to the bottom of the runway. That's 12 straight losses since week 4, the longest losing streak in league history, and it's still running. One game left to stop the bleeding, against the Habibsters in the Bum Bowl, where the loser finishes last and pays the Marines ฿25M.",
+   "id": 2
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 3196,
+  "cache_write": 19159,
+  "cache_read": 0
+ }
+}
