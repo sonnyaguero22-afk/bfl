@@ -5625,6 +5625,52 @@
    },
    "about": "game",
    "at": "2026-12-28T19:26:01.931Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "GIBBS. TOUCHDOWN. 10.4 and the night is still young. 37 to go I can do math. I CAN DO MATH",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "about": "game",
+   "at": "2026-12-29T02:11:27.064Z"
+  },
+  {
+   "author": "Horse Stable Hank",
+   "handle": "@StableHank",
+   "text": "ok that's a touchdown. fine. he's at 10.4 and still needs like 45 more. breathe. everybody breathe",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-29T02:14:27.064Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Gibbs just caught a touchdown and Team Pillbert is still at 3%. The gap is 40.0 with Gibbs at 10.4 and Likely at 3.7 on the board. A drizzle, not a hurricane. Keep the umbrella in the closet.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-29T02:17:27.064Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "he scored and i aged 10 years. Parker Washington put up 0.9 in this same semifinal and Philly still has a pulse. unreal",
+   "heat": 8,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Pillbert Til I Die",
+    "handle": "@PhillyPhaithful",
+    "kind": "fan",
+    "text": "GIBBS. TOUCHDOWN. 10.4 and the night is still young. 37 to go I can do math. I CAN DO MATH"
+   },
+   "about": "game",
+   "at": "2026-12-29T02:20:27.064Z"
   }
  ],
  "batches": [
@@ -5720,7 +5766,8 @@
   "2026-12-28T01:35:56.749Z",
   "2026-12-28T01:54:27.111Z",
   "2026-12-28T04:37:12.218Z",
-  "2026-12-28T19:30:01.931Z"
+  "2026-12-28T19:30:01.931Z",
+  "2026-12-29T02:23:27.064Z"
  ],
  "usage": [
   {
@@ -6465,6 +6512,14 @@
    "input": 4,
    "output": 806,
    "cache_write": 15397,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-29T02:23:27.064Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 570,
+   "cache_write": 14682,
    "cache_read": 0
   }
  ],
