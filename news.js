@@ -1112,7 +1112,7 @@ let FAN_TEAM = {};
 try { const { run } = require("./sitecode"), ft = (FAN_TEAM = JSON.parse(run("JSON.stringify(Object.fromEntries(Object.values(accounts()).filter((u) => u.kind === 'fan').map((u) => [u.k, (fanOf(u) || {}).name || ''])))")));
   for (const r of REGULARS) r.team = ft[r.handle.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9_]/g, "")] || ""; } catch (e) { console.log(`::warning::Fan bases unavailable: ${e.message}`); }
 { const z = D.seasons[D.seasons.length - 1]; for (const r of REGULARS) { const tm = r.voice.of && z.teams.find((x) => mgrAt(x, 99) === r.voice.of); if (tm) r.team = tm.name; } }
-const SYSTEM = system({ GLSN, STAFF, PANEL, GUESTS, REGULARS, leagueBackground, LORE });
+const SYSTEM = system({ TRENDS: require("./fans").trendingTags(NEWS), GLSN, STAFF, PANEL, GUESTS, REGULARS, leagueBackground, LORE });
 
 // ---------- Output shapes ----------
 const str = { type: "string" };

@@ -48,6 +48,7 @@ function parseHash() {
   else if ((m = h.match(/^aw-([a-z]+)$/)) && awInfo(m[1])) { state.view = "award"; state.aw = m[1]; }
   else if ((m = h.match(/^lt-(founding|\d{4})$/))) { state.view = "ltclass"; state.ltClass = m[1]; }
   else if ((m = h.match(/^u-([a-z0-9_]+)$/))) { state.view = "user"; state.user = m[1]; }
+  else if ((m = h.match(/^tag-([a-z]\w+)$/i))) { state.view = "tag"; state.tag = m[1].toLowerCase(); }
   else if ((m = h.match(/^th-([a-z0-9]+)$/))) { state.view = "thread"; state.thread = m[1]; }
   else if ((m = h.match(/^ow-([a-z0-9]+)$/)) && OW[m[1] === "buggyd" ? "seastone" : m[1]]) { state.view = "ow"; state.ow = m[1] === "buggyd" ? "seastone" : m[1]; } // Seastoned was briefly Buggy'd
   else if ((m = h.match(/^(bowl|bum)-(\d{4})$/)) && S[+m[2]] && S[+m[2]].done) { state.view = "game"; state.gameKind = m[1]; state.year = +m[2]; }
@@ -72,7 +73,7 @@ const SECTIONS = {
   awards: [["awards", "Players"], ["mgrawards", "Managers"]],
   trophies: [["trophies", "Buckaroo Bowls"], ["laughtale", "Laugh Tale"], ["records", "Record Book"]],
 };
-const groupOf = (v) => (v === "game" || v === "ltclass" ? "trophies" : v === "award" || v === "ow" ? "awards" : v === "mgr" || v === "rivalry" ? "managers" : v === "player" ? "players" : v === "article" || v === "user" || v === "thread" || v === "accounts" ? "news" : Object.keys(SECTIONS).find((g) => SECTIONS[g].some(([k]) => k === v)) || v);
+const groupOf = (v) => (v === "game" || v === "ltclass" ? "trophies" : v === "award" || v === "ow" ? "awards" : v === "mgr" || v === "rivalry" ? "managers" : v === "player" ? "players" : v === "article" || v === "user" || v === "tag" || v === "thread" || v === "accounts" ? "news" : Object.keys(SECTIONS).find((g) => SECTIONS[g].some(([k]) => k === v)) || v);
 // The section tabs for the page's group, shown above its content
 const sectionTabs = (v) => { const g = groupOf(v), list = SECTIONS[g]; if (!list || !list.some(([k]) => k === v)) return "";
   return `<div class="tabs sectiontabs" role="tablist">${list.map(([k, l]) => `<button data-go="${k}" aria-current="${v === k}">${l}</button>`).join("")}</div>`; };

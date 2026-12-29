@@ -47,7 +47,7 @@ const postHtml = (p, a, src = a) => {
     + `${OFFICIAL[p.kind] ? ` <span class="tick" title="Verified">✓</span>` : ""} <span class="muted">${esc(p.handle.startsWith("@") ? p.handle : "@" + p.handle)}</span></button>`;
   const head = `<div class="phead">${name}${OFFICIAL[p.kind] ? ` <span class="pill gold">${OFFICIAL[p.kind]}</span>` : ""}${p.at ? ` <span class="muted">· ${stamp(p.at)}</span>` : ""}</div>`;
   const replyTo = p.re ? `<div class="replyto">Replying to <button class="mlink" data-go="u-${hkey(p.re.handle)}">${esc(atHandle(p.re.handle))}</button></div>` : "";
-  const body = `<p>${esc(p.text)}</p>${p.qt ? qtCard(p.qt) : ""}`;
+  const body = `<p>${tagged(p.text)}</p>${p.qt ? qtCard(p.qt) : ""}`;
   const b = buzz(p);
   const counts = `<div class="buzz"><span>💬 ${kfmt(b.replies)}</span><span>🔁 ${kfmt(b.reposts)}</span><span>♥ ${kfmt(b.likes)}</span></div>`;
   const T = threads(), thread = T.parent.has(p) || T.kids.has(p) ? `<button class="mlink postsrc" data-go="th-${postId(p)}">💬 View thread</button>` : "";
@@ -61,6 +61,23 @@ const linkCard = (a) => `<button class="linkcard" data-go="news-${a.id}"><small>
 // Replies and quote tweets (news.js keeps a snapshot of the post answered): the quoted post as a card
 const atHandle = (h) => (h.startsWith("@") ? h : "@" + h);
 const qtCard = (q) => `<button class="qt" data-go="u-${hkey(q.handle)}"><span class="qth"><b>${esc(q.author)}</b> <span class="muted">${esc(atHandle(q.handle))}</span></span><span class="qtx">${esc(q.text)}</span></button>`;
+// Hashtags link to their own page; #ad is only the ad label
+const TAG = /(^|\s)#([A-Za-z]\w+)/g;
+const tagged = (t) => esc(t).replace(TAG, (all, sp, h) => (h.toLowerCase() === "ad" ? all : `${sp}<button class="mlink htag" data-go="tag-${h.toLowerCase()}">#${h}</button>`));
+const tagsIn = (t) => [...new Set([...t.matchAll(TAG)].map((m) => m[2].toLowerCase()))].filter((h) => h !== "ad");
+// What's trending: hashtags from the last four days, by how much noise their posts made
+function trends() {
+  const T = {};
+  for (const { p } of allPosts()) { if (!p.at || Date.now() - new Date(p.at).getTime() > 4 * 864e5) continue;
+    for (const h of tagsIn(p.text)) { const t = T[h] = T[h] || { h, name: p.text.match(new RegExp("#(" + h + ")\\b", "i"))[1], n: 0, likes: 0 }; t.n++; t.likes += buzz(p).likes; } }
+  return Object.values(T).sort((a, b) => b.likes - a.likes).slice(0, 5);
+}
+const trendBox = () => { const T = trends(); return T.length ? `<div class="box rec trendbox"><h3>Trending in the BFL</h3>${T.map((t, i) => `<button class="trend" data-go="tag-${t.h}"><span class="muted">${i + 1}</span><b>#${esc(t.name)}</b><small class="muted">${t.n} post${t.n === 1 ? "" : "s"} · ♥ ${kfmt(t.likes)}</small></button>`).join("")}</div>` : ""; };
+function tagView() {
+  const list = allPosts().filter(({ p }) => tagsIn(p.text).includes(state.tag)), name = list.length ? list[0].p.text.match(new RegExp("#(" + state.tag + ")\\b", "i"))[1] : state.tag;
+  return `<div class="vhead"><div><div class="eyebrow"><button class="mlink" data-go="social">← Social</button></div><h2 style="overflow-wrap:anywhere">#${esc(name)}</h2><p>${list.length} post${list.length === 1 ? "" : "s"}</p></div></div>
+    <div class="box rec socialfeed" style="max-width:640px"><div class="feed">${list.map((x) => postHtml(x.p, x.a)).join("") || `<p class="muted">Nobody's using that one.</p>`}</div></div>`;
+}
 let PIDX = null;
 const postIdx = () => PIDX || (PIDX = new Map(allPosts().map((x) => [hkey(x.p.handle) + "|" + x.p.text, x.p])));
 const allPosts = () => [...NEWS, ...LIVE].flatMap((a) => (a.social || []).filter(posted).map((p) => ({ p, a }))).sort((x, y) => (y.p.at || "").localeCompare(x.p.at || ""));
@@ -172,7 +189,7 @@ function whoToFollow() {
   const row = (u) => `<button class="wtf" data-go="u-${u.k}">${u.team ? teamAva(u.team.t, "sm") : `${letterAva(u.author, u.handle)}`}<span><b>${esc(u.author)}</b>${OFFICIAL[u.kind] ? ` <span class="tick">✓</span>` : ""}<small class="muted">${esc(u.handle)}</small></span><span class="muted">${kfmt(u.followers)}</span></button>`;
   return off.length + fans.length ? `<div class="box wtfbox"><div class="k">Who to Follow</div>${[...off, ...fans].map(row).join("")}</div>` : "";
 }
-const newsHead = (which) => `<div class="vhead"><div><div class="eyebrow">Around the League</div><h2>${which === "social" ? "Social" : "News"}</h2><p>${which === "news" ? "From GLSN, the Grand Line Sports Network: AI-written stories after every week, trade and season." : "What the (made-up) fans, pundits and insiders are saying. Tap a post's source to read the story behind it."}</p></div></div>`;
+const newsHead = (which) => `<div class="vhead"><div><div class="eyebrow">Around the League</div><h2>${which === "social" ? "Social" : "News"}</h2><p>${which === "news" ? "From GLSN, the Grand Line Sports Network: AI-written stories after every week, trade and season." : "What the (made-up) fans, pundits and insiders are saying."}</p></div></div>`;
 // News filter chips: each story type falls under one (Power Rankings has its own tab)
 const NEWS_KINDS = [["", "All"], ["recap", "Recaps"], ["preview", "Previews"], ["trade", "Trades"], ["grades", "Report Cards"], ["season", "Season"]];
 const newsKind = (a) => ({ final: "preview", second: "preview", halftime: "recap", veto: "trade", card: "grades", team: "grades", regseason: "season", playoffs: "preview", ladder: "preview", review: "season", draft: "season" })[a.type] || a.type;
@@ -383,7 +400,7 @@ function socialView() {
   // Just the feed (Sonny found the account rows and Who to Follow took away from it); the accounts have their own page
   // Latest shows conversations, each from its first post with its replies under it; Trending shows single posts
   const feed = (hot ? posts : feedThreads(posts)).map((x) => (hot ? postHtml(x.p, x.a) : threadHtml(x))).join("");
-  return `${newsHead("social")}<div class="socfeedonly">${sort}<div class="box rec socialfeed"><div class="feed">${feed}</div></div>${aiNote}</div>`;
+  return `${newsHead("social")}<div class="socfeedonly">${sort}${hot ? trendBox() : ""}<div class="box rec socialfeed"><div class="feed">${feed}</div></div>${aiNote}</div>`;
 }
 // Social's accounts in one place: GLSN, the Straw Hats and the teams, then the most-followed
 function accountsView() {

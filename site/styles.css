@@ -997,3 +997,8 @@ svg.shame { display: block; width: 132px; height: auto; filter: drop-shadow(0 4p
 /* The crew's flag: in full at the top of a manager's infobox, small on its ship in the Route to Laugh Tale's fleet */
 .ibflag { padding: 10px 14px 4px; } .ibflag .crewflag { display: block; width: 100%; max-width: 230px; margin: 0 auto; }
 .fship { white-space: nowrap; } .fship .fflag { position: absolute; left: 8px; top: -9px; width: 15px; height: 10.5px; }
+/* Hashtags in posts, and the trends list on Social's Trending */
+.htag { color: var(--brass); font: inherit; }
+.trendbox { max-width: 640px; margin-bottom: 14px; }
+.trend { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.trend b { flex: 1; min-width: 0; overflow-wrap: anywhere; }

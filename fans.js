@@ -46,4 +46,13 @@ function fanRegulars(dir, n = 30) {
   return top;
 }
 
-module.exports = { mergeFans, fanRegulars };
+// Hashtags on the timeline in the last few days, most used first, so writers pile onto a real trend instead of starting
+// a new one every time (ads don't count)
+function trendingTags(dir, days = 4, n = 6) {
+  const T = {}, now = Date.now();
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) { let a; try { a = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { continue; }
+    for (const p of a.social || []) { const at = p.at ? Date.parse(p.at) : Date.parse(a.created || 0) + (p.when || 0) * 60e3; if (!(now - at < days * 864e5)) continue;
+      for (const [, h] of (p.text || "").matchAll(/(?:^|\s)#([A-Za-z]\w+)/g)) { const k = h.toLowerCase(); if (k === "ad") continue; const t = T[k] = T[k] || { tag: h, n: 0, at: 0, text: "" }; t.n++; if (at >= t.at) { t.at = at; t.text = p.text; } } } }
+  return Object.values(T).sort((a, b) => b.n - a.n || b.at - a.at).slice(0, n);
+}
+module.exports = { trendingTags, mergeFans, fanRegulars };

@@ -5,7 +5,7 @@ function render() {
   if (mapObj) { mapObj.remove(); mapObj = null; }
   const v = state.view;
   // Each view's page; anything else is the History tab's trophy room
-  const page = { thread: threadView, season: seasonView, mgr: mgrView, managers, players: playersView, leaders: leadersView, player: playerView, home, news: newsView,
+  const page = { thread: threadView, tag: tagView, season: seasonView, mgr: mgrView, managers, players: playersView, leaders: leadersView, player: playerView, home, news: newsView,
     rankings: rankingsView, article: articleView, social: socialView, accounts: accountsView, odds: oddsView, map: mapView, overrated: overratedView, transactions: txView,
     h2h, rivalry: rivalryView, ratings: ratingsView, records, award: awardView, ow: owView, user: userView, laughtale: laughTaleView, ltclass: ltClassView, game: gameView,
     awards: () => awardsView("p"), mgrawards: () => awardsView("m") }[v] || trophies;
