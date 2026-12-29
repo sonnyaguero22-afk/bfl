@@ -320,7 +320,7 @@ function mediaFacts(s, W) {
 // Power rankings after week W: each team's record, last result, form, odds movement and what's next
 function rankingsFacts(s, W) {
   const rec = recordsThrough(s, W), prev = (saved("rankings", s.year).filter((a) => a.wk === W - 1)[0] || {}).power_rankings || [];
-  const byPf = [...s.teams].sort((a, b) => rec[b.id].pf - rec[a.id].pf).map((t) => t.id), post = W > s.regWeeks, fin = s.done && !s.matchups.some((m) => m.wk > W);
+  const byPf = [...s.teams].sort((a, b) => rec[b.id].pf - rec[a.id].pf).map((t) => t.id), post = W > s.regWeeks, runNow = (id) => { const r = s.matchups.filter((m) => m.wk <= W && m.a && done(m) && [m.h, m.a].includes(id)).sort((a, b) => b.wk - a.wk).map((m) => (m.win === id ? "W" : m.win === 0 ? "T" : "L")), n = r.findIndex((x) => x !== r[0]); return r.length ? `${r[0]}${n < 0 ? r.length : n}` : undefined; }, fin = s.done && !s.matchups.some((m) => m.wk > W);
   return {
     edition: !post ? undefined : fin ? `the final power rankings of the season, after ${bowlTitle(s)}` : `Bowl week edition: the semifinals are over and all ${s.teams.length} teams have one game left`,
     playoff_week: post ? playoffWeekFacts(s, fin ? W : W + 1) : undefined,
@@ -334,12 +334,12 @@ function rankingsFacts(s, W) {
       const top = starters.sort((a, b) => b.pts - a.pts)[0];
       const odds = (k, N) => (oddsAt(s, N, t.id, k) == null ? null : `${Math.round(oddsAt(s, N, t.id, k))}%`);
       return {
-        team: who(t, W), record: `${rec[t.id].w}-${rec[t.id].l}${rec[t.id].t ? "-" + rec[t.id].t : ""}`, streak: rec[t.id].streak,
+        team: who(t, W), record: `${rec[t.id].w}-${rec[t.id].l}${rec[t.id].t ? "-" + rec[t.id].t : ""}`, streak: post ? undefined : rec[t.id].streak, streak_with_the_postseason: post ? runNow(t.id) : undefined,
         points_for: r1(rec[t.id].pf), points_for_rank: byPf.indexOf(t.id) + 1,
         round: post && m ? (stageOf(s, m) || {}).name : undefined, final_place: fin ? t.final : undefined,
         this_week: mine ? `${m.win === t.id ? "won" : m.win === 0 ? "tied" : "lost"} ${mine[0]} to ${mine[1]} vs ${who(s.byId[mine[2]], W)}` : "bye",
         top_scorer_this_week: top ? `${top.n} (${top.pos}) ${top.pts}` : undefined,
-        title_odds: odds("c", W), title_odds_last_week: odds("c", W - 1), playoff_odds: post ? undefined : odds("p", W), playoff_odds_last_week: post ? undefined : odds("p", W - 1),
+        title_odds: odds("c", W), [post ? "title_odds_before_this_round" : "title_odds_last_week"]: odds("c", W - 1), playoff_odds: post ? undefined : odds("p", W), playoff_odds_last_week: post ? undefined : odds("p", W - 1),
         last_week_rank: (prev.find((x) => x.id === t.id) || {}).rank,
         next: nx ? `${(W >= s.regWeeks && (stageOf(s, nx) || {}).name) ? `${stageOf(s, nx).name}, ` : ""}vs ${who(s.byId[nx.h === t.id ? nx.a : nx.h], W + 1)}` : s.done ? undefined : W >= s.regWeeks ? "playoffs" : "bye",
       };
