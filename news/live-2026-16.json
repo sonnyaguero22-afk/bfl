@@ -261,13 +261,136 @@
    "team": "",
    "about": "move",
    "at": "2026-12-30T09:48:35.524Z"
+  },
+  {
+   "author": "Franky",
+   "handle": "@FrankySuper",
+   "text": "SUUUPER! Sonny just swapped his D/ST and kicker before dawn. That's a hull refit the morning of the Buckaroo Bowl, and I respect it. The Horse is Hea is a well-built ship. Speaking of ships: Franky House builds them, now in cola-powered models. Fuel up and set sail! #ad",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Sonny made two quiet waiver swaps before dawn: 49ers D/ST in, Texans D/ST out, and Jason Myers in for Will Reichard. Forecast for the Buckaroo Bowl IV: 52% Horse, 48% Hulk, with a light breeze of special teams. Small moves, patient forecaster, big weather."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T15:43:43.545Z"
+  },
+  {
+   "author": "Franky",
+   "handle": "@FrankySuper",
+   "text": "Also, No Banner only HULK at 12-2 is the sturdiest frame in the league. Brucie, if the title doesn't go your way, Franky House has a very strong, very super rebuild kit. Cola included. #ad",
+   "heat": 2,
+   "kind": "pundit",
+   "team": "",
+   "re": {
+    "author": "Franky",
+    "handle": "@FrankySuper",
+    "kind": "pundit",
+    "text": "SUUUPER! Sonny just swapped his D/ST and kicker before dawn. That's a hull refit the morning of the Buckaroo Bowl, and I respect it. The Horse is Hea is a well-built ship. Speaking of ships: Franky House builds them, now in cola-powered models. Fuel up and set sail! #ad"
+   },
+   "about": "chatter",
+   "at": "2026-12-30T15:45:43.545Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "I would like it noted that the Horse is Hea has now been endorsed by a shipbuilder. I expect the commissioner to be informed.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Franky",
+    "handle": "@FrankySuper",
+    "kind": "pundit",
+    "text": "SUUUPER! Sonny just swapped his D/ST and kicker before dawn. That's a hull refit the morning of the Buckaroo Bowl, and I respect it. The Horse is Hea is a well-built ship. Speaking of ships: Franky House builds them, now in cola-powered models. Fuel up and set sail! #ad"
+   },
+   "about": "chatter",
+   "at": "2026-12-30T15:53:43.545Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Everybody quote-tweeting Haredas like a kicker swap is going to stop the HULK! 💚 Take it up with the scoreboard!",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Sonny made two quiet waiver swaps before dawn: 49ers D/ST in, Texans D/ST out, and Jason Myers in for Will Reichard. Forecast for the Buckaroo Bowl IV: 52% Horse, 48% Hulk, with a light breeze of special teams. Small moves, patient forecaster, big weather."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T16:01:43.545Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Pulse, you called a 200.08 a mourning. Your team has a 58% chance of beating a Dawgs squad that was 4.34 points from a different season. Still waiting on your better situation.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Dawgs fans are mourning a 200.08 like it was a win. Alan is playing for third and Mekhi is playing without Bucky Irving. Name a better situation. I'll wait."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T16:13:43.545Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Randy picks up Bo Nix and the Terrorists fans are throwing a parade. Two rings, and we are the ones with a 34% chance in the Bum Bowl. Say it with me: two rings. 🐝",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Fumbler Faithful",
+    "handle": "@FumblerFaithful",
+    "kind": "fan",
+    "text": "Randy picked up Bo Nix. Not a trade, but I will take it as a sign of life on a Wednesday morning before the Bum Bowl. Caleb Williams is still starting, so please, nobody get excited."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T16:23:43.545Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "Barkley and Kraft on IR. Still the favorite. Say it quieter.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Zilgit Zone",
+    "handle": "@ZSquaredSZN",
+    "kind": "fan",
+    "text": "Bijan is questionable, Barkley and Kraft are on IR, and Z² is still the favorite in the 5th place game. Z² is coming."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T16:38:43.545Z"
+  },
+  {
+   "author": "Pillbert Til I Die",
+   "handle": "@PhillyPhaithful",
+   "text": "3rd place game. 58%. NOBODY is ready. I CAN DO MATH and the math says Alan wins and Dre logs off.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-30T16:53:43.545Z"
   }
  ],
  "batches": [
   "2026-12-29T14:03:11.408Z",
   "2026-12-29T16:00:26.421Z",
   "2026-12-30T01:08:08.859Z",
-  "2026-12-30T09:49:16.387Z"
+  "2026-12-30T09:49:16.387Z",
+  "2026-12-30T17:03:43.545Z"
  ],
  "usage": [
   {
@@ -301,9 +424,18 @@
    "output": 647,
    "cache_write": 20710,
    "cache_read": 0
+  },
+  {
+   "at": "2026-12-30T17:03:43.545Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1173,
+   "cache_write": 19464,
+   "cache_read": 0
   }
  ],
  "chatter": [
-  "12/29/2026"
+  "12/29/2026",
+  "12/30/2026"
  ]
 }
