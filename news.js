@@ -307,7 +307,7 @@ function tapeFacts(s, W, m = bowlGame(s)) {
   const team = (x) => ({ team: who(s.byId[x.id], W), record: x.rec, seed: s.byId[x.id].seed, points_rank: byPf.indexOf(x.id) + 1,
     starters: lineup(x.id).map((q) => { const st = starts(x.id, q.n); return `${q.n} (${q.pos}, ${q.pro}), projected ${r1(q.proj || 0)}${st.length ? `, ${r1(st.reduce((y, z) => y + z.pts, 0))} points in ${st.length} starts for this team, best ${Math.max(...st.map((z) => z.pts))}` : ", no starts for this team yet"}${q.inj && q.inj !== "ACTIVE" ? `, ${q.inj.toLowerCase().replace(/_/g, " ")}` : ""}`; }),
     points_a_week_by_position: Object.fromEntries(GROUPS.map((g) => [g, `${r1(perWeek(x.id, g))} (${ordinal(rank(x.id, g))} in the league)`])), best_players_missing_this_week: missingThisWeek(s, x.id, W) });
-  return { season: s.year, week: sp, lineups_note: "lineups as set right now; the game starts Thursday and either manager can still change his", bowl: bum ? undefined : bowlTitle(s), home: team(A), away: team(B), tape: rows,
+  return { season: s.year, week: sp, lineups_note: "lineups as set right now; the game runs from Thursday night through Monday night's last kickoff, so nothing is decided Thursday, and each spot can be changed until that player's own game starts", bowl: bum ? undefined : bowlTitle(s), home: team(A), away: team(B), tape: rows,
     season_series: series.map((x) => `week ${x.wk}: ${who(s.byId[x.win], x.wk)} won ${Math.max(x.h, x.a)} to ${Math.min(x.h, x.a)}`), all_time: h2hBefore(mgrAt(s.byId[m.h], W), mgrAt(s.byId[m.a], W), s.year, W),
     home_win_chance: pct(p), playoff: playoffGameFacts(s, m, W), playoff_week: playoffWeekFacts(s, W), on_the_line: seasonNotesFacts(s.year, () => true, 8) };
 }
@@ -442,7 +442,7 @@ function roadSoFar(s, id, wk) {
   const out = (s.byes || []).filter((b) => b.h === id && b.wk < wk && b.wk > s.regWeeks).map((b) => ({ wk: b.wk, txt: `week ${b.wk}: a ${b.tier === "WINNERS_BRACKET" ? "first-round " : ""}bye` }));
   for (const m of s.matchups.filter((x) => x.wk > s.regWeeks && x.wk < wk && x.a && done(x) && (x.h === id || x.a === id))) {
     const st = stageOf(s, m), me = m.h === id, o = s.byId[me ? m.a : m.h];
-    out.push({ wk: m.wk, txt: `${st ? st.name : `week ${m.wk}`}: ${m.win === id ? "beat" : m.win === 0 ? "tied" : "lost to"} ${who(o, m.wk)} ${me ? m.hp : m.ap}-${me ? m.ap : m.hp}` }); }
+    out.push({ wk: m.wk, txt: `${st ? st.name : `week ${m.wk}`}: ${m.win === id ? "beat" : m.win === 0 ? "tied" : "lost to"} ${who(o, m.wk)} ${me ? m.hp : m.ap}-${me ? m.ap : m.hp}${spans(s, m.wk).length > 1 ? " (two-week totals)" : ""}` }); }
   return out.length ? out.sort((a, b) => a.wk - b.wk).map((x) => x.txt) : undefined;
 }
 // Earlier postseason meetings between two managers (playoffs and consolation ladder), before a given week
