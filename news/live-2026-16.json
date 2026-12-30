@@ -209,12 +209,65 @@
    "team": "",
    "about": "chatter",
    "at": "2026-12-30T00:58:08.859Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Sonny made two quiet waiver swaps before dawn: 49ers D/ST in, Texans D/ST out, and Jason Myers in for Will Reichard. Forecast for the Buckaroo Bowl IV: 52% Horse, 48% Hulk, with a light breeze of special teams. Small moves, patient forecaster, big weather.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-30T09:16:35.524Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "sonny swapped his defense and his kicker the morning of the title game. feels like a guy repacking his suitcase in the airport parking lot. fine. i still don't trust it.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "Sonny made two quiet waiver swaps before dawn: 49ers D/ST in, Texans D/ST out, and Jason Myers in for Will Reichard. Forecast for the Buckaroo Bowl IV: 52% Horse, 48% Hulk, with a light breeze of special teams. Small moves, patient forecaster, big weather."
+   },
+   "about": "move",
+   "at": "2026-12-30T09:28:35.525Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "For the record, a kicker who has outscored his predecessor over the season is a sound addition. Brucie Watch may direct any concerns to the commissioner, who is aware.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Brucie Watch",
+    "handle": "@BrucieWatch",
+    "kind": "fan",
+    "text": "sonny swapped his defense and his kicker the morning of the title game. feels like a guy repacking his suitcase in the airport parking lot. fine. i still don't trust it."
+   },
+   "about": "move",
+   "at": "2026-12-30T09:40:35.525Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Randy picked up Bo Nix. Not a trade, but I will take it as a sign of life on a Wednesday morning before the Bum Bowl. Caleb Williams is still starting, so please, nobody get excited.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2026-12-30T09:48:35.524Z"
   }
  ],
  "batches": [
   "2026-12-29T14:03:11.408Z",
   "2026-12-29T16:00:26.421Z",
-  "2026-12-30T01:08:08.859Z"
+  "2026-12-30T01:08:08.859Z",
+  "2026-12-30T09:49:16.387Z"
  ],
  "usage": [
   {
@@ -239,6 +292,14 @@
    "input": 4,
    "output": 1115,
    "cache_write": 19274,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-30T09:49:16.387Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 647,
+   "cache_write": 20710,
    "cache_read": 0
   }
  ],
