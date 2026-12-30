@@ -99,11 +99,122 @@
    "team": "",
    "about": "move",
    "at": "2026-12-29T16:00:26.421Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Everybody asking if Sonny's depth chart is fine. 253.18 last week. Take it up with the scoreboard! 💚",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Sense",
+    "handle": "@HorseSenseBFL",
+    "kind": "fan",
+    "text": "Chase Brown dropped after 153.2 points on the year, and anyone who thinks that's a panic move has never watched Sonny build a title team. Jeanty, Swift and Williams are the backfield. The depth chart is fine."
+   },
+   "about": "chatter",
+   "at": "2026-12-29T23:48:08.859Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "217 in a semifinal with Chase Brown on the bench is the number you should be afraid of. Luffy has us at 45% and that is an insult to a stable genius.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Squad",
+    "handle": "@GammaRayGang",
+    "kind": "fan",
+    "text": "Everybody asking if Sonny's depth chart is fine. 253.18 last week. Take it up with the scoreboard! 💚"
+   },
+   "about": "chatter",
+   "at": "2026-12-29T23:56:08.859Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Quiet Tuesday and the Bum Bowl forecast is still a 34% chance of Habibsters and a 100% chance of The Terrorists feeling the wind. I do not feel comfortable.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-30T00:03:08.859Z"
+  },
+  {
+   "author": "Habib Hive",
+   "handle": "@HabibHive",
+   "text": "Two rings, and we are fighting The Terrorists to avoid last place. Say it with me: two rings. 🐝",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Quiet Tuesday and the Bum Bowl forecast is still a 34% chance of Habibsters and a 100% chance of The Terrorists feeling the wind. I do not feel comfortable."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T00:10:08.859Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Bijan is questionable, Barkley and Kraft are on IR, and Z² is still the favorite in the 5th place game. Z² is coming.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Drake London, Carnell Tate and now Bijan all listed questionable. Bless his heart, Zoe is getting her top scorer back for the one game that matters least, and y'all are acting like it's the Buckaroo Bowl."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T00:23:08.859Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Dawgs fans are mourning a 200.08 like it was a win. Alan is playing for third and Mekhi is playing without Bucky Irving. Name a better situation. I'll wait.",
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-30T00:38:08.859Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Ten points a week from Irving and you'd be 204 and ahead of Philly. Hear me out: we were 4.34 points from knowing what you look like when you lose.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Dawgs fans are mourning a 200.08 like it was a win. Alan is playing for third and Mekhi is playing without Bucky Irving. Name a better situation. I'll wait."
+   },
+   "about": "chatter",
+   "at": "2026-12-30T00:46:08.859Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Randy, it is Tuesday and the Bum Bowl is Sunday. Please trade somebody. Anybody. The waiver wire is not going to save us.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2026-12-30T00:58:08.859Z"
   }
  ],
  "batches": [
   "2026-12-29T14:03:11.408Z",
-  "2026-12-29T16:00:26.421Z"
+  "2026-12-29T16:00:26.421Z",
+  "2026-12-30T01:08:08.859Z"
  ],
  "usage": [
   {
@@ -121,6 +232,17 @@
    "output": 616,
    "cache_write": 20116,
    "cache_read": 0
+  },
+  {
+   "at": "2026-12-30T01:08:08.859Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1115,
+   "cache_write": 19274,
+   "cache_read": 0
   }
+ ],
+ "chatter": [
+  "12/29/2026"
  ]
 }
