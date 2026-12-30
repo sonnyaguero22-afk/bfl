@@ -1,0 +1,194 @@
+{
+ "id": "tape-2026-16",
+ "type": "tape",
+ "year": 2026,
+ "wk": 16,
+ "by": "Morgans",
+ "created": "2026-12-30T15:04:12.062Z",
+ "title": "Tale of the Tape, Buckaroo Bowl IV: The Juggernaut, the Ring, and Seven Tenths of a Point",
+ "dek": "The 12-2 top seed meets the defending champion who has lost to him twice this year, and Luffy has somehow tipped the scales toward the Horse.",
+ "body": [
+  "Stop the presses, then start them again, because the tape for Buckaroo Bowl IV makes no sense, and I adore it. No Banner only HULK went 12-2, scored the most points in the league and beat The Horse is Hea twice. Yet Luffy has Sonny at 52% and Brucie at 48%, and the projections split the two lineups by seven tenths of a point. In all my years of headlines I have rarely seen a favorite this dominant listed as the underdog by a hair.",
+  "Start under center, where the gap is widest. Josh Allen has carried Brucie's quarterback spot to 23.2 points a week, best in the league, and he is projected for 23.4. The Horse's quarterbacks have managed 16.7 a week, seventh of eight, and Sonny's answer is Fernando Mendoza, the Impel Down breakout who has started one game for him and got Seastoned at 11.2 in the semifinal. Mendoza's 19.3 projection is respectable, but HULK owns the clearest edge on the board here, and Sonny's title defense depends on making it smaller.",
+  "The backfield is where Luffy found his reason to flip. HULK's running backs lead the league at 53.7 a week, with Christian McCaffrey at 289.1 points in 15 starts and Kenneth Walker III at 249.8 in 12, plus Rhamondre Stevenson in the flex. Sonny's trio of Ashton Jeanty, Javonte Williams and D'Andre Swift has averaged only 37.2 as a room this year, yet the three of them project within about two points of Brucie's group this week. Out wide the edge belongs to the Horse: Jaxon Smith-Njigba has 327.5 points in 15 starts and owns the season's biggest Gear 5, a 38.6 in week 14, while Chris Olave and Matthew Golden project a full seven points behind him and George Pickens combined.",
+  "The fine print is nearly a wash, though it is crowded with crossed wires. George Kittle has given Sonny the second-best tight end production in the league, Travis Kelce projects slightly higher for Brucie, and Kittle catches passes in the same San Francisco offense that feeds McCaffrey, with Sonny's 49ers D/ST along for the ride. Brucie has Kansas City doubled up with Walker and Kelce, and Sonny pairs Smith-Njigba with Jason Myers, a Seattle kicker who has never attempted a kick for this team. Brandon Aubrey against Myers and the Broncos against the 49ers are separated by tenths, so nobody should expect to win the trophy from the kicking tee.",
+  "The roads here could not look more different. Brucie hasn't lost since week 8, a seven-game run that sits one short of the league record, and he settled his semifinal early, burying the Dawgs 253.18 to 200.08. Sonny got in the side door as a 9-5 third seed and an underdog, then took Team Pillbert down 217 to 204.42 while his own new quarterback did very little. The regular season belonged to HULK, 134.4 to 102.58 in week 6 and 124.18 to 62.72 in week 13, the kind of second meeting that gets a man to rebuild his roster before December.",
+  "History argues with itself, too. Sonny holds a 7-6 edge in the all-time series and is unbeaten in the playoffs since his long stay at the bottom ended with last year's title, but both of Brucie's postseason meetings with him came out HULK's way back in 2023, on the consolation ladder, with nothing at stake but pride. Brucie has been here once, lost the 2024 Bowl, and a win now would put him in Laugh Tale and tie the league's longest winning streak on the same night. Sonny is playing for his second ring in a row, the sort of back-to-back that turns a redemption story into a dynasty.",
+  "So here is what each side needs. Brucie needs Allen to be Allen, his backfield to look like the league's best again rather than an even match, and Olave and Golden to keep Smith-Njigba's afternoon from deciding everything. Sonny needs another JSN eruption, Mendoza to close the quarterback gap, and his three backs to beat their season form. Lineups are only as set as of this morning, and the game starts Thursday, so either man can still pull a lever, and this is a commissioner who has been pulling levers all month."
+ ],
+ "social": [
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "📰 New from @BigNewsMorgans: Tale of the Tape, Buckaroo Bowl IV. Allen vs Mendoza. JSN vs the HULK secondary of Olave and Golden. Projected 128.8 to 129.5. Luffy: Horse 52%, HULK 48%.",
+   "when": 4,
+   "heat": 2,
+   "kind": "network",
+   "team": ""
+  },
+  {
+   "author": "Morgans",
+   "handle": "@BigNewsMorgans",
+   "text": "BIG NEWS: the 12-2 juggernaut is the underdog. Seven tenths of a point between them and the biggest quarterback gap on the tape. Someone hold my monocle.",
+   "when": 15,
+   "heat": 4,
+   "kind": "reporter",
+   "team": ""
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "52%. Two days ago it was 45. Luffy finally looked at the defending champion's backfield and did some math. Still an insult, but the trend is correct.",
+   "when": 48,
+   "heat": 6,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "Hulk Smash Report",
+   "handle": "@HulkSmashReport",
+   "text": "Smash count vs the Horse this year: two. 134.4 and 124.18. The defending champion's backfield scored part of a 62.72 in week 13. Third smash goes out Thursday.",
+   "when": 63,
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Sense",
+    "handle": "@HorseSenseBFL",
+    "kind": "fan",
+    "text": "52%. Two days ago it was 45. Luffy finally looked at the defending champion's backfield and did some math. Still an insult, but the trend is correct."
+   }
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Bragging about the backfield after Mendoza put up 11.2 against us. You won a semifinal in spite of your quarterback, Horse Sense. Name a less stable situation. I'll wait.",
+   "when": 131,
+   "heat": 8,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Horse Sense",
+    "handle": "@HorseSenseBFL",
+    "kind": "fan",
+    "text": "52%. Two days ago it was 45. Luffy finally looked at the defending champion's backfield and did some math. Still an insult, but the trend is correct."
+   }
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "seven straight and luffy picks the other guy. feels like a guy who's undefeated in the group chat and still doesn't get invited to the barbecue",
+   "when": 205,
+   "heat": 5,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "Dracule Mihawk",
+   "handle": "@HawkEyes",
+   "text": "The quarterbacks decide it. Only one of these teams has one.",
+   "when": 340,
+   "heat": 6,
+   "kind": "pundit",
+   "team": ""
+  },
+  {
+   "author": "No Banner only HULK",
+   "handle": "@NoBanneronlyHULK",
+   "text": "Bowl week. Seven straight, one game left, one ring on the table. Allen, CMC, Walker and the whole crew, let's go finish it. 💚",
+   "when": 480,
+   "heat": 2,
+   "kind": "team",
+   "team": "No Banner only HULK"
+  }
+ ],
+ "teams": [],
+ "tape": {
+  "h": 7,
+  "a": 1,
+  "rows": [
+   [
+    "Record",
+    "12-2",
+    "9-5"
+   ],
+   [
+    "Seed",
+    "1",
+    "3"
+   ],
+   [
+    "Points a week",
+    "133.4 (1st)",
+    "115.3 (3rd)"
+   ],
+   [
+    "Season high",
+    "177.86",
+    "146.72"
+   ],
+   [
+    "Season series",
+    "2",
+    "0"
+   ],
+   [
+    "Buckaroo Bowl titles",
+    "0",
+    "1"
+   ],
+   [
+    "Playoff record",
+    "2-1",
+    "2-0"
+   ],
+   [
+    "QB",
+    "Allen (23.4)",
+    "Mendoza (19.3)"
+   ],
+   [
+    "RB",
+    "McCaffrey, Walker, Stevenson (53)",
+    "Jeanty, Williams, Swift (50.9)"
+   ],
+   [
+    "WR",
+    "Olave, Golden (24.8)",
+    "Smith-Njigba, Pickens (31.7)"
+   ],
+   [
+    "TE",
+    "Kelce (11.3)",
+    "Kittle (10.4)"
+   ],
+   [
+    "K",
+    "Aubrey (9.1)",
+    "Myers (9.5)"
+   ],
+   [
+    "D/ST",
+    "Broncos (7.2)",
+    "49ers (7.8)"
+   ],
+   [
+    "Projected",
+    "128.8",
+    "129.5"
+   ],
+   [
+    "Luffy",
+    "48%",
+    "52%"
+   ]
+  ]
+ },
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 5242,
+  "cache_write": 27443,
+  "cache_read": 0
+ }
+}
