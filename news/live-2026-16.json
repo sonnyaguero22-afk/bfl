@@ -383,6 +383,52 @@
    "team": "",
    "about": "chatter",
    "at": "2026-12-30T16:53:43.545Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "Roster move: Bills D/ST is in, Packers D/ST is out. The Dawgs are set for the 3rd place game.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "move",
+   "at": "2026-12-30T19:04:26.947Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Hear me out: Mekhi dropped a Packers defense that has 17 points in two weeks for a Bills defense with 11 in three. Kai is the waiver king and has earned the benefit of the doubt. Bills D it is.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "move",
+   "at": "2026-12-30T19:16:26.947Z"
+  },
+  {
+   "author": "Dawg Pound Dan",
+   "handle": "@DawgPoundDan",
+   "text": "Swapping defenses the morning of a third place game. i love it. If Josh Allen's old team gives us a pick-six i will hold no grudge against Brucie's quarterback",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "move",
+   "at": "2026-12-30T19:32:26.947Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Mekhi is chasing 11 points over three weeks with a defense swap before a game he is a 45% shot to win. Name a better situation. I'll wait.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Dawgs Den",
+    "handle": "@DawgsDenBFL",
+    "kind": "fan",
+    "text": "Hear me out: Mekhi dropped a Packers defense that has 17 points in two weeks for a Bills defense with 11 in three. Kai is the waiver king and has earned the benefit of the doubt. Bills D it is."
+   },
+   "about": "move",
+   "at": "2026-12-30T19:36:38.094Z"
   }
  ],
  "batches": [
@@ -390,7 +436,8 @@
   "2026-12-29T16:00:26.421Z",
   "2026-12-30T01:08:08.859Z",
   "2026-12-30T09:49:16.387Z",
-  "2026-12-30T17:03:43.545Z"
+  "2026-12-30T17:03:43.545Z",
+  "2026-12-30T19:36:38.094Z"
  ],
  "usage": [
   {
@@ -431,6 +478,14 @@
    "input": 4,
    "output": 1173,
    "cache_write": 19464,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-30T19:36:38.094Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 595,
+   "cache_write": 20622,
    "cache_read": 0
   }
  ],
