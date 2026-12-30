@@ -279,15 +279,16 @@ function secondFacts(s, W) {
     revenge_games: revengeGames(s, W), on_the_line: seasonNotesFacts(s.year, (x) => x.still_in_play, 5),
     panel: PANEL.map((p) => ({ name: p.name, role: p.role, style: p.style })), guest: (() => { const g = guestFor(s, W); return g ? { name: g.name, handle: g.handle, epithet: g.epithet, style: g.style } : undefined; })() };
 }
-// The Buckaroo Bowl's game, for the stories that build up to it on championship week
-const bowlGame = (s) => s.matchups.find((m) => m.a && m.wk > s.regWeeks && (stageOf(s, m) || {}).kind === "bowl");
+// The Buckaroo Bowl's and the Bum Bowl's games, for the stories that build up to them on championship week
+const stageGame = (s, kind) => s.matchups.find((m) => m.a && m.wk > s.regWeeks && (stageOf(s, m) || {}).kind === kind);
+const bowlGame = (s) => stageGame(s, "bowl");
 // This season's meetings between two teams, and each finalist's facts for the Bowl buildup
 const seasonSeries = (s, m) => s.matchups.filter((x) => x.wk < m.wk && x.a && done(x) && [x.h, x.a].includes(m.h) && [x.h, x.a].includes(m.a))
   .map((x) => ({ wk: x.wk, win: x.win, h: x.h === m.h ? x.hp : x.ap, a: x.h === m.h ? x.ap : x.hp }));
 const GROUPS = ["QB", "RB", "WR", "TE", "K", "D/ST"];
 // Tale of the Tape: the two finalists side by side. rows are the numbers the site shows in the table, straight from here
-function tapeFacts(s, W) {
-  const m = bowlGame(s), sp = nowSp(s, W), rec = recordsThrough(s, s.regWeeks), byPf = [...s.teams].sort((a, b) => rec[b.id].pf - rec[a.id].pf).map((t) => t.id);
+function tapeFacts(s, W, m = bowlGame(s)) {
+  const bum = stageOf(s, m).kind === "bum", sp = nowSp(s, W), rec = recordsThrough(s, s.regWeeks), byPf = [...s.teams].sort((a, b) => rec[b.id].pf - rec[a.id].pf).map((t) => t.id);
   const past = Object.keys(s.lineups).map(Number).filter((w) => w < sp), series = seasonSeries(s, m);
   const lineup = (id) => ((s.lineups[sp] || {})[id] || []).filter(isStarter);
   // What each position scored a week as starters, and where that ranks in the league
@@ -300,15 +301,29 @@ function tapeFacts(s, W) {
   const A = side(m.h), B = side(m.a), p = m.psimFixed ?? m.psim, two = (f) => [f(A), f(B)], last = (n) => n.replace(/ (Jr\.|Sr\.|I{2,3}|IV)$/, "").split(" ").slice(1).join(" ") || n;
   const rows = [["Record", ...two((x) => x.rec)], ["Seed", ...two((x) => String(s.byId[x.id].seed || "–"))],
     ["Points a week", ...two((x) => `${(rec[x.id].pf / x.games.length).toFixed(1)} (${ordinal(byPf.indexOf(x.id) + 1)})`)], ["Season high", ...two((x) => x.high.toFixed(2))],
-    ["Season series", ...two((x) => String(x.wins))], ["Buckaroo Bowl titles", ...two((x) => String(x.h.n_titles))], ["Playoff record", ...two((x) => x.h.playoff_record)],
+    ["Season series", ...two((x) => String(x.wins))], ["Buckaroo Bowl titles", ...two((x) => String(x.h.n_titles))], bum ? ["Last-place finishes", ...two((x) => x.h.last_place_finishes || "None")] : ["Playoff record", ...two((x) => x.h.playoff_record)],
     ...GROUPS.map((g) => [g, ...two((x) => { const ps = lineup(x.id).filter((q) => q.pos === g); return ps.length ? `${ps.map((q) => (g === "D/ST" ? q.n.replace(" D/ST", "") : last(q.n))).join(", ")} (${r1(ps.reduce((y, q) => y + (q.proj || 0), 0))})` : "–"; })]),
     ["Projected", ...two((x) => x.proj.toFixed(1))], ...(p == null ? [] : [["Luffy", pct(p), pct(1 - p)]])];
   const team = (x) => ({ team: who(s.byId[x.id], W), record: x.rec, seed: s.byId[x.id].seed, points_rank: byPf.indexOf(x.id) + 1,
     starters: lineup(x.id).map((q) => { const st = starts(x.id, q.n); return `${q.n} (${q.pos}, ${q.pro}), projected ${r1(q.proj || 0)}${st.length ? `, ${r1(st.reduce((y, z) => y + z.pts, 0))} points in ${st.length} starts for this team, best ${Math.max(...st.map((z) => z.pts))}` : ", no starts for this team yet"}${q.inj && q.inj !== "ACTIVE" ? `, ${q.inj.toLowerCase().replace(/_/g, " ")}` : ""}`; }),
     points_a_week_by_position: Object.fromEntries(GROUPS.map((g) => [g, `${r1(perWeek(x.id, g))} (${ordinal(rank(x.id, g))} in the league)`])), best_players_missing_this_week: missingThisWeek(s, x.id, W) });
-  return { season: s.year, week: sp, lineups_note: "lineups as set right now; the game starts Thursday and either manager can still change his", bowl: bowlTitle(s), home: team(A), away: team(B), tape: rows,
+  return { season: s.year, week: sp, lineups_note: "lineups as set right now; the game starts Thursday and either manager can still change his", bowl: bum ? undefined : bowlTitle(s), home: team(A), away: team(B), tape: rows,
     season_series: series.map((x) => `week ${x.wk}: ${who(s.byId[x.win], x.wk)} won ${Math.max(x.h, x.a)} to ${Math.min(x.h, x.a)}`), all_time: h2hBefore(mgrAt(s.byId[m.h], W), mgrAt(s.byId[m.a], W), s.year, W),
     home_win_chance: pct(p), playoff: playoffGameFacts(s, m, W), playoff_week: playoffWeekFacts(s, W), on_the_line: seasonNotesFacts(s.year, () => true, 8) };
+}
+// The Bum Bowl's own preview, once its two teams are set: the same tape, how each season got here, everyone who has finished
+// last, and what the panel said when the ladder was drawn (Sonny, December 2026: the first two champion against last place
+// deserved more than a paragraph in the week's preview)
+function bumFacts(s, W) {
+  const m = stageGame(s, "bum"), drawn = saved("ladder", s.year)[0];
+  const arc = (id) => ({ team: who(s.byId[id], W), season_arc: seasonArc(s, id, s.regWeeks), track_record: trackNote(mgrAt(s.byId[id], W), s.year, false) });
+  const names = [m.h, m.a].flatMap((id) => [nameAt(s.byId[id], W), mgr(mgrAt(s.byId[id], W))]), notes = seasonNotesFacts(s.year, (x) => names.some((n) => x.note.includes(n)), 6);
+  return { ...tapeFacts(s, W, m), on_the_line: notes, game: `${who(s.byId[m.h], W)} vs ${who(s.byId[m.a], W)}`,
+    at_stake: "the loser finishes last, pays the Marines a ฿25M fine and goes up in the Hall of Shame for good; the winner finishes second to last and is spared all of it",
+    how_they_got_here: [arc(m.h), arc(m.a)],
+    last_place_finishers: D.seasons.filter((z) => z.done && z.year < s.year).map((z) => { const t = z.teams.find((x) => x.final === z.teams.length), r = recordsThrough(z, z.regWeeks)[t.id]; return `${z.year}: ${who(t, z.regWeeks)}, ${r.w}-${r.l}`; }),
+    panel_picks_when_the_ladder_was_drawn: drawn && drawn.panel ? drawn.panel.map((p) => `${p.panelist}: ${p.last_place}`) : undefined,
+    panel: PANEL.map((p) => ({ name: p.name, role: p.role, style: p.style })) };
 }
 // Bowl Media Day: only what the managers really said (QUOTES), with the game's background
 function mediaFacts(s, W) {
@@ -1211,6 +1226,7 @@ const schemas = {
   profile: { type: "object", additionalProperties: false, required: ["headline", "body"], properties: { headline: str, body: { type: "array", items: str } } },
 };
 schemas.regseason = schemas.grades;
+schemas.bumweek = schemas.ladder;
 schemas.halftime = schemas.tape = schemas.media = schemas.final;
 schemas.second = { type: "object", additionalProperties: false, required: ["title", "dek", "body", "checkins", "social"], properties: { ...ARTICLE, social: SOCIAL,
   checkins: { type: "array", items: { type: "object", additionalProperties: false, required: ["game", "panel"], properties: { game: str,
@@ -1256,6 +1272,9 @@ function pending() {
     const W = cur.curWeek, m = bowlGame(cur), now = Date.now(), first = Date.parse((cur.kicks || [])[0]), at = (id, type) => natural({ id, type, year: cur.year, wk: W }, cur.periods).getTime();
     const early = first && now < first && m.live && m.psim != null, tid = `tape-${cur.year}-${W}`, mid = `media-${cur.year}-${W}`;
     if (early && now >= at(tid, "tape") && now < first - 2 * 3600e3 && !have.has(tid)) todo.push({ id: tid, type: "tape", s: cur, wk: W - 0.45, facts: () => tapeFacts(cur, W) });
+    // The Bum Bowl Preview that afternoon, after the Tale of the Tape
+    const bum = stageGame(cur, "bum"), bid = `bumweek-${cur.year}-${W}`;
+    if (early && bum && bum.wk === W && now >= at(bid, "bumweek") && now < first - 2 * 3600e3 && !have.has(bid)) todo.push({ id: bid, type: "bumweek", s: cur, wk: W - 0.44, facts: () => bumFacts(cur, W) });
     const spoke = new Set((QUOTES[mid] || []).map((q) => q.manager)), both = [m.h, m.a].every((id) => spoke.has(mgr(mgrAt(cur.byId[id], W))));
     if (early && spoke.size && now >= (both ? at(mid, "media") : eastern(cur.year, thursday(cur.year, spans(cur, W)[0]), 16, 30).getTime()) && !have.has(mid)) todo.push({ id: mid, type: "media", s: cur, wk: W - 0.42, facts: () => mediaFacts(cur, W) });
   }
@@ -1352,7 +1371,7 @@ async function write(client, job) {
   const hollow = job.type === "rankings" ? !(out.body || []).length || (out.power_rankings || []).length !== job.s.teams.length
     : job.type === "grades" || job.type === "regseason" ? !out.body || out.body.length < 2 || (out.grades || []).length !== job.s.teams.length
     : job.type === "team" ? !out.body || out.body.length < 4 || !out.card || !out.card.grade
-    : job.type === "playoffs" || job.type === "ladder" ? !out.body || out.body.length < 2 || (out.panel || []).length < 4
+    : ["playoffs", "ladder", "bumweek"].includes(job.type) ? !out.body || out.body.length < 2 || (out.panel || []).length < 4
     : job.type === "card" ? !out.body || out.body.length < 2 || (out.cards || []).length !== job.s.teams.length
     : !out.body || out.body.length < 2 || (schemas[job.type].required.includes("social") && !(out.social || []).length);
   if (hollow) { console.log(`::warning::${job.id}: came back with an empty story (${(out.body || []).length} paragraphs, ${(out.social || []).length} posts, title ${JSON.stringify(out.title || out.headline || "")}, stop ${res.stop_reason}), will retry next run`); return null; }
@@ -1361,7 +1380,7 @@ async function write(client, job) {
   return {
     id: job.id, type: job.type, year: job.s.year, wk, sp: job.sp, at: job.at, by: BYLINE[job.type], created: new Date().toISOString(),
     title: out.title || out.headline, dek: out.dek || "", body: out.body, chapters: out.chapters, social: threadPosts(out.social || []), teams: job.tr ? job.tr.teams : [], mgr: job.mgr,
-    tape: job.type === "tape" ? { h: bowlGame(job.s).h, a: bowlGame(job.s).a, rows: facts.tape } : undefined, quotes: job.type === "media" ? facts.manager_quotes.map((q) => ({ manager: q.manager, asked: q.asked, said: q.said })) : undefined,
+    tape: facts.tape ? ((g) => ({ h: g.h, a: g.a, rows: facts.tape }))(stageGame(job.s, job.type === "tape" ? "bowl" : "bum")) : undefined, quotes: job.type === "media" ? facts.manager_quotes.map((q) => ({ manager: q.manager, asked: q.asked, said: q.said })) : undefined,
     trade_watch: out.trade_watch ? out.trade_watch.filter((t) => (facts.trade_watch || []).some((x) => x.id === t.id)) : undefined,
     picks: out.picks ? out.picks.map((g) => { const m = job.s.matchups.find((x) => x.wk === Math.ceil(job.wk) && g.game === `${who(job.s.byId[x.h], x.wk)} vs ${who(job.s.byId[x.a], x.wk)}`);
       return m && { game: g.game, h: m.h, a: m.a, panel: g.panel.map((p) => ({ ...p, id: (teamFor(p.pick) || {}).id })) }; }).filter(Boolean) : undefined,

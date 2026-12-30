@@ -18,7 +18,7 @@ const STAFF = [
 // Whose byline each story type runs under
 const BYLINE = {
   recap: "Pandaman", rankings: "Duval", preview: "Haredas", final: "Haredas", halftime: "Pandaman", tape: "Morgans", media: "Absalom", second: "Haredas", trade: "Absalom", veto: "Absalom", draft: "Gaimon", grades: "Morgans",
-  card: "Morgans", review: "Morgans", regseason: "Morgans", team: "Morgans", playoffs: "Haredas", ladder: "Haredas", history: "Morgans",
+  card: "Morgans", review: "Morgans", regseason: "Morgans", team: "Morgans", playoffs: "Haredas", ladder: "Haredas", bumweek: "Haredas", history: "Morgans",
   profile: "Morgans", bowl: "Morgans", class: "Morgans"
 };
 // The preview panel: four GLSN pundits who pick games (the writers don't sit on it)

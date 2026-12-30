@@ -147,7 +147,7 @@ function playoffBanner(s, wk) {
   const bumLine = bum ? `🗑️ <b>Bum Bowl:</b> ${esc(s.byId[bum.h].name)} vs ${esc(s.byId[bum.a].name)} · ${fin(bum) ? `${esc(s.byId[bum.win === bum.h ? bum.a : bum.h].name)} finish last and pay the Marines ฿25M` : "the loser finishes last and pays the Marines ฿25M"}`
     : ladder.length ? `🪜 <b>Consolation ladder:</b> ${ladder.map((m) => `${esc(s.byId[m.h].name)} vs ${esc(s.byId[m.a].name)}`).join(" · ")} · win and you're safe from last; lose and the Bum Bowl is next` : "";
   return `<div class="box pobanner${bowl ? " bowlgame" : " pogame"}"><div class="bowlhead ${bowl ? "st-bowl" : "st-playoff"}"><span>${bowl ? "🏆 Championship Week" : `🏈 The Road to ${B}`}</span><small>${s.year} Playoffs</small></div>
-    <div class="potitle">${head}</div><div class="pofield">${field.map(chip).join("")}</div>${bumLine ? `<p class="pobum">${bumLine}</p>` : ""}</div>`;
+    <div class="potitle">${head}</div><div class="pofield">${field.map(chip).join("")}</div>${bumLine ? `<p class="pobum">${bumLine}</p>` : ""}${bowl ? `<p class="powiki">${gameLink("bowl", s.year, `${B} →`)}${bum ? gameLink("bum", s.year, `${s.year} Bum Bowl →`) : ""}</p>` : ""}</div>`;
 }
 function home() {
   const s = S[lastYear] || D.seasons[D.seasons.length - 1];

@@ -4,6 +4,8 @@ const bowlGame = (s) => s.matchups.find((m) => m.wk === bowlWeek(s) && m.tier ==
 // The Bum Bowl: the consolation game whose loser finished last
 const bumGame = (s) => { if (!s.done) return null; const n = s.teams.length, bw = bowlWeek(s), lo = (m) => (m.win === m.h ? m.a : m.h);
   return s.matchups.filter((m) => (m.wk === bw || m.wk === bw - 1) && m.tier === "LOSERS_CONSOLATION_LADDER" && m.win).find((m) => s.byId[lo(m)].final === n) || null; };
+// The season's Bowl or Bum Bowl once its two teams are set, before it's played too (its page is a preview until ESPN closes the season)
+const gameSet = (s, kind) => (!s ? null : s.done ? (kind === "bowl" ? bowlGame(s) : bumGame(s)) : s.matchups.find((m) => m.a && (playoffStage(s, m) || {}).kind === kind)) || null;
 const gameLink = (kind, y, label) => `<button class="mlink" data-go="${kind}-${y}">${label}</button>`;
 const bowlName = (y) => `Buckaroo Bowl ${roman(y - D.firstYear + 1)}`;
 // One side of a game: each player's points over the game's weeks (two-week rounds add up)
@@ -28,7 +30,7 @@ const scoreStr = (a, b) => `${f1(a)}–${f1(b)}`;
 function seasonNav(y) {
   const s = S[y]; if (!s) return "";
   const tabs = TABS.filter(([k]) => k !== "playoffs" || hasPlayoffs(s)).map(([k, l]) => go_(`${y}-${k}`, l));
-  const games = s.done ? [gameLink("bowl", y, bowlName(y)), gameLink("bum", y, `${y} Bum Bowl`)] : [];
+  const games = [gameSet(s, "bowl") && gameLink("bowl", y, bowlName(y)), gameSet(s, "bum") && gameLink("bum", y, `${y} Bum Bowl`)].filter(Boolean);
   const aw = seasonAwards(s), ma = seasonMgrAwards(s);
   return navbox(`${go_(`${y}`, `${y} Buckaroo Football League season`)}`, [
     ["Teams", s.standings.map((t) => `${esc(t.name)} <small class="muted">(${tmMgrs(t).filter((k) => k !== "nomanager").map((k) => go_(`mgr-${k}`, esc(D.managers[k].first))).join(", ")})</small>`)],
@@ -40,10 +42,10 @@ function seasonNav(y) {
 }
 // All of the league's pages: the foot of manager, player, award and record pages
 function leagueNav() {
-  const bowls = D.seasons.filter((s) => s.done).map((s) => gameLink("bowl", s.year, roman(s.year - D.firstYear + 1)));
+  const bowls = D.seasons.filter((s) => gameSet(s, "bowl")).map((s) => gameLink("bowl", s.year, roman(s.year - D.firstYear + 1)));
   return navbox(`Buckaroo Football League`, [
     ["Seasons", years.filter((y) => S[y]).map((y) => go_(`${y}`, y))], ["Buckaroo Bowls", bowls],
-    ["Bum Bowls", D.seasons.filter((s) => s.done).map((s) => gameLink("bum", s.year, s.year))],
+    ["Bum Bowls", D.seasons.filter((s) => gameSet(s, "bum")).map((s) => gameLink("bum", s.year, s.year))],
     ["Managers", PEOPLE.filter((k) => games.some((g) => g.mgr === k)).map((k) => go_(`mgr-${k}`, esc(D.managers[k].first)))],
     ["Player awards", AWARDS.map(([k, e, nm]) => `${e} ${awLink(k, nm)}`)], ["Manager awards", MGR_AWARDS.map(([k, e, nm]) => `${e} ${awLink(k, nm)}`)],
     ["Records", [go_("records", "Record Book"), go_("leaders", "League Leaders"), go_("h2h", "Head-to-Head"), go_("ratings", "Laboon"), go_("laughtale", "Laugh Tale")]],
@@ -217,7 +219,7 @@ function seasonOverview(s) {
 const cap1 = (x) => x.replace(/^(<[^>]+>)?(\w)/, (m0, tag, c) => (tag || "") + c.toUpperCase());
 // "Preceded by / Succeeded by", like the box at the foot of a Wikipedia article
 function succession(kind, y) {
-  const has = (yy) => S[yy] && (kind === "season" || S[yy].done), prev = has(y - 1) ? y - 1 : null, next = has(y + 1) ? y + 1 : null;
+  const has = (yy) => S[yy] && (kind === "season" || gameSet(S[yy], kind)), prev = has(y - 1) ? y - 1 : null, next = has(y + 1) ? y + 1 : null;
   const go = (yy) => (kind === "season" ? `<button class="mlink" data-go="${yy}">${yy}</button>` : gameLink(kind, yy, kind === "bowl" ? bowlName(yy) : `${yy} Bum Bowl`));
   return prev || next ? `<div class="succ"><span>${prev ? `← ${go(prev)}` : ""}</span><span>${next ? `${go(next)} →` : ""}</span></div>` : "";
 }
@@ -271,7 +273,9 @@ function wtRoad(s, m, W, L) {
 }
 // Every Buckaroo Bowl (or Bum Bowl), like a list of Super Bowl champions
 function wtAllBowls(kind, cur) {
-  const rows = D.seasons.filter((z) => z.done).map((z) => { const m = kind === "bowl" ? bowlGame(z) : bumGame(z); if (!m || !m.win) return "";
+  const rows = D.seasons.map((z) => { const m = gameSet(z, kind); if (!m) return "";
+    // Set but not final: the two teams, no result yet
+    if (!z.done) return `<tr class="${z.year === cur ? "G" : ""}"><td>${gameLink(kind, z.year, kind === "bowl" ? roman(z.year - D.firstYear + 1) : z.year)}</td><td>${go_(`${z.year}`, z.year)}</td><td colspan="${kind === "bowl" ? 5 : 4}">${[m.h, m.a].map((id) => `${tmCell(z.byId[id], m.wk)} <span class="muted">(${esc(D.managers[mgrAt(z.byId[id], m.wk)].first)})</span>`).join(" vs ")} <span class="muted">· ${gamePhase(m) === "pre" ? "upcoming" : gamePhase(m) === "on" ? "in progress" : `${scoreStr(m.hp, m.ap)}`}</span></td></tr>`;
     const w = z.byId[m.win], l = z.byId[m.win === m.h ? m.a : m.h], ws = m.win === m.h ? m.hp : m.ap, ls = m.win === m.h ? m.ap : m.hp, op = kind === "bowl" ? seasonAwards(z).onepiece : null;
     return `<tr class="${z.year === cur ? "G" : ""}"><td>${gameLink(kind, z.year, kind === "bowl" ? roman(z.year - D.firstYear + 1) : z.year)}</td><td>${go_(`${z.year}`, z.year)}</td><td>${tmCell(w, m.wk)} <span class="muted">(${esc(D.managers[mgrAt(w, m.wk)].first)})</span></td><td class="c num">${scoreStr(ws, ls)}</td><td>${tmCell(l, m.wk)} <span class="muted">(${esc(D.managers[mgrAt(l, m.wk)].first)})</span></td><td class="n">${f1(ws - ls)}</td>${kind === "bowl" ? `<td>${op ? `${posTag(op.p.pos)}${pn(op.p.n)}` : "–"}</td>` : ""}</tr>`; }).join("");
   return wt(`<tr><th>${kind === "bowl" ? "Bowl" : "Game"}</th><th>Season</th><th>${kind === "bowl" ? "Champion" : "Winner"}</th><th>Score</th><th>${kind === "bowl" ? "Runner-up" : "Last place"}</th><th>Margin</th>${kind === "bowl" ? `<th>💎 The One Piece</th>` : ""}</tr>`, rows);

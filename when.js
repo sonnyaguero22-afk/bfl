@@ -30,6 +30,7 @@ function natural(a, periods = {}) {
     case "final": return eastern(y, thursday(y, a.sp || first(a.wk)) + 3, 11, 40 + j(15));   // Sunday, after inactives, before the 1pm games
     // Bowl week: the Tale of the Tape on Wednesday morning, Media Day on Thursday afternoon before the first game
     case "tape": return eastern(y, thursday(y, first(a.wk)) - 1, 10, j(25));
+    case "bumweek": return eastern(y, thursday(y, first(a.wk)) - 1, 14, j(25));      // the Bum Bowl Preview that afternoon
     case "media": return eastern(y, thursday(y, first(a.wk)), 13, 30 + j(20));
     // Between the weeks of a two-week matchup: the halftime report the Tuesday morning after the first, and the second
     // week's preview two hours before its first game

@@ -17,7 +17,8 @@ function searchIndex() {
   for (const y of years.filter((yy) => S[yy])) { const s = S[y], c = s.done && s.teams.find((t) => t.final === 1);
     add("Season", `${y} season`, c ? `Champion: ${c.name}` : "In progress", `${y}`, `${y}`, 55);
     for (const [tab, l] of TABS) if (tab !== "overview") add("Season", `${y} ${l}`, `${y} season`, `${y}-${tab}`, `${y} ${tab}`, 20);
-    if (s.done) { add("Game", bowlName(y), `${y} championship`, `bowl-${y}`, `${y} bowl ${y - D.firstYear + 1} championship title final super`, 50); add("Game", `${y} Bum Bowl`, `${y} last place`, `bum-${y}`, `${y} bum last place consolation toilet`, 40); } }
+    if (gameSet(s, "bowl")) add("Game", bowlName(y), `${y} championship${s.done ? "" : ` · ${gamePhase(gameSet(s, "bowl")) === "pre" ? "upcoming" : "this week"}`}`, `bowl-${y}`, `${y} bowl ${y - D.firstYear + 1} championship title final super`, 50);
+    if (gameSet(s, "bum")) add("Game", `${y} Bum Bowl`, `${y} last place`, `bum-${y}`, `${y} bum last place consolation toilet`, 40); }
   for (const [k, e, nm, cat] of [...AWARDS, ...MGR_AWARDS]) add("Award", `${e} ${nm}`, cat, `aw-${k}`, `${nm} ${cat} award`, 45);
   const ppl = PEOPLE.filter((k) => games.some((g) => g.mgr === k));
   for (const [i, a] of ppl.entries()) for (const b of ppl.slice(i + 1)) if (games.some((g) => g.mgr === a && g.oppMgr === b))

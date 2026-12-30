@@ -711,6 +711,8 @@ aside.infobox.box th, aside.infobox.box td { padding-top: 8px; padding-bottom: 8
 .pochip.out { opacity: .45; } .pochip.out .ponm { text-decoration: line-through; text-decoration-color: var(--muted); }
 .pochip.champ { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
 .pobum { margin: 10px 16px 0; font-size: 13px; color: var(--muted); }
+.powiki { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 16px 0; font-size: 13px; font-weight: 600; }
+.covlist { margin: 0 0 14px; padding: 0; list-style: none; } .covlist li { margin: 8px 0; } .covlist .mlink { text-align: left; } .wiki.pregame { margin-top: 18px; }
 @media (max-width: 440px) { .potitle { font-size: 18px; } .pochip { flex: 1 1 calc(50% - 8px); } }
 h3.subhead { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .confetti { position: absolute; width: 7px; height: 11px; border-radius: 2px; pointer-events: none; z-index: 60; }

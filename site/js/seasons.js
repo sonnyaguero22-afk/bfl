@@ -1,5 +1,6 @@
 function gameView() {
   const s = S[state.year], y = s.year, kind = state.gameKind, m = kind === "bowl" ? bowlGame(s) : bumGame(s);
+  if (!s.done) return pregameView(s, kind);
   if (!m) return `<p class="muted">No game on record.</p>`;
   const title = kind === "bowl" ? bowlName(y) : `${y} Bum Bowl`, win = s.byId[m.win], lose = s.byId[m.win === m.h ? m.a : m.h];
   const pts = (t) => (t.id === m.h ? m.hp : m.ap), two = s.spans(m.wk).length > 1;
@@ -19,6 +20,61 @@ function gameView() {
   return `<div class="vhead"><div><div class="eyebrow">${kind === "bowl" ? "Championship" : "Consolation"} · ${y}</div><h2>${title}</h2></div><button class="pill" data-go="${y}" style="border:0;cursor:pointer">← ${y} season</button></div>
   <div class="herowrap">${gameHero(s, m)}</div>${teamStats(s, m)}
   <div class="wiki"><article class="wikimain">${lead}${info.replace('class="infobox box"', 'class="infobox box ibm-only"').replace("%TROPHY%", trophy("bowl"))}${body}${chart ? `<h3 class="wikisub">Win Chance</h3><div class="wpwrap">${chart}</div>` : ""}<h3 class="wikisub">Road to the ${kind === "bowl" ? "Bowl" : "Bum Bowl"}</h3>${wtRoad(s, m, win, lose)}<h3 class="wikisub">Statistical Comparison</h3>${wtCompare(s, m, win, lose)}<h3 class="wikisub">Starting Lineups</h3>${wtLineups(s, m, win, lose)}<h3 class="wikisub">Box Score</h3><div class="boxpair">${side(win)}${side(lose)}</div>${kind === "bowl" ? champRoster(s, win) : ""}<h3 class="wikisub">${kind === "bowl" ? "Every Buckaroo Bowl" : "Every Bum Bowl"}</h3>${wtAllBowls(kind, y)}${seasonNav(y)}</article>${info.replace('class="infobox box"', 'class="infobox box ibd-only"').replace("%TROPHY%", trophy("bowl"))}</div>`;
+}
+
+// ---------- The Bowl's and the Bum Bowl's pages before they're final, like Wikipedia's for a Super Bowl two weeks out ----------
+// (Sonny, December 2026: the pages only existed after the game). Everything here comes from the numbers; once ESPN closes the
+// season, gameView takes over with the written article.
+const gamePhase = (m) => (m.win && !m.live ? "over" : m.on || m.hp || m.ap ? "on" : "pre");
+function pregameView(s, kind) {
+  const m = gameSet(s, kind); if (!m) return `<p class="muted">No game on record.</p>`;
+  const y = s.year, bowl = kind === "bowl", title = bowl ? bowlName(y) : `${y} Bum Bowl`, ph = gamePhase(m), A = s.byId[m.h], B = s.byId[m.a], ts = [A, B];
+  const k = (t) => mgrAt(t, m.wk), first = (t) => esc(D.managers[k(t)].first), pts = (t) => (t.id === m.h ? m.hp : m.ap), sps = s.spans(m.wk), sp = s.curSp || sps[sps.length - 1];
+  const day = (d, o) => new Date(d).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "long", day: "numeric", ...o }), ks = s.curWeek === m.wk ? [...(s.kicks || [])].sort() : [];
+  const a = ks[0], z = ks[ks.length - 1], yr = (d) => day(d, { year: "numeric" }).slice(-4), dates = ks.length ? `${day(a, yr(a) === yr(z) ? {} : { year: "numeric" })} – ${day(z, { year: "numeric" })}` : "";
+  // Each team's season in numbers
+  const reg = (t) => games.filter((g) => g.year === y && g.tm.id === t.id && !g.po), ppg = (t) => sum(reg(t), (g) => g.pts) / (reg(t).length || 1), wl = (t) => { const g = reg(t), w = g.filter((x) => x.won).length, n = g.filter((x) => x.tie).length; return `${w}–${g.length - w - n}${n ? `–${n}` : ""}`; };
+  const rank = (t) => 1 + s.teams.filter((x) => ppg(x) > ppg(t)).length, place = (n) => `${n}${n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"}`;
+  const start = (t) => ((s.lineups[sp] || {})[t.id] || []).filter((e) => e.slot !== "BN" && e.slot !== "IR"), proj = (t) => sum(start(t), (e) => e.proj || 0);
+  const past = (t, f) => D.seasons.filter((z) => z.done && z.year < y && z.teams.some((x) => f(x, z) && mgrAt(x, z.regWeeks) === k(t))).map((z) => z.year);
+  const titles = (t) => past(t, (x) => x.final === 1), lostB = (t) => past(t, (x) => x.final === 2), lasts = (t) => past(t, (x, z) => x.final === z.teams.length);
+  const p = winProb(s, m), fav = p == null ? null : p >= 0.5 ? A : B, r = rivalry(k(A), k(B)), now = r.g.filter((x) => x.year === y && x.wk < m.wk);
+  const own = (t) => `${mgrL(k(t))}'s ${esc(nameAt(t, m.wk))}`, lead = ph === "pre" ? null : m.hp === m.ap ? null : m.hp > m.ap ? A : B, trail = lead === A ? B : A;
+  const what = bowl ? `championship game of the ${go_(`${y}`, `${y} Buckaroo Football League season`)}` : `consolation game that ${ph === "over" ? "decided" : "decides"} last place in the ${go_(`${y}`, `${y} season`)}`;
+  const intro = `<p>${bowl ? "" : "The "}<b>${title}</b> ${ph === "over" ? "was" : "is"} the ${ph === "pre" ? "upcoming " : ""}${what}, ${ph === "over" ? "played" : ph === "on" ? "being played" : "scheduled for"} ${ph === "pre" ? "" : "in "}NFL ${sps.length > 1 ? `weeks ${sps.join(" and ")}` : `week ${sps[0]}`}${dates ? ` (${dates})` : ""}. ${ph === "over" && lead
+    ? `${cap1(own(lead))} beat ${own(trail)}, ${scoreStr(pts(lead), pts(trail))}. The full article follows once ESPN closes the season.`
+    : `It ${ph === "pre" ? "will match" : "matches"} ${own(A)} (${wl(A)}, No. ${A.seed} seed) against ${own(B)} (${wl(B)}, No. ${B.seed} seed).${ph === "on" ? (lead ? ` ${cap1(teamThe(nameAt(lead, m.wk)))} lead ${scoreStr(pts(lead), pts(trail))}.` : " It's tied.") : ""}`}</p>`;
+  // Background: how each season went, in a paragraph per team
+  const back = (t) => { const po = games.filter((g) => g.year === y && g.tm.id === t.id && g.po && g.wk < m.wk), T = titles(t), L = lostB(t), Z = lasts(t), trips = [...T, ...L].sort();
+    const hist = bowl ? (T.length ? `${first(t)} has won ${count(T.length)} Buckaroo Bowl${T.length > 1 ? "s" : ""} (${T.map((x) => gameLink("bowl", x, x)).join(", ")})${L.length ? ` and lost ${count(L.length)} (${L.map((x) => gameLink("bowl", x, x)).join(", ")})` : ""}, so a win would be title No. ${T.length + 1}.` : `${trips.length ? `${first(t)} lost the Buckaroo Bowl in ${L.map((x) => gameLink("bowl", x, x)).join(" and ")}, and a win` : `This is ${first(t)}'s first Buckaroo Bowl, and a win`} would be a first title.`)
+      : `${T.length ? `${first(t)} is a ${T.length > 1 ? `${count(T.length)}-time ` : ""}Buckaroo Bowl champion (${T.map((x) => gameLink("bowl", x, x)).join(", ")}). ` : ""}${Z.length ? `${first(t)} has finished last before (${Z.map((x) => gameLink("bum", x, x)).join(", ")}).` : `${first(t)} has never finished last.`}`;
+    return `<p>${cap1(own(t))} went ${wl(t)} in the regular season and scored ${f1(ppg(t))} points a game, ${place(rank(t))} in the league.${po.map((g) => ` ${first(t)} ${g.won ? "beat" : "lost to"} ${esc(g.oppNm)}, ${scoreStr(g.pts, g.oppPts)}, in the ${bowl ? esc((roundName(s, s.matchups.find((x) => x.wk === g.wk && (x.h === t.id || x.a === t.id))) || "postseason").toLowerCase()) : "consolation ladder"}.`).join("")} ${hist}</p>`; };
+  const nm = (x) => esc(D.managers[x].first), won = now.filter((x) => x.won).length, lost = now.filter((x) => !x.won && !x.tie).length;
+  const wsc = (x) => `${scoreStr(Math.max(x.pts, x.oppPts), Math.min(x.pts, x.oppPts))} in week ${x.wk}`, swept = now.length > 1 && (won === now.length || lost === now.length);
+  const series = `<p>${now.length ? `They met ${now.length === 1 ? "once" : now.length === 2 ? "twice" : `${count(now.length)} times`} earlier this season, and ${swept ? `${nm(won ? k(A) : k(B))} won ${now.length === 2 ? "both" : "them all"}: ${now.map(wsc).join(" and ")}` : now.map((x) => `${x.tie ? "tied" : `${nm(x.won ? x.mgr : x.oppMgr)} won`} ${wsc(x)}`).join(", then ")}. ` : "They haven't met this season. "}${r.g.length ? `All-time, ${r.w === r.l ? `the series is tied ${r.w}–${r.l}` : `${nm(r.w > r.l ? k(A) : k(B))} leads ${Math.max(r.w, r.l)}–${Math.min(r.w, r.l)}`}. ${go_(rvKey(k(A), k(B)), "Every meeting →")}` : ""}</p>`;
+  const stakes = bowl ? `<p>The champion gets the Buckaroo Bowl trophy, a ring, a banner in the rafters and ฿300M in bounty.</p>` : `<p>The loser finishes last, pays the Marines a ฿25M fine and goes up in the Hall of Shame.</p>`;
+  const R = (lab, f, hi) => { const [a, b] = ts.map(f); return `<tr><th class="rh">${lab}</th><td class="n${hi && a > b ? " W" : ""}">${hi ? f1(a) : a}</td><td class="n${hi && b > a ? " W" : ""}">${hi ? f1(b) : b}</td></tr>`; };
+  // What each position has scored a game as starters this season
+  const wks = Object.keys(s.lineups).map(Number).filter((w) => w < sps[0]), pos = (t, g) => sum(wks, (w) => sum(((s.lineups[w] || {})[t.id] || []).filter((e) => e.pos === g && e.slot !== "BN" && e.slot !== "IR"), (e) => e.pts || 0)) / (wks.length || 1);
+  const ORD = ["QB", "RB", "WR", "TE", "K", "D/ST"], ys = (xs) => (xs.length ? xs.join(", ") : "None");
+  const cmp = wt(`<tr><th>Statistic</th>${ts.map((t) => `<th>${esc(nameAt(t, m.wk))}</th>`).join("")}</tr>`, [R("Seed", (t) => t.seed || "–"), R("Regular-season record", wl), R("Points per game", ppg, 1), R("Season high", (t) => Math.max(...reg(t).map((g) => g.pts)), 1), R("Season series", (t) => (t === A ? won : lost)),
+    ...ORD.map((g) => R(`${g} points a week`, (t) => pos(t, g), 1)), R("Projected this week", proj, 1), R("Buckaroo Bowl titles", (t) => ys(titles(t))), R("Last-place finishes", (t) => ys(lasts(t)))].join(""), { note: "Points a week by position are starters only, postseason included. Projections are ESPN's for the lineups as set now." });
+  const cell = (e) => (e ? `${pn(e.n)}${e.inj && e.inj !== "ACTIVE" ? ` <small class="inj">${injTag(e.inj)}</small>` : ""}` : ""), num = (e) => (e ? (ph === "pre" ? f1(e.proj || 0) : `${f1(e.pts || 0)}`) : "");
+  const line = ORD.flatMap((g) => { const [a, b] = ts.map((t) => start(t).filter((e) => e.pos === g).sort((x, z) => (z.proj || 0) - (x.proj || 0))); return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => `<tr><td>${cell(a[i])}</td><td class="n">${num(a[i])}</td><td class="c">${posTag(g)}</td><td class="n">${num(b[i])}</td><td>${cell(b[i])}</td></tr>`); }).join("");
+  const lineT = wt(`<tr><th colspan="2">${tmCell(A, m.wk)}</th><th>Pos</th><th colspan="2">${tmCell(B, m.wk)}</th></tr>`, line, { note: `${ph === "pre" ? "Projected points for the lineups as set now; managers can change them until each player's game kicks off" : "Points so far"}. Flex players are under their own position.` });
+  const board = watchHtml(s, m), chart = ph === "pre" ? "" : wpChart(s, m);
+  // GLSN's stories on this game, newest first
+  const kinds = bowl ? ["tape", "media", "preview", "final", "playoffs"] : ["bumweek", "preview", "final", "ladder"], news = NEWS.filter((a) => a.year === y && kinds.includes(a.type) && (a.type === "playoffs" || a.type === "ladder" || a.wk === m.wk));
+  const cov = news.length ? `<h3 class="wikisub">Coverage</h3><ul class="covlist">${news.map((a) => `<li>${go_(`news-${a.id}`, esc(a.title))}<br><span class="muted">${esc(NEWS_TYPE[a.type])}${bylineOf(a) ? `, ${esc(bylineOf(a).name)}` : ""}</span></li>`).join("")}</ul>` : "";
+  const row = (a, v) => (v ? `<tr><th>${a}</th><td>${v}</td></tr>` : "");
+  const info = (cls) => `<aside class="infobox box ${cls}"><div class="ibhead">${bowl ? "🏆" : "🗑️"} ${title}</div>${bowl ? `<div class="ibimg">${trophy("bowl")}</div>` : ""}<div class="ibsub">${y} season · ${ph === "pre" ? "Upcoming" : ph === "on" ? "In progress" : "Final"}</div><table>
+    <tr><td colspan="2" class="ibscore">${ts.map((t) => `<div>${badge(t, 1)} ${lead === t ? `<b>${esc(nameAt(t, m.wk))}</b>` : esc(nameAt(t, m.wk))}<span class="num">${ph === "pre" ? wl(t) : f1(pts(t))}</span></div>`).join("")}</td></tr>
+    ${row("Week", `NFL ${sps.length > 1 ? `weeks ${sps.join("–")}` : `week ${sps[0]}`}`)}${row("Dates", dates)}${row("Managers", ts.map((t) => mgrL(k(t))).join(" vs "))}${row("Seeds", `${A.seed || "—"} vs ${B.seed || "—"}`)}${ph === "over" ? "" : row("Luffy's favorite", fav ? `${esc(nameAt(fav, m.wk))}, ${Math.round(100 * Math.max(p, 1 - p))}%` : "")}${row("Projected", ph === "pre" ? scoreStr(proj(A), proj(B)) : "")}${row("Season series", now.length ? (won === lost ? `Split ${won}–${lost}` : `${nm(won > lost ? k(A) : k(B))} ${Math.max(won, lost)}–${Math.min(won, lost)}`) : "")}
+  </table>${succession(kind, y)}</aside>`;
+  const H = (t) => `<h3 class="wikisub">${t}</h3>`;
+  return `<div class="vhead"><div><div class="eyebrow">${bowl ? "Championship" : "Consolation"} · ${y}</div><h2>${title}</h2></div><button class="pill" data-go="${y}" style="border:0;cursor:pointer">← ${y} season</button></div>
+  <div class="herowrap">${gameHero(s, m, ph === "pre")}</div>${ph === "pre" ? "" : teamStats(s, m)}
+  <div class="wiki pregame"><article class="wikimain">${intro}${info("ibm-only")}${H("Background")}${back(A)}${back(B)}${H("Season Series")}${series}${H("What's at Stake")}${stakes}${chart ? `${H("Win Chance")}<div class="wpwrap">${chart}</div>` : ""}${H(`Road to the ${bowl ? "Bowl" : "Bum Bowl"}`)}${wtRoad(s, m, A, B)}${H("Statistical Comparison")}${cmp}${H(ph === "pre" ? "Projected Lineups" : "Starting Lineups")}${lineT}${board ? `${H("Players to Watch")}<div class="box owbox">${board}</div>` : ""}${cov}${H(bowl ? "Every Buckaroo Bowl" : "Every Bum Bowl")}${wtAllBowls(kind, y)}${seasonNav(y)}</article>${info("ibd-only")}</div>`;
 }
 
 function seasonView() {
@@ -194,7 +250,7 @@ const STAGE_ICON = { bowl: "🏆", playoff: "🏈", winin: "🎟️", bum: "🗑
 const stageClass = (s, m) => ({ bowl: " bowlgame", playoff: " pogame", winin: " pogame", bum: " bumgame" })[(playoffStage(s, m) || {}).kind] || "";
 function stageHead(s, m) {
   const st = playoffStage(s, m); if (!st) return "";
-  return `<div class="bowlhead st-${st.kind}"><span>${STAGE_ICON[st.kind]} ${esc(st.name)}</span><small>${esc(st.after || st.stakes)} · ${s.year}</small></div>`;
+  return `<div class="bowlhead st-${st.kind}"><span>${STAGE_ICON[st.kind]} ${esc(st.name)}</span><small>${esc(st.after || st.stakes)} · ${s.year}${!s.done && (st.kind === "bowl" || st.kind === "bum") ? ` · ${gameLink(st.kind, s.year, "Read the article")}` : ""}</small></div>`;
 }
 // Confetti from both ends of the champion's name, the first time a finished Bowl is opened (once per visit)
 const celebrated = new Set();
@@ -214,12 +270,12 @@ function celebrate() {
   }
 }
 // ---------- An opened game, Apple Sports style: the two teams' colors, big scores, then stats side by side ----------
-function gameHero(s, m) {
+function gameHero(s, m, pre) { // pre: not kicked off yet, so no score (the Bowl's and Bum Bowl's preview pages)
   const ka = mgrAt(s.byId[m.h], m.wk), kb = mgrAt(s.byId[m.a], m.wk), done = m.win !== null && !m.live;
-  const status = m.on ? `<span class="live">● Live</span>${m.leg ? `<br><small>${legLabel(m)}</small>` : ""}` : m.showdown ? "⚔️ Showdown" : legBreak(m) ? `End of Wk ${m.leg.pre ? m.leg.sp - 1 : m.leg.sp}` : m.live ? (m.leg ? legLabel(m) : "In Progress") : done ? "Final" : "Upcoming";
+  const status = pre ? "Upcoming" : m.on ? `<span class="live">● Live</span>${m.leg ? `<br><small>${legLabel(m)}</small>` : ""}` : m.showdown ? "⚔️ Showdown" : legBreak(m) ? `End of Wk ${m.leg.pre ? m.leg.sp - 1 : m.leg.sp}` : m.live ? (m.leg ? legLabel(m) : "In Progress") : done ? "Final" : "Upcoming";
   const rec = asOf(s, Math.min(m.wk, s.regWeeks)), r = (id) => { const x = rec.rows.find((y) => y.t.id === id); return x ? recStr(x) : ""; };
   const sideH = (id, pts) => { const t = s.byId[id], lost = done && m.win !== id && m.win !== 0;
-    return `<div class="hs${lost ? " lost" : ""}"><div class="hscore">${m.live || done ? f1(pts) : "–"}</div>${badge(t)}<b>${esc(nameAt(t, m.wk))}</b><small>${mgrName(mgrAt(t, m.wk))} · ${r(id)}</small></div>`; };
+    return `<div class="hs${lost ? " lost" : ""}"><div class="hscore">${!pre && (m.live || done) ? f1(pts) : "–"}</div>${badge(t)}<b>${esc(nameAt(t, m.wk))}</b><small>${mgrName(mgrAt(t, m.wk))} · ${r(id)}</small></div>`; };
   // Two-week games get a line score by NFL week
   const sps = s.spans(m.wk), wkPts = (id, sp) => sum(((s.lineups[sp] || {})[id] || []).filter((e) => e.slot !== "BN" && e.slot !== "IR"), (e) => e.pts || 0);
   const line = sps.length > 1 ? `<table class="hline"><tr><th></th>${sps.map((sp) => `<th>Wk ${sp}</th>`).join("")}<th>T</th></tr>${[m.h, m.a].map((id) => `<tr><td>${esc(s.byId[id].abbrev || nameAt(s.byId[id], m.wk))}</td>${sps.map((sp) => `<td>${m.leg && (sp > m.leg.sp || (sp === m.leg.sp && m.leg.pre)) ? "–" : f1(wkPts(id, sp))}</td>`).join("")}<td><b>${f1(id === m.h ? m.hp : m.ap)}</b></td></tr>`).join("")}</table>` : "";

@@ -51,7 +51,7 @@ function parseHash() {
   else if ((m = h.match(/^tag-([a-z]\w+)$/i))) { state.view = "tag"; state.tag = m[1].toLowerCase(); }
   else if ((m = h.match(/^th-([a-z0-9]+)$/))) { state.view = "thread"; state.thread = m[1]; }
   else if ((m = h.match(/^ow-([a-z0-9]+)$/)) && OW[m[1] === "buggyd" ? "seastone" : m[1]]) { state.view = "ow"; state.ow = m[1] === "buggyd" ? "seastone" : m[1]; } // Seastoned was briefly Buggy'd
-  else if ((m = h.match(/^(bowl|bum)-(\d{4})$/)) && S[+m[2]] && S[+m[2]].done) { state.view = "game"; state.gameKind = m[1]; state.year = +m[2]; }
+  else if ((m = h.match(/^(bowl|bum)-(\d{4})$/)) && gameSet(S[+m[2]], m[1])) { state.view = "game"; state.gameKind = m[1]; state.year = +m[2]; }
   else if ((m = h.match(/^news-([a-z0-9-]+)$/)) && NEWS.some((a) => a.id === m[1])) { state.view = "article"; state.newsId = m[1]; }
   else if (["home", "news", "rankings", "social", "trophies", "managers", "map", "players", "leaders", "overrated", "transactions", "odds", "h2h", "ratings", "awards", "mgrawards", "records", "laughtale", "accounts"].includes(h)) state.view = h;
   else state.view = "home"; // no or unknown hash: the home page
