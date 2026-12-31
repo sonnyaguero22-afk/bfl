@@ -475,6 +475,62 @@
    "team": "",
    "about": "game",
    "at": "2026-12-31T17:34:03.645Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "mccaffrey doubtful and still sitting in the lineup on title morning. feels like a guy who sees the check engine light and drives to the airport anyway.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-12-31T23:22:38.019Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Doubtful McCaffrey?! Brucie still has Walker, Olave, Kelce and Josh Allen! Take it up with the scoreboard! 💚",
+   "heat": 5,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2026-12-31T23:25:38.019Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Okay, so McCaffrey is doubtful and Brucie is still at 47%, which means I am supposed to feel calm about a championship game. I am not calm. I have already aged four years since lunch and nobody has even kicked off.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2026-12-31T23:27:38.019Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A doubtful McCaffrey in the lineup is a small front moving across the Buckaroo Bowl. Luffy still has the HULK at 47%, but if Ramon doesn't get a healthy Christian, the skies could turn toward Sonny.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-31T23:30:38.019Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Horse fans are suddenly very interested in a doubtful tag. Walker, Olave and Allen are healthy. Wrong answers only: what is McCaffrey doing instead?",
+   "heat": 6,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "Okay, so McCaffrey is doubtful and Brucie is still at 47%, which means I am supposed to feel calm about a championship game. I am not calm. I have already aged four years since lunch and nobody has even kicked off."
+   },
+   "about": "game",
+   "at": "2026-12-31T23:32:38.019Z"
   }
  ],
  "batches": [
@@ -484,7 +540,8 @@
   "2026-12-30T09:49:16.387Z",
   "2026-12-30T17:03:43.545Z",
   "2026-12-30T19:36:38.094Z",
-  "2026-12-31T17:37:03.645Z"
+  "2026-12-31T17:37:03.645Z",
+  "2026-12-31T23:33:38.019Z"
  ],
  "usage": [
   {
@@ -541,6 +598,14 @@
    "input": 4,
    "output": 571,
    "cache_write": 20476,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-31T23:33:38.019Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 790,
+   "cache_write": 20374,
    "cache_read": 0
   }
  ],
