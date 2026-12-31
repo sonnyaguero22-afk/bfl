@@ -1,0 +1,417 @@
+{
+ "id": "preview-2026-16",
+ "type": "preview",
+ "year": 2026,
+ "wk": 16,
+ "by": "Haredas",
+ "created": "2026-12-31T23:18:58.552Z",
+ "title": "Buckaroo Bowl IV Forecast: Seven Straight, One Reigning Ring and a Sky That Won't Pick a Side",
+ "dek": "Brucie brings a sweep and a seven-game streak, Sonny brings last year's ring and a slim lead in Luffy's reading, and the bottom of the ladder brings a ฿25M bill from the Marines.",
+ "body": [
+  "Two crews left on the whole Grand Line, one gold trophy with a straw hat on it, and tonight the sky over Buckaroo Bowl IV finally clears enough to read. No Banner only HULK, the 12-2 top seed, meets The Horse is Hea, the defending champion who came in through the side door as the three seed, and the winner takes ฿300M of bounty, the trophy and rings for his players. Luffy's reading has drifted toward Sonny all week and settles at a 53% chance of a repeat, with Brucie's first ring blowing in right behind it. In all my years with the instruments, I have learned that a spread that thin is less a forecast than a mood. Joining the panel for the occasion, looking as though he would rather be anywhere else, is our special guest for the playoffs: Dracule Mihawk, the world's greatest swordsman, making his first appearance on GLSN.",
+  "Brucie's case is a season's worth of evidence. He hasn't lost since week 8, and an eighth straight win would tie the longest streak this league has ever produced on the same night it hands him his first title and a place in Laugh Tale. He has already beaten this exact opponent twice, including a week 13 game the Horse finished with 62.72, and now he gets to try for a third. He has also stood here before, in the 2024 Bowl, and walked off without the ring, which is the kind of memory a man carries into a game like this. Josh Allen is HULK's man on the Bounty Board, and he arrives 25.3 points shy of the quarterback season record he set himself in 2024, so a big enough game could rewrite the history book and the trophy case together.",
+  "Sonny's case is shorter and stranger. Two seasons ago he was finishing last for the second year running. Now he is unbeaten in the playoffs, wears last year's ring and is one win from evening his titles with his last-place finishes at two apiece. What he has never done is beat Brucie in January: both of their postseason meetings went HULK's way in 2023, back when the two of them were fighting over the basement instead of the penthouse. His man on the board is Jaxon Smith-Njigba, 12.0 points from Ja'Marr Chase's receiver season record, which gives this Bowl two record chases on opposite sidelines, and somewhere in the fine print D'Andre Swift lines up against the manager who had him for 11 weeks this season.",
+  "The 3rd place game has real fight in it. Philly and Kai meet for the bronze, and Team Pillbert, already 2-0 against the Dawgs this year, is a 61% chance to make it three. Jahmyr Gibbs is the reason, with six straight starts of 20 or more and a Bounty Board habit nobody else in the league can match, while Brock Bowers is the Dawgs' man on the board and the tight end who could finally get Kai his first playoff win. Alan's Seahawks D/ST sits 29.0 points from the defense season record, out of reach in one week, but a nice little front for anyone who reads the margins.",
+  "Further down the ladder, the mood turns to sober official business. Zoe and JMoney play the rubber match of their season series for fifth, with last place already off the table, Tetairoa McMillan and Joe Burrow on the board and Z² a 63% chance to take it. Then the Bum Bowl, where the loser finishes last and the Marines arrive to collect ฿25M. The Terrorists have lost 12 straight, the longest skid in league history, and this week either ends it or adds the worst possible thirteenth. Luffy gives Habib a 33% chance of escaping the fine, with CeeDee Lamb on the board for him and Caleb Williams, stacked with fellow Bear Colston Loveland, for Randy, who is riding his Bears all the way to the end."
+ ],
+ "social": [
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "📰 New from @HaredasForecast: the Buckaroo Bowl IV forecast. Seven straight vs the reigning ring. Allen chasing the QB record, JSN chasing the WR record. Plus 3rd place, 5th place and the Bum Bowl. Special guest: Dracule Mihawk.",
+   "when": 3,
+   "heat": 2,
+   "kind": "network",
+   "team": ""
+  },
+  {
+   "author": "Dracule Mihawk",
+   "handle": "@HawkEyes",
+   "text": "No Banner only HULK. The rest of the week is a formality.",
+   "when": 10,
+   "heat": 5,
+   "kind": "pundit",
+   "team": ""
+  },
+  {
+   "author": "Shakky",
+   "handle": "@ShakkysBar",
+   "text": "HULK, lock. Seven straight and a sweep, and I'm not betting against that in a Bowl. Dawgs over Philly too. Some of us remember last week.",
+   "when": 16,
+   "heat": 4,
+   "kind": "reporter",
+   "team": ""
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "The world's greatest swordsman picked against the defending champion in one sentence. Luffy finally has us in front and now a man with a sword wants a say. The stable genius does not need an endorsement. He needs a trophy shelf, and he already has one.",
+   "when": 24,
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Dracule Mihawk",
+    "handle": "@HawkEyes",
+    "kind": "pundit",
+    "text": "No Banner only HULK. The rest of the week is a formality."
+   }
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Trophy shelf from ONE year, Horse Sense! Brucie is 2-0 on you this season and 2-0 on you in January! Take it up with the scoreboard! 💚",
+   "when": 30,
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Sense",
+    "handle": "@HorseSenseBFL",
+    "kind": "fan",
+    "text": "The world's greatest swordsman picked against the defending champion in one sentence. Luffy finally has us in front and now a man with a sword wants a say. The stable genius does not need an endorsement. He needs a trophy shelf, and he already has one."
+   }
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Shakky picked the Dawgs because Philly cost her a lock last week. Gibbs has six straight 20-point starts and we swept them twice. Name a pettier bar. I'll wait.",
+   "when": 38,
+   "heat": 7,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Shakky",
+    "handle": "@ShakkysBar",
+    "kind": "reporter",
+    "text": "HULK, lock. Seven straight and a sweep, and I'm not betting against that in a Bowl. Dawgs over Philly too. Some of us remember last week."
+   }
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "CROCUS SAID EVERY STREAK ENDS AND THEN HE LOCKED THE TERRORISTS. A LOCK. ON US. I AM COUNTING THAT AS A MORAL VICTORY BEFORE KICKOFF. TWELVE STOPS AT TWELVE.",
+   "when": 47,
+   "heat": 5,
+   "kind": "fan",
+   "team": ""
+  },
+  {
+   "author": "The Horse is Hea",
+   "handle": "@TheHorseisHea",
+   "text": "Buckaroo Bowl IV. Defending champions. JSN is 12 points from the receiver record and the ring is on the table. Let's ride. 🐎",
+   "when": 62,
+   "heat": 2,
+   "kind": "team",
+   "team": "The Horse is Hea"
+  },
+  {
+   "author": "No Banner only HULK",
+   "handle": "@NoBanneronlyHULK",
+   "text": "Seven straight. One more ties the league record and brings home the first ring. Allen, CMC, Walker, Nabers and the whole crew. Let's go. 💚",
+   "when": 70,
+   "heat": 2,
+   "kind": "team",
+   "team": "No Banner only HULK"
+  },
+  {
+   "author": "Buckaroo Football League",
+   "handle": "@BuckarooFL",
+   "text": "Championship week: Buckaroo Bowl IV, (1) No Banner only HULK vs (3) The Horse is Hea. Also this week: 3rd place, 5th place, and the Bum Bowl, Habibsters vs The Terrorists. Loser of the Bum Bowl finishes last and pays the Marines ฿25M.",
+   "when": 88,
+   "heat": 1,
+   "kind": "league",
+   "team": ""
+  }
+ ],
+ "teams": [],
+ "picks": [
+  {
+   "game": "No Banner only HULK (Ramon) vs The Horse is Hea (Sonny)",
+   "h": 7,
+   "a": 1,
+   "panel": [
+    {
+     "panelist": "Brannew",
+     "pick": "The Horse is Hea",
+     "confidence": "confident",
+     "take": "Sonny's lineup is full, all three backs active and Smith-Njigba starting. My read is that JSN is the one player in this game who can win it by himself, and the record chase gives him every reason to try.",
+     "id": 1
+    },
+    {
+     "panelist": "Crocus",
+     "pick": "No Banner only HULK",
+     "confidence": "lock",
+     "take": "I've watched champions try to sail back through the same storm, and the sea doesn't care what you won last year. Brucie has beaten this man twice since October; the third time is paperwork. Lock it, and let what's left of my ฿39M ride with it.",
+     "id": 7
+    },
+    {
+     "panelist": "Shakky",
+     "pick": "No Banner only HULK",
+     "confidence": "lock",
+     "take": "Seven straight and a sweep. I don't need a forecast, I need a ring finger. Lock.",
+     "id": 7
+    },
+    {
+     "panelist": "Professor Clover",
+     "pick": "The Horse is Hea",
+     "confidence": "lean",
+     "take": "Luffy has the Horse at 53%, barely more than a coin. The Bounty Board tips it: Smith-Njigba clearing 26 takes Sonny to 72%, a bigger swing than Allen's 32-point line gives Brucie. A lean, with full respect for the streak.",
+     "id": 1
+    },
+    {
+     "panelist": "Dracule Mihawk",
+     "pick": "No Banner only HULK",
+     "confidence": "lock",
+     "take": "The quarterback chasing a record beats the quarterback chasing nothing. I am never wrong, and this will not be the first time.",
+     "id": 7
+    }
+   ]
+  },
+  {
+   "game": "Team Pillbert (Alan) vs Dawgs (Mekhi)",
+   "h": 4,
+   "a": 5,
+   "panel": [
+    {
+     "panelist": "Brannew",
+     "pick": "Team Pillbert",
+     "confidence": "lock",
+     "take": "Charbonnet is back in Alan's lineup, and Pat Bryant is starting this week instead of scoring from the bench. Add Gibbs and the intel is clean. Lock.",
+     "id": 4
+    },
+    {
+     "panelist": "Crocus",
+     "pick": "Dawgs",
+     "confidence": "lean",
+     "take": "Kai went from last place to the final four. A crew like that has earned one more good night, and I'll be the one fool who says so.",
+     "id": 5
+    },
+    {
+     "panelist": "Shakky",
+     "pick": "Dawgs",
+     "confidence": "confident",
+     "take": "Philly cost me a lock last week. I don't forget, and I don't pour for people who make me forget. Dawgs.",
+     "id": 5
+    },
+    {
+     "panelist": "Professor Clover",
+     "pick": "Team Pillbert",
+     "confidence": "confident",
+     "take": "Luffy gives Philly 61%, and a Gibbs day of 31 or more pushes it to 81. The risk is Bowers: a 21-point game from him flips the odds to the Dawgs.",
+     "id": 4
+    },
+    {
+     "panelist": "Dracule Mihawk",
+     "pick": "Team Pillbert",
+     "confidence": "confident",
+     "take": "Gibbs runs. Everyone else watches.",
+     "id": 4
+    }
+   ]
+  },
+  {
+   "game": "Ghostu-Spider SZN (Zoe) vs Counting or not Counting GV (Jordan)",
+   "h": 8,
+   "a": 3,
+   "panel": [
+    {
+     "panelist": "Brannew",
+     "pick": "Ghostu-Spider SZN",
+     "confidence": "confident",
+     "take": "McMillan has carried Zoe's receiver room through the consolation ladder, and Cam Little keeps showing up. She's set a full lineup and the matchup favors her.",
+     "id": 8
+    },
+    {
+     "panelist": "Crocus",
+     "pick": "Counting or not Counting GV",
+     "confidence": "lean",
+     "take": "Rubber matches go to whoever is hungrier, and JMoney just dragged himself off the bottom of the ladder. I like the underdog with dirt on his boots.",
+     "id": 3
+    },
+    {
+     "panelist": "Shakky",
+     "pick": "Ghostu-Spider SZN",
+     "confidence": "lock",
+     "take": "Z² hung 230 on a two-time champion with half her roster in the infirmary. Lock it and pour me something cold.",
+     "id": 8
+    },
+    {
+     "panelist": "Professor Clover",
+     "pick": "Ghostu-Spider SZN",
+     "confidence": "confident",
+     "take": "63% for Zoe, and McMillan reaching 19 makes it 83. If Burrow stays under 14, JMoney falls to 19%. The evidence points one way.",
+     "id": 8
+    },
+    {
+     "panelist": "Dracule Mihawk",
+     "pick": "Ghostu-Spider SZN",
+     "confidence": "lean",
+     "take": "Fifth place. I have answered the question; do not ask me another.",
+     "id": 8
+    }
+   ]
+  },
+  {
+   "game": "Habibsters (Kaushal) vs The Terrorists (Randy)",
+   "h": 6,
+   "a": 2,
+   "panel": [
+    {
+     "panelist": "Brannew",
+     "pick": "The Terrorists",
+     "confidence": "confident",
+     "take": "Caleb and Loveland work out of the same huddle, so when one moves the other usually follows. Randy's lineup is set, and his backfield is deeper than Habib's.",
+     "id": 2
+    },
+    {
+     "panelist": "Crocus",
+     "pick": "The Terrorists",
+     "confidence": "lock",
+     "take": "Every streak ends, and the longest one in this league ends against the man Randy already beat in January. I said the Habibsters would finish last the day this ladder was drawn. Lock it and send the Marines to the right dock.",
+     "id": 2
+    },
+    {
+     "panelist": "Shakky",
+     "pick": "Habibsters",
+     "confidence": "confident",
+     "take": "The Terrorists burned my lock last week, so I'm not putting my house money on anything Randy touches. Habib, confident, and that's as nervous as you'll ever see me.",
+     "id": 6
+    },
+    {
+     "panelist": "Professor Clover",
+     "pick": "The Terrorists",
+     "confidence": "confident",
+     "take": "Luffy gives Randy a 67% chance, and a Caleb Williams day of 25 or more takes it to 83. I locked this team last week and paid for it, so confident rather than certain.",
+     "id": 2
+    },
+    {
+     "panelist": "Dracule Mihawk",
+     "pick": "Habibsters",
+     "confidence": "lean",
+     "take": "Twelve losses in a row is a habit, not a slump. Habits do not break on request.",
+     "id": 6
+    }
+   ]
+  }
+ ],
+ "chances": [
+  {
+   "h": 7,
+   "a": 1,
+   "p": 0.468
+  },
+  {
+   "h": 4,
+   "a": 5,
+   "p": 0.609
+  },
+  {
+   "h": 8,
+   "a": 3,
+   "p": 0.628
+  },
+  {
+   "h": 6,
+   "a": 2,
+   "p": 0.33
+  }
+ ],
+ "starters": {
+  "1": [
+   "Jaxon Smith-Njigba",
+   "George Kittle",
+   "George Pickens",
+   "Ashton Jeanty",
+   "Javonte Williams",
+   "D'Andre Swift",
+   "Fernando Mendoza",
+   "49ers D/ST",
+   "Jason Myers"
+  ],
+  "2": [
+   "Colston Loveland",
+   "Caleb Williams",
+   "Jaylen Warren",
+   "Jameson Williams",
+   "Tee Higgins",
+   "Jonah Coleman",
+   "Tony Pollard",
+   "Jason Sanders",
+   "Chiefs D/ST"
+  ],
+  "3": [
+   "Joe Burrow",
+   "Garrett Wilson",
+   "Bhayshul Tuten",
+   "Aaron Jones Sr.",
+   "Denzel Boston",
+   "Evan McPherson",
+   "Brenton Strange",
+   "Khalil Shakir",
+   "Lions D/ST"
+  ],
+  "4": [
+   "Jahmyr Gibbs",
+   "Brock Purdy",
+   "Seahawks D/ST",
+   "Spencer Shrader",
+   "Justin Jefferson",
+   "Chuba Hubbard",
+   "Zach Charbonnet",
+   "Isaiah Likely",
+   "Pat Bryant"
+  ],
+  "5": [
+   "Ja'Marr Chase",
+   "Trey McBride",
+   "Brock Bowers",
+   "James Cook III",
+   "Tyler Bass",
+   "Jonathan Taylor",
+   "Amon-Ra St. Brown",
+   "Bryce Young",
+   "Bills D/ST"
+  ],
+  "6": [
+   "CeeDee Lamb",
+   "Breece Hall",
+   "Tyler Warren",
+   "Ka'imi Fairbairn",
+   "Jakobi Meyers",
+   "Cam Ward",
+   "Ladd McConkey",
+   "Sean Tucker",
+   "Buccaneers D/ST"
+  ],
+  "7": [
+   "Christian McCaffrey",
+   "Chris Olave",
+   "Kenneth Walker III",
+   "Josh Allen",
+   "Travis Kelce",
+   "Matthew Golden",
+   "Brandon Aubrey",
+   "Broncos D/ST",
+   "Malik Nabers"
+  ],
+  "8": [
+   "Nico Collins",
+   "Tetairoa McMillan",
+   "Dalton Kincaid",
+   "Steelers D/ST",
+   "Jordan Love",
+   "Blake Corum",
+   "KC Concepcion",
+   "Cam Little",
+   "Omarion Hampton"
+  ]
+ },
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 4,
+  "output": 14393,
+  "cache_write": 34005,
+  "cache_read": 0
+ }
+}
