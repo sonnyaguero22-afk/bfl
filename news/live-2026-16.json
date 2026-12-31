@@ -531,6 +531,80 @@
    },
    "about": "game",
    "at": "2026-12-31T23:32:38.019Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "The front arrived. Luffy has dropped the HULK from 47% to 26% with no points scored, so this is a lineup or injury report, not a play. Sonny now sits at 74% for the Buckaroo Bowl. That is a very large shift for a Thursday evening.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "re": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "A doubtful McCaffrey in the lineup is a small front moving across the Buckaroo Bowl. Luffy still has the HULK at 47%, but if Ramon doesn't get a healthy Christian, the skies could turn toward Sonny."
+   },
+   "about": "game",
+   "at": "2026-12-31T23:39:04.981Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "74%. Seventy-four. I should be happy and instead I am standing on the couch, checking the injury report every ninety seconds, convinced Luffy is about to take it back before kickoff. Nobody say anything nice to me.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "The front arrived. Luffy has dropped the HULK from 47% to 26% with no points scored, so this is a lineup or injury report, not a play. Sonny now sits at 74% for the Buckaroo Bowl. That is a very large shift for a Thursday evening."
+   },
+   "about": "game",
+   "at": "2026-12-31T23:41:04.981Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "26% on the morning of the title game. feels like a guy who loses his keys and blames the parking lot.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-31T23:43:04.981Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "26%?! Luffy had the HULK at 47 an hour ago and nobody has even kicked off! Walker, Olave, Kelce and Josh Allen are all still sitting there! Take it up with the scoreboard! 💚",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Haredas",
+    "handle": "@HaredasForecast",
+    "kind": "reporter",
+    "text": "The front arrived. Luffy has dropped the HULK from 47% to 26% with no points scored, so this is a lineup or injury report, not a play. Sonny now sits at 74% for the Buckaroo Bowl. That is a very large shift for a Thursday evening."
+   },
+   "about": "game",
+   "at": "2026-12-31T23:45:04.981Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Fine, I'll say it: a swing that big from a doubtful tag feels like Christian's status is not looking great. Still not worried. Mildly interested, which is more than I usually manage.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Squad",
+    "handle": "@GammaRayGang",
+    "kind": "fan",
+    "text": "26%?! Luffy had the HULK at 47 an hour ago and nobody has even kicked off! Walker, Olave, Kelce and Josh Allen are all still sitting there! Take it up with the scoreboard! 💚"
+   },
+   "about": "game",
+   "at": "2026-12-31T23:47:04.981Z"
   }
  ],
  "batches": [
@@ -541,7 +615,8 @@
   "2026-12-30T17:03:43.545Z",
   "2026-12-30T19:36:38.094Z",
   "2026-12-31T17:37:03.645Z",
-  "2026-12-31T23:33:38.019Z"
+  "2026-12-31T23:33:38.019Z",
+  "2026-12-31T23:48:04.981Z"
  ],
  "usage": [
   {
@@ -606,6 +681,14 @@
    "input": 4,
    "output": 790,
    "cache_write": 20374,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-31T23:48:04.981Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 766,
+   "cache_write": 20453,
    "cache_read": 0
   }
  ],
