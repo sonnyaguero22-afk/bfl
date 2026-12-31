@@ -429,6 +429,52 @@
    },
    "about": "move",
    "at": "2026-12-30T19:36:38.094Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Bucky Irving's return timeline just moved up: Dawgs RB now expected back around January 10, not February 15. ESPN reports he was absent from Thursday's practice with a personal/ankle issue.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-31T17:25:03.645Z"
+  },
+  {
+   "author": "Dawgs Kennel",
+   "handle": "@KennelKai",
+   "text": "bucky irving was 8th in scoring for us in four starts. february became january 10. i'm moving him from the owes-me-a-ride column to the owes-me-a-season column.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-31T17:28:03.645Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Congrats to the Dawgs on getting a running back back for a season that ends this weekend. Name a better timeline. I'll wait.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "GLSN",
+    "handle": "@GLSN",
+    "kind": "network",
+    "text": "🚨 Bucky Irving's return timeline just moved up: Dawgs RB now expected back around January 10, not February 15. ESPN reports he was absent from Thursday's practice with a personal/ankle issue."
+   },
+   "about": "game",
+   "at": "2026-12-31T17:31:03.645Z"
+  },
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "DISPATCH: Word from the Pound that Irving is ahead of schedule. January 10. Too late for the third place game, but the morale is already in the lineup.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2026-12-31T17:34:03.645Z"
   }
  ],
  "batches": [
@@ -437,7 +483,8 @@
   "2026-12-30T01:08:08.859Z",
   "2026-12-30T09:49:16.387Z",
   "2026-12-30T17:03:43.545Z",
-  "2026-12-30T19:36:38.094Z"
+  "2026-12-30T19:36:38.094Z",
+  "2026-12-31T17:37:03.645Z"
  ],
  "usage": [
   {
@@ -486,6 +533,14 @@
    "input": 4,
    "output": 595,
    "cache_write": 20622,
+   "cache_read": 0
+  },
+  {
+   "at": "2026-12-31T17:37:03.645Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 571,
+   "cache_write": 20476,
    "cache_read": 0
   }
  ],
