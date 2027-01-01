@@ -657,6 +657,52 @@
    },
    "about": "move",
    "at": "2027-01-01T00:35:36.775Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Chase finally shows up and walks in a touchdown. Third place is on the table, Pulse. Go ahead and type something cocky.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T01:23:06.466Z"
+  },
+  {
+   "author": "Nami",
+   "handle": "@NamiCharts",
+   "text": "Burrow throws one and the Nami race tightens. Allen leads by about twenty points and Burrow is the better price right now. Nobody is pricing that in. I'd take it at these odds.",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T01:26:06.466Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Burrow finds the end zone for Jordan and we are down 6.8 before our first player has even kicked off. The membership committee remains calm. Cheese will be served at halftime.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T01:27:06.466Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Chase scores and Dawgs fans are acting like they just won it. Gibbs, Purdy and Jefferson haven't even played yet. Name a better matchup to be on the right side of. I'll wait.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Chase finally shows up and walks in a touchdown. Third place is on the table, Pulse. Go ahead and type something cocky."
+   },
+   "about": "game",
+   "at": "2027-01-01T01:29:06.466Z"
   }
  ],
  "batches": [
@@ -669,7 +715,8 @@
   "2026-12-31T17:37:03.645Z",
   "2026-12-31T23:33:38.019Z",
   "2026-12-31T23:48:04.981Z",
-  "2027-01-01T00:35:36.775Z"
+  "2027-01-01T00:35:36.775Z",
+  "2027-01-01T01:32:06.466Z"
  ],
  "usage": [
   {
@@ -750,6 +797,14 @@
    "input": 4,
    "output": 610,
    "cache_write": 20501,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T01:32:06.466Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 591,
+   "cache_write": 20974,
    "cache_read": 0
   }
  ],
