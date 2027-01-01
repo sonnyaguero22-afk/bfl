@@ -943,6 +943,52 @@
    "team": "",
    "about": "move",
    "at": "2027-01-01T07:54:28.439Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "CeeDee Lamb is doubtful and still sitting in Kaushal's starting lineup against a Terrorists team already at 14.1. Sean Tucker is the Bounty Board pick now, needing 22 to go Gear 5 at a 23% chance. Carnell Tate is out too. I'm checking the bench math at 1 PM instead of 3 AM for once.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T17:43:32.995Z"
+  },
+  {
+   "author": "Bucking the Trend",
+   "handle": "@HabibsHopeful",
+   "text": "lamb doubtful. tate out. tucker is the bounty board guy now. please let one thing go right. just tucker. i'm begging the app and the kicker",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T17:46:32.995Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Tee Higgins already has 14.1 and Habib's best receiver is doubtful. Randy, I'm not going to ask you to trade anybody today. Please just enjoy the lead quietly.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T17:49:32.995Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Bless his heart, Kaushal is starting a doubtful CeeDee Lamb on Bum Bowl day. Y'all, that is real commitment to a bit. Ten percent to win and the best receiver may not even suit up.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Habibster Nation",
+    "handle": "@HabibsterNation",
+    "kind": "fan",
+    "text": "CeeDee Lamb is doubtful and still sitting in Kaushal's starting lineup against a Terrorists team already at 14.1. Sean Tucker is the Bounty Board pick now, needing 22 to go Gear 5 at a 23% chance. Carnell Tate is out too. I'm checking the bench math at 1 PM instead of 3 AM for once."
+   },
+   "about": "game",
+   "at": "2027-01-01T17:52:32.995Z"
   }
  ],
  "batches": [
@@ -961,7 +1007,8 @@
   "2027-01-01T04:06:21.628Z",
   "2027-01-01T04:19:42.788Z",
   "2027-01-01T05:11:55.776Z",
-  "2027-01-01T12:03:14.460Z"
+  "2027-01-01T12:03:14.460Z",
+  "2027-01-01T17:54:32.995Z"
  ],
  "usage": [
   {
@@ -1090,6 +1137,14 @@
    "input": 4,
    "output": 630,
    "cache_write": 20488,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T17:54:32.995Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 662,
+   "cache_write": 20820,
    "cache_read": 0
   }
  ],
