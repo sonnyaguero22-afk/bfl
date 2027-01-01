@@ -755,6 +755,52 @@
    },
    "about": "game",
    "at": "2027-01-01T02:37:49.753Z"
+  },
+  {
+   "author": "Dawgs",
+   "handle": "@Dawgs",
+   "text": "TOUCHDOWN, Ja'Marr Chase. He's at 34.7 and the third place game is ours to lose. Bowers, Taylor and St. Brown are still waiting their turn.",
+   "heat": 2,
+   "kind": "team",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2027-01-01T03:55:21.628Z"
+  },
+  {
+   "author": "Dawgs Den",
+   "handle": "@DawgsDenBFL",
+   "text": "Hear me out: 34.7 from Chase alone is more than Philly's whole roster has put up tonight. It is a zero. Mekhi's lineup is fine.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2027-01-01T03:57:21.628Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "We have been down 40.8 before our first kickoff and no one has called an emergency meeting. Burrow and McPherson are doing this to Jordan's opponents on purpose.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Ghostu-Spider SZN",
+   "about": "game",
+   "at": "2027-01-01T04:00:21.628Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "34.7 for Chase and I'm supposed to panic. Gibbs, Purdy, Jefferson and Likely haven't played. Dawgs fans can enjoy the head start.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Dawgs",
+    "handle": "@Dawgs",
+    "kind": "team",
+    "text": "TOUCHDOWN, Ja'Marr Chase. He's at 34.7 and the third place game is ours to lose. Bowers, Taylor and St. Brown are still waiting their turn."
+   },
+   "about": "game",
+   "at": "2027-01-01T04:02:21.628Z"
   }
  ],
  "batches": [
@@ -769,7 +815,8 @@
   "2026-12-31T23:48:04.981Z",
   "2027-01-01T00:35:36.775Z",
   "2027-01-01T01:32:06.466Z",
-  "2027-01-01T02:39:49.753Z"
+  "2027-01-01T02:39:49.753Z",
+  "2027-01-01T04:06:21.628Z"
  ],
  "usage": [
   {
@@ -866,6 +913,14 @@
    "input": 4,
    "output": 654,
    "cache_write": 20610,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T04:06:21.628Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 622,
+   "cache_write": 20601,
    "cache_read": 0
   }
  ],
