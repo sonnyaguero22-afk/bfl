@@ -1105,6 +1105,68 @@
    "team": "",
    "about": "chatter",
    "at": "2027-01-01T18:46:20.528Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 Christian McCaffrey is now listed out for No Banner only HULK, with an expected return around January 10. He is the team's second-leading scorer, and the Buckaroo Bowl IV kickoff is hours away.",
+   "heat": 3,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T21:55:08.768Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Fine. McCaffrey is out for the title game. Walker, Olave, Allen, Kelce and Nabers are all still healthy, so I'm bored and only slightly concerned.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "about": "game",
+   "at": "2027-01-01T21:57:08.768Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "McCaffrey being out should help us and I cannot enjoy it, because now Brucie has a full day to find some backup running back who scores 30 and ages me another four years before dinner.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "about": "game",
+   "at": "2027-01-01T22:00:08.768Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Horse fans are celebrating a hamstring-sized rumor! The HULK is 12-2 and beat you twice already! Take it up with the scoreboard!",
+   "heat": 7,
+   "kind": "fan",
+   "team": "No Banner only HULK",
+   "re": {
+    "author": "Horse Hea Heads",
+    "handle": "@HorseHeaHeads",
+    "kind": "fan",
+    "text": "McCaffrey being out should help us and I cannot enjoy it, because now Brucie has a full day to find some backup running back who scores 30 and ages me another four years before dinner."
+   },
+   "about": "game",
+   "at": "2027-01-01T22:03:08.768Z"
+  },
+  {
+   "author": "Horse Sense",
+   "handle": "@HorseSenseBFL",
+   "text": "Luffy had the defending champion at 63% before this news and it was still an insult. Losing his second-best scorer makes the number look more honest. Brucie can go take it up with the scoreboard himself.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "The Horse is Hea",
+   "re": {
+    "author": "Hulk Smash Squad",
+    "handle": "@GammaRayGang",
+    "kind": "fan",
+    "text": "Horse fans are celebrating a hamstring-sized rumor! The HULK is 12-2 and beat you twice already! Take it up with the scoreboard!"
+   },
+   "about": "game",
+   "at": "2027-01-01T22:06:08.768Z"
   }
  ],
  "batches": [
@@ -1125,7 +1187,8 @@
   "2027-01-01T05:11:55.776Z",
   "2027-01-01T12:03:14.460Z",
   "2027-01-01T17:54:32.995Z",
-  "2027-01-01T18:54:20.528Z"
+  "2027-01-01T18:54:20.528Z",
+  "2027-01-01T22:08:08.768Z"
  ],
  "usage": [
   {
@@ -1270,6 +1333,14 @@
    "input": 4,
    "output": 1081,
    "cache_write": 19274,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T22:08:08.768Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 773,
+   "cache_write": 20490,
    "cache_read": 0
   }
  ],
