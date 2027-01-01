@@ -897,6 +897,52 @@
    "team": "",
    "about": "game",
    "at": "2027-01-01T05:00:55.776Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Dropping Sione Vaki for Kaelon Black and Antonio Williams, with Gibbs and Charbonnet both questionable. Down 42.5 before kickoff and the lineup is fine. Name a better situation. I'll wait.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2027-01-01T07:18:25.569Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Pulse, Alan is picking up a guy with zero points in his one week and you want a better situation? Chase already banked 42.5. Go ahead and type something cocky.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Dropping Sione Vaki for Kaelon Black and Antonio Williams, with Gibbs and Charbonnet both questionable. Down 42.5 before kickoff and the lineup is fine. Name a better situation. I'll wait."
+   },
+   "about": "move",
+   "at": "2027-01-01T07:30:25.569Z"
+  },
+  {
+   "author": "Pillbert Pessimist",
+   "handle": "@SonnyHatesLosing",
+   "text": "kaelon black. zero points. we're 32% and the third place game is a waiver claim on friday morning. fine. i'm deleting the app... ",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2027-01-01T07:42:25.569Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Alan is shuffling running backs for a third place game while Sonny and Brucie are about to play for the whole thing, and I am still on the couch, checking Rhamondre Stevenson's questionable tag for Brucie and Jeanty's status for us every few minutes.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2027-01-01T07:54:28.439Z"
   }
  ],
  "batches": [
@@ -914,7 +960,8 @@
   "2027-01-01T02:39:49.753Z",
   "2027-01-01T04:06:21.628Z",
   "2027-01-01T04:19:42.788Z",
-  "2027-01-01T05:11:55.776Z"
+  "2027-01-01T05:11:55.776Z",
+  "2027-01-01T12:03:14.460Z"
  ],
  "usage": [
   {
@@ -1035,6 +1082,14 @@
    "input": 4,
    "output": 807,
    "cache_write": 20493,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T12:03:14.460Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 630,
+   "cache_write": 20488,
    "cache_read": 0
   }
  ],
