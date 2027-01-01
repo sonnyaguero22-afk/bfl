@@ -703,6 +703,58 @@
    },
    "about": "game",
    "at": "2027-01-01T01:29:06.466Z"
+  },
+  {
+   "author": "Dawg Pound Dispatch",
+   "handle": "@DawgPoundDispatch",
+   "text": "DISPATCH: Chase has crossed the goal line and the Pound holds a 16.2 to nothing lead in the third place game. Pillbert has not yet taken the field. Morale is cautiously elevated.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Dawgs",
+   "about": "game",
+   "at": "2027-01-01T02:30:49.753Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Chase has one touchdown and Dawgs fans are already writing the speech. Gibbs, Purdy, Jefferson and Likely are all still waiting. Name a better position to be in. I'll wait.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Team Pillbert",
+   "re": {
+    "author": "Dawg Pound Dispatch",
+    "handle": "@DawgPoundDispatch",
+    "kind": "fan",
+    "text": "DISPATCH: Chase has crossed the goal line and the Pound holds a 16.2 to nothing lead in the third place game. Pillbert has not yet taken the field. Morale is cautiously elevated."
+   },
+   "about": "game",
+   "at": "2027-01-01T02:32:49.753Z"
+  },
+  {
+   "author": "Windy City Fumble",
+   "handle": "@WindyCityFumble",
+   "text": "Burrow throws one for Jordan and Higgins is already at 11.4 for us, which sounds great until you remember Habib has a full roster still to play and the forecast says we are one bad Sunday from a storm. I do not trust this sky.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "game",
+   "at": "2027-01-01T02:35:49.753Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Well, bless his heart, Randy finally has a lead in something. Y'all enjoy those 11.4 points of Tee Higgins while they last, because we have a whole lineup still coming.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "Habibsters",
+   "re": {
+    "author": "Windy City Fumble",
+    "handle": "@WindyCityFumble",
+    "kind": "fan",
+    "text": "Burrow throws one for Jordan and Higgins is already at 11.4 for us, which sounds great until you remember Habib has a full roster still to play and the forecast says we are one bad Sunday from a storm. I do not trust this sky."
+   },
+   "about": "game",
+   "at": "2027-01-01T02:37:49.753Z"
   }
  ],
  "batches": [
@@ -716,7 +768,8 @@
   "2026-12-31T23:33:38.019Z",
   "2026-12-31T23:48:04.981Z",
   "2027-01-01T00:35:36.775Z",
-  "2027-01-01T01:32:06.466Z"
+  "2027-01-01T01:32:06.466Z",
+  "2027-01-01T02:39:49.753Z"
  ],
  "usage": [
   {
@@ -805,6 +858,14 @@
    "input": 4,
    "output": 591,
    "cache_write": 20974,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T02:39:49.753Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 654,
+   "cache_write": 20610,
    "cache_read": 0
   }
  ],
