@@ -605,6 +605,58 @@
    },
    "about": "game",
    "at": "2026-12-31T23:47:04.981Z"
+  },
+  {
+   "author": "Absalom",
+   "handle": "@AbsalomScoops",
+   "text": "Sources say Sonny swapped Emanuel Wilson for Justice Hill on the eve of the Buckaroo Bowl. A backup running back with a few weeks of work out, a fresh name in. I was in the room. Nobody saw me.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "move",
+   "at": "2027-01-01T00:19:35.267Z"
+  },
+  {
+   "author": "Hulk Smash Central",
+   "handle": "@HulkSmashCentral",
+   "text": "Sonny dropped a guy with 48 points over four weeks for Justice Hill on championship night. Wrong answers only: what was the plan here? I'm asking for a friend who has already won seven straight.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Absalom",
+    "handle": "@AbsalomScoops",
+    "kind": "reporter",
+    "text": "Sources say Sonny swapped Emanuel Wilson for Justice Hill on the eve of the Buckaroo Bowl. A backup running back with a few weeks of work out, a fresh name in. I was in the room. Nobody saw me."
+   },
+   "about": "move",
+   "at": "2027-01-01T00:31:35.267Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Emanuel Wilson was sitting on the bench and Justice Hill is now one more name I have to worry about. I do not understand the move and I am not going to pretend I do. Sonny, please just let the starters play.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2027-01-01T00:35:36.775Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "sonny picks up a running back nobody asked for the night before the title game. feels like a guy who rearranges the garage while the house is on fire.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Hulk Smash Central",
+    "handle": "@HulkSmashCentral",
+    "kind": "fan",
+    "text": "Sonny dropped a guy with 48 points over four weeks for Justice Hill on championship night. Wrong answers only: what was the plan here? I'm asking for a friend who has already won seven straight."
+   },
+   "about": "move",
+   "at": "2027-01-01T00:35:36.775Z"
   }
  ],
  "batches": [
@@ -616,7 +668,8 @@
   "2026-12-30T19:36:38.094Z",
   "2026-12-31T17:37:03.645Z",
   "2026-12-31T23:33:38.019Z",
-  "2026-12-31T23:48:04.981Z"
+  "2026-12-31T23:48:04.981Z",
+  "2027-01-01T00:35:36.775Z"
  ],
  "usage": [
   {
@@ -689,6 +742,14 @@
    "input": 4,
    "output": 766,
    "cache_write": 20453,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T00:35:36.775Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 610,
+   "cache_write": 20501,
    "cache_read": 0
   }
  ],
