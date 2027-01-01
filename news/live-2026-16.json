@@ -841,6 +841,62 @@
    "team": "",
    "about": "game",
    "at": "2027-01-01T04:18:42.788Z"
+  },
+  {
+   "author": "GLSN",
+   "handle": "@GLSN",
+   "text": "🚨 FINAL: Joe Burrow finishes his night with 32.6 after a fourth-quarter touchdown pass. Counting or not Counting GV leads Ghostu-Spider SZN 49.6 to 0 in the 5th place game with Zoe's entire lineup still to play.",
+   "heat": 2,
+   "kind": "network",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T05:10:55.776Z"
+  },
+  {
+   "author": "Ghostu-Spider SZN Fan Club",
+   "handle": "@GhostuSpiderFans",
+   "text": "Burrow's night is over and the lead is 49.6. Bijan, Nico, Tet and Cam Little have not kicked off. The membership committee is calling this a scheduling issue, not an emergency.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T05:08:55.776Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Burrow finished with 32.6. The fan club's meeting minutes are going to be long. Still in the garage.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "GLSN",
+    "handle": "@GLSN",
+    "kind": "network",
+    "text": "🚨 FINAL: Joe Burrow finishes his night with 32.6 after a fourth-quarter touchdown pass. Counting or not Counting GV leads Ghostu-Spider SZN 49.6 to 0 in the 5th place game with Zoe's entire lineup still to play."
+   },
+   "about": "game",
+   "at": "2027-01-01T05:11:55.776Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Championship Sunday and the HULK is watching Burrow pile it on in a game that means nothing to the title! Walker, Olave, Allen, Kelce and Nabers are all still waiting! Take it up with the scoreboard! 💚",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T05:03:55.776Z"
+  },
+  {
+   "author": "Horse Hea Heads",
+   "handle": "@HorseHeaHeads",
+   "text": "Burrow scoring again is not my problem, I know that, but Brucie has Josh Allen and Walker and Nabers waiting and I am already standing on the couch for a game that has not started, and I would like someone to tell me Jeanty and Pickens are enough",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T05:00:55.776Z"
   }
  ],
  "batches": [
@@ -857,7 +913,8 @@
   "2027-01-01T01:32:06.466Z",
   "2027-01-01T02:39:49.753Z",
   "2027-01-01T04:06:21.628Z",
-  "2027-01-01T04:19:42.788Z"
+  "2027-01-01T04:19:42.788Z",
+  "2027-01-01T05:11:55.776Z"
  ],
  "usage": [
   {
@@ -970,6 +1027,14 @@
    "input": 4,
    "output": 651,
    "cache_write": 20521,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T05:11:55.776Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 807,
+   "cache_write": 20493,
    "cache_read": 0
   }
  ],
