@@ -989,6 +989,122 @@
    },
    "about": "game",
    "at": "2027-01-01T17:52:32.995Z"
+  },
+  {
+   "author": "Dawg Pound Dre",
+   "handle": "@DawgPoundDreFF",
+   "text": "Pulse hasn't answered in two hours. Name a better situation, he said. I'll wait. Chase's 42.5 is waiting too.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Pillbert Pulse",
+    "handle": "@PillbertPulse",
+    "kind": "fan",
+    "text": "Dropping Sione Vaki for Kaelon Black and Antonio Williams, with Gibbs and Charbonnet both questionable. Down 42.5 before kickoff and the lineup is fine. Name a better situation. I'll wait."
+   },
+   "about": "chatter",
+   "at": "2027-01-01T17:34:20.528Z"
+  },
+  {
+   "author": "Pillbert Pulse",
+   "handle": "@PillbertPulse",
+   "text": "Gibbs and Charbonnet haven't played. 42.5 is a head start, not a lead. Dawgs fans can enjoy the morning. Name a better situation. I'll wait.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Dawg Pound Dre",
+    "handle": "@DawgPoundDreFF",
+    "kind": "fan",
+    "text": "Pulse, Alan is picking up a guy with zero points in his one week and you want a better situation? Chase already banked 42.5. Go ahead and type something cocky."
+   },
+   "about": "chatter",
+   "at": "2027-01-01T17:42:20.528Z"
+  },
+  {
+   "author": "Bucking the Trend",
+   "handle": "@HabibsHopeful",
+   "text": "please let one thing go right. tucker needs 22. that's all. the kicker can have whatever's left.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Bucking the Trend",
+    "handle": "@HabibsHopeful",
+    "kind": "fan",
+    "text": "lamb doubtful. tate out. tucker is the bounty board guy now. please let one thing go right. just tucker. i'm begging the app and the kicker"
+   },
+   "about": "chatter",
+   "at": "2027-01-01T17:49:20.528Z"
+  },
+  {
+   "author": "Z Squared Nation",
+   "handle": "@ZSquaredNation",
+   "text": "49.6 to 0 is a head start. Z² has the whole weekend.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "GLSN",
+    "handle": "@GLSN",
+    "kind": "network",
+    "text": "🚨 FINAL: Joe Burrow finishes his night with 32.6 after a fourth-quarter touchdown pass. Counting or not Counting GV leads Ghostu-Spider SZN 49.6 to 0 in the 5th place game with Zoe's entire lineup still to play."
+   },
+   "about": "chatter",
+   "at": "2027-01-01T17:56:20.528Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Counting the minutes until Z² is coming gets a new chapter. Still in the garage.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Bear Down Brenda",
+    "handle": "@BearDownBrenda",
+    "kind": "fan",
+    "text": "Burrow finished with 32.6. The fan club's meeting minutes are going to be long. Still in the garage."
+   },
+   "about": "chatter",
+   "at": "2027-01-01T18:04:20.528Z"
+  },
+  {
+   "author": "Stable Hand Steve",
+   "handle": "@StableHandSteveFF",
+   "text": "a horse in the barn on friday is worth two in the bum bowl. Habib's got a doubtful receiver and a 10% chance. i'd feel for him if i were a different sort of fella.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "qt": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Bless his heart, Kaushal is starting a doubtful CeeDee Lamb on Bum Bowl day. Y'all, that is real commitment to a bit. Ten percent to win and the best receiver may not even suit up."
+   },
+   "about": "chatter",
+   "at": "2027-01-01T18:19:20.528Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "38% on title morning. feels like a guy who orders the steak and checks the menu for the price after.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2027-01-01T18:34:20.528Z"
+  },
+  {
+   "author": "Fumble Recovery Unit",
+   "handle": "@FumblersForever",
+   "text": "RANDY IS 3-11 AND ONE WIN FROM NOT BEING LAST. THE BUM BOWL IS A CHAMPIONSHIP AND I WILL BE TREATING IT AS ONE. MORAL VICTORY ALREADY BANKED.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "chatter",
+   "at": "2027-01-01T18:46:20.528Z"
   }
  ],
  "batches": [
@@ -1008,7 +1124,8 @@
   "2027-01-01T04:19:42.788Z",
   "2027-01-01T05:11:55.776Z",
   "2027-01-01T12:03:14.460Z",
-  "2027-01-01T17:54:32.995Z"
+  "2027-01-01T17:54:32.995Z",
+  "2027-01-01T18:54:20.528Z"
  ],
  "usage": [
   {
@@ -1146,10 +1263,19 @@
    "output": 662,
    "cache_write": 20820,
    "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T18:54:20.528Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 1081,
+   "cache_write": 19274,
+   "cache_read": 0
   }
  ],
  "chatter": [
   "12/29/2026",
-  "12/30/2026"
+  "12/30/2026",
+  "1/1/2027"
  ]
 }
