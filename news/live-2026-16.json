@@ -1167,6 +1167,74 @@
    },
    "about": "game",
    "at": "2027-01-01T22:06:08.768Z"
+  },
+  {
+   "author": "Brook",
+   "handle": "@SoulKingBrook",
+   "text": "Yohohoho! Ramon dropped Brandon Aubrey, 128 points in 15 weeks, and Cameron Dicker too, for Matt Gay. That is a lot of kickers to shed for a man with no stomach and a title game at stake. I have no skin in this, only bones. Stafford's 182.6 points on the bench have a lot of company in the Brook award race, and Ramon is getting the bench points in early.",
+   "heat": 4,
+   "kind": "pundit",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T22:58:59.945Z"
+  },
+  {
+   "author": "Brook",
+   "handle": "@SoulKingBrook",
+   "text": "Note the Brook award race: Kirk Cousins 187.9 on the bench for Counting or not Counting GV, Stafford 182.6, Christian Watson 149.6 for The Horse is Hea. Ramon is cutting a 128-point kicker on title morning, and it is the rhythm of a man who knows what he is doing. Or a skeleton in a closet. Yohoho!",
+   "heat": 3,
+   "kind": "pundit",
+   "team": "",
+   "re": {
+    "author": "Brook",
+    "handle": "@SoulKingBrook",
+    "kind": "pundit",
+    "text": "Yohohoho! Ramon dropped Brandon Aubrey, 128 points in 15 weeks, and Cameron Dicker too, for Matt Gay. That is a lot of kickers to shed for a man with no stomach and a title game at stake. I have no skin in this, only bones. Stafford's 182.6 points on the bench have a lot of company in the Brook award race, and Ramon is getting the bench points in early."
+   },
+   "about": "game",
+   "at": "2027-01-01T22:59:59.945Z"
+  },
+  {
+   "author": "Horse Hea Hank",
+   "handle": "@HorseHeaHank",
+   "text": "I would like it noted that Brucie has cut Brandon Aubrey, his 128-point kicker, on the morning of the title game. I will be watching Matt Gay with great interest.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "move",
+   "at": "2027-01-01T23:07:59.945Z"
+  },
+  {
+   "author": "Brucie Watch",
+   "handle": "@BrucieWatch",
+   "text": "drops a 128 point kicker for a 69 point one on title day. feels like a guy who trades his good umbrella for a lucky one.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "I would like it noted that Brucie has cut Brandon Aubrey, his 128-point kicker, on the morning of the title game. I will be watching Matt Gay with great interest."
+   },
+   "about": "move",
+   "at": "2027-01-01T23:07:59.945Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Jeremiyah Love is in to replace McCaffrey! Brucie knows what he is doing! Take it up with the scoreboard! 💚",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "re": {
+    "author": "Horse Hea Hank",
+    "handle": "@HorseHeaHank",
+    "kind": "fan",
+    "text": "I would like it noted that Brucie has cut Brandon Aubrey, his 128-point kicker, on the morning of the title game. I will be watching Matt Gay with great interest."
+   },
+   "about": "move",
+   "at": "2027-01-01T23:07:59.945Z"
   }
  ],
  "batches": [
@@ -1188,7 +1256,8 @@
   "2027-01-01T12:03:14.460Z",
   "2027-01-01T17:54:32.995Z",
   "2027-01-01T18:54:20.528Z",
-  "2027-01-01T22:08:08.768Z"
+  "2027-01-01T22:08:08.768Z",
+  "2027-01-01T23:07:59.945Z"
  ],
  "usage": [
   {
@@ -1341,6 +1410,14 @@
    "input": 4,
    "output": 773,
    "cache_write": 20490,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T23:07:59.945Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 847,
+   "cache_write": 20865,
    "cache_read": 0
   }
  ],
