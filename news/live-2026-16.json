@@ -801,6 +801,46 @@
    },
    "about": "game",
    "at": "2027-01-01T04:02:21.628Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "Burrow clearing his 25-point line is what the Bounty Board calls Gear 5, and the 5th place game feels it. Jordan's side is sitting on 42.16 before Zoe has kicked off, and Ghostu-Spider SZN is still 55% with a full lineup coming. A front has moved in, not a flood.",
+   "heat": 4,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T04:10:42.788Z"
+  },
+  {
+   "author": "Zilgit Zone",
+   "handle": "@ZSquaredSZN",
+   "text": "Burrow at 26.16 and McPherson at 16 and Jordan is up 42 on a Thursday night. Bijan, Nico and Tet have not played yet. Z² is coming.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T04:13:42.788Z"
+  },
+  {
+   "author": "Bear Down Brenda",
+   "handle": "@BearDownBrenda",
+   "text": "Jordan's Burrow got a gear 5 and Zoe's fan club is now holding a meeting about it. I am enjoying that from the garage, lights off.",
+   "heat": 5,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T04:16:42.788Z"
+  },
+  {
+   "author": "Hulk Smash Squad",
+   "handle": "@GammaRayGang",
+   "text": "Championship Sunday is coming and Brucie has Walker, Olave, Allen, Kelce and Nabers all waiting! Luffy has the HULK at 41% and that is an insult! Take it up with the scoreboard! 💚",
+   "heat": 6,
+   "kind": "fan",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-01T04:18:42.788Z"
   }
  ],
  "batches": [
@@ -816,7 +856,8 @@
   "2027-01-01T00:35:36.775Z",
   "2027-01-01T01:32:06.466Z",
   "2027-01-01T02:39:49.753Z",
-  "2027-01-01T04:06:21.628Z"
+  "2027-01-01T04:06:21.628Z",
+  "2027-01-01T04:19:42.788Z"
  ],
  "usage": [
   {
@@ -921,6 +962,14 @@
    "input": 4,
    "output": 622,
    "cache_write": 20601,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-01T04:19:42.788Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 651,
+   "cache_write": 20521,
    "cache_read": 0
   }
  ],
