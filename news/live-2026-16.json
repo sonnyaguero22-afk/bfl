@@ -1235,6 +1235,62 @@
    },
    "about": "move",
    "at": "2027-01-01T23:07:59.945Z"
+  },
+  {
+   "author": "Habibster Nation",
+   "handle": "@HabibsterNation",
+   "text": "Rams D/ST has 76 points in 11 weeks and Buccaneers D/ST had 32 in 5. Kaushal swapped in the better defense and it moved us from 10% to 39% with nothing played. I'll take the audit win, but Randy is still up 14.1 on Tee Higgins alone.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "game",
+   "at": "2027-01-01T23:58:37.055Z"
+  },
+  {
+   "author": "Haredas",
+   "handle": "@HaredasForecast",
+   "text": "A front moved through the Bum Bowl forecast. Habibsters went from 10% to 39% with no points scored, purely on lineup changes. Still a cloudy outlook, but no longer a storm warning.",
+   "heat": 3,
+   "kind": "reporter",
+   "team": "",
+   "about": "game",
+   "at": "2027-01-02T00:00:37.055Z"
+  },
+  {
+   "author": "Fumbler Faithful",
+   "handle": "@FumblerFaithful",
+   "text": "Habib is picking up defenses and receivers in the free agent pool while Randy sits on his hands again. I'm not asking for a trade. I'm asking for one more point before Sunday.",
+   "heat": 4,
+   "kind": "fan",
+   "team": "The Terrorists",
+   "about": "move",
+   "at": "2027-01-01T23:55:52.584Z"
+  },
+  {
+   "author": "Habib Nation",
+   "handle": "@HabibNationGA",
+   "text": "Bless his heart, Kaushal cut Ladd McConkey for Konata Mumpfield on Bum Bowl day. Y'all, that's a man who believes in zero points in one week.",
+   "heat": 6,
+   "kind": "fan",
+   "team": "Habibsters",
+   "about": "move",
+   "at": "2027-01-02T00:05:15.962Z"
+  },
+  {
+   "author": "Bucking the Trend",
+   "handle": "@HabibsHopeful",
+   "text": "please let mumpfield be the one thing that goes right. please let the rams defense get a pick. i will not ask for anything else until the draft.",
+   "heat": 3,
+   "kind": "fan",
+   "team": "Habibsters",
+   "re": {
+    "author": "Habib Nation",
+    "handle": "@HabibNationGA",
+    "kind": "fan",
+    "text": "Bless his heart, Kaushal cut Ladd McConkey for Konata Mumpfield on Bum Bowl day. Y'all, that's a man who believes in zero points in one week."
+   },
+   "about": "move",
+   "at": "2027-01-02T00:07:37.055Z"
   }
  ],
  "batches": [
@@ -1257,7 +1313,8 @@
   "2027-01-01T17:54:32.995Z",
   "2027-01-01T18:54:20.528Z",
   "2027-01-01T22:08:08.768Z",
-  "2027-01-01T23:07:59.945Z"
+  "2027-01-01T23:07:59.945Z",
+  "2027-01-02T00:07:37.055Z"
  ],
  "usage": [
   {
@@ -1418,6 +1475,14 @@
    "input": 4,
    "output": 847,
    "cache_write": 20865,
+   "cache_read": 0
+  },
+  {
+   "at": "2027-01-02T00:07:37.055Z",
+   "model": "claude-sonnet-5-5",
+   "input": 4,
+   "output": 786,
+   "cache_write": 20783,
    "cache_read": 0
   }
  ],
